@@ -1,3 +1,12 @@
+## 2026-12-02 17:19 — 5d50ac9 — Side-switch fixes (PR #3)
+- By: Claude Code, requested by Kurt Fariñas
+- Card: #283
+- Code: ddb8912 → 5d50ac9 (merge of PR #3, fix/side-switch-leftovers)
+- Migrations: none
+- Backup: none (static site; roll back by redeploying ddb8912 in Vercel)
+- Data changes: none
+- Verified: Vercel production build for 5d50ac9 succeeded. On https://kurt-farinas-portfolio.vercel.app at 1440×900: after /professional, a reload on /projects stays Professional; Switch to Creative there goes to / with the desk (room) view; a Professional session opening /gear#fragrances opens Gear & Collections and keeps the hash; the live bundle has the "Hear the duck out" hint; / returns 200 and an unknown path 404. Not checked on live: phone view (no layout change).
+
 ## 2026-12-02 17:09 — e089d6f — Professional and Creative sides (PR #2)
 - By: Claude Code, requested by Kurt Fariñas
 - Card: #279
