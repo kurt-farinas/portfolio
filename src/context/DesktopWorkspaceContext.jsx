@@ -133,14 +133,14 @@ export function DesktopWorkspaceProvider({ children }) {
     try { return sessionStorage.getItem('kurt-os-classic') === 'true'; } catch { return false; }
   });
   const enterClassic = useCallback(() => {
-    try { sessionStorage.setItem('kurt-os-classic', 'true'); } catch { /* Session storage is optional. */ }
     setClassicMode(true);
     // Already on the home URL (the boot splash): no duplicate history entry.
     if (location.pathname !== '/' || location.hash) navigate('/');
   }, [navigate, location.pathname, location.hash]);
   // A path keeps the visitor's URL, so the Creative side opens the matching app (e.g. /after-hours).
+  const exitTarget = useRef(null);
   const exitClassic = useCallback((path = '/') => {
-    try { sessionStorage.removeItem('kurt-os-classic'); } catch { /* Session storage is optional. */ }
+    exitTarget.current = path;
     setClassicMode(false);
     // Creative on the home URL means the room, even when the visit began on /professional.
     if (path === '/' && (canUse3D || roomPicture)) setView('desk');
@@ -149,6 +149,11 @@ export function DesktopWorkspaceProvider({ children }) {
   useEffect(() => {
     if (classicMode) document.documentElement.dataset.mode = 'classic';
     else delete document.documentElement.dataset.mode;
+    // The session flag mirrors the mode, so direct /professional visits are remembered and a reload on "/" stays Professional.
+    try {
+      if (classicMode) sessionStorage.setItem('kurt-os-classic', 'true');
+      else sessionStorage.removeItem('kurt-os-classic');
+    } catch { /* Session storage is optional. */ }
     if (classicMode && CLASSIC_PATHS.includes(location.pathname)) navigate('/', { replace: true });
   }, [classicMode, location.pathname, navigate]);
 
@@ -190,6 +195,12 @@ export function DesktopWorkspaceProvider({ children }) {
     const sameRoute = syncedRoute.current === route;
     syncedRoute.current = route;
     if (classicMode) return;
+    // The router applies the side switch's URL a render after classic mode ends; until then the old Professional URL must not open an app.
+    if (exitTarget.current !== null) {
+      if (route !== exitTarget.current) return;
+      exitTarget.current = null;
+      if (route === '/') { didSyncRoute.current = true; return; }
+    }
     const nextApp = appFromLocation(location.pathname, location.hash);
     // Leaving Professional on the home URL keeps the current view; on an app URL it opens that app.
     if (location.pathname === '/' && !location.hash && (!didSyncRoute.current || sameRoute)) {
