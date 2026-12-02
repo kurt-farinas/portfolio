@@ -1,6 +1,6 @@
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
-import { MemoryRouter, useLocation } from 'react-router-dom';
+import { MemoryRouter, useLocation, useNavigationType } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App, { AppContent } from '../src/App.jsx';
 import { ThemeProvider } from '../src/context/ThemeContext';
@@ -15,7 +15,8 @@ describe('App Smoke Test', () => {
 
 function LocationProbe() {
   const location = useLocation();
-  return <output data-testid="location">{location.pathname + location.hash}</output>;
+  const type = useNavigationType();
+  return <><output data-testid="location">{location.pathname + location.hash}</output><output data-testid="nav-type">{type}</output></>;
 }
 
 // Full app (Professional and Creative sides) on a phone-sized or desk-sized screen.
@@ -83,6 +84,23 @@ describe('Professional and Creative sides', () => {
     await press(/^Switch to Creative$/);
     expect(document.documentElement.dataset.mode).toBeUndefined();
     expect(boot()?.open ?? false).toBe(false);
+  });
+
+  it('Professional on the boot screen adds no duplicate history entry', async () => {
+    await mount('/');
+    await press(/^Professional/, boot());
+    expect(location()).toBe('/');
+    // MemoryRouter keeps its own stack; a push would show up as a second entry via useNavigationType.
+    expect(host.querySelector('[data-testid="nav-type"]').textContent).not.toBe('PUSH');
+  });
+
+  it('Switch to Creative after a direct /professional visit opens the room on a large screen', async () => {
+    setScreen(1440, true);
+    await mount('/professional');
+    expect(document.documentElement.dataset.mode).toBe('classic');
+    await press(/^Switch to Creative$/);
+    expect(document.documentElement.dataset.mode).toBeUndefined();
+    expect(host.querySelector('[data-view]').dataset.view).toBe('desk');
   });
 
   it('replaying the boot lets the visitor pick Professional', async () => {

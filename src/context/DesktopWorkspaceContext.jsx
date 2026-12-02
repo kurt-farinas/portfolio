@@ -5,7 +5,7 @@ export const DESKTOP_APPS = [
   { id: 'my-computer', label: 'My Computer', glyph: 'C', description: 'Browse the portfolio as drives' },
   { id: 'classic', label: 'Professional', glyph: 'K', description: 'Projects, experience and résumé on plain pages' },
   { id: 'about', label: 'About', glyph: 'K', description: 'Profile and background' },
-  { id: 'projects', label: 'Projects', glyph: '▧', description: 'Six projects and case studies' },
+  { id: 'projects', label: 'Projects', glyph: '▧', description: 'Eight projects and case studies' },
   { id: 'experience', label: 'Experience', glyph: '◷', description: 'Career and education' },
   { id: 'stack', label: 'Stack', glyph: '⌘', description: 'Selected technologies' },
   { id: 'recognition', label: 'Recognition', glyph: '✳', description: 'Honors and certifications' },
@@ -135,14 +135,17 @@ export function DesktopWorkspaceProvider({ children }) {
   const enterClassic = useCallback(() => {
     try { sessionStorage.setItem('kurt-os-classic', 'true'); } catch { /* Session storage is optional. */ }
     setClassicMode(true);
-    navigate('/');
-  }, [navigate]);
+    // Already on the home URL (the boot splash): no duplicate history entry.
+    if (location.pathname !== '/' || location.hash) navigate('/');
+  }, [navigate, location.pathname, location.hash]);
   // A path keeps the visitor's URL, so the Creative side opens the matching app (e.g. /after-hours).
   const exitClassic = useCallback((path = '/') => {
     try { sessionStorage.removeItem('kurt-os-classic'); } catch { /* Session storage is optional. */ }
     setClassicMode(false);
+    // Creative on the home URL means the room, even when the visit began on /professional.
+    if (path === '/' && (canUse3D || roomPicture)) setView('desk');
     if (path !== location.pathname + location.hash) navigate(path);
-  }, [navigate, location.pathname, location.hash]);
+  }, [navigate, location.pathname, location.hash, canUse3D, roomPicture]);
   useEffect(() => {
     if (classicMode) document.documentElement.dataset.mode = 'classic';
     else delete document.documentElement.dataset.mode;

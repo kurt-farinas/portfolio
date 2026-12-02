@@ -79,13 +79,19 @@ describe('retro portfolio apps', () => {
     expect(host.querySelector('.desktop-window.is-active').dataset.appId).toBe('projects');
   });
   it('asks Professional or Creative on the boot screen and waits for a click',async()=>{
-    await mount('/');const boot=host.querySelector('.retro-boot');expect(boot.open).toBe(true);
+    // Fake timers before mounting, so an auto-advance timer set on mount would fire here.
+    vi.useFakeTimers({toFake:['setTimeout','clearTimeout','setInterval','clearInterval']});
+    let boot;
+    try {
+      await act(async()=>root.render(<MemoryRouter initialEntries={['/']}><ThemeProvider><ModalProvider><DesktopWorkspaceProvider><RetroOSProvider><Harness /></RetroOSProvider></DesktopWorkspaceProvider></ModalProvider></ThemeProvider></MemoryRouter>));
+      boot=host.querySelector('.retro-boot');expect(boot.open).toBe(true);
+      await act(async()=>vi.advanceTimersByTime(10000));
+    } finally { vi.useRealTimers(); }
+    await settle();
+    expect(boot.open).toBe(true);
     const buttons=[...boot.querySelectorAll('button')];
     expect(buttons).toHaveLength(2);
     expect(buttons[0].textContent).toMatch(/^Professional/);expect(buttons[1].textContent).toMatch(/^Creative/);
-    vi.useFakeTimers();
-    try { await act(async()=>vi.advanceTimersByTime(10000)); } finally { vi.useRealTimers(); }
-    expect(boot.open).toBe(true);
     await act(async()=>boot.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true})));expect(boot.open).toBe(true);
     await act(async()=>boot.click());expect(boot.open).toBe(true);
     await skipBoot();expect(boot.open).toBe(false);

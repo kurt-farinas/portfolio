@@ -203,7 +203,8 @@ export default function AskOverlay() {
     await wait(600);
     if (!alive()) return;
     setStatus('analyzing');
-    const visitor = await lookup;
+    // Skip does not wait for a slow lookup: the sheet then leaves out the network lines.
+    const visitor = await Promise.race([lookup, new Promise(resolve => waitersRef.current.add(() => resolve({ success: false })))]);
     window.clearTimeout(timeout);
     timersRef.current.delete(timeout);
     if (!alive()) return;
