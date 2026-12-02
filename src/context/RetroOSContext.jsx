@@ -136,9 +136,9 @@ export function RetroOSProvider({ children }) {
   const finishBoot = useCallback(mode => {
     try { sessionStorage.setItem('kurt-os-boot-seen', 'true'); } catch { /* Session storage is optional. */ }
     setBootOpen(false);
-    bootTimers.current.forEach(clearTimeout);
-    // Professional goes straight to the plain pages, without the boot sound.
-    if (mode === 'professional') { enterClassic(); return; }
+    bootTimers.current.forEach(clearTimeout); bootTimers.current = [];
+    // Professional goes straight to the plain pages, without the boot sound or a half-run monitor intro.
+    if (mode === 'professional') { setScreenBooting(false); enterClassic(); return; }
     setMonitorOn(true);
     if (mode !== '2d' && canUse3D && !reducedMotion) {
       // The room's monitor powers on during the intro: CRT thunk first, then the POST beep as the BIOS text appears.

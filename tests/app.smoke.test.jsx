@@ -104,6 +104,7 @@ describe('Professional and Creative sides', () => {
     setScreen(1440, true);
     await mount('/');
     expect(named(/^Professional view$/)).toBeTruthy();
+    expect(host.querySelector('.desk-welcome').textContent).toContain("OJT rated 98/100");
     await act(async () => root.unmount()); root = createRoot(host);
     setScreen(375, false);
     await mount('/#about');

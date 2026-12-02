@@ -17,6 +17,13 @@ export const projectDetails = {
     cardSummary: "Improve cooperative operations with audited accounting workflows, document controls, reporting, and responsive portals.",
     websiteUrl: "https://peoplesmpcoop.com/",
     desc: "Contributions: September 16–November 16, 2026. My work improves financial operations, review safeguards, member import, and public, member, and staff interfaces.",
+    caseStudy: {
+      problem: "An inherited, live accounting system used by staff in all three offices for 613 members. Saved financial records could be changed with little proof of why, the December 31, 2025 opening balances were not in the system, and Petty Cash requests could get stuck between accounting steps.",
+      decision: "Add controls around changes instead of rewriting the system: approval-based corrections that keep the original and proposed values, and supporting evidence required only when a saved record changes, so daily entry stays fast. Existing ledger history, roles, and logins stay intact.",
+      implementation: "Laravel, React, and Inertia.js. Corrections, reversals, and account-title requests write atomic audit history; monthly financial locks allow a five-working-day grace period; the opening-balance import builds a review that flags ambiguous, duplicate, and broken lines before anything posts; member photos and signatures moved to private storage.",
+      tradeoffs: "Historical ledger reconciliation stayed out of scope on purpose. Several late releases (batch actions, email sign-in, Excel Petty Cash entry) are logged as deployed without a signed-in live check. The system is inherited, so this covers my contributions, not the whole application.",
+      result: "Imported the December 31, 2025 opening balances (28 lines, debits equal credits) and cleared 26 stuck Petty Cash requests by making requests finish their accounting steps automatically. Corrections, month locks, and batch review are deployed for staff in all three offices."
+    },
     highlights: [
       "Petty Cash and daily reporting: introduced separately tracked fund, loan, and collection balances, opening entries, bank deposits and reconciliation, and branded A4 disbursement reports with role-based signatories; refined allocation routing and date-aware balance checks. Later fixes added one-approval account fixes, cancelling stuck requests, and automatic completion of accounting steps.",
       "Accounting corrections: implemented pending Debit/Credit edits, posted-amount review, account-title change requests, and reversal/rebooking safeguards. Original/proposed values, reasons, reviewer decisions, and atomic audit history protect journal and General Ledger consistency.",
@@ -47,6 +54,13 @@ export const projectDetails = {
     badge: "Inherited Website · Management",
     cardSummary: "Improve mobile retail workflows and build shared stock counting and monthly inventory reports; audit safeguards stay local.",
     desc: "Contributions: September 16–November 16, 2026. Mobile improvements, shared stock counting, and monthly inventory reports are deployed; payment and offline-sale audit safeguards are implemented locally.",
+    caseStudy: {
+      problem: "Cashiers at the cooperative's General Merchandise store had no shared way to count stock and close a month: counts could overlap between cashiers, there was no ending-inventory report, and the inherited system was hard to use on phones.",
+      decision: "Let cashiers claim products before counting so counts never overlap, value ending inventory as count quantity × saved cost, and leave missing counts visibly incomplete instead of guessing them.",
+      implementation: "Shared stock counting (6 migrations) with product claims, count checks, stock revisions, and draft counts; a per-branch ending-inventory report with a movement journal and month-end balance report, using the September 30 count as the opening balance; a responsive mobile refresh checked at 320, 390, 768, and 1024 pixels.",
+      tradeoffs: "Inventory value is an estimate from saved costs, not replacement profit logic. Payment, refund, stock-batch, and offline-sale audit safeguards are built locally and not deployed, and the scanner, printer, and live cashier attendance check are untested.",
+      result: "Shared stock counting, monthly ending-inventory reports, and the mobile refresh are deployed, so each branch can close a month from shared counts. The audit safeguards stay local until they are released."
+    },
     highlights: [
       "Deployed mobile interfaces: improved sidebar navigation, shell spacing, dashboards, product cards/forms, and profit/inventory report layouts, with larger touch targets, readable inputs, and preserved POS-specific cart behavior.",
       "Deployed shared stock counting: cashiers claim products so counts do not overlap, with count checks, stock revisions, and quarantine fields, plus a restricted, repeat-safe attendance link to WorkForce. No live punch has been exercised through it.",
@@ -75,6 +89,13 @@ export const projectDetails = {
     badge: "Inherited System · Contributor",
     cardSummary: "Improve attendance corrections, personal schedules, payroll review, management exports, and HR-verified account setup.",
     desc: "Contributions: September 16–November 16, 2026. All contribution groups below are deployed.",
+    caseStudy: {
+      problem: "In the inherited attendance and payroll system, payroll was prepared one employee at a time through a three-step review, deduction rules had been inferred from spreadsheets that disagreed between offices, and an attendance (DTR) mismatch blocked the save.",
+      decision: "Pay hours straight from the DTR in a four-step payroll wizard with one batch per month and cutoff, flag DTR mismatches with notes instead of blocking the save, and have staff confirm each office's deductions instead of inferring them from old workbooks.",
+      implementation: "Server-side calculation with peso-cent rounding and saved calculation snapshots, so reopening a cutoff never changes its figures; 13th-month drafts recalculated on the server; monthly Excel exports in management's October layout; schedules moved into effective-dated history and checked against a copy of the live data.",
+      tradeoffs: "Pay formulas and the management workbook layout had to stay the same, so the wizard changes the workflow, not the rules. Payroll compliance is not independently certified, and the Dues page, Payroll day button, and Step 3 screen are logged without an on-screen live check.",
+      result: "Cut payroll preparation and verification from a full day to about half a day; a finalized run covered 12 employees. Moving 5 schedule rows into effective-dated history was checked against 3,757 live values for 17 employees."
+    },
     highlights: [
       "Attendance and self-service: improved employee/admin dashboards, mobile punch controls, four-punch timelines, attendance filters, correction requests, profile/notification interfaces, and responsive navigation. Added two-punch shifts for 12-hour staff, afternoon half days, a double-tap guard, and correcting a day from Attendance records. Strengthened employee ownership and reviewer permissions and reduced unnecessary clock-driven page rendering.",
       "Task board: built employee and admin task boards with private and office-wide tasks, multi-assign, assignment notifications, repeating tasks run by a daily generator, date spans, Today and Doing views, and a Dues page for recurring bills.",
@@ -109,7 +130,7 @@ export const projectDetails = {
     caseStudy: {
       problem: "Job searching across several sources makes it difficult to compare relevant roles, avoid reviewing the same listing twice, and keep application decisions organized without putting personal notes into a hosted service.",
       decision: "Built a local-only application around approved structured sources rather than browser scraping or automatic applications. The interface keeps source facts and match evidence visible next to deliberate tracking controls.",
-      implementation: "Created a React and TypeScript frontend with a FastAPI and SQLite backend. A shared refresh pipeline normalizes approved-source listings, applies deterministic preferences, deduplicates records with a SHA-256 identity, and preserves statuses, notes, and status history across refreshes.",
+      implementation: "Created a React and TypeScript frontend over a FastAPI REST API with a SQLite database. A shared refresh pipeline normalizes approved-source listings, applies deterministic preferences, deduplicates records with a SHA-256 identity, and preserves statuses, notes, and status history across refreshes.",
       tradeoffs: "The dashboard is intentionally not publicly hosted and its in-process scheduled refresh works only while the local application is running. That limits convenience in exchange for privacy and direct user control.",
       result: "A working local workspace for filtering, sorting, saving views, exporting filtered CSVs, backing up the database, and tracking applications without automated submissions, email sending, or hidden status changes."
     },
@@ -136,10 +157,10 @@ export const projectDetails = {
     roleTag: "Frontend Ownership",
     statusBadge: '<span class="status-dot-amber"></span> Delivered to Division Office',
     badge: "DepEd OJT · Frontend Owner",
-    desc: "DepEd San Jose's leave approval process ran on paper across 30+ division office staff and teachers with no audit trail and multi-day turnaround. I owned 100% of frontend development for a web system that digitized the full Applicant → Admin → Approver workflow, replacing manual CS Form No. 6 routing with print-ready PDF output and signature uploads tied directly to the approval chain.",
-    cardSummary: "Frontend owner for a three-role DepEd leave workflow serving 30+ staff. Built digital approval screens and print-ready forms.",
+    desc: "DepEd San Jose's leave applications (CS Form No. 6) ran on paper, and most of the people filing them are 30 years old and above, so the screens had to stay simple. I owned 100% of frontend development for a web system that digitized the full Applicant → Admin → Approver workflow, replacing manual CS Form No. 6 routing with print-ready PDF output and signature uploads tied directly to the approval chain.",
+    cardSummary: "Frontend owner for a three-role DepEd leave workflow built for staff mostly aged 30 and above. Built simple approval screens and print-ready forms.",
     caseStudy: {
-      problem: "DepEd San Jose's leave approval process ran entirely on paper. CS Form No. 6 documents were printed, hand-signed, and physically routed between 30+ staff, with no audit trail and multi-day turnaround.",
+      problem: "DepEd San Jose's leave approval process ran entirely on paper: CS Form No. 6 documents were printed, hand-signed, and physically routed between offices. Most users are 30 years old and above, so the interface had to stay clean, easy to read, and not overwhelming.",
       decision: "Implemented the React + Inertia.js frontend for a 3-role workflow (Applicant → Admin → Approver) on Denver Ballesteros's Laravel backend, replacing physical routing with digital state transitions and e-signature stamping.",
       implementation: "Owned 100% of frontend development: form validation, multi-step approval UI, role-gated views, and a print-optimized PDF engine using browser-native print stylesheets with verified e-signature image stamping.",
       tradeoffs: "Used browser-native print CSS for PDF generation instead of a server-side library (wkhtmltopdf/DomPDF) for simpler deployment. Output depends on client browser rendering, which is acceptable for internal division office use.",
@@ -160,7 +181,7 @@ export const projectDetails = {
   },
   gym: {
     decisionSummary: "Rebuild the tightly coupled PHP platform on Laravel rather than patching its security issues individually.",
-    resultSummary: "Solo-built and defended the gym platform; the Laravel rebuild adds role-based access, QR attendance, POS, and analytics.",
+    resultSummary: "Solo-built and defended the gym platform (my thesis groupmates tested it); the Laravel rebuild adds role-based access, QR attendance, POS, and analytics.",
     id: "gym",
     title: "Boiyet's Fitness Gym Management System",
     ticketId: "Thesis Project & Client Platform",
@@ -169,12 +190,12 @@ export const projectDetails = {
     statusBadge: '<span class="status-dot-green"></span> Live Demo Rebuild',
     badge: "Solo Full-Stack · Laravel 12 Rebuild",
     cardSummary: "Solo rebuilt a gym management thesis platform on Laravel 12 with role-based access, QR attendance, POS, and analytics.",
-    desc: "Solo-built and later rebuilt member management and revenue platform after a self-conducted security audit surfaced real vulnerabilities in the original PHP build (public file storage, missing upload validation). Rearchitected on Laravel 12 with Inertia.js and React, covering 28 domain tables and 86 protected routes (92 total) with role-based access.\n\nBeyond core gym operations, the platform includes a relational workout plan builder (exercises, sets, reps, difficulty tiers), structured nutrition and meal planning with macro tracking, and client-facing progress logging for body metrics and completed workouts, giving trainers and clients a full coaching loop, not just administrative tooling.",
+    desc: "A member management and revenue platform I built solo for my thesis; my thesis groupmates tested it. I found security gaps in the first version and rebuilt it: the PHP build had public file storage and missing upload validation. Rearchitected on Laravel 12 with Inertia.js and React, covering 28 domain tables and 86 protected routes (92 total) with role-based access.\n\nBeyond core gym operations, the platform includes a relational workout plan builder (exercises, sets, reps, difficulty tiers), structured nutrition and meal planning with macro tracking, and client-facing progress logging for body metrics and completed workouts, giving trainers and clients a full coaching loop, not just administrative tooling.",
     caseStudy: {
-      problem: "The original PHP thesis build had critical security issues I discovered post-defense: publicly accessible file storage, missing upload validation, no CSRF protection, and raw SQL queries vulnerable to injection.",
+      problem: "The first PHP version of my thesis had security gaps I found later: publicly accessible file storage, missing upload validation, no CSRF protection, and raw SQL queries vulnerable to injection.",
       decision: "Full rebuild on Laravel 12 with Inertia.js and React rather than patching. The original architecture made incremental fixes impractical because routing, auth, and data access were tightly coupled with no separation of concerns.",
       implementation: "Designed 28 normalized domain tables from scratch. Implemented 86 protected routes across 92 total with RBAC gates (Admin, Trainer, Client). Built contactless QR attendance with a 5-minute (300-second) server-side attendance state machine (checks in, returns 'already checked in' on repeat scans within 5 minutes, checks out and calculates duration after 5 minutes), POS with receipt generation, Chart.js analytics dashboards, and streamed CSV report exports with UTF-8 BOM for Excel/Sheets compatibility.",
-      tradeoffs: "Full rebuild cost ~3 months vs. patching in weeks. Justified because the original had no middleware, and adding security retroactively would have required rewriting most controllers anyway.",
+      tradeoffs: "A full rebuild took longer than patching would have. Justified because the original had no middleware, and adding security retroactively would have required rewriting most controllers anyway.",
       result: "All original thesis features preserved with proper security (CSRF, validated uploads, private storage, parameterized queries). Public repository available for code inspection."
     },
     demoUrl: "https://gym-management-systemv2.vercel.app/",
@@ -229,7 +250,7 @@ export const projectDetails = {
     decisionSummary: "Rebuild the frontend of a civic portal so residents can find services, scholarships, and business tax information in English and Filipino.",
     resultSummary: "Live site for San Jose City, Nueva Ecija, co-built with Denver Ballesteros. I designed and built the frontend.",
     id: "better-san-jose",
-    title: "BetterLGU San Jose City",
+    title: "Better San Jose (BetterLGU)",
     ticketId: "Civic Portal · Co-built",
     stamp: "Live · Independent Civic Site",
     roleTag: "Frontend Co-Developer",
@@ -237,7 +258,7 @@ export const projectDetails = {
     badge: "Co-built · Frontend Lead",
     browserStatus: "LIVE SITE",
     cardSummary: "Co-built a live bilingual civic portal for San Jose City, Nueva Ecija. I designed and built the frontend; Denver Ballesteros built the weather, business-tax, and scholarship features.",
-    desc: "BetterLGU San Jose City is an independent civic portal for San Jose City, Nueva Ecija, with English and Filipino pages for city services, business taxes, scholarships, officials, and live weather. It is not the official city website, and says so on every page. I co-built it with Denver Ballesteros: he built the live weather-station proxy, the business tax pages and estimator, and the scholarship lookup; I designed and built the frontend from October 29 to November 13, 2026.",
+    desc: "Better San Jose (BetterLGU) is an independent civic portal for San Jose City, Nueva Ecija, with English and Filipino pages for city services, business taxes, scholarships, officials, and live weather. It is not the official city website, and says so on every page. I co-built it with Denver Ballesteros: he built the live weather-station proxy, the business tax pages and estimator, and the scholarship lookup; I designed and built the frontend from October 29 to November 13, 2026.",
     websiteUrl: "https://sanjose.betternuevaecija.org/",
     codeUrl: "https://github.com/denver6000/bettersanjosecity-ne",
     caseStudy: {
@@ -256,7 +277,7 @@ export const projectDetails = {
     ],
     stack: ["Next.js", "React", "TypeScript", "PHP", "Hostinger"],
     slides: [
-      { src: "/images/projects/better-san-jose.png", label: "BetterLGU San Jose City home page with hero, search, and an I need to service finder", tab: "Home page" }
+      { src: "/images/projects/better-san-jose.png", label: "Better San Jose (BetterLGU) home page with hero, search, and an I need to service finder", tab: "Home page" }
     ]
   }
 };
@@ -266,8 +287,16 @@ export const timelineData = [
     id: "pmpc-role",
     date: "SEP 16, 2026 – PRESENT",
     title: "Junior Full-Stack Developer | People's Multi-Purpose Cooperative",
-    desc: "Work on the People's Information System, WorkForce / DTR, and General Merchandise website. Project entries describe my contributions and note unreleased work.",
+    desc: "Work on the People's Information System, WorkForce / DTR, and General Merchandise website. Project entries describe my contributions and separate deployed from local work.",
     badge: "CURRENT ROLE",
+    isFeatured: true
+  },
+  {
+    id: "better-san-jose-role",
+    date: "OCT – NOV 2026",
+    title: "Frontend Co-Developer | Better San Jose (BetterLGU)",
+    desc: "Designed and built the frontend of a live bilingual (English/Filipino) civic portal for San Jose City, Nueva Ecija, co-built with Denver Ballesteros.",
+    badge: "LIVE CIVIC PORTAL",
     isFeatured: true
   },
   {
@@ -290,7 +319,7 @@ export const timelineData = [
     id: 3,
     date: "NOVEMBER 2025",
     title: "Gym Management System | Thesis Defense (Defended)",
-    desc: "Solo-built and defended a PHP/MySQL gym system with Admin, Trainer, and Client portals, low-stock POS alerts, and QR attendance with duplicate-scan protection.",
+    desc: "Solo-built and defended a PHP/MySQL gym system with Admin, Trainer, and Client portals, low-stock POS alerts, and QR attendance with duplicate-scan protection; my thesis groupmates tested it.",
     badge: "THESIS DEFENDED",
     isFeatured: true
   }

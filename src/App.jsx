@@ -16,6 +16,7 @@ import ToastContainer from './components/common/ToastContainer';
 import DesktopWorkspace from './components/desktop/DesktopWorkspace';
 import RoomPicture from './components/desktop/RoomPicture';
 import { Analytics } from '@vercel/analytics/react';
+import { portfolioProfile } from './data/portfolioFacts';
 
 const LazyDeskScene = lazy(() => import('./components/desktop/DeskScene'));
 const loadClassic = () => import('./pages/ClassicPortfolio');
@@ -125,6 +126,7 @@ function ImmersivePortfolio() {
               <div className="desk-welcome-copy">
                 <p className="desktop-eyebrow">KURT FARIÑAS<br />JUNIOR FULL-STACK DEVELOPER</p>
                 <h1>A closer look at how I work.</h1>
+                <p className="desk-welcome-proof">{portfolioProfile.proof}</p>
                 <div className="desk-welcome-actions">
                   {/* Keyboard route to the monitor; visible only on focus. */}
                   <button type="button" className="studio-action desk-skip-link" onClick={renderPicture ? expandDesktop : focusMonitor}>Open desktop</button>

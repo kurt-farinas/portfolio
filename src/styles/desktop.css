@@ -82,6 +82,8 @@
   font: 600 22px/1.15 var(--font-display);
   letter-spacing: -.035em;
 }
+/* The proof line: what Kurt does now, in one sentence under the heading. */
+.desk-welcome-proof { max-width: 36ch; margin: 8px 0 0; color: var(--ink); font: 400 14px/1.45 var(--font-body); }
 /* On narrower 3D screens the monitor sits higher in the frame; lift the card so it stays on the wall. */
 @media (max-width: 1279px) { .desk-welcome-copy { top: 14px; } }
 .desk-welcome-actions,
