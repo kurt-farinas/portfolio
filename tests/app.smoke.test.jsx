@@ -72,6 +72,8 @@ describe('Professional and Creative sides', () => {
     expect(document.documentElement.dataset.mode).toBe('classic');
     expect(location()).toBe('/');
     expect(boot()?.open ?? false).toBe(false);
+    // A reload lands on "/", so the session must remember Professional.
+    expect(sessionStorage.getItem('kurt-os-classic')).toBe('true');
   });
 
   it('Professional on the boot screen opens the professional side without booting again', async () => {
@@ -164,6 +166,25 @@ describe('Professional and Creative sides', () => {
     expect(document.documentElement.dataset.mode).toBeUndefined();
     expect(sessionStorage.getItem('kurt-os-classic')).toBeNull();
     expect(host.querySelector('#desktop-window-title-' + appId)).toBeTruthy();
+  });
+
+  it('keeps the link hash when a professional session hands over to Creative', async () => {
+    sessionStorage.setItem('kurt-os-classic', 'true');
+    sessionStorage.setItem('kurt-os-boot-seen', 'true');
+    await mount('/gear#fragrances');
+    expect(document.documentElement.dataset.mode).toBeUndefined();
+    expect(location()).toBe('/gear#fragrances');
+  });
+
+  it('Switch to Creative from the professional projects page opens the room', async () => {
+    sessionStorage.setItem('kurt-os-classic', 'true');
+    sessionStorage.setItem('kurt-os-boot-seen', 'true');
+    setScreen(1440, true);
+    await mount('/projects');
+    expect(document.documentElement.dataset.mode).toBe('classic');
+    await press(/^Switch to Creative$/);
+    expect(location()).toBe('/');
+    expect(host.querySelector('[data-view]').dataset.view).toBe('desk');
   });
 
   it('lists the side switch, not the personal apps, in the professional palette', async () => {

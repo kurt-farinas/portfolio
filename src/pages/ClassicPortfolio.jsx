@@ -23,8 +23,8 @@ function CreativeHandoff() {
   useEffect(() => {
     if (done.current || !exitClassic) return;
     done.current = true;
-    exitClassic(location.pathname);
-  }, [exitClassic, location.pathname]);
+    exitClassic(location.pathname + location.hash);
+  }, [exitClassic, location.pathname, location.hash]);
   return null;
 }
 
