@@ -83,7 +83,7 @@ function ImmersivePortfolio() {
   const [sceneRetryKey, setSceneRetryKey] = useState(0);
   const [roomStruggling, setRoomStruggling] = useState(false);
   const onStruggling = useCallback(() => setRoomStruggling(true), []);
-  // Fetch Classic Portfolio in the background after first paint so its button opens instantly.
+  // Fetch the Professional pages in the background after first paint so its button opens instantly.
   useEffect(() => { const timer = setTimeout(() => loadClassic().catch(() => {}), 3000); return () => clearTimeout(timer); }, []);
   const onSceneFailure = useCallback(() => {
     failScene();
@@ -128,7 +128,7 @@ function ImmersivePortfolio() {
                 <div className="desk-welcome-actions">
                   {/* Keyboard route to the monitor; visible only on focus. */}
                   <button type="button" className="studio-action desk-skip-link" onClick={renderPicture ? expandDesktop : focusMonitor}>Open desktop</button>
-                  <button type="button" className="studio-action" onClick={() => openApplication('classic')}>Classic Portfolio</button>
+                  <button type="button" className="studio-action" onClick={() => openApplication('classic')}>Professional view</button>
                   <button type="button" className="studio-action studio-action-outline" onClick={() => openApplication('projects')}>Projects</button>
                 </div>
                 {roomStruggling && renderScene && <button type="button" className="desk-text-action desk-welcome-lighter" onClick={switchToLighterRoom}>Room running slowly? Use the lighter view</button>}
@@ -173,13 +173,14 @@ function ImmersivePortfolio() {
 }
 
 function PortfolioView() {
-  return useDesktopWorkspace().classicMode ? <Suspense fallback={null}><ClassicPortfolio /></Suspense> : <ImmersivePortfolio />;
+  // The Ask prank is a personal extra, so it exists only on the Creative side.
+  return useDesktopWorkspace().classicMode ? <Suspense fallback={null}><ClassicPortfolio /></Suspense> : <><ImmersivePortfolio /><AskOverlay /></>;
 }
 
-function AppContent() {
+export function AppContent() {
   return (
     <DesktopWorkspaceProvider>
-      <RetroOSProvider><AskProvider><PortfolioView /><AskOverlay /></AskProvider></RetroOSProvider>
+      <RetroOSProvider><AskProvider><PortfolioView /></AskProvider></RetroOSProvider>
     </DesktopWorkspaceProvider>
   );
 }

@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useContext, useEffect, useRef } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import CustomCursor from '../components/common/CustomCursor';
 import ScrollReveals from '../components/common/ScrollReveals';
@@ -12,11 +12,23 @@ import ToastContainer from '../components/common/ToastContainer';
 import { Analytics } from '@vercel/analytics/react';
 import HomePage from './HomePage';
 import ProjectsPage from './ProjectsPage';
-import AfterHoursPage from './AfterHoursPage';
-import OutsideTheIdePage from './OutsideTheIdePage';
 import { scrollBehavior } from '../utils/motion';
+import { DesktopWorkspaceContext } from '../context/DesktopWorkspaceContext';
 
-// The editorial portfolio, kept as a "Classic Portfolio" view next to Kurt-OS.
+// Personal pages live on the Creative side; their links hand the visitor over once.
+function CreativeHandoff() {
+  const exitClassic = useContext(DesktopWorkspaceContext)?.exitClassic;
+  const location = useLocation();
+  const done = useRef(false);
+  useEffect(() => {
+    if (done.current || !exitClassic) return;
+    done.current = true;
+    exitClassic(location.pathname);
+  }, [exitClassic, location.pathname]);
+  return null;
+}
+
+// The Professional side (code name: classic mode): plain work-only pages next to Kurt-OS.
 export default function ClassicPortfolio() {
   const location = useLocation();
   useEffect(() => {
@@ -30,10 +42,7 @@ export default function ClassicPortfolio() {
       <Navbar />
       <Routes>
         <Route path="/projects" element={<ProjectsPage />} />
-        <Route path="/after-hours" element={<AfterHoursPage />} />
-        <Route path="/gear" element={<OutsideTheIdePage />} />
-        <Route path="/downtime" element={<OutsideTheIdePage />} />
-        <Route path="/outside-the-ide" element={<OutsideTheIdePage />} />
+        {['/after-hours', '/gear', '/downtime', '/outside-the-ide'].map(path => <Route key={path} path={path} element={<CreativeHandoff />} />)}
         <Route path="*" element={<HomePage />} />
       </Routes>
       <Footer />

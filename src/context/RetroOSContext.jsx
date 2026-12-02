@@ -30,9 +30,9 @@ const defaults = { theme: 'dark', bootOpen: false, introKey: 0, claimIntro: () =
 export function RetroOSProvider({ children }) {
   const location = useLocation();
   const { theme } = useTheme();
-  const { canUse3D, roomPicture, focusMonitor, expandDesktop, showDesk, reducedMotion } = useDesktopWorkspace();
+  const { canUse3D, roomPicture, focusMonitor, expandDesktop, showDesk, reducedMotion, enterClassic } = useDesktopWorkspace();
   const [bootOpen, setBootOpen] = useState(() => {
-    try { return location.pathname === '/' && !location.hash && sessionStorage.getItem('kurt-os-boot-seen') !== 'true'; }
+    try { return location.pathname === '/' && !location.hash && sessionStorage.getItem('kurt-os-boot-seen') !== 'true' && sessionStorage.getItem('kurt-os-classic') !== 'true'; }
     catch { return location.pathname === '/' && !location.hash; }
   });
   const [introKey, setIntroKey] = useState(0);
@@ -135,8 +135,11 @@ export function RetroOSProvider({ children }) {
   const togglePower = useCallback(() => { if (!monitorOn) playSound('power'); setMonitorOn(value => !value); }, [monitorOn, playSound]);
   const finishBoot = useCallback(mode => {
     try { sessionStorage.setItem('kurt-os-boot-seen', 'true'); } catch { /* Session storage is optional. */ }
-    setBootOpen(false); setMonitorOn(true);
+    setBootOpen(false);
     bootTimers.current.forEach(clearTimeout);
+    // Professional goes straight to the plain pages, without the boot sound.
+    if (mode === 'professional') { enterClassic(); return; }
+    setMonitorOn(true);
     if (mode !== '2d' && canUse3D && !reducedMotion) {
       // The room's monitor powers on during the intro: CRT thunk first, then the POST beep as the BIOS text appears.
       setScreenBooting(true); playSound('power');
@@ -146,7 +149,7 @@ export function RetroOSProvider({ children }) {
     else if (canUse3D) { showDesk(); setIntroKey(key => key + 1); }
     else if (roomPicture) showDesk();
     else focusMonitor();
-  }, [canUse3D, roomPicture, reducedMotion, expandDesktop, showDesk, focusMonitor, playSound]);
+  }, [canUse3D, roomPicture, reducedMotion, expandDesktop, showDesk, focusMonitor, playSound, enterClassic]);
   const endScreenBoot = useCallback(() => { bootTimers.current.forEach(clearTimeout); bootTimers.current = []; setScreenBooting(false); }, []);
 
   const sendContact = useCallback(async form => {

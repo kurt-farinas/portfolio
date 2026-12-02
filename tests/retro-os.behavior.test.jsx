@@ -31,7 +31,7 @@ describe('retro portfolio rules', () => {
 
 function Harness() {
   const workspace = useDesktopWorkspace(); const modal = useModal(); const retro = useRetroOS();
-  return <><button onClick={() => workspace.openApplication('kurtordle')}>Launch word game</button><button onClick={() => workspace.openApplication('bughunter')}>Launch bug game</button><button onClick={() => workspace.openApplication('terminal')}>Launch terminal</button><button onClick={() => workspace.openApplication('about')}>Launch about</button><button onClick={() => modal.openResumeModal()}>Test open modal</button><button onClick={modal.closeResumeModal}>Test close modal</button><button onClick={() => retro.setContactDraft({ name:'Recruiter', email:'recruiter@example.com', message:'A test portfolio inquiry.' })}>Fill test draft</button><button onClick={retro.replayBoot}>Replay test boot</button><DesktopWorkspace presentation="workspace" theme="dark" /><BootScreen /></>;
+  return <><button onClick={() => workspace.openApplication('kurtordle')}>Launch word game</button><button onClick={() => workspace.openApplication('bughunter')}>Launch bug game</button><button onClick={() => workspace.openApplication('terminal')}>Launch terminal</button><button onClick={() => workspace.openApplication('about')}>Launch about</button><button onClick={() => modal.openResumeModal()}>Test open modal</button><button onClick={modal.closeResumeModal}>Test close modal</button><button onClick={() => retro.setContactDraft({ name:'Recruiter', email:'recruiter@example.com', message:'A test portfolio inquiry.' })}>Fill test draft</button><button onClick={retro.replayBoot}>Replay test boot</button><output data-testid="view">{workspace.view}</output><DesktopWorkspace presentation="workspace" theme="dark" /><BootScreen /></>;
 }
 
 const param=()=>({value:0,setValueAtTime:vi.fn(),exponentialRampToValueAtTime:vi.fn(),cancelScheduledValues:vi.fn()});
@@ -67,7 +67,8 @@ describe('retro portfolio apps', () => {
   // Games load lazily; wait for their chunk so the first render shows them.
   const settle=async()=>act(async()=>{await import('../src/components/desktop/RetroExtraApps');await new Promise(resolve=>setTimeout(resolve,0));});
   const mount=async(path='/#terminal')=>{await act(async()=>root.render(<MemoryRouter initialEntries={[path]}><ThemeProvider><ModalProvider><DesktopWorkspaceProvider><RetroOSProvider><Harness /></RetroOSProvider></DesktopWorkspaceProvider></ModalProvider></ThemeProvider></MemoryRouter>));await settle();};
-  const skipBoot=async()=>act(async()=>host.querySelector('.retro-boot').click());
+  const bootChoice=name=>[...host.querySelector('.retro-boot').querySelectorAll('button')].find(button=>name.test(button.textContent));
+  const skipBoot=async()=>act(async()=>bootChoice(/^Creative/).click());
   const click=async text=>act(async()=>{const button=[...host.querySelectorAll('button')].find(element=>element.textContent===text);expect(button,'button '+text).toBeTruthy();button.click();});
 
   it('bypasses boot on direct routes and starts audio only when the visitor interacts',async()=>{
@@ -77,13 +78,25 @@ describe('retro portfolio apps', () => {
     await skipBoot();expect(audioConstructor).toHaveBeenCalledTimes(1);expect(host.querySelector('.retro-boot').open).toBe(false);expect(sessionStorage.getItem('kurt-os-boot-seen')).toBe('true');
     expect(host.querySelector('.desktop-window.is-active').dataset.appId).toBe('projects');
   });
-  it('shows no buttons on the boot screen and skips on a click or any key',async()=>{
+  it('asks Professional or Creative on the boot screen and waits for a click',async()=>{
     await mount('/');const boot=host.querySelector('.retro-boot');expect(boot.open).toBe(true);
-    expect(boot.querySelectorAll('button, a')).toHaveLength(0);
-    expect(boot.textContent).toContain('Click or press any key to skip.');
-    await act(async()=>boot.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true})));expect(boot.open).toBe(false);
-    await click('Replay test boot');expect(boot.open).toBe(true);
+    const buttons=[...boot.querySelectorAll('button')];
+    expect(buttons).toHaveLength(2);
+    expect(buttons[0].textContent).toMatch(/^Professional/);expect(buttons[1].textContent).toMatch(/^Creative/);
+    vi.useFakeTimers();
+    try { await act(async()=>vi.advanceTimersByTime(10000)); } finally { vi.useRealTimers(); }
+    expect(boot.open).toBe(true);
+    await act(async()=>boot.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true})));expect(boot.open).toBe(true);
+    await act(async()=>boot.click());expect(boot.open).toBe(true);
     await skipBoot();expect(boot.open).toBe(false);
+    expect(sessionStorage.getItem('kurt-os-boot-seen')).toBe('true');
+    expect(document.documentElement.dataset.mode).toBeUndefined();
+  });
+  it('Escape on the boot screen opens the 2D desktop',async()=>{
+    await mount('/');const boot=host.querySelector('.retro-boot');expect(boot.open).toBe(true);
+    await act(async()=>boot.dispatchEvent(new Event('cancel',{cancelable:true})));
+    expect(boot.open).toBe(false);expect(sessionStorage.getItem('kurt-os-boot-seen')).toBe('true');
+    expect(host.querySelector('[data-testid="view"]').textContent).toBe('expanded');
   });
   it('plays the POST beep when the boot finishes with sound on',async()=>{
     await mount('/');const oscillators=vi.spyOn(window.AudioContext.prototype,'createOscillator');
