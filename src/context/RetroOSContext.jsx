@@ -10,7 +10,7 @@ import { createSoundKit, keySoundFor } from '../utils/retroSound';
 // Session-only achievements: stored in sessionStorage, never sent anywhere.
 export const ACHIEVEMENTS = [
   { id: 'explorer', label: 'Desk explorer', hint: 'Open apps from 5 different desk objects' },
-  { id: 'reader', label: 'Case-study reader', hint: 'Open all six project case studies' },
+  { id: 'reader', label: 'Case-study reader', hint: 'Open all eight project case studies' },
   { id: 'wordsmith', label: 'Wordsmith', hint: 'Solve KurtOrdle' },
   { id: 'exterminator', label: 'Exterminator', hint: 'Clear a Bugsweeper board' },
   { id: 'paper-trail', label: 'Paper trail', hint: 'Print the résumé from the desk printer' },

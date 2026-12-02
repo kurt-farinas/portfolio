@@ -27,3 +27,7 @@ live-*.png
 
 # Personal source documents and job-posting research (not for the public repo)
 /research/
+
+# Local agent skills and test output
+.agents/
+test-results/
