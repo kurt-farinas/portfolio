@@ -1,3 +1,12 @@
+## 2026-12-02 17:09 — e089d6f — Professional and Creative sides (PR #2)
+- By: Claude Code, requested by Kurt Fariñas
+- Card: #279
+- Code: 1b3b67b → e089d6f (merge of PR #2, feature/professional-creative)
+- Migrations: none
+- Backup: none (static site; roll back by redeploying 1b3b67b in Vercel)
+- Data changes: none
+- Verified: Vercel production build for e089d6f succeeded. On https://kurt-farinas-portfolio.vercel.app: /, /professional, /classic, /projects, /after-hours, /gear and /resume.pdf return 200; /no-such-page returns 404 with the noindex page; / sends all four security headers; /assets/index-DcpUcOeM.js (the same bundle Kurt tested on the PR preview) is cached immutable for a year; resume.pdf is 75,319 bytes, the same as the local file; a fresh tab shows the Professional/Creative splash with the proof line. Not checked on live: the duck run and the 3D room (Kurt tested both on the preview build).
+
 ## 2026-11-16 15:12 — 32cbe6c — Résumé rewritten with XYZ bullets and ATS formatting
 - By: Claude Code, requested by Kurt Fariñas
 - Card: #91
