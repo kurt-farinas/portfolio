@@ -10,11 +10,12 @@ import { createSoundKit, keySoundFor } from '../utils/retroSound';
 // Session-only achievements: stored in sessionStorage, never sent anywhere.
 export const ACHIEVEMENTS = [
   { id: 'explorer', label: 'Desk explorer', hint: 'Open apps from 5 different desk objects' },
-  { id: 'reader', label: 'Case-study reader', hint: 'Open all six project case studies' },
+  { id: 'reader', label: 'Case-study reader', hint: 'Open all eight project case studies' },
   { id: 'wordsmith', label: 'Wordsmith', hint: 'Solve KurtOrdle' },
   { id: 'exterminator', label: 'Exterminator', hint: 'Clear a Bugsweeper board' },
   { id: 'paper-trail', label: 'Paper trail', hint: 'Print the résumé from the desk printer' },
-  { id: 'curiosity', label: 'Curiosity', hint: 'Meet the cat at the window' }
+  { id: 'curiosity', label: 'Curiosity', hint: 'Meet the cat at the window' },
+  { id: 'duck', label: 'Rubber-ducked', hint: 'Ask the duck a question' }
 ];
 const ACHIEVEMENT_KEY = 'kurt-os-achievements';
 const SOUND_KEY = 'kurt-os-sound';
@@ -30,9 +31,9 @@ const defaults = { theme: 'dark', bootOpen: false, introKey: 0, claimIntro: () =
 export function RetroOSProvider({ children }) {
   const location = useLocation();
   const { theme } = useTheme();
-  const { canUse3D, roomPicture, focusMonitor, expandDesktop, showDesk, reducedMotion } = useDesktopWorkspace();
+  const { canUse3D, roomPicture, focusMonitor, expandDesktop, showDesk, reducedMotion, enterClassic } = useDesktopWorkspace();
   const [bootOpen, setBootOpen] = useState(() => {
-    try { return location.pathname === '/' && !location.hash && sessionStorage.getItem('kurt-os-boot-seen') !== 'true'; }
+    try { return location.pathname === '/' && !location.hash && sessionStorage.getItem('kurt-os-boot-seen') !== 'true' && sessionStorage.getItem('kurt-os-classic') !== 'true'; }
     catch { return location.pathname === '/' && !location.hash; }
   });
   const [introKey, setIntroKey] = useState(0);
@@ -135,8 +136,11 @@ export function RetroOSProvider({ children }) {
   const togglePower = useCallback(() => { if (!monitorOn) playSound('power'); setMonitorOn(value => !value); }, [monitorOn, playSound]);
   const finishBoot = useCallback(mode => {
     try { sessionStorage.setItem('kurt-os-boot-seen', 'true'); } catch { /* Session storage is optional. */ }
-    setBootOpen(false); setMonitorOn(true);
-    bootTimers.current.forEach(clearTimeout);
+    setBootOpen(false);
+    bootTimers.current.forEach(clearTimeout); bootTimers.current = [];
+    // Professional goes straight to the plain pages, without the boot sound or a half-run monitor intro.
+    if (mode === 'professional') { setScreenBooting(false); enterClassic(); return; }
+    setMonitorOn(true);
     if (mode !== '2d' && canUse3D && !reducedMotion) {
       // The room's monitor powers on during the intro: CRT thunk first, then the POST beep as the BIOS text appears.
       setScreenBooting(true); playSound('power');
@@ -146,7 +150,7 @@ export function RetroOSProvider({ children }) {
     else if (canUse3D) { showDesk(); setIntroKey(key => key + 1); }
     else if (roomPicture) showDesk();
     else focusMonitor();
-  }, [canUse3D, roomPicture, reducedMotion, expandDesktop, showDesk, focusMonitor, playSound]);
+  }, [canUse3D, roomPicture, reducedMotion, expandDesktop, showDesk, focusMonitor, playSound, enterClassic]);
   const endScreenBoot = useCallback(() => { bootTimers.current.forEach(clearTimeout); bootTimers.current = []; setScreenBooting(false); }, []);
 
   const sendContact = useCallback(async form => {

@@ -1,7 +1,8 @@
 /* ========================================
-   ASK ANYTHING  |  A prank prompt (Alt+K)
-   It looks like an assistant, reads what the browser already exposes,
-   explains why that matters, then sends the question to Google.
+   ASK THE DUCK  |  A prank prompt (Alt+K, the desk duck, Start menu)
+   The duck looks like an assistant, fills a "Visitor Properties" sheet with
+   what the browser already exposes, explains why that matters, then admits
+   it is a rubber debugging duck. Google opens only from the visitor's click.
    Nothing is stored or sent anywhere except the one IP lookup.
    ======================================== */
 
@@ -11,9 +12,11 @@ import useDialogFocus from './useDialogFocus';
 import '../../styles/ask.css';
 
 const IP_LOOKUP_URL = 'https://ipwho.is/';
-const LOOKUP_TIMEOUT = 3500;
-const LINE_DELAY = 2500;
-const REDUCED_LINE_DELAY = 200;
+// Worst case (lookup times out, 11 facts): 600 + 2500 + 11 * 450 + 4 * 1100 ms, under 15 s.
+const LOOKUP_TIMEOUT = 2500;
+const LINE_DELAY = 450;
+const BEAT_DELAY = 1100;
+const SHEET_GROUPS = ['System', 'Network', 'Location', 'Came from'];
 
 const AskContext = createContext({ askOpen: false, openAsk: () => {}, closeAsk: () => {} });
 
@@ -83,6 +86,14 @@ export function describeLookup(data) {
   return lines;
 }
 
+// Sorts the describe* sentences into the Visitor Properties groups.
+function groupFor(line) {
+  if (/IP address|internet comes from|connection feels/.test(line)) return 'Network';
+  if (/puts you around|roughly at/.test(line)) return 'Location';
+  if (/referrer|got here from/.test(line)) return 'Came from';
+  return 'System';
+}
+
 async function lookupVisitor(signal) {
   try {
     const response = await fetch(IP_LOOKUP_URL, { signal, cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' });
@@ -98,14 +109,17 @@ function prefersReducedMotion() {
 
 export default function AskOverlay() {
   const { askOpen, openAsk, closeAsk } = useAsk();
-  const { bootOpen } = useRetroOS();
+  const { bootOpen, unlock } = useRetroOS();
   const [question, setQuestion] = useState('');
   const [asked, setAsked] = useState('');
   const [status, setStatus] = useState('');
   const [lines, setLines] = useState([]);
-  const [searchUrl, setSearchUrl] = useState('');
+  const [done, setDone] = useState(false);
   const sequenceRef = useRef(0);
   const timersRef = useRef(new Set());
+  // Skip resolves every pending pause at once.
+  const skipRef = useRef(false);
+  const waitersRef = useRef(new Set());
   const abortRef = useRef(null);
   const inputRef = useRef(null);
   const logRef = useRef(null);
@@ -117,6 +131,8 @@ export default function AskOverlay() {
     sequenceRef.current += 1;
     timersRef.current.forEach(timer => window.clearTimeout(timer));
     timersRef.current.clear();
+    waitersRef.current.clear();
+    skipRef.current = false;
     abortRef.current?.abort();
     abortRef.current = null;
   }, []);
@@ -139,7 +155,7 @@ export default function AskOverlay() {
     setAsked('');
     setStatus('');
     setLines([]);
-    setSearchUrl('');
+    setDone(false);
     return undefined;
   }, [askOpen, cancelSequence]);
 
@@ -166,12 +182,15 @@ export default function AskOverlay() {
     cancelSequence();
     const sequence = sequenceRef.current;
     const alive = () => sequenceRef.current === sequence;
-    const reduced = prefersReducedMotion();
+    skipRef.current = prefersReducedMotion();
     const wait = ms => new Promise(resolve => {
-      const timer = window.setTimeout(() => { timersRef.current.delete(timer); resolve(); }, reduced ? Math.min(ms, REDUCED_LINE_DELAY) : ms);
+      if (skipRef.current) { resolve(); return; }
+      const finish = () => { window.clearTimeout(timer); timersRef.current.delete(timer); waitersRef.current.delete(finish); resolve(); };
+      const timer = window.setTimeout(finish, ms);
       timersRef.current.add(timer);
+      waitersRef.current.add(finish);
     });
-    const say = (line, kind = 'fact') => setLines(current => [...current, { id: current.length, text: line, kind }]);
+    const say = (line, kind = 'fact') => setLines(current => [...current, { id: current.length, text: line, kind, group: kind === 'fact' ? groupFor(line) : '' }]);
 
     const controller = new AbortController();
     abortRef.current = controller;
@@ -181,37 +200,41 @@ export default function AskOverlay() {
 
     setAsked(text);
     setStatus('thinking');
-    await wait(1400);
+    await wait(600);
     if (!alive()) return;
     setStatus('analyzing');
-    const [visitor] = await Promise.all([lookup, wait(1800)]);
+    // Skip does not wait for a slow lookup: the sheet then leaves out the network lines.
+    const visitor = await Promise.race([lookup, new Promise(resolve => waitersRef.current.add(() => resolve({ success: false })))]);
     window.clearTimeout(timeout);
     timersRef.current.delete(timeout);
     if (!alive()) return;
     setStatus('');
 
-    const facts = [...describeLookup(visitor), ...describeBrowser()];
-    for (const fact of facts) {
+    for (const fact of [...describeLookup(visitor), ...describeBrowser()]) {
       say(fact);
       await wait(LINE_DELAY);
       if (!alive()) return;
     }
-    say('none of this needed your permission.', 'lesson');
-    await wait(LINE_DELAY);
-    if (!alive()) return;
-    say('every site you open can read the same details. a VPN hides your IP, and privacy-focused browsers trim the rest.', 'lesson');
-    await wait(LINE_DELAY);
-    if (!alive()) return;
-    say('as for your question…', 'answer');
-    await wait(LINE_DELAY);
-    if (!alive()) return;
-    say("i don't want to waste tokens on that, search for it yourself :)", 'answer');
-    await wait(1200);
-    if (!alive()) return;
-    const url = 'https://www.google.com/search?q=' + encodeURIComponent(text);
-    setSearchUrl(url);
-    window.open(url, '_blank', 'noopener');
+    for (const [line, kind] of [
+      ['none of this needed your permission.', 'lesson'],
+      ['every site you open can read the same details. a VPN hides your IP, and privacy-focused browsers trim the rest.', 'lesson'],
+      ["as for your question… i'm a rubber duck. developers explain their bugs to me, and the answer usually shows up while they talk.", 'answer'],
+      ['so say your question out loud. still stuck?', 'answer']
+    ]) {
+      say(line, kind);
+      await wait(BEAT_DELAY);
+      if (!alive()) return;
+    }
+    setDone(true);
+    unlock('duck');
   };
+
+  const skip = () => {
+    skipRef.current = true;
+    [...waitersRef.current].forEach(finish => finish());
+  };
+
+  const searchYourself = () => window.open('https://www.google.com/search?q=' + encodeURIComponent(asked), '_blank', 'noopener');
 
   const submit = event => {
     event.preventDefault();
@@ -229,6 +252,9 @@ export default function AskOverlay() {
 
   if (!askOpen) return null;
 
+  const facts = lines.filter(line => line.kind === 'fact');
+  const spoken = lines.filter(line => line.kind !== 'fact');
+
   return (
     <div className="ask-overlay" onClick={closeAsk}>
       <div
@@ -236,13 +262,16 @@ export default function AskOverlay() {
         className="ask-panel"
         role="dialog"
         aria-modal="true"
-        aria-label="Ask anything"
+        aria-label="Ask the duck"
         onClick={event => event.stopPropagation()}
         onKeyDown={onKeyDown}
       >
+        <div className="ask-duck-row">
+          <DuckPicture />
+          {!asked ? <label className="ask-prompt" htmlFor="ask-input">what do you want to ask the duck?</label> : <p className="ask-bubble"><span className="ask-visually-hidden">You asked: </span>{asked}</p>}
+        </div>
         {!asked ? (
           <form className="ask-form" onSubmit={submit}>
-            <label className="ask-prompt" htmlFor="ask-input">what do you want to ask?</label>
             <div className="ask-field">
               <input
                 ref={inputRef}
@@ -261,17 +290,32 @@ export default function AskOverlay() {
             <p className="ask-hint"><span>Press Enter to ask · Esc to close</span><button type="submit" className="ask-button" disabled={!question.trim()}>Ask</button></p>
           </form>
         ) : (
-          <div className="ask-conversation">
-            <p className="ask-bubble"><span className="ask-visually-hidden">You asked: </span>{asked}</p>
-            <div className="ask-log" ref={logRef} role="log" aria-live="polite">
-              {status && <p className="ask-status">{status === 'thinking' ? 'thinking…' : 'analyzing…'}{status === 'analyzing' && <span className="ask-loader" aria-hidden="true"><i /><i /><i /></span>}</p>}
-              {lines.map(line => <p key={line.id} className={'ask-line ask-line-' + line.kind}>{line.text}</p>)}
-            </div>
-            {searchUrl && <a className="ask-button" href={searchUrl} target="_blank" rel="noopener noreferrer">Open the Google search</a>}
+          <div className="ask-conversation" ref={logRef} role="log" aria-live="polite">
+            {status && <p className="ask-status">{status === 'thinking' ? 'the duck is thinking…' : 'the duck is analyzing…'}{status === 'analyzing' && <span className="ask-loader" aria-hidden="true"><i /><i /><i /></span>}</p>}
+            {facts.length > 0 && <section className="ask-sheet" aria-labelledby="ask-sheet-title">
+              <h3 id="ask-sheet-title" className="ask-sheet-title">Visitor Properties</h3>
+              {SHEET_GROUPS.map(group => {
+                const items = facts.filter(line => line.group === group);
+                return items.length > 0 && <fieldset key={group} className="ask-sheet-group"><legend>{group}</legend>{items.map(line => <p key={line.id} className="ask-line ask-line-fact">{line.text}</p>)}</fieldset>;
+              })}
+            </section>}
+            {spoken.map(line => <p key={line.id} className={'ask-line ask-line-' + line.kind}>{line.text}</p>)}
+            {done
+              ? <button type="button" className="ask-button" onClick={searchYourself}>Search it yourself <span aria-hidden="true">↗</span></button>
+              : <button type="button" className="ask-button ask-skip" onClick={skip}>Skip to the answer</button>}
           </div>
         )}
-        <button ref={closeRef} type="button" className="ask-button ask-close" onClick={closeAsk} aria-label="Close Ask anything">Close</button>
+        <button ref={closeRef} type="button" className="ask-button ask-close" onClick={closeAsk} aria-label="Close Ask the duck">Close</button>
       </div>
     </div>
   );
+}
+
+// A flat pixel rubber duck in the desk duck's colours.
+function DuckPicture() {
+  return <svg className="ask-duck" viewBox="0 0 16 16" role="img" aria-label="A yellow rubber duck, the kind developers debug with" shapeRendering="crispEdges">
+    <path className="ask-duck-body" d="M6 2h4v1h1v4h-1v1h4v1h1v4h-1v1h-1v1H4v-1H3v-1H2V9h1V8h2V7H4V3h2Z" />
+    <path className="ask-duck-beak" d="M11 4h3v2h-3Z" />
+    <path className="ask-duck-eye" d="M8 4h1v1H8Z" />
+  </svg>;
 }

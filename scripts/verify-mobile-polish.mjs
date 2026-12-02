@@ -97,15 +97,15 @@ try {
       const labels = await page.locator('.retro-start-items .desktop-icon').evaluateAll(buttons => buttons.map(button => button.getAttribute('aria-label')));
       await page.keyboard.press('Escape');
       expect(labels).toHaveLength(16);
-      for (const label of labels.filter(label => label !== 'Open Classic Portfolio')) {
+      for (const label of labels.filter(label => label !== 'Open Professional')) {
         await start.click();
         await page.getByRole('navigation', { name: 'Start menu' }).getByRole('button', { name: label, exact: true }).click();
         await expect(active.locator('.desktop-window-titlebar h2')).toHaveText(label.replace(/^Open /, ''));
       }
       await start.click();
-      await page.getByRole('navigation', { name: 'Start menu' }).getByRole('button', { name: 'Open Classic Portfolio', exact: true }).click();
+      await page.getByRole('navigation', { name: 'Start menu' }).getByRole('button', { name: 'Open Professional', exact: true }).click();
       await expect(page.locator('html')).toHaveAttribute('data-mode', 'classic');
-      await expect(page.getByRole('button', { name: /Back to Kurt-OS/ })).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Switch to Creative', exact: true })).toBeVisible();
     }
     await context.close();
     combinations++;

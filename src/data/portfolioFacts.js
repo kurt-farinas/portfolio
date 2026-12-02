@@ -5,6 +5,7 @@ export const portfolioProfile = {
   role: 'Junior Full-Stack Developer',
   employer: "People's Multi-Purpose Cooperative",
   roleStarted: 'September 16, 2026',
+  proof: "Now building member, attendance and payroll systems at People's Multi-Purpose Cooperative · OJT rated 98/100.",
   statement: 'I build interfaces and workflow systems that make everyday work easier to manage.',
   education: 'BS Computer Science | STI College San Jose',
   educationDates: 'September 2022–July 2026',
@@ -19,6 +20,7 @@ export const technologyGroups = {
   Backend: ['Laravel', 'PHP', 'FastAPI', 'Python'],
   Data: ['MySQL', 'SQLite'],
   Languages: ['Java'],
+  Testing: ['Vitest', 'Playwright', 'Pest'],
   Tools: ['Git / GitHub']
 };
 

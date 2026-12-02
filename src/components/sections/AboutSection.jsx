@@ -4,6 +4,7 @@
    ======================================== */
 
 import React from 'react';
+import { portfolioProfile } from '../../data/portfolioFacts';
 
 export default function AboutSection({ compact = false }) {
   return (
@@ -11,6 +12,7 @@ export default function AboutSection({ compact = false }) {
       <div className="studio-container">
         <div className="studio-about-layout">
           <div className="studio-about-copy">
+            <p className="studio-about-proof">{portfolioProfile.proof}</p>
             <p className="studio-about-lead">
               I&apos;m a Junior Full-Stack Developer at People&apos;s Multi-Purpose Cooperative, working on the People&apos;s Information System, WorkForce / DTR, and General Merchandise website.{!compact && " Previously, I led frontend development for DepEd San Jose City's CS Form No. 6 Digitalization System and solo-built and defended Boiyet's Fitness gym management platform."}
             </p>

@@ -6,6 +6,7 @@ const engineeringNotes = [
   ['Camera and input', 'The projected screen owns pointer, wheel, and keyboard-focus input. A drag that starts inside stays a desktop gesture until release, even outside the screen. Scene raycasts skip desktop events so a button cannot also activate the monitor behind it. Camera movement remains available outside the screen.'],
   ['Responsive fallback', 'The 3D scene loads separately and is reserved for large screens with a fine pointer. Small screens, touch-first devices, and WebGL failures use the same React apps in a 2D desktop. Expanding the desktop also removes the perspective constraint for reading.'],
   ['Accessibility and motion', 'App windows have keyboard Move and Resize controls. Dialogs contain focus, close with Escape, and restore focus. The command palette supports keyboard navigation. Reduced motion makes camera transitions instant and stops ambient animation. The résumé stays available as a direct PDF link.'],
+  ['Testing', 'Vitest unit and interaction tests cover routes, the first-visit choice, windows, games, and project data. Playwright scripts check layout, input, themes, and phone screens against a production build in both color schemes.'],
   ['Rendering trade-offs', 'HTML keeps text, forms, and scrolling native, but perspective reduces effective reading space. Projects therefore opens maximized in the monitor, with Expand desktop available. The canvas renders on demand outside the animated desk overview; pixel ratio is capped to limit GPU work.']
 ];
 

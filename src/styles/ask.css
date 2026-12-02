@@ -1,4 +1,4 @@
-/* Ask anything prank overlay. Kurt-OS chrome by default; classic mode gets the editorial look. */
+/* Ask the Duck prank overlay (Creative side only), in Kurt-OS chrome. */
 .ask-overlay {
   position: fixed; inset: 0; z-index: 1500; display: flex; align-items: center; justify-content: center;
   padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
@@ -10,11 +10,18 @@
   background: var(--retro-chrome); color: var(--retro-ink); font: 400 var(--type-body)/1.5 var(--font-body);
 }
 .ask-panel::before {
-  content: 'Ask anything'; position: absolute; inset: 0 0 auto; display: flex; align-items: center; height: 50px; padding: 0 64px 0 var(--space-3);
+  content: 'Ask the Duck'; position: absolute; inset: 0 0 auto; display: flex; align-items: center; height: 50px; padding: 0 64px 0 var(--space-3);
   background: var(--retro-title); color: var(--retro-title-ink); font: 700 18px/1 var(--font-pixel);
 }
 .ask-form, .ask-conversation { display: flex; flex-direction: column; gap: var(--space-4); min-height: 0; }
-.ask-prompt { font: 400 clamp(2rem, 6vw, 3rem)/1.1 var(--font-pixel); }
+.ask-conversation { overflow-y: auto; }
+.ask-prompt { font: 400 clamp(1.5rem, 4.5vw, 2.5rem)/1.1 var(--font-pixel); }
+.ask-duck-row { display: flex; align-items: center; gap: var(--space-4); }
+.ask-duck-row .ask-bubble { margin-left: auto; }
+.ask-duck { flex: none; width: 64px; height: 64px; padding: 4px; border: 2px solid; border-color: var(--retro-edge) var(--retro-highlight) var(--retro-highlight) var(--retro-edge); background: var(--retro-terminal-bg); }
+.ask-duck-body { fill: var(--desk-duck); }
+.ask-duck-beak { fill: var(--desk-duck-beak); }
+.ask-duck-eye { fill: var(--retro-ink); }
 .ask-field {
   position: relative; min-height: 64px; padding: var(--space-3); border: 2px solid; border-color: var(--retro-edge) var(--retro-highlight) var(--retro-highlight) var(--retro-edge);
   background: var(--retro-terminal-bg); color: var(--retro-terminal-ink);
@@ -37,12 +44,14 @@
   align-self: flex-end; max-width: 85%; margin: 0; padding: var(--space-2) var(--space-3); border: 2px solid; border-color: var(--retro-highlight) var(--retro-edge) var(--retro-edge) var(--retro-highlight);
   background: var(--retro-title); color: var(--retro-title-ink); overflow-wrap: anywhere;
 }
-.ask-log {
-  display: flex; flex-direction: column; gap: var(--space-2); min-height: 160px; max-height: 50dvh; overflow-y: auto; padding: var(--space-3);
-  border: 2px solid; border-color: var(--retro-edge) var(--retro-highlight) var(--retro-highlight) var(--retro-edge);
-  background: var(--retro-terminal-bg); color: var(--retro-terminal-ink); font: 400 1.25rem/1.3 var(--font-pixel);
-}
-.ask-log p { margin: 0; overflow-wrap: anywhere; }
+/* The Win98 Visitor Properties sheet: etched group boxes on the dialog chrome. */
+.ask-sheet { display: grid; gap: var(--space-3); }
+.ask-sheet-title { margin: 0; font: 700 18px/1.2 var(--font-pixel); }
+.ask-sheet-group { margin: 0; padding: var(--space-2) var(--space-3) var(--space-3); border: 2px groove var(--retro-highlight); }
+.ask-sheet-group legend { padding: 0 6px; font-weight: 700; }
+.ask-sheet .ask-line-fact::before { color: var(--retro-ink); }
+.ask-conversation p { margin: 0; overflow-wrap: anywhere; }
+.ask-line-lesson, .ask-line-answer { padding: var(--space-2) var(--space-3); border: 2px solid; border-color: var(--retro-edge) var(--retro-highlight) var(--retro-highlight) var(--retro-edge); background: var(--retro-terminal-bg); font: 400 1.125rem/1.35 var(--font-pixel); }
 .ask-status { display: flex; align-items: center; gap: var(--space-3); color: var(--retro-boot-accent); }
 .ask-line { animation: ask-line-in var(--motion-short) steps(2) both; }
 .ask-line-fact::before { content: '> '; color: var(--retro-boot-accent); }
@@ -63,18 +72,3 @@
   .ask-panel { max-height: calc(100dvh - 24px); padding: 62px var(--space-3) var(--space-3); }
   .ask-bubble { max-width: 100%; }
 }
-
-/* Classic mode: plain surfaces, rounded corners and the editorial type. */
-:root[data-mode='classic'] .ask-panel { padding-top: 72px; border: 1px solid var(--border); border-radius: var(--radius-dialog); background: var(--surface); color: var(--ink); }
-:root[data-mode='classic'] .ask-panel::before { content: none; }
-:root[data-mode='classic'] .ask-prompt { font: 600 clamp(1.75rem, 5vw, 2.5rem)/1.15 var(--font-display); letter-spacing: -0.01em; }
-:root[data-mode='classic'] :is(.ask-field, .ask-log) { border: 1px solid var(--border); border-radius: var(--radius-frame); background: var(--surface-soft); color: var(--ink); }
-:root[data-mode='classic'] .ask-typed { font: 500 clamp(1.25rem, 4vw, 1.75rem)/1.3 var(--font-body); }
-:root[data-mode='classic'] .ask-log { font: 400 var(--type-body)/1.5 var(--font-body); }
-:root[data-mode='classic'] :is(.ask-status, .ask-line-fact::before, .ask-line-answer) { color: var(--accent); }
-:root[data-mode='classic'] .ask-line-lesson { color: var(--ink); font-weight: 600; }
-:root[data-mode='classic'] .ask-loader i { border-radius: 50%; background: var(--accent); }
-:root[data-mode='classic'] .ask-bubble { border: 0; border-radius: var(--radius-frame); background: var(--accent); color: var(--paper); }
-:root[data-mode='classic'] .ask-button { border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--surface); color: var(--ink); font: 500 var(--type-body)/1.2 var(--font-body); }
-:root[data-mode='classic'] .ask-button:disabled { color: var(--muted); }
-:root[data-mode='classic'] .ask-close { top: 12px; right: 12px; }

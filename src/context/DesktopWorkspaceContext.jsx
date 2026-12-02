@@ -3,9 +3,9 @@ import { useLocation, useNavigate } from 'react-router-dom';
 
 export const DESKTOP_APPS = [
   { id: 'my-computer', label: 'My Computer', glyph: 'C', description: 'Browse the portfolio as drives' },
-  { id: 'classic', label: 'Classic Portfolio', glyph: 'K', description: 'The editorial version of this portfolio' },
+  { id: 'classic', label: 'Professional', glyph: 'K', description: 'Projects, experience and résumé on plain pages' },
   { id: 'about', label: 'About', glyph: 'K', description: 'Profile and background' },
-  { id: 'projects', label: 'Projects', glyph: '▧', description: 'Six projects and case studies' },
+  { id: 'projects', label: 'Projects', glyph: '▧', description: 'Eight projects and case studies' },
   { id: 'experience', label: 'Experience', glyph: '◷', description: 'Career and education' },
   { id: 'stack', label: 'Stack', glyph: '⌘', description: 'Selected technologies' },
   { id: 'recognition', label: 'Recognition', glyph: '✳', description: 'Honors and certifications' },
@@ -33,6 +33,7 @@ const APP_RECTS = {
 };
 
 // Matches the <title> in index.html.
+const CLASSIC_PATHS = ['/classic', '/professional'];
 const BASE_TITLE = 'Kurt Fariñas | Junior Full-Stack Developer';
 
 const ROUTE_TO_APP = {
@@ -126,25 +127,29 @@ export function DesktopWorkspaceProvider({ children }) {
   const scrollPositions = useRef(new Map());
   const appStates = useRef(new Map());
   const didSyncRoute = useRef(false);
-  // Classic mode swaps the OS for the editorial portfolio; it lasts for the browser session and /classic links straight to it.
+  // Classic mode is the Professional side: it swaps the OS for the plain portfolio pages, lasts for the browser session, and /professional and /classic link straight to it.
   const [classicMode, setClassicMode] = useState(() => {
-    if (location.pathname === '/classic') return true;
+    if (CLASSIC_PATHS.includes(location.pathname)) return true;
     try { return sessionStorage.getItem('kurt-os-classic') === 'true'; } catch { return false; }
   });
   const enterClassic = useCallback(() => {
     try { sessionStorage.setItem('kurt-os-classic', 'true'); } catch { /* Session storage is optional. */ }
     setClassicMode(true);
-    navigate('/');
-  }, [navigate]);
-  const exitClassic = useCallback(() => {
+    // Already on the home URL (the boot splash): no duplicate history entry.
+    if (location.pathname !== '/' || location.hash) navigate('/');
+  }, [navigate, location.pathname, location.hash]);
+  // A path keeps the visitor's URL, so the Creative side opens the matching app (e.g. /after-hours).
+  const exitClassic = useCallback((path = '/') => {
     try { sessionStorage.removeItem('kurt-os-classic'); } catch { /* Session storage is optional. */ }
     setClassicMode(false);
-    navigate('/');
-  }, [navigate]);
+    // Creative on the home URL means the room, even when the visit began on /professional.
+    if (path === '/' && (canUse3D || roomPicture)) setView('desk');
+    if (path !== location.pathname + location.hash) navigate(path);
+  }, [navigate, location.pathname, location.hash, canUse3D, roomPicture]);
   useEffect(() => {
     if (classicMode) document.documentElement.dataset.mode = 'classic';
     else delete document.documentElement.dataset.mode;
-    if (classicMode && location.pathname === '/classic') navigate('/', { replace: true });
+    if (classicMode && CLASSIC_PATHS.includes(location.pathname)) navigate('/', { replace: true });
   }, [classicMode, location.pathname, navigate]);
 
   useEffect(() => {
@@ -179,10 +184,15 @@ export function DesktopWorkspaceProvider({ children }) {
     }
   }, [location.pathname, location.hash, navigate, enterClassic, canUse3D, view]);
 
+  const syncedRoute = useRef('');
   useEffect(() => {
+    const route = location.pathname + location.hash;
+    const sameRoute = syncedRoute.current === route;
+    syncedRoute.current = route;
     if (classicMode) return;
     const nextApp = appFromLocation(location.pathname, location.hash);
-    if (location.pathname === '/' && !location.hash && !didSyncRoute.current) {
+    // Leaving Professional on the home URL keeps the current view; on an app URL it opens that app.
+    if (location.pathname === '/' && !location.hash && (!didSyncRoute.current || sameRoute)) {
       didSyncRoute.current = true;
       return;
     }
@@ -195,7 +205,7 @@ export function DesktopWorkspaceProvider({ children }) {
     });
     setActiveAppId(nextApp);
     if (view === 'desk') setView('screen');
-  }, [location.pathname, location.hash]);
+  }, [location.pathname, location.hash, classicMode]);
 
   const openWindowApps = windows.map(item => item.appId).join('|');
   useEffect(() => {

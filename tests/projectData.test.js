@@ -1,4 +1,6 @@
 import { describe, it, expect } from 'vitest';
+import fs from 'node:fs';
+import { portfolioProfile, technologyGroups } from '../src/data/portfolioFacts.js';
 import { projectDetails, timelineData, awardsData, certificatesData, gearCatalogData, snapshotsDeckData } from '../src/data/projectData.js';
 
 describe('React Project Data Integrity', () => {
@@ -54,14 +56,13 @@ describe('React Project Data Integrity', () => {
     expect(gym.slides[3].src).toBe('/gym-client.png');
   });
 
-  it('verifies 4 narrative career and education timeline milestones', () => {
-    expect(timelineData).toHaveLength(4);
+  it('verifies 5 narrative career and education timeline milestones', () => {
+    expect(timelineData).toHaveLength(5);
     const titles = timelineData.map(t => t.title);
     const currentRole = timelineData.find(t => t.id === 'pmpc-role');
     expect(currentRole.title).toBe("Junior Full-Stack Developer | People's Multi-Purpose Cooperative");
     expect(currentRole.date).toBe('SEP 16, 2026 – PRESENT');
     expect(currentRole.desc).toContain('People\'s Information System, WorkForce / DTR, and General Merchandise website');
-    expect(currentRole.desc).toContain('note unreleased work');
     expect(timelineData.find(t => t.title === 'BS Computer Science | STI College San Jose').date).toBe('SEP 2022 – JUL 2026');
     expect(timelineData.find(t => t.title === 'Software Developer Intern (OJT) | DepEd San Jose').desc).toContain('Denver Ballesteros developed the Laravel backend');
     expect(timelineData.find(t => t.title === 'Software Developer Intern (OJT) | DepEd San Jose').desc).toContain('98/100 OJT rating');
@@ -154,5 +155,44 @@ describe('React Project Data Integrity', () => {
       '/images/outside/12.jpg',
       ...Array.from({ length: 26 }, (_, i) => `/images/outside/${13 + i}.jpg`)
     ]);
+  });
+});
+
+describe('Honest, stronger content (card #279)', () => {
+  const sources = ['src/data/projectData.js', 'src/data/portfolioFacts.js'].map(file => fs.readFileSync(file, 'utf8')).join(' ');
+  it.each(['30+ staff', '~3 months', 'post-defense', 'self-conducted security audit', 'unreleased work'])('retires the claim "%s"', claim => {
+    expect(sources).not.toContain(claim);
+  });
+  it.each(['pmpcPis', 'pmpcGenMdse', 'pmpcWorkforce'])('%s has a full case study', id => {
+    const study = projectDetails[id].caseStudy;
+    for (const field of ['problem', 'decision', 'implementation', 'tradeoffs', 'result']) expect(study?.[field]?.trim().length, id + '.' + field).toBeGreaterThan(40);
+  });
+  it('keeps confirmed claims: CS Form 6 frontend ownership and the solo gym thesis', () => {
+    expect(projectDetails.hris.desc).toContain('100% of frontend');
+    expect(projectDetails.hris.caseStudy.problem).toContain('30 years old and above');
+    expect(projectDetails.gym.desc).toContain('my thesis groupmates tested it');
+    expect(projectDetails.gym.desc).toContain('found security gaps in the first version and rebuilt it');
+  });
+  it('has a proof line', () => {
+    expect(portfolioProfile.proof).toBe("Now building member, attendance and payroll systems at People's Multi-Purpose Cooperative · OJT rated 98/100.");
+  });
+  it('lists testing tools a shown project proves and names the Job Hunt Ledger REST API', () => {
+    const all = Object.values(technologyGroups).flat();
+    expect(all).toContain('Vitest');
+    expect(all).toContain('Playwright');
+    expect(JSON.stringify(projectDetails.jobHuntLedger)).toContain('REST API');
+  });
+  it('names BetterLGU as on the résumé, in projects and the timeline', () => {
+    expect(projectDetails.betterSanJose.title).toBe('Better San Jose (BetterLGU)');
+    expect(timelineData.some(item => item.title.includes('Better San Jose'))).toBe(true);
+  });
+  it('leads the search and link-preview text with the PMPC role', () => {
+    const html = fs.readFileSync('index.html', 'utf8');
+    const meta = name => html.match(new RegExp('(?:name|property)="' + name + '"\\s+content="([^"]*)"'))?.[1];
+    expect(meta('description')).toContain("People's Multi-Purpose Cooperative");
+    expect(meta('og:description')).toContain("People's Multi-Purpose Cooperative");
+    expect(meta('twitter:description')).toContain("People's Multi-Purpose Cooperative");
+    const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    expect(ld.worksFor.name).toBe("People's Multi-Purpose Cooperative");
   });
 });

@@ -36,11 +36,7 @@
 .studio-nav-links [aria-current] svg { color: var(--ink); }
 .studio-nav-divider { height: 1px; margin: 8px 12px; background: var(--border); }
 .studio-sidebar-utilities { margin-top: auto; padding-top: 16px; }
-.studio-sidebar-fidget, .studio-sidebar-theme { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-top: 1px solid var(--border); color: var(--muted); font-size: var(--type-small); }
-.studio-sidebar-fidget { padding-block: 8px; }
-.studio-contour-button { background: transparent; }
-.studio-contour-glyph { width: 32px; height: 32px; color: var(--ink); opacity: 0.75; transform-origin: center; transition: transform var(--motion-short) var(--ease-precise); }
-.studio-contour-glyph path { stroke: currentColor; stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.studio-sidebar-theme { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-top: 1px solid var(--border); color: var(--muted); font-size: var(--type-small); }
 .studio-sidebar-theme { padding-top: 12px; }
 .studio-mobile-actions { display: none; gap: 8px; }
 .studio-menu-toggle { font-size: var(--type-lead); }

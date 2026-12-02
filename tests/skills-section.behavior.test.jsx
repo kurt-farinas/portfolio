@@ -24,7 +24,7 @@ describe('read-only Stack rows', () => {
 
     expect(host.querySelector('h2').textContent).toBe('Stack');
     expect(host.textContent).not.toContain('View all');
-    expect(host.querySelectorAll('.studio-skill-row')).toHaveLength(5);
+    expect(host.querySelectorAll('.studio-skill-row')).toHaveLength(6);
     expect(host.querySelectorAll('#skills button, #skills a, #skills input')).toHaveLength(0);
 
     const expectedByCategory = {
@@ -32,6 +32,7 @@ describe('read-only Stack rows', () => {
       Backend: ['Laravel', 'PHP', 'FastAPI', 'Python'],
       Data: ['MySQL', 'SQLite'],
       Languages: ['Java'],
+      Testing: ['Vitest', 'Playwright', 'Pest'],
       Tools: ['Git / GitHub']
     };
     const renderedRows = [...host.querySelectorAll('.studio-skill-row')].map((row) => ({

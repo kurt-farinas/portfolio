@@ -36,7 +36,10 @@ export default function CommandPalette() {
   const dialogRef = useDialogFocus(commandPaletteOpen);
 
   const commands = useMemo(() => [
-    ...(desktopWorkspace?.apps.filter(app => ['my-computer', 'classic', 'kurtordle', 'bugsweeper', 'bughunter', 'terminal', 'credits'].includes(app.id)).map(app => ({ id: 'app-' + app.id, group: 'Portfolio extras', title: 'Open ' + app.label, subtitle: app.description, icon: 'code', handler: () => openApplication(app.id) })) || []),
+    ...(desktopWorkspace ? [desktopWorkspace.classicMode
+      ? { id: 'switch-side', group: 'Navigation', title: 'Switch to Creative', subtitle: 'My 3D retro desk: Kurt-OS, games and life after hours', icon: 'code', handler: () => desktopWorkspace.exitClassic() }
+      : { id: 'switch-side', group: 'Navigation', title: 'Switch to Professional', subtitle: 'Projects, experience and résumé on plain pages', icon: 'briefcase', handler: () => desktopWorkspace.enterClassic() }] : []),
+    ...(desktopWorkspace?.apps.filter(app => ['my-computer', 'kurtordle', 'bugsweeper', 'bughunter', 'terminal', 'credits'].includes(app.id)).map(app => ({ id: 'app-' + app.id, group: 'Portfolio extras', title: 'Open ' + app.label, subtitle: app.description, icon: 'code', handler: () => openApplication(app.id) })) || []),
     {
       id: 'jump-experience',
       group: 'Navigation',
@@ -148,8 +151,8 @@ export default function CommandPalette() {
     {
       id: 'action-ask',
       group: 'Actions & Utilities',
-      title: 'Open Ask anything',
-      subtitle: 'Ask a question (Alt K)',
+      title: 'Ask the duck',
+      subtitle: 'Ask the rubber duck a question (Alt K)',
       icon: 'code',
       handler: () => openAsk()
     },
@@ -162,7 +165,8 @@ export default function CommandPalette() {
       shortcut: 'T',
       handler: (e) => toggleTheme(e)
     },
-  ], [openApplication, openProjectModal, openResumeModal, copyEmail, theme, toggleTheme, openAsk]);
+  // Personal extras (After Hours, Gear, Ask) belong to the Creative side only.
+  ].filter(command => !(desktopWorkspace?.classicMode && ['open-after-hours', 'open-gear', 'action-ask'].includes(command.id))), [openApplication, openProjectModal, openResumeModal, copyEmail, theme, toggleTheme, openAsk, desktopWorkspace]);
 
   const filteredCommands = useMemo(() => {
     if (!query.trim()) return commands;

@@ -28,6 +28,7 @@
 .studio-about { padding-top: 8px; }
 .studio-about-layout { display: block; }
 .studio-about-lead { color: var(--muted); }
+.studio-about-proof { margin-bottom: 12px; color: var(--ink); font-weight: 600; }
 .studio-timeline { list-style: none; }
 .studio-timeline-item { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 24px; padding-block: 28px; border-top: 1px solid var(--border); }
 .studio-timeline-meta { font-size: var(--type-small); color: var(--muted); }
