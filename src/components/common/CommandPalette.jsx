@@ -151,8 +151,8 @@ export default function CommandPalette() {
     {
       id: 'action-ask',
       group: 'Actions & Utilities',
-      title: 'Open Ask anything',
-      subtitle: 'Ask a question (Alt K)',
+      title: 'Ask the duck',
+      subtitle: 'Ask the rubber duck a question (Alt K)',
       icon: 'code',
       handler: () => openAsk()
     },

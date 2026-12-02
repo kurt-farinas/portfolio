@@ -182,7 +182,7 @@ export default function DesktopWorkspace({ presentation = 'expanded', toggleThem
           <div className="retro-start-banner">KURT-OS</div><div className="retro-start-items">
             <p>Portfolio</p>{apps.slice(0,9).map(app => <DesktopIcon key={app.id} app={app} openApplication={chooseApp} />)}
             <p>Extras</p>{apps.slice(9).map(app => <DesktopIcon key={app.id} app={app} openApplication={chooseApp} />)}
-            <button type="button" onClick={() => { setAppsOpen(false); startRef.current?.focus(); openAsk(); }}>Ask anything… <kbd>Alt K</kbd></button>
+            <button type="button" onClick={() => { setAppsOpen(false); startRef.current?.focus(); openAsk(); }}>Ask the duck… <kbd>Alt K</kbd></button>
             <p>Settings</p>
             <button type="button" onClick={retro.toggleSound} aria-pressed={retro.soundEnabled}>Sound: {retro.soundEnabled ? 'On' : 'Off'}</button>
             <button type="button" onClick={retro.toggleCrt} aria-pressed={retro.crtEffects}>CRT effects: {retro.crtEffects ? 'On' : 'Off'}</button>

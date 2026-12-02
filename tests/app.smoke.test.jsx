@@ -114,6 +114,18 @@ describe('Professional and Creative sides', () => {
     expect(start.textContent).not.toContain('Classic Portfolio');
   });
 
+  it('offers Ask the duck in the Start menu and lists 7 achievements in My Computer', async () => {
+    sessionStorage.setItem('kurt-os-boot-seen', 'true');
+    await mount('/#my-computer');
+    const achievements = [...host.querySelectorAll('.retro-achievement-list li')].map(item => item.textContent);
+    expect(achievements).toHaveLength(7);
+    expect(achievements.some(text => text.includes('Rubber-ducked'))).toBe(true);
+    await openStart();
+    const start = host.querySelector('nav[aria-label="Start menu"]');
+    expect(named(/^Ask the duck/, start)).toBeTruthy();
+    expect(start.textContent).not.toContain('Ask anything');
+  });
+
   it('shows only work on the professional side', async () => {
     await mount('/professional');
     const links = [...host.querySelectorAll('a')].map(link => link.textContent.trim());

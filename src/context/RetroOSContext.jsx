@@ -14,7 +14,8 @@ export const ACHIEVEMENTS = [
   { id: 'wordsmith', label: 'Wordsmith', hint: 'Solve KurtOrdle' },
   { id: 'exterminator', label: 'Exterminator', hint: 'Clear a Bugsweeper board' },
   { id: 'paper-trail', label: 'Paper trail', hint: 'Print the résumé from the desk printer' },
-  { id: 'curiosity', label: 'Curiosity', hint: 'Meet the cat at the window' }
+  { id: 'curiosity', label: 'Curiosity', hint: 'Meet the cat at the window' },
+  { id: 'duck', label: 'Rubber-ducked', hint: 'Ask the duck a question' }
 ];
 const ACHIEVEMENT_KEY = 'kurt-os-achievements';
 const SOUND_KEY = 'kurt-os-sound';
