@@ -1,3 +1,12 @@
+## 2026-12-17 23:30 — bc1658b — Verve first in Featured Projects (PR #6)
+- By: Claude Code (planner-459), requested by Kurt Fariñas; Kurt merged it himself
+- Card: #459
+- Code: 958ceca → bc1658b (merge of PR #6, fix/verve-first; reviewed at 76bf42e)
+- Migrations: none
+- Backup: none (static site; roll back by redeploying 958ceca in Vercel)
+- Data changes: none
+- Verified: Vercel production deployment for bc1658b succeeded. Before and after, on https://kurt-farinas-portfolio.vercel.app at 1440×900: /professional, /projects and / return 200 with no console or page errors; /no-such-page is 404 and /resume.pdf downloads, as before. After: the Professional Featured Projects order is Verve, PIS, WorkForce/DTR, General Merchandise, Better San Jose, Gym, CS Form No. 6; the Verve image loads; no owner name in the served JS. Draft PR #5 (project stacks) was closed without merging at Kurt's request.
+
 ## 2026-12-17 21:24 — 958ceca — Portfolio details up to date, Verve added, two projects removed (PR #4)
 - By: Claude Code (planner-459), requested by Kurt Fariñas; Kurt clicked Merge himself
 - Card: #459
