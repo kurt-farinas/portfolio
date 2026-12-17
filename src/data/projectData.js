@@ -2,7 +2,7 @@
    PROJECT DATA & SITE CONTENT  |  Single Source of Truth
    ======================================== */
 
-export const featuredProjectIds = ['pmpcPis', 'verve', 'pmpcWorkforce', 'pmpcGenMdse', 'betterSanJose', 'gym', 'hris'];
+export const featuredProjectIds = ['verve', 'pmpcPis', 'pmpcWorkforce', 'pmpcGenMdse', 'betterSanJose', 'gym', 'hris'];
 
 export const projectDetails = {
   pmpcPis: {
