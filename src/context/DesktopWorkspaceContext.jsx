@@ -1,11 +1,12 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { featuredProjectIds } from '../data/projectData';
 
 export const DESKTOP_APPS = [
   { id: 'my-computer', label: 'My Computer', glyph: 'C', description: 'Browse the portfolio as drives' },
   { id: 'classic', label: 'Professional', glyph: 'K', description: 'Projects, experience and résumé on plain pages' },
   { id: 'about', label: 'About', glyph: 'K', description: 'Profile and background' },
-  { id: 'projects', label: 'Projects', glyph: '▧', description: 'Eight projects and case studies' },
+  { id: 'projects', label: 'Projects', glyph: '▧', description: `${featuredProjectIds.length} projects and case studies` },
   { id: 'experience', label: 'Experience', glyph: '◷', description: 'Career and education' },
   { id: 'stack', label: 'Stack', glyph: '⌘', description: 'Selected technologies' },
   { id: 'recognition', label: 'Recognition', glyph: '✳', description: 'Honors and certifications' },
@@ -55,7 +56,7 @@ function appFromLocation(pathname, hash) {
   if (anchor === 'contact') return 'contact';
   if (anchor === 'after-hours') return 'after-hours';
   if (anchor === 'gear') return 'gear';
-  if (anchor === 'projects' || anchor.startsWith('pmpc-') || anchor === 'hris' || anchor === 'gym' || anchor === 'job-hunt-ledger' || anchor === 'kanban' || anchor === 'better-san-jose') return 'projects';
+  if (anchor === 'projects' || anchor.startsWith('pmpc-') || anchor === 'hris' || anchor === 'gym' || anchor === 'better-san-jose') return 'projects';
   // Only a bare "/" or #about means About; any other in-page anchor leaves the active window alone.
   return anchor === '' || anchor === 'about' ? 'about' : null;
 }

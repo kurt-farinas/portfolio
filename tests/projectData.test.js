@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import { portfolioProfile, technologyGroups } from '../src/data/portfolioFacts.js';
-import { projectDetails, timelineData, awardsData, certificatesData, gearCatalogData, snapshotsDeckData } from '../src/data/projectData.js';
+import { featuredProjectIds, projectDetails, timelineData, awardsData, certificatesData, gearCatalogData, snapshotsDeckData } from '../src/data/projectData.js';
 
 describe('React Project Data Integrity', () => {
   it('contains valid definitions for HRIS and Gym Rebuild projects', () => {
@@ -176,11 +176,11 @@ describe('Honest, stronger content (card #279)', () => {
   it('has a proof line', () => {
     expect(portfolioProfile.proof).toBe("Now building member, attendance and payroll systems at People's Multi-Purpose Cooperative · OJT rated 98/100.");
   });
-  it('lists testing tools a shown project proves and names the Job Hunt Ledger REST API', () => {
+  it('lists only testing tools a shown project proves', () => {
     const all = Object.values(technologyGroups).flat();
     expect(all).toContain('Vitest');
     expect(all).toContain('Playwright');
-    expect(JSON.stringify(projectDetails.jobHuntLedger)).toContain('REST API');
+    for (const gone of ['Pest', 'Python', 'FastAPI', 'SQLite']) expect(all).not.toContain(gone);
   });
   it('names BetterLGU as on the résumé, in projects and the timeline', () => {
     expect(projectDetails.betterSanJose.title).toBe('Better San Jose (BetterLGU)');
@@ -194,5 +194,30 @@ describe('Honest, stronger content (card #279)', () => {
     expect(meta('twitter:description')).toContain("People's Multi-Purpose Cooperative");
     const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
     expect(ld.worksFor.name).toBe("People's Multi-Purpose Cooperative");
+  });
+});
+
+describe('Portfolio update (card #459)', () => {
+  it('lists the six current projects in order', () => {
+    expect(featuredProjectIds).toEqual(['pmpcPis', 'pmpcWorkforce', 'pmpcGenMdse', 'betterSanJose', 'gym', 'hris']);
+    expect(Object.keys(projectDetails).sort()).toEqual([...featuredProjectIds].sort());
+  });
+  it('has no stale contribution window', () => {
+    const text = JSON.stringify(Object.values(projectDetails).map(({ slides, ...rest }) => rest)) + JSON.stringify(timelineData);
+    expect(text).not.toContain('November 16');
+    expect(text).not.toContain('five-working-day');
+    expect(text).not.toContain('613 members');
+    expect(text).not.toContain('November 13');
+    expect(text).not.toContain('OCT – NOV 2026');
+  });
+  it('shows ongoing work as a start date only', () => {
+    for (const id of ['pmpcPis', 'pmpcWorkforce', 'pmpcGenMdse']) expect(projectDetails[id].desc).toContain('Contributions: since September 16, 2026 (ongoing).');
+    expect(projectDetails.betterSanJose.desc).toContain("since October 29, 2026, and I'm still improving it");
+    expect(timelineData.find(item => item.id === 'better-san-jose-role').date).toBe('OCT 2026 – PRESENT');
+  });
+  it('no longer calls General Merchandise audit work undeployed', () => {
+    const { slides, ...gm } = projectDetails.pmpcGenMdse;
+    expect(JSON.stringify(gm)).not.toMatch(/not deployed|stay local|audit safeguards remain local|implemented locally/);
+    expect(projectDetails.pmpcGenMdse.browserStatus).toBe('DEPLOYED IMPROVEMENTS');
   });
 });

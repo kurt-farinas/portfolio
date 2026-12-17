@@ -21,7 +21,7 @@ export default function Footer() {
           <Link to="/" className="studio-logo" aria-label="Kurt Fariñas Home" onClick={scrollToTop}>
             <span className="studio-monogram" aria-hidden="true">kf.</span><span>Kurt Fariñas</span>
           </Link>
-          <span className="footer-copy-text">© 2026 Kurt Fariñas</span>
+          <span className="footer-copy-text">© {new Date().getFullYear()} Kurt Fariñas</span>
         </div>
 
         <div className="footer-simple-links studio-footer-links">

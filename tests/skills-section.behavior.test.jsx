@@ -29,10 +29,10 @@ describe('read-only Stack rows', () => {
 
     const expectedByCategory = {
       Frontend: ['React', 'TypeScript', 'JavaScript', 'Inertia.js', 'Next.js', 'Tailwind CSS', 'HTML / CSS', 'Chart.js'],
-      Backend: ['Laravel', 'PHP', 'FastAPI', 'Python'],
-      Data: ['MySQL', 'SQLite'],
+      Backend: ['Laravel', 'PHP'],
+      Data: ['MySQL'],
       Languages: ['Java'],
-      Testing: ['Vitest', 'Playwright', 'Pest'],
+      Testing: ['Vitest', 'Playwright'],
       Tools: ['Git / GitHub']
     };
     const renderedRows = [...host.querySelectorAll('.studio-skill-row')].map((row) => ({

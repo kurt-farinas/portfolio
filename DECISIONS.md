@@ -2,6 +2,12 @@
 
 Project-wide decisions that outlast a single feature, newest first. Labels: **Locked** (Kurt decided), **Delegated** (an agent decided at Kurt's request), **Assumption** (an agent filled it in; Kurt has not confirmed), **Open**.
 
+## 2026-12-17 — Portfolio brought up to date (card #459)
+
+- **Locked — six projects, two removed.** The portfolio shows 6 projects: PIS, WorkForce/DTR, General Merchandise, Better San Jose, the gym platform and CS Form No. 6 (the featured order on both sides). Job Hunt Ledger and Kanban are removed from the portfolio completely: Projects, lists, links, command palette, terminal, timeline, tests, docs, and their pictures. Their repos stay as they are. Decided by Kurt. This replaces the old "keep all eight projects" rule. Technologies backed only by them (Python, FastAPI, SQLite) left the Stack app, and so did Pest, which nothing showed.
+- **Locked — ongoing work shows only a start date.** Better San Jose and the three PMPC systems say "since <start date>" and "ongoing" or "still improving it", never an end date or a length. Kurt: "why mention the duration of my part on better san jose, just say when i started and just say still currently improving it". Finished items keep their dates (education, the DepEd OJT with its 342 hours, certificates).
+- **Locked — screenshots come only from fake or public data.** Project screenshots are taken from fake test data (a fresh database filled by the repo's own seeders) or from public pages. Never member, client or staff data, real names, or private screens. Brief given by Kurt.
+
 ## 2026-12-02 — Professional first, Creative kept (card #279)
 
 - **Locked — two sides.** The portfolio is professional first. Visitors see two sides: **Professional** (the former Classic Portfolio: plain pages, projects, experience, résumé) and **Creative** (Kurt-OS, the 3D retro desk). Decided by Kurt. Reason: "since im starting my own professional life, but i dont wanna abandon that 3d interactive retro desktop".

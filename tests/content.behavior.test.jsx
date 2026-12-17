@@ -41,7 +41,7 @@ describe('Proof line and PMPC case studies', () => {
     expect(details.open).toBe(false);
     expect(details.querySelector('summary').textContent).toBe('Full contribution list');
     expect(details.querySelectorAll('li').length).toBeGreaterThan(3);
-    expect(host.textContent).toContain('Contributions: September 16');
+    expect(host.textContent).toContain('Contributions: since September 16, 2026 (ongoing)');
     expect(host.querySelector('.case-study-result')).toBeTruthy();
   });
 
