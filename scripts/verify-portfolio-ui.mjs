@@ -234,7 +234,7 @@ try {
       const projectRows = page.locator('.desktop-window.is-active .studio-project-detail');
       await expect(projectRows).toHaveCount(7);
       expect(await projectRows.evaluateAll(rows => rows.map(row => row.id))).toEqual([
-        'pmpc-pis', 'verve', 'pmpc-workforce', 'pmpc-gen-mdse', 'better-san-jose', 'gym', 'hris'
+        'verve', 'pmpc-pis', 'pmpc-workforce', 'pmpc-gen-mdse', 'better-san-jose', 'gym', 'hris'
       ]);
       await expect(page.locator('#pmpc-pis')).toContainText('PUBLIC SITE');
       await expect(page.locator('#pmpc-workforce')).toContainText('SIGN-IN');
