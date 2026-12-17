@@ -203,6 +203,7 @@ export const projectDetails = {
     statusBadge: '<span class="status-dot-green"></span> Live Demo Rebuild',
     badge: "Solo Full-Stack · Laravel 12 Rebuild",
     cardSummary: "Solo rebuilt a gym management thesis platform on Laravel 12 with role-based access, QR attendance, POS, and analytics.",
+    stackLine: "Solo-built thesis platform, rebuilt on Laravel 12 with role-based access, QR attendance, and a POS.",
     desc: "A member management and revenue platform I built solo for my thesis; my thesis groupmates tested it. I found security gaps in the first version and rebuilt it: the PHP build had public file storage and missing upload validation. Rearchitected on Laravel 12 with Inertia.js and React, covering 28 domain tables and 86 protected routes (92 total) with role-based access.\n\nBeyond core gym operations, the platform includes a relational workout plan builder (exercises, sets, reps, difficulty tiers), structured nutrition and meal planning with macro tracking, and client-facing progress logging for body metrics and completed workouts, giving trainers and clients a full coaching loop, not just administrative tooling.",
     caseStudy: {
       problem: "The first PHP version of my thesis had security gaps I found later: publicly accessible file storage, missing upload validation, no CSRF protection, and raw SQL queries vulnerable to injection.",
@@ -222,9 +223,9 @@ export const projectDetails = {
     stack: ["Laravel 12", "Inertia.js", "React", "Tailwind CSS", "MySQL", "QR"],
     slides: [
       { src: '/boiyets-landing.png', label: "Boiyet's Gym Landing Page", tab: 'Landing' },
-      { src: '/gym-admin.png', label: 'Admin Dashboard · Financials & User Access', tab: 'Admin' },
-      { src: '/gym-trainer.png', label: 'Trainer Portal · Schedules & Client Tracking', tab: 'Trainer' },
-      { src: '/gym-client.png', label: 'Client Portal · QR Attendance & Profile', tab: 'Client' }
+      { src: '/gym-admin.png', label: 'Admin Dashboard · Financials & User Access', tab: 'Admin', note: 'Admin dashboard: revenue, expenses, and user access.' },
+      { src: '/gym-trainer.png', label: 'Trainer Portal · Schedules & Client Tracking', tab: 'Trainer', note: 'Trainer portal: schedules and client tracking.' },
+      { src: '/gym-client.png', label: 'Client Portal · QR Attendance & Profile', tab: 'Client', note: 'Client portal: QR attendance and profile.' }
     ]
   },
   betterSanJose: {

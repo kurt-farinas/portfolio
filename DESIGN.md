@@ -142,3 +142,7 @@ On the fine-pointer desktop (1100px and wider), each reading app has its own Win
 ## Two sides and Ask the Duck
 
 Professional is the plain editorial side (work only: projects, experience, résumé, contact) and Creative is Kurt-OS with the desk, games and personal extras; the first-visit splash asks which one and waits, and each side has a visible switch to the other. Ask the Duck (Creative only) is a Win98 dialog with a flat pixel rubber duck and a "Visitor Properties" sheet of etched group boxes, finishing within 15 s with a Search it yourself button that opens Google only on click. Unknown URLs show a small static Win98-style 404 page (public/404.html) on solid colours.
+
+## Project stacks and pills
+
+Professional home page only. Each project is a stack: a main card with two plain cards peeking out behind its top edge, an initials circle (flat accent colour, no logo) with the name and role/status line, up to three squares overlapping the card's top-left, top-right and bottom-left edges, and a caption bottom-right. Stacks stick one after another and the one underneath shrinks to 94% and dims to 55% as the next slides over (scroll-driven, motion allowed only). Flat surfaces and 1px borders, no gradients or blur; Figtree and Space Grotesk as elsewhere on the Professional side. The pills are narrow leaf shapes in a column at the right edge (small round dots on touch and narrow screens), the active one filled with the accent; hover or focus slides out a surface card with the name and line. Verified with `scripts/verify-project-stacks.mjs`.
