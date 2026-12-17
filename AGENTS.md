@@ -171,7 +171,7 @@ The desk welcome card labels Kurt Fariñas and Junior Full-Stack Developer on tw
 
 ## Redundancy cleanup
 
-Start is the only app-menu trigger on every screen; the desktop toolbar has no separate Apps button or non-interactive "Portfolio desktop" label. Project dialogs show the ownership badge without repeating the role tag beside the title; cards keep the role and release-status line. The Stack app lists only technologies backed by a shown project, certification, or the résumé (no Next.js or Docker). The unused dither pipeline, empty style stubs, unreferenced one-off scripts, root screenshots and copies, the outdated root résumé, and unused public images were removed; og-preview.jpg and profile.jpg stay because external links may point to them.
+Start is the only app-menu trigger on every screen; the desktop toolbar has no separate Apps button or non-interactive "Portfolio desktop" label. Project dialogs show the ownership badge without repeating the role tag beside the title; cards keep the role and release-status line. The Stack app lists only technologies backed by a shown project, certification, or the résumé (no Docker). The unused dither pipeline, empty style stubs, unreferenced one-off scripts, root screenshots and copies, the outdated root résumé, and unused public images were removed; og-preview.jpg and profile.jpg stay because external links may point to them.
 
 ## Desktop app compositions
 

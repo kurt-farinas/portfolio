@@ -81,7 +81,7 @@ export default function CommandPalette() {
       id: 'jump-awards',
       group: 'Navigation',
       title: 'Open Recognition',
-      subtitle: awardsData.map(award => award.title.split(' | ')[0]).join(', '),
+      subtitle: [...awardsData.map(award => award.title.split(' | ')[0]), ...new Set(awardsData.map(award => award.issuer.split(' · ')[0]))].join(', '),
       icon: 'award',
       shortcut: 'W',
       handler: () => openApplication('recognition')
