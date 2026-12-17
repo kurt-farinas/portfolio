@@ -200,7 +200,7 @@ describe('Honest, stronger content (card #279)', () => {
 
 describe('Portfolio update (card #459)', () => {
   it('lists the seven current projects in order', () => {
-    expect(featuredProjectIds).toEqual(['pmpcPis', 'verve', 'pmpcWorkforce', 'pmpcGenMdse', 'betterSanJose', 'gym', 'hris']);
+    expect(featuredProjectIds).toEqual(['verve', 'pmpcPis', 'pmpcWorkforce', 'pmpcGenMdse', 'betterSanJose', 'gym', 'hris']);
     expect(Object.keys(projectDetails).sort()).toEqual([...featuredProjectIds].sort());
   });
   it('has no stale contribution window', () => {

@@ -319,6 +319,18 @@
     "width": 1440,
     "height": 900
   },
+  "/images/projects/verve-lobby.png": {
+    "width": 1090,
+    "height": 740
+  },
+  "/images/projects/verve-looks.png": {
+    "width": 1070,
+    "height": 830
+  },
+  "/images/projects/verve-profile.png": {
+    "width": 1710,
+    "height": 700
+  },
   "/images/room/dark-day.png": {
     "width": 1440,
     "height": 900
@@ -512,6 +524,10 @@
     "height": 1000
   },
   "/optimized/images/projects/pmpc-workforce.png.webp": {
+    "width": 1440,
+    "height": 900
+  },
+  "/optimized/images/projects/verve-landing.png.webp": {
     "width": 1440,
     "height": 900
   },

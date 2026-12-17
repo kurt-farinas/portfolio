@@ -20,7 +20,8 @@ try {
     const page = await context.newPage(), errors = [];
     page.on('pageerror', e => errors.push(e.message));
     await page.goto(base + '/professional');
-    await expect(page.locator('article.project-stack')).toHaveCount(7);
+    await expect(page.locator('article.project-stack')).toHaveCount(6);
+    await expect(page.locator('article.look')).toHaveCount(3);
     const pills = page.locator('nav[aria-label="Project stacks"] a');
     await expect(pills).toHaveCount(7);
 
@@ -34,8 +35,8 @@ try {
     }
 
     // Scrolling through the section moves the active pill from the first to the last stack.
-    await page.locator('#stack-pmpc-pis').scrollIntoViewIfNeeded();
-    await page.evaluate(() => document.getElementById('stack-pmpc-pis').scrollIntoView({ block: 'center' }));
+    await page.locator('#stack-verve').scrollIntoViewIfNeeded();
+    await page.evaluate(() => document.getElementById('stack-verve').scrollIntoView({ block: 'center' }));
     await page.waitForTimeout(400);
     await expect(page.locator('nav.stack-pills')).toBeVisible();
     await expect(pills.first()).toHaveAttribute('aria-current', 'true');
@@ -46,7 +47,7 @@ try {
     // A pill click brings that stack's heading into view and leaves the URL alone.
     const urlBefore = page.url();
     await page.evaluate(() => window.scrollTo(0, 0));
-    await page.locator('#stack-pmpc-pis').scrollIntoViewIfNeeded();
+    await page.locator('#stack-verve').scrollIntoViewIfNeeded();
     await pills.nth(5).click({ force: true });
     await page.waitForTimeout(600);
     const box = await page.locator('#stack-title-gym').boundingBox();
@@ -81,7 +82,7 @@ try {
   await context.addInitScript(() => sessionStorage.setItem('kurt-os-classic', 'true'));
   const page = await context.newPage();
   await page.goto(base + '/#stack-gym');
-  await expect(page.locator('article.project-stack')).toHaveCount(7);
+  await expect(page.locator('article.project-stack')).toHaveCount(6);
   await context.close();
   console.log('Project stacks verified; captures in ' + output);
 } finally { await browser.close(); }

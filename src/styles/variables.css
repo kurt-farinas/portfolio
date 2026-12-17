@@ -28,6 +28,7 @@
   --grain-opacity: 0.04; color-scheme: dark;
   --font-body: Tahoma, 'Segoe UI', Verdana, sans-serif; --font-display: var(--font-body);
   --font-pixel: 'VT323', Tahoma, 'Segoe UI', sans-serif;
+  --verve-plum: #2d1535; --verve-purple: #7b4a88; --verve-lilac: #b58bc2; --verve-lavender: #e6d9ee; --verve-ink: #ffffff;
   --type-label: 0.8125rem; --type-small: 0.875rem; --type-body: 1rem; --type-lead: 1.125rem;
   --type-case-body: 0.9375rem; --type-card-title: 1rem;
   --type-title: 1.25rem; --type-section: 1.25rem;

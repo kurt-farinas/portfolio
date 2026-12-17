@@ -2,7 +2,7 @@
    PROJECT DATA & SITE CONTENT  |  Single Source of Truth
    ======================================== */
 
-export const featuredProjectIds = ['pmpcPis', 'verve', 'pmpcWorkforce', 'pmpcGenMdse', 'betterSanJose', 'gym', 'hris'];
+export const featuredProjectIds = ['verve', 'pmpcPis', 'pmpcWorkforce', 'pmpcGenMdse', 'betterSanJose', 'gym', 'hris'];
 
 export const projectDetails = {
   pmpcPis: {
@@ -57,6 +57,7 @@ export const projectDetails = {
     badge: "Frontend and UI/UX · Live Product",
     browserStatus: "LIVE SITE",
     cardSummary: "Frontend and UI/UX developer on a live social network and community game portal: landing page, feed, reactions, colour looks, badges, and staff review screens.",
+    stackLine: "Frontend and UI/UX on a live social network and game portal: landing page, Lobby feed, colour looks and badges.",
     desc: "Verve is a live social network and community game portal with profiles, a feed, friends, and a public arcade. I work on the frontend and UI/UX, since November 25, 2026 (ongoing).",
     websiteUrl: "https://verveme.com",
     caseStudy: {
@@ -81,7 +82,10 @@ export const projectDetails = {
       note: "The public landing page, shown logged out; signed-in screens are not shown."
     },
     slides: [
-      { src: "/images/projects/verve-landing.png", label: "Verve public landing page, logged out", tab: "Landing page" }
+      { src: "/images/projects/verve-landing.png", label: "Verve public landing page, logged out", tab: "Landing page" },
+      { src: "/images/projects/verve-lobby.png", label: "Verve Lobby feed with Up top reactions and a game post, shown with a fake test account", tab: "Lobby feed", note: "Up top reactions and game posts in the feed.", focus: { zoom: 1.35, x: 0, y: 28 } },
+      { src: "/images/projects/verve-looks.png", label: "Verve colour looks picker in Settings, shown with a fake test account", tab: "Colour looks", note: "Each member picks how Verve looks.", focus: { zoom: 1.25, x: 50, y: 80 } },
+      { src: "/images/projects/verve-profile.png", label: "Verve profile page with member badges, shown with a fake test account", tab: "Profile and badges", note: "Verified and Pioneer badges on a profile page.", focus: { zoom: 1.4, x: 15, y: 74 } }
     ]
   },
   pmpcGenMdse: {

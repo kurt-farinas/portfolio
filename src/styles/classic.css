@@ -121,3 +121,108 @@
   :root[data-mode='classic'] .stack-pill[aria-current='true'] .stack-pill-leaf { width: 14px; height: 14px; }
   :root[data-mode='classic'] .stack-pill-body { inset: auto; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); border: 0; opacity: 1; transform: none; }
 }
+
+/* Exploration (card #459, 2a-redo): the Verve stack drawn three ways. Flat solid colours, no gradients or blur. */
+:root[data-mode='classic'] .verve-looks { --look-top: 24px; --look-h: min(calc(100dvh - 48px), 740px); --stack-w: min(1040px, 100vw - 400px); position: relative; left: 50%; width: var(--stack-w); margin: 8px 0 0 calc(var(--stack-w) / -2); }
+:root[data-mode='classic'] .look { position: relative; height: calc(var(--look-h) + var(--look-extra, 100dvh)); margin-bottom: calc(var(--look-h) * -1); }
+:root[data-mode='classic'] .look-b { --look-extra: 240dvh; view-timeline: --lookb block; }
+:root[data-mode='classic'] .look-frame { position: sticky; top: var(--look-top); display: flex; flex-direction: column; height: var(--look-h); background: var(--paper); }
+:root[data-mode='classic'] .look-label { padding: 4px 2px 8px; color: var(--muted); font: 600 var(--type-small)/1.2 var(--font-display); }
+:root[data-mode='classic'] .look-panel { position: relative; flex: 1; min-height: 0; }
+:root[data-mode='classic'] .look :is(button, a):focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+:root[data-mode='classic'] .look :is(.look-main, .look-shot) { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+:root[data-mode='classic'] .look-title { font: 600 clamp(40px, 6vw, 84px)/0.95 var(--font-display); letter-spacing: -0.03em; }
+:root[data-mode='classic'] .look-title:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+:root[data-mode='classic'] .look-role { font-size: var(--type-lead); }
+:root[data-mode='classic'] .look-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+:root[data-mode='classic'] .look-crop { display: block; position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--surface-soft); }
+:root[data-mode='classic'] .look-crop img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--fx) var(--fy); transform: scale(var(--zoom)); transform-origin: var(--fx) var(--fy); }
+:root[data-mode='classic'] .look-crop-landing img { object-position: 50% 0; transform: none; }
+
+/* Look A: one lavender panel, the landing page in a clean browser frame, an even row of three readable crops. */
+:root[data-mode='classic'] .look-a .look-panel { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 20px; padding: 28px 32px 24px; border-radius: 20px; background: var(--verve-lavender); color: var(--verve-plum); }
+:root[data-mode='classic'] .look-a .look-link { color: var(--verve-plum); text-decoration: underline; text-underline-offset: 4px; }
+:root[data-mode='classic'] .look-a :is(button, a):focus-visible, :root[data-mode='classic'] .look-a .look-title:focus-visible { outline-color: var(--verve-plum); }
+:root[data-mode='classic'] .look-a-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 24px; }
+:root[data-mode='classic'] .look-a-mid { display: grid; grid-template-columns: minmax(0, 0.36fr) minmax(0, 0.64fr); gap: 28px; min-height: 0; }
+:root[data-mode='classic'] .look-a-copy { display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+:root[data-mode='classic'] .look-a-copy p { font: 500 1.375rem/1.35 var(--font-display); }
+:root[data-mode='classic'] .look-a-mid .look-main { height: 100%; min-height: 0; }
+:root[data-mode='classic'] .look-browser { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 2px solid var(--verve-plum); border-radius: 12px; background: #fff; }
+:root[data-mode='classic'] .look-browser-bar { flex: none; display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; background: #f3eef6; border-bottom: 2px solid var(--verve-plum); }
+:root[data-mode='classic'] .look-browser-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--verve-lilac); }
+:root[data-mode='classic'] .look-browser-bar b { margin-left: 8px; color: var(--verve-plum); font: 500 0.8125rem/1 var(--font-body); }
+:root[data-mode='classic'] .look-browser .look-crop { flex: 1; min-height: 0; height: auto; }
+:root[data-mode='classic'] .look-a-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; list-style: none; }
+:root[data-mode='classic'] .look-a-row .look-shot { height: 150px; overflow: hidden; border: 2px solid var(--verve-plum); border-radius: 10px; background: #fff; }
+:root[data-mode='classic'] .look-a-row p { margin-top: 8px; font-size: var(--type-small); line-height: 1.35; font-weight: 500; }
+
+/* Look B: the landing page in front, the other screens fanned behind it as index tabs that lift while you scroll. */
+:root[data-mode='classic'] .look-b .look-panel { overflow: clip; display: grid; grid-template-columns: minmax(0, 0.34fr) minmax(0, 0.66fr); gap: 32px; align-items: center; }
+:root[data-mode='classic'] .look-b-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+:root[data-mode='classic'] .look-b-line { font: 500 1.25rem/1.4 var(--font-display); }
+:root[data-mode='classic'] .look-b-deck { position: relative; width: 88%; aspect-ratio: 1.38; margin-top: 110px; }
+:root[data-mode='classic'] .look-b-deck .look-main { position: absolute; inset: 0; z-index: 4; }
+:root[data-mode='classic'] .look-b-deck .look-b-card { --k: 0; position: absolute; inset: 0; z-index: calc(4 - var(--k)); display: flex; flex-direction: column; overflow: hidden; border: 2px solid var(--verve-plum); border-radius: 14px; background: #fff; transform: translate(calc(var(--k) * 12px), calc(var(--k) * -48px)) rotate(calc(var(--k) * 1deg)); transform-origin: 0 100%; }
+:root[data-mode='classic'] .look-b-deck .look-main .look-b-card { transform: none; }
+:root[data-mode='classic'] .look-b-deck .look-b-card-1 { --k: 1; background: var(--verve-lavender); }
+:root[data-mode='classic'] .look-b-deck .look-b-card-2 { --k: 2; background: var(--verve-lilac); }
+:root[data-mode='classic'] .look-b-deck .look-b-card-3 { --k: 3; background: var(--verve-purple); color: var(--verve-ink); }
+:root[data-mode='classic'] .look-b-deck .look-b-card-front { background: var(--verve-plum); color: var(--verve-ink); }
+:root[data-mode='classic'] .look-b-tab { flex: none; display: block; overflow: hidden; padding: 10px 14px; color: var(--verve-plum); font: 500 0.875rem/1.2 var(--font-body); white-space: nowrap; text-overflow: ellipsis; }
+:root[data-mode='classic'] .look-b-tab b { margin-right: 8px; font: 700 0.9375rem/1.2 var(--font-display); }
+:root[data-mode='classic'] .look-b-deck .look-b-card-3 .look-b-tab, :root[data-mode='classic'] .look-b-deck .look-b-card-front .look-b-tab { color: var(--verve-ink); }
+:root[data-mode='classic'] .look-b-deck .look-b-card .look-crop { flex: 1; min-height: 0; height: auto; margin: 0 8px 8px; width: auto; border-radius: 8px; }
+
+/* Look C: a bento of solid tiles; each carries a short line and a readable crop that bleeds off the tile. */
+:root[data-mode='classic'] .look-c-grid { display: grid; height: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+:root[data-mode='classic'] .look-c-tile { display: flex; flex-direction: column; min-height: 0; overflow: hidden; border-radius: 18px; padding-top: 22px; }
+:root[data-mode='classic'] .look-c-tile > :is(.look-main, .look-shot) { flex: 1; min-height: 0; width: auto; margin: 14px 22px 0; overflow: hidden; border-radius: 12px 12px 0 0; background: #fff; }
+:root[data-mode='classic'] .look-c-main { grid-column: 1 / 3; flex-direction: row; gap: 8px; padding: 0 0 0 28px; background: var(--verve-purple); color: var(--verve-ink); }
+:root[data-mode='classic'] .look-c-main .look-c-text { flex: 0 0 34%; justify-content: center; padding: 0; }
+:root[data-mode='classic'] .look-c-main > .look-main { flex: 1; align-self: flex-end; height: 82%; margin: 0; border-radius: 14px 0 0 0; }
+:root[data-mode='classic'] .look-c-text { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+:root[data-mode='classic'] .look-c-main .look-title { font-size: clamp(40px, 5.2vw, 76px); }
+:root[data-mode='classic'] .look-c-main .look-link { color: var(--verve-ink); text-decoration: underline; text-underline-offset: 4px; }
+:root[data-mode='classic'] .look-c-main :is(button, a):focus-visible, :root[data-mode='classic'] .look-c-main .look-title:focus-visible, :root[data-mode='classic'] .look-c-tile-3 :is(button, a):focus-visible { outline-color: var(--verve-ink); }
+:root[data-mode='classic'] .look-c-note { padding: 0 22px; font-size: var(--type-small); line-height: 1.35; }
+:root[data-mode='classic'] .look-c-note strong { display: block; margin-bottom: 2px; font: 600 1.25rem/1.2 var(--font-display); }
+:root[data-mode='classic'] .look-c-tile-1 { background: var(--verve-lavender); color: var(--verve-plum); }
+:root[data-mode='classic'] .look-c-tile-2 { background: var(--verve-lilac); color: var(--verve-plum); }
+:root[data-mode='classic'] .look-c-tile-3 { grid-column: 2 / 4; background: var(--verve-plum); color: var(--verve-ink); }
+:root[data-mode='classic'] .look-c-tile-1 :is(button, a):focus-visible, :root[data-mode='classic'] .look-c-tile-2 :is(button, a):focus-visible { outline-color: var(--verve-plum); }
+
+/* Scroll motion: tabs lift one by one inside Look B's pinned frame. Without it the fan simply stays open. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    :root[data-mode='classic'] .look-b-deck .look-b-card:not(.look-b-card-front) { animation: look-fan linear both; animation-timeline: --lookb; animation-range-start: cover calc(100dvh - 24px + (var(--k) - 1) * 28dvh); animation-range-end: cover calc(100dvh - 24px + (var(--k) - 1) * 28dvh + 40dvh); }
+  }
+}
+@keyframes look-fan { from { transform: none; } }
+
+/* Phones and narrow windows, and reduced motion: no pinning; each look is a plain block. */
+@media (max-width: 1099px), (prefers-reduced-motion: reduce) {
+  :root[data-mode='classic'] .verve-looks { left: auto; width: auto; margin: 8px 0 0; }
+  :root[data-mode='classic'] .look, :root[data-mode='classic'] .look-b { height: auto; margin-bottom: 40px; --look-extra: 0px; }
+  :root[data-mode='classic'] .look-frame { position: static; height: auto; }
+  :root[data-mode='classic'] .look-panel { flex: none; }
+}
+@media (max-width: 1099px) {
+  :root[data-mode='classic'] .look-a .look-panel { padding: 20px 18px; }
+  :root[data-mode='classic'] .look-a-mid { grid-template-columns: 1fr; }
+  :root[data-mode='classic'] .look-a-mid .look-main { height: 280px; }
+  :root[data-mode='classic'] .look-a-row { grid-template-columns: 1fr; }
+  :root[data-mode='classic'] .look-a-row li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; align-items: center; }
+  :root[data-mode='classic'] .look-a-row .look-shot { height: 96px; }
+  :root[data-mode='classic'] .look-a-row p { margin: 0; }
+  :root[data-mode='classic'] .look-b .look-panel { grid-template-columns: 1fr; gap: 24px; }
+  :root[data-mode='classic'] .look-b-deck { display: grid; gap: 12px; aspect-ratio: auto; margin-top: 0; }
+  :root[data-mode='classic'] .look-b-deck > * { position: static; }
+  :root[data-mode='classic'] .look-b-deck .look-b-card { position: static; transform: none; height: 220px; }
+  :root[data-mode='classic'] .look-b-deck .look-main { position: static; }
+  :root[data-mode='classic'] .look-c-grid { display: flex; flex-direction: column; height: auto; }
+  :root[data-mode='classic'] .look-c-tile { height: 300px; }
+  :root[data-mode='classic'] .look-c-main { height: auto; flex-direction: column; padding: 22px 0 0; }
+  :root[data-mode='classic'] .look-c-main .look-c-text { flex: none; padding: 0 22px; }
+  :root[data-mode='classic'] .look-c-main > .look-main { flex: none; align-self: stretch; height: 220px; margin: 16px 22px 0; border-radius: 12px 12px 0 0; }
+}

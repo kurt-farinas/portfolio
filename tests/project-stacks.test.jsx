@@ -8,6 +8,7 @@ const modal = { openProjectModal: vi.fn(), openLightbox: vi.fn() };
 vi.mock('../src/context/ModalContext', () => ({ useModal: () => modal }));
 
 const { default: ProjectStacks } = await import('../src/components/sections/ProjectStacks');
+const { default: VerveLooks } = await import('../src/components/sections/VerveLooks');
 const { default: StackPills } = await import('../src/components/sections/StackPills');
 
 const gym = projectDetails.gym;
@@ -88,5 +89,27 @@ describe('project stacks and pills (card #459, 2a)', () => {
   it('keeps every gym square note short', () => {
     for (const slide of gym.slides.slice(1)) expect(slide.note.split(/\s+/).length).toBeLessThanOrEqual(12);
     expect(gym.slides).toHaveLength(4);
+  });
+
+  it('draws the Verve stack three times, each with the main card and three short-line shots', async () => {
+    await act(async () => root.render(<MemoryRouter><VerveLooks projectKey="verve" /></MemoryRouter>));
+    const looks = [...host.querySelectorAll('article.look')];
+    expect(looks.map(look => look.id)).toEqual(['stack-verve', 'stack-verve-b', 'stack-verve-c']);
+    expect([...host.querySelectorAll('.look-label')].map(label => label.textContent)).toEqual(['Look A', 'Look B', 'Look C']);
+    const verve = projectDetails.verve;
+    for (const look of looks) {
+      expect(look.querySelector('button[aria-label="Open case study: Verve"]')).not.toBeNull();
+      expect(look.querySelectorAll('.look-shot')).toHaveLength(3);
+      expect(look.querySelector('a[href="/projects#verve"]')).not.toBeNull();
+    }
+    await act(async () => looks[2].querySelector('.look-shot').click());
+    expect(modal.openLightbox).toHaveBeenCalledWith(verve.slides[1].src, verve.slides[1].note);
+    await act(async () => looks[0].querySelector('button[aria-label^="Open case study"]').click());
+    expect(modal.openProjectModal).toHaveBeenCalledWith('verve');
+  });
+
+  it('puts Verve first in the project order and keeps every Verve note short', () => {
+    expect(featuredProjectIds[0]).toBe('verve');
+    for (const slide of projectDetails.verve.slides.slice(1)) expect(slide.note.split(/\s+/).length).toBeLessThanOrEqual(12);
   });
 });
