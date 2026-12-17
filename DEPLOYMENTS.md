@@ -1,3 +1,12 @@
+## 2026-12-17 21:24 — 958ceca — Portfolio details up to date, Verve added, two projects removed (PR #4)
+- By: Claude Code (planner-459), requested by Kurt Fariñas; Kurt clicked Merge himself
+- Card: #459
+- Code: ce88eb6 → 958ceca (merge of PR #4, feature/portfolio-update; reviewed at ad203c8)
+- Migrations: none
+- Backup: none (static site; roll back by redeploying ce88eb6 in Vercel)
+- Data changes: none
+- Verified: Vercel production deployment for 958ceca succeeded. Before and after, on https://kurt-farinas-portfolio.vercel.app at 1440×900: /professional, /projects and / return 200 with no console or page errors, and /no-such-page returns 404 (same as before). After: /projects shows Verve; /resume.pdf is 83,545 bytes, the same as the committed file; /images/projects/verve-landing.png returns 200, and the deleted Job Hunt Ledger and Kanban images return 404. Not checked on live: phone view and the 3D room (no layout change; verifiers passed on the PR preview).
+
 ## 2026-12-02 17:19 — 5d50ac9 — Side-switch fixes (PR #3)
 - By: Claude Code, requested by Kurt Fariñas
 - Card: #283
