@@ -212,7 +212,7 @@ export function CreditsApp() {
     <p>{p.education}<br />{p.educationDates}</p>
     <p>The retro desk, terminal, and mini-game arena are fictional visual themes. Gear & Collections shows the actual supplied equipment and photographs.</p>
     <p>{portfolioProjects.find(project => project.id === 'hris').caseStudy.decision}</p>
-    <p>Project contribution and release details:</p><ul>{portfolioProjects.slice(0,3).map(project => <li key={project.id}>{project.title}: {project.cardSummary}</li>)}</ul>
+    <p>Project contribution and release details:</p><ul>{portfolioProjects.filter(project => project.id.startsWith('pmpc-')).map(project => <li key={project.id}>{project.title}: {project.cardSummary}</li>)}</ul>
     <ul>{awardsData.map(award => <li key={award.id}>{award.title} · {award.issuer}</li>)}</ul>
     <h2>PlayStation cover artwork</h2><p>Original North American PS1 covers, sourced from the Libretro thumbnails archive. Artwork and trademarks belong to their respective owners; the shelf is a stylized scene.</p>
     <ul>{playstationCollection.map(game => <li key={game.id}><a href={game.source} target="_blank" rel="noopener noreferrer">{game.title} cover source</a></li>)}</ul>

@@ -46,7 +46,7 @@ export const projectDetails = {
     slides: [{ src: "/images/projects/pmpc-pis-landing.webp", label: "People's MPC public landing page with membership, loan calculator, and member login navigation", tab: "Landing page" }]
   },
   verve: {
-    decisionSummary: "Give a new social network and community game portal one consistent look, from the public landing page to the feed, the profile pages, and the staff review screens.",
+    decisionSummary: "Design the frontend features of a new social network and community game portal: the landing page, the Lobby feed, colour looks, badges, and staff review screens.",
     resultSummary: "Live at verveme.com. I built the landing page with its opening animation, the Lobby feed redesign, reactions and custom emoji, nine colour looks, badges, the staff review workspace, and a phone pass.",
     id: "verve",
     title: "Verve",
@@ -61,10 +61,10 @@ export const projectDetails = {
     websiteUrl: "https://verveme.com",
     caseStudy: {
       problem: "A new social network and game portal needed a public face and everyday screens that feel like one product: a first page for visitors, a feed, friends and profile pages, and review screens for the staff who check what is published.",
-      decision: "Design the frontend as one system: a landing page with an opening animation, a redesigned Lobby feed, a set of colour looks that members can switch between, and a pass over every screen for phones.",
-      implementation: "Built with Next.js 16, TypeScript, Tailwind CSS v4, and shadcn/Radix components on Supabase, deployed on Vercel. I built the landing page and its opening animation, the Lobby feed with suggestion swipe rows, an \"Up top\" reaction and custom emoji, nine dark and colour looks with Graphite as the default, Verified and Campus Pioneer badges, the staff review and verification workspace, search suggestions, the friends page, and the profile and post look. A phone audit set a 12 px text floor and a floating tab bar. Playwright end-to-end tests cover the screens.",
+      decision: "Build my frontend and UI/UX features as one set: a landing page with an opening animation, a redesigned Lobby feed, a set of colour looks, and a phone audit.",
+      implementation: "Built with Next.js 16, TypeScript, Tailwind CSS v4, and shadcn/Radix components on Supabase, deployed on Vercel. I built the landing page and its opening animation, the Lobby feed with suggestion swipe rows, an \"Up top\" reaction and custom emoji, nine dark and colour looks with Graphite as the default, Verified and Campus Pioneer badges, the staff review and verification workspace, search suggestions, the friends page, and the profile and post look. A phone audit set a 12 px text floor and a floating tab bar. I also wrote Playwright end-to-end tests.",
       tradeoffs: "This entry covers my frontend and UI/UX work only. The screenshot shows the public landing page; the signed-in screens are not shown, because they hold member content.",
-      result: "A live product at verveme.com with a coherent look across the landing page, feed, profiles, and staff screens, and end-to-end tests that guard them."
+      result: "A live product at verveme.com with my landing page, feed, colour looks, badges, and staff review screens in use, and Playwright end-to-end tests."
     },
     highlights: [
       "Landing page: the public first page with an opening animation.",
