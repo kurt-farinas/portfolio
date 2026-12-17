@@ -56,8 +56,8 @@ describe('React Project Data Integrity', () => {
     expect(gym.slides[3].src).toBe('/gym-client.png');
   });
 
-  it('verifies 5 narrative career and education timeline milestones', () => {
-    expect(timelineData).toHaveLength(5);
+  it('verifies 6 narrative career and education timeline milestones', () => {
+    expect(timelineData).toHaveLength(6);
     const titles = timelineData.map(t => t.title);
     const currentRole = timelineData.find(t => t.id === 'pmpc-role');
     expect(currentRole.title).toBe("Junior Full-Stack Developer | People's Multi-Purpose Cooperative");
@@ -181,6 +181,7 @@ describe('Honest, stronger content (card #279)', () => {
     expect(all).toContain('Vitest');
     expect(all).toContain('Playwright');
     for (const gone of ['Pest', 'Python', 'FastAPI', 'SQLite']) expect(all).not.toContain(gone);
+    expect(all).toContain('Supabase');
   });
   it('names BetterLGU as on the résumé, in projects and the timeline', () => {
     expect(projectDetails.betterSanJose.title).toBe('Better San Jose (BetterLGU)');
@@ -198,8 +199,8 @@ describe('Honest, stronger content (card #279)', () => {
 });
 
 describe('Portfolio update (card #459)', () => {
-  it('lists the six current projects in order', () => {
-    expect(featuredProjectIds).toEqual(['pmpcPis', 'pmpcWorkforce', 'pmpcGenMdse', 'betterSanJose', 'gym', 'hris']);
+  it('lists the seven current projects in order', () => {
+    expect(featuredProjectIds).toEqual(['pmpcPis', 'verve', 'pmpcWorkforce', 'pmpcGenMdse', 'betterSanJose', 'gym', 'hris']);
     expect(Object.keys(projectDetails).sort()).toEqual([...featuredProjectIds].sort());
   });
   it('has no stale contribution window', () => {
@@ -219,5 +220,23 @@ describe('Portfolio update (card #459)', () => {
     const { slides, ...gm } = projectDetails.pmpcGenMdse;
     expect(JSON.stringify(gm)).not.toMatch(/not deployed|stay local|audit safeguards remain local|implemented locally/);
     expect(projectDetails.pmpcGenMdse.browserStatus).toBe('DEPLOYED IMPROVEMENTS');
+  });
+});
+
+describe('Verve entry (card #459)', () => {
+  const verve = projectDetails.verve;
+  it('credits the frontend and UI/UX role with a start date only', () => {
+    expect(verve.title).toBe('Verve');
+    expect(verve.websiteUrl).toBe('https://verveme.com');
+    expect(verve.roleTag).toBe('Frontend and UI/UX Developer');
+    expect(verve.desc).toContain('since November 25, 2026 (ongoing)');
+    expect(verve.slides[0].src).toBe('/images/projects/verve-landing.png');
+    const entry = timelineData.find(item => item.id === 'verve-role');
+    expect(entry.date).toBe('NOV 2026 – PRESENT');
+    expect(entry.title).toBe('Frontend and UI/UX Developer | Verve');
+  });
+  it('names no owner, client or person', () => {
+    const text = JSON.stringify(verve) + JSON.stringify(timelineData.find(item => item.id === 'verve-role'));
+    expect(text).not.toMatch(/owner|client|founder|backend|repo/i);
   });
 });

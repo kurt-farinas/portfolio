@@ -30,7 +30,7 @@ describe('read-only Stack rows', () => {
     const expectedByCategory = {
       Frontend: ['React', 'TypeScript', 'JavaScript', 'Inertia.js', 'Next.js', 'Tailwind CSS', 'HTML / CSS', 'Chart.js'],
       Backend: ['Laravel', 'PHP'],
-      Data: ['MySQL'],
+      Data: ['MySQL', 'Supabase'],
       Languages: ['Java'],
       Testing: ['Vitest', 'Playwright'],
       Tools: ['Git / GitHub']

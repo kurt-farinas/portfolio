@@ -232,9 +232,9 @@ try {
       await page.goto(base + '/projects', { waitUntil: 'networkidle' });
       await expect(page.locator('.desktop-window.is-active')).toHaveAttribute('data-app-id', 'projects');
       const projectRows = page.locator('.desktop-window.is-active .studio-project-detail');
-      await expect(projectRows).toHaveCount(6);
+      await expect(projectRows).toHaveCount(7);
       expect(await projectRows.evaluateAll(rows => rows.map(row => row.id))).toEqual([
-        'pmpc-pis', 'pmpc-workforce', 'pmpc-gen-mdse', 'better-san-jose', 'gym', 'hris'
+        'pmpc-pis', 'verve', 'pmpc-workforce', 'pmpc-gen-mdse', 'better-san-jose', 'gym', 'hris'
       ]);
       await expect(page.locator('#pmpc-pis')).toContainText('PUBLIC SITE');
       await expect(page.locator('#pmpc-workforce')).toContainText('SIGN-IN');
@@ -246,7 +246,7 @@ try {
       await expect(page.locator('#pmpc-gen-mdse').getByRole('link', { name: /Visit website/ })).toHaveCount(0);
       await expect(page.locator('#hris')).toContainText('98/100');
       await expect(page.locator('#hris')).toContainText('342');
-      await expect(page.locator('.project-quick-read')).toHaveCount(6);
+      await expect(page.locator('.project-quick-read')).toHaveCount(7);
       await expect(page.locator('.studio-project-detail-highlights')).toHaveCount(0);
       expect(await projectRows.first().evaluate(el => el.firstElementChild.tagName)).toBe('FIGURE');
       await page.locator('.desktop-window.is-active .studio-project-detail img').first().scrollIntoViewIfNeeded();
@@ -279,7 +279,7 @@ try {
         await expect(page.locator('#projectModal')).toHaveCount(0);
         await expect(imageOpener).toBeFocused();
       }
-      await expect(page.locator('.desktop-window.is-active .studio-project-preview-open')).toHaveCount(6);
+      await expect(page.locator('.desktop-window.is-active .studio-project-preview-open')).toHaveCount(7);
       const buildNotes = page.locator('.portfolio-engineering-details');
       await buildNotes.locator('summary').focus();
       await page.keyboard.press('Enter');
