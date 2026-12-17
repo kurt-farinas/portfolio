@@ -17,10 +17,10 @@ export const portfolioProfile = {
 
 export const technologyGroups = {
   Frontend: ['React', 'TypeScript', 'JavaScript', 'Inertia.js', 'Next.js', 'Tailwind CSS', 'HTML / CSS', 'Chart.js'],
-  Backend: ['Laravel', 'PHP', 'FastAPI', 'Python'],
-  Data: ['MySQL', 'SQLite'],
+  Backend: ['Laravel', 'PHP'],
+  Data: ['MySQL', 'Supabase'],
   Languages: ['Java'],
-  Testing: ['Vitest', 'Playwright', 'Pest'],
+  Testing: ['Vitest', 'Playwright'],
   Tools: ['Git / GitHub']
 };
 

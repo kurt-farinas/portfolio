@@ -9,6 +9,7 @@ import { useTheme } from '../../context/ThemeContext';
 import { useOptionalDesktopWorkspace } from '../../context/DesktopWorkspaceContext';
 import useDialogFocus from './useDialogFocus';
 import { useAsk } from './AskOverlay';
+import { awardsData } from '../../data/projectData';
 
 export default function CommandPalette() {
   const {
@@ -80,7 +81,7 @@ export default function CommandPalette() {
       id: 'jump-awards',
       group: 'Navigation',
       title: 'Open Recognition',
-      subtitle: 'ThinkQuest Champion, Alumni President, Cisco, Oracle Java',
+      subtitle: [...awardsData.map(award => award.title.split(' | ')[0]), ...new Set(awardsData.map(award => award.issuer.split(' · ')[0]))].join(', '),
       icon: 'award',
       shortcut: 'W',
       handler: () => openApplication('recognition')
@@ -106,7 +107,7 @@ export default function CommandPalette() {
     {
       id: 'open-gym',
       group: 'Project Deep Dive',
-      title: "Open Boiyet's Gym Management System",
+      title: "Open Boiyet's Fitness Gym Management System",
       subtitle: 'Solo Rebuild · Laravel 12 & Inertia.js',
       icon: 'layers',
       shortcut: '2',

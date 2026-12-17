@@ -291,10 +291,6 @@
     "width": 1440,
     "height": 900
   },
-  "/images/projects/kanban-board.png": {
-    "width": 2880,
-    "height": 690
-  },
   "/images/projects/pmpc-gen-mdse-prototype.jpg": {
     "width": 1424,
     "height": 1359
@@ -319,6 +315,10 @@
     "width": 1440,
     "height": 900
   },
+  "/images/projects/verve-landing.png": {
+    "width": 1440,
+    "height": 900
+  },
   "/images/room/dark-day.png": {
     "width": 1440,
     "height": 900
@@ -340,14 +340,6 @@
     "height": 900
   },
   "/images/room/light-night.png": {
-    "width": 1440,
-    "height": 900
-  },
-  "/job-hunt-ledger-full.png": {
-    "width": 1440,
-    "height": 1684
-  },
-  "/job-hunt-ledger.png": {
     "width": 1440,
     "height": 900
   },
@@ -386,6 +378,34 @@
   "/optimized/hris-approver.png.webp": {
     "width": 1919,
     "height": 1079
+  },
+  "/optimized/images/certificates/ai-dev-ph-all-four.png.webp": {
+    "width": 1458,
+    "height": 1016
+  },
+  "/optimized/images/certificates/ai-dev-ph-fundamentals.png.webp": {
+    "width": 1458,
+    "height": 1016
+  },
+  "/optimized/images/certificates/claude-academy-ai-capabilities-limitations.png.webp": {
+    "width": 1584,
+    "height": 1160
+  },
+  "/optimized/images/certificates/claude-academy-ai-fluency.png.webp": {
+    "width": 1584,
+    "height": 1160
+  },
+  "/optimized/images/certificates/claude-academy-human-agent-teams.png.webp": {
+    "width": 1584,
+    "height": 1160
+  },
+  "/optimized/images/certificates/deped-sipp-ojt.jpg.webp": {
+    "width": 1920,
+    "height": 1280
+  },
+  "/optimized/images/certificates/tesda-fundamentals-of-ai.png.webp": {
+    "width": 1683,
+    "height": 1190
   },
   "/optimized/images/kurt-farinas-profile.png.webp": {
     "width": 1254,
@@ -475,10 +495,6 @@
     "width": 1440,
     "height": 900
   },
-  "/optimized/images/projects/kanban-board.png.webp": {
-    "width": 1920,
-    "height": 460
-  },
   "/optimized/images/projects/pmpc-gen-mdse-prototype.jpg.webp": {
     "width": 1424,
     "height": 1359
@@ -520,14 +536,6 @@
     "height": 900
   },
   "/optimized/images/room/light-night.png.webp": {
-    "width": 1440,
-    "height": 900
-  },
-  "/optimized/job-hunt-ledger-full.png.webp": {
-    "width": 1440,
-    "height": 1684
-  },
-  "/optimized/job-hunt-ledger.png.webp": {
     "width": 1440,
     "height": 900
   },
