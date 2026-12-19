@@ -1,3 +1,12 @@
+## 2026-12-18 02:10 — 36a6693 — Résumé matches the updated portfolio (PR #8)
+- By: Claude Code (fix-460), requested by Kurt Fariñas (yes via inbox Q420)
+- Card: #460
+- Code: 8402a87 → 36a6693 (merge of PR #8, fix/resume-match-460; reviewed at 3f6c967; only public/resume.pdf changed)
+- Migrations: none
+- Backup: none (static site; roll back by redeploying 8402a87 in Vercel)
+- Data changes: none
+- Verified: read-only checks on https://kurt-farinas-portfolio.vercel.app, before and after: /, /professional and /projects return 200 (3,390 bytes, same page) and /no-such-page is 404, unchanged; /resume.pdf went from 83,545 to 76,441 bytes (the new one-page file, starts with %PDF). Not checked: browser console errors (no code changed, only the PDF) and how the PDF looks in a viewer on the live site.
+
 ## 2026-12-17 23:30 — bc1658b — Verve first in Featured Projects (PR #6)
 - By: Claude Code (planner-459), requested by Kurt Fariñas; Kurt merged it himself
 - Card: #459
