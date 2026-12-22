@@ -22,7 +22,7 @@ export default function RoomLights({ theme, colors, lampOn, monitorOn }) {
     <directionalLight position={[2, 4, 8]} intensity={ROOM_LIGHT.front * lift} color={colors.frontLight} />
     <directionalLight position={[6, 5, -4]} intensity={ROOM_LIGHT.window} color={colors.accent} />
     <Spot position={[-3.3, 2.05, -0.1]} to={[-2.1, 0.8, 1]} color={colors.lampLight} intensity={42} angle={1.05} penumbra={0.7} distance={9} decay={1.8} shadow-radius={5} visible={lampOn} userData={{ optionalLight: true }} />
-    <Spot position={[5.4, 5.3, -4.3]} to={[-0.8, 0.8, 1.8]} color={colors.sunLight} intensity={ROOM_LIGHT.sun} angle={0.62} penumbra={0.55} distance={16} decay={1.6} shadow-radius={4} shadow-mapSize={[512, 512]} />
+    <Spot position={[5.4, 5.3, -4.3]} to={[-0.8, 0.8, 1.8]} color={colors.sunLight} intensity={ROOM_LIGHT.sun} angle={0.62} penumbra={0.55} distance={16} decay={1.6} shadow-radius={2} shadow-mapSize={[512, 512]} />
     <pointLight position={[5.2, 4.9, -3.9]} color={colors.sunLight} intensity={ROOM_LIGHT.sunGlow} distance={6} decay={2} />
     <pointLight position={[0, 2.5, 0.7]} color={colors.screenLight} intensity={monitorOn ? 3.2 : 0} distance={4.5} decay={2} />
   </>;
