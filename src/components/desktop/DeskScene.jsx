@@ -588,42 +588,24 @@ function AmbientDriver({ active }) {
   return null;
 }
 
-// Light and geometry rarely move, so a shadow map is redrawn at most ~8 times a second, and all of them immediately when the
-// room changes. The lamp and window take turns, so no single frame pays for two shadow passes.
-// When `frozen`, only room changes redraw it: the periodic refresh mainly follows the swaying plant and polaroids.
-function ShadowRefresh({ changeKey, frozen }) {
+// Redrawing the shadows is the costliest part of a frame and almost nothing in the room moves, so they are redrawn only when
+// the room changes; the slight sway of the plant and polaroids leaves its shadow still.
+function ShadowRefresh({ changeKey }) {
   const gl = useThree(state => state.gl);
   const invalidate = useThree(state => state.invalidate);
-  const scene = useThree(state => state.scene);
-  const last = useRef(0);
-  const casters = useRef([]);
-  const turn = useRef(0);
   useLayoutEffect(() => {
     gl.shadowMap.autoUpdate = false;
     return () => { gl.shadowMap.autoUpdate = true; };
   }, [gl]);
-  useEffect(() => {
-    casters.current = [];
-    scene.traverse(node => { if (node.isLight && node.castShadow && node.visible) casters.current.push(node.shadow); });
-    casters.current.forEach(shadow => { shadow.autoUpdate = false; shadow.needsUpdate = true; });
-    gl.shadowMap.needsUpdate = true; invalidate();
-  }, [gl, scene, invalidate, changeKey]);
-  useFrame(() => {
-    const now = performance.now();
-    if (frozen || now - last.current < 125) return;
-    last.current = now;
-    turn.current = (turn.current + 1) % casters.current.length;
-    casters.current[turn.current].needsUpdate = true;
-    gl.shadowMap.needsUpdate = true;
-  });
+  useEffect(() => { gl.shadowMap.needsUpdate = true; invalidate(); }, [gl, invalidate, changeKey]);
   return null;
 }
 
-// Slow machines step down once each: 1x pixel ratio, 0.75x, a frozen shadow map, then no ambient motion. None of the
+// Slow machines step down once each: 1x pixel ratio, 0.75x, then no ambient motion. None of the
 // steps recompiles shaders (switching shadows off did, freezing for seconds on exactly these machines).
 // Measured only on ambient frames, whose ~33 ms cadence is known; a median above 45 ms over 20 frames means the machine
 // cannot keep up. Reaching the last step means it was still slow at every lighter level.
-const QUALITY_STEPS = 4;
+const QUALITY_STEPS = 3;
 function AdaptiveQuality({ active, onLevel }) {
   const setDpr = useThree(state => state.setDpr);
   const invalidate = useThree(state => state.invalidate);
@@ -674,8 +656,7 @@ function SceneReady({ onReady }) {
         optional.forEach(([light]) => { light.visible = on; });
         await gl.compileAsync(scene, camera);
         if (cancelled) return;
-        // compileAsync skips the shadow passes' own shaders, so draw each state once with every shadow.
-        scene.traverse(node => { if (node.isLight && node.castShadow) node.shadow.needsUpdate = true; });
+        // compileAsync skips the shadow passes' own shaders, so draw each state once with its shadows.
         gl.shadowMap.needsUpdate = true;
         gl.render(scene, camera);
       }
@@ -787,7 +768,7 @@ export default function DeskScene({ view, theme, reducedMotion, onOpenDesktop, o
         <RoomLights phase={phase} theme={theme} colors={palette} lampOn={warmLamp} monitorOn={monitorOn} />
         <AmbientDriver active={animate} />
         <AdaptiveQuality active={animate} onLevel={setQualityLevel} />
-        <ShadowRefresh changeKey={[ready, phase, theme, view, animate, warmLamp].join('|')} frozen={qualityLevel >= 3} />
+        <ShadowRefresh changeKey={[ready, phase, theme, view, animate, warmLamp].join('|')} />
         <DeskCamera view={view} ready={ready} reducedMotion={motionReduced} onOpenDesktop={onOpenDesktop} onBackToDesk={onBackToDesk} onSceneFailure={onSceneFailure} />
         <Suspense fallback={null}>
           <DeskObjects view={view} phase={phase} animate={animate} onOpenDesktop={onOpenDesktop} onOpenApp={onOpenApp} colors={palette} decor={decor} onBaseMounted={mountDecor} />
