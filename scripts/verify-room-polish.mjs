@@ -1,6 +1,7 @@
 import { chromium, expect } from '@playwright/test';
 import fs from 'node:fs/promises';
 import sharp from 'sharp';
+import { expectSunsetSky } from './sunset-sky.mjs';
 const base = process.env.PORTFOLIO_PREVIEW_URL || 'http://127.0.0.1:4182';
 const output = 'test-results/room-polish';
 await fs.mkdir(output, { recursive: true });
@@ -37,9 +38,7 @@ try {
       await page.mouse.move(1439, 899);
       const shot = await page.screenshot({ path: `${output}/1440-${theme}-${hour}h.png` });
       windows.push(await sharp(shot).extract({ left: 950, top: 100, width: 350, height: 300 }).removeAlpha().raw().toBuffer());
-      const [r, g, b] = await sharp(shot).extract({ left: 1075, top: 215, width: 1, height: 1 }).removeAlpha().raw().toBuffer();
-      const sky = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--desk-sky-dusk').trim());
-      expect('#' + [r, g, b].map(value => value.toString(16).padStart(2, '0')).join('')).toBe(sky);
+      await expectSunsetSky(page, shot, [1075, 215]);
       expect(errors).toEqual([]); await context.close();
     }
     expect(windows[0].equals(windows[1])).toBe(true);

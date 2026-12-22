@@ -164,7 +164,7 @@ function DeskObjects({ view, animate, onOpenDesktop, onOpenApp, colors, decor, o
   useEffect(() => () => wood.dispose(), [wood]);
   const root = useRef(null);
   const { handlers, tooltip } = useDeskHover(view === 'desk', colors.accent);
-  // Every desk mesh casts and receives hard-edged shadows; set once here instead of on each mesh.
+  // Every desk mesh casts and receives shadows; set once here instead of on each mesh.
   useEffect(() => { root.current?.traverse(node => { if (node.isMesh && !node.material?.transparent) { node.castShadow = true; node.receiveShadow = true; } }); });
   return (
     <group ref={root} {...handlers}>

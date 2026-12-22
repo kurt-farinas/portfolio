@@ -1,6 +1,7 @@
 import { chromium, expect } from '@playwright/test';
 import { PerspectiveCamera, Vector3 } from 'three';
 import fs from 'node:fs/promises';
+import { expectSunsetSky } from './sunset-sky.mjs';
 import { gearCatalogData } from '../src/data/projectData.js';
 
 const base = process.env.PORTFOLIO_PREVIEW_URL || 'http://127.0.0.1:4182';
@@ -33,7 +34,8 @@ try {
         page.on('pageerror', e => errors.push(e.message));
         await page.goto(base); await expect(page.locator('.desk-loading')).toHaveCount(0, { timeout: 30000 });
         await expect(page.locator('.desk-canvas canvas')).toBeVisible();
-        await page.screenshot({ path: `${output}/${width}-${theme}-${hour}h.png` });
+        const shot = await page.screenshot({ path: `${output}/${width}-${theme}-${hour}h.png` });
+        await expectSunsetSky(page, shot, point(width, height, 5.5, 5.5, -4.865));
         if (width === 1440) await page.screenshot({ path: `${output}/${theme}-${hour}h-tray.png`, clip: { x: 970, y: 500, width: 270, height: 155 } });
         const initial = await pose(page);
         const active = await page.locator('.desktop-window.is-active').getAttribute('data-app-id');

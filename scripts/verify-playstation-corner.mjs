@@ -1,6 +1,7 @@
 import { chromium, expect } from '@playwright/test';
 import { PerspectiveCamera, Vector3 } from 'three';
 import fs from 'node:fs/promises';
+import { expectSunsetSky } from './sunset-sky.mjs';
 const base = process.env.PORTFOLIO_PREVIEW_URL || 'http://127.0.0.1:4182';
 const output = 'test-results/playstation-decorative';
 await fs.mkdir(output, { recursive: true });
@@ -44,7 +45,8 @@ try {
           expect(await pose(page)).toBe(initial); expect(page.url()).toBe(url);
         }
         await page.mouse.move(width - 30, height - 30);
-        await page.screenshot({ path: `${output}/${width}-${theme}-${hour}h.png` });
+        const shot = await page.screenshot({ path: `${output}/${width}-${theme}-${hour}h.png` });
+        await expectSunsetSky(page, shot, point(width, height, 5.5, 5.5, -4.865));
         expect(errors).toEqual([]); await context.close(); console.log(`${width} ${theme} ${hour}:30: decorative corner passed`);
       }
     }

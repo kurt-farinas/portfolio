@@ -171,6 +171,7 @@ export function DeskPrinter({ colors, onPrinted }) {
     if (!printing || !paper.current) return;
     progress.current = Math.min(1, progress.current + Math.min(delta, 0.05) / PRINT_SECONDS);
     paper.current.position.y = 0.33 - PAPER_HEIGHT / 2 + PAPER_HEIGHT * progress.current;
+    state.gl.shadowMap.needsUpdate = true;
     if (progress.current < 1) { invalidate(); return; }
     setPrinting(false); onPrinted();
   });

@@ -14,7 +14,7 @@ function Spot({ to, ...props }) {
 // and SceneReady prepares both of those states.
 export default function RoomLights({ theme, colors, lampOn, monitorOn }) {
   // The cream walls of the light theme need more base light to stay cream.
-  const lift = theme === 'light' ? 1.6 : 1;
+  const lift = theme === 'light' ? 2.6 : 1;
   return <>
     <ambientLight intensity={lampOn ? ROOM_LIGHT.ambient * lift : ROOM_LIGHT.ambientLampOff} color={colors.daylight} />
     <directionalLight position={[-4, 7, 3]} intensity={ROOM_LIGHT.key} color={colors.keyLight} />
