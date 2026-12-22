@@ -22,7 +22,7 @@ const pose = page => page.locator('.desk-projected-html > div').evaluate(el => e
 try {
   for (const theme of ['dark', 'light']) {
     for (const [width, height] of [[1440, 900], [1366, 768], [1100, 768]]) {
-      for (const [phase, hour] of [['day', 10], ['dusk', 18], ['night', 22]]) {
+      for (const hour of [10, 22]) {
         const context = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce', timezoneId: 'Asia/Manila' });
         await context.addInitScript(({ theme, hour }) => {
           localStorage.setItem('portfolio-theme', theme); sessionStorage.setItem('kurt-os-boot-seen', 'true');
@@ -33,8 +33,8 @@ try {
         page.on('pageerror', e => errors.push(e.message));
         await page.goto(base); await expect(page.locator('.desk-loading')).toHaveCount(0, { timeout: 30000 });
         await expect(page.locator('.desk-canvas canvas')).toBeVisible();
-        await page.screenshot({ path: `${output}/${width}-${theme}-${phase}.png` });
-        if (width === 1440) await page.screenshot({ path: `${output}/${theme}-${phase}-tray.png`, clip: { x: 970, y: 500, width: 270, height: 155 } });
+        await page.screenshot({ path: `${output}/${width}-${theme}-${hour}h.png` });
+        if (width === 1440) await page.screenshot({ path: `${output}/${theme}-${hour}h-tray.png`, clip: { x: 970, y: 500, width: 270, height: 155 } });
         const initial = await pose(page);
         const active = await page.locator('.desktop-window.is-active').getAttribute('data-app-id');
         for (const [index, item] of items.entries()) {
@@ -76,7 +76,7 @@ try {
           await page.getByRole('button', { name: 'Back to desk', exact: true }).press('Enter');
         }
         expect(errors).toEqual([]); await context.close();
-        console.log(`${width} ${theme} ${phase}: four photos/links, focus, unchanged room pose and tray shortcut passed.`);
+        console.log(`${width} ${theme} ${hour}:30: four photos/links, focus, unchanged room pose and tray shortcut passed.`);
       }
     }
     for (const [width, touch] of [[375, true], [1280, true]]) {

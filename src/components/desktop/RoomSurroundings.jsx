@@ -3,7 +3,7 @@ import { Shape } from 'three';
 import MergeStatic from './MergeStatic';
 
 // Decorative geometry uses the room's existing frame driver and introduces no extra lights or assets.
-export function WindowLandscape({ colors, phase }) {
+export function WindowLandscape({ colors }) {
   const hills = useMemo(() => [
     [[-1.45, -0.25], [-1, 0.08], [-0.3, -0.28], [0.45, 0.02], [1.45, -0.15]],
     [[-1.45, -0.6], [-0.8, -0.3], [0.1, -0.5], [0.8, -0.26], [1.45, -0.38]]
@@ -19,14 +19,12 @@ export function WindowLandscape({ colors, phase }) {
     shape.lineTo(1.45, -1.05); shape.closePath();
     return shape;
   }), []);
-  const night = phase === 'night';
-  const land = phase === 'dusk' ? [colors.landFarDusk, colors.landNearDusk] : [colors.landFar, colors.landNear];
   return <group>
-    <mesh position={[0.82, 0.64, 0.071]}><circleGeometry args={[night ? 0.13 : 0.19, 24]} /><meshBasicMaterial color={night ? colors.paper : colors.fairyBulb} toneMapped={false} /></mesh>
-    {hills.map((shape, i) => <mesh key={i} position={[0, 0, 0.073 + i * 0.002]}><shapeGeometry args={[shape]} /><meshBasicMaterial color={night ? colors.frame : land[i]} toneMapped={false} /></mesh>)}
+    <mesh position={[0.82, 0.64, 0.071]}><circleGeometry args={[0.19, 24]} /><meshBasicMaterial color={colors.fairyBulb} toneMapped={false} /></mesh>
+    {hills.map((shape, i) => <mesh key={i} position={[0, 0, 0.073 + i * 0.002]}><shapeGeometry args={[shape]} /><meshBasicMaterial color={i ? colors.landNear : colors.landFar} toneMapped={false} /></mesh>)}
     {[[-1.12, -0.68], [-0.88, -0.73], [1.15, -0.63]].map(([x, y]) => <group key={x} position={[x, y, 0.079]}>
-      <mesh position={[0, 0.05, 0]}><planeGeometry args={[0.025, 0.4]} /><meshBasicMaterial color={night ? colors.objectDark : colors.curtain} toneMapped={false} /></mesh>
-      <mesh position={[0, 0.27, 0]} scale={[0.58, 1, 1]}><circleGeometry args={[0.25, 7]} /><meshBasicMaterial color={night ? colors.objectDark : colors.curtain} toneMapped={false} /></mesh>
+      <mesh position={[0, 0.05, 0]}><planeGeometry args={[0.025, 0.4]} /><meshBasicMaterial color={colors.curtain} toneMapped={false} /></mesh>
+      <mesh position={[0, 0.27, 0]} scale={[0.58, 1, 1]}><circleGeometry args={[0.25, 7]} /><meshBasicMaterial color={colors.curtain} toneMapped={false} /></mesh>
     </group>)}
   </group>;
 }

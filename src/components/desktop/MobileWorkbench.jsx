@@ -8,7 +8,7 @@ export default function MobileWorkbench() {
     <div className="mobile-workbench-heading"><span id="mobile-workbench-title">Kurt’s workstation</span><span>Personal desktop</span></div>
     <svg viewBox="0 0 340 124" aria-hidden="true" focusable="false">
       <path fill="var(--desk-wall)" d="M0 0h340v124H0z" />
-      <path fill="var(--desk-sky-day)" d="M270 12h46v48h-46z" />
+      <path fill="var(--desk-sky-dusk)" d="M270 12h46v48h-46z" />
       <circle cx="306" cy="22" r="4" fill="var(--desk-fairy-bulb)" />
       <path fill="var(--desk-land-far)" d="M270 43q12-17 25-7t21-4v28h-46z" />
       <path fill="var(--desk-land-near)" d="M270 51q14-12 26-4t20-2v15h-46z" />

@@ -10,8 +10,6 @@ import { bindDesktopCameraInput, computeDesktopScenePointer } from './desktopCam
 import { DesktopWorkspaceContext } from '../../context/DesktopWorkspaceContext';
 import { ModalContext, useModal } from '../../context/ModalContext';
 import { RetroOSContext, useRetroOS } from '../../context/RetroOSContext';
-import { roomPhase } from '../../utils/roomPhase';
-import useMinuteClock from './useMinuteClock';
 import DeskRoom, { CorkBoard } from './DeskRoom';
 import { WindowLandscape } from './RoomSurroundings';
 import FairyLights from './FairyLights';
@@ -94,8 +92,7 @@ function useDeskHover(enabled, accent) {
   return { handlers, tooltip };
 }
 
-function DeskWindow({ phase, colors, animate, onCat }) {
-  const stars = useRef(null);
+function DeskWindow({ colors, animate, onCat }) {
   const frame = useRef(null);
   const cat = useRef(null);
   const { reducedMotion } = useContext(DesktopWorkspaceContext);
@@ -121,24 +118,17 @@ function DeskWindow({ phase, colors, animate, onCat }) {
     return () => window.clearTimeout(timer);
   }, [animate, leap]);
   const shake = useCallback(offset => { if (frame.current) frame.current.position.x = 5.2 + offset; }, []);
-  useFrame(({ clock }) => {
-    if (!animate || !stars.current) return;
-    const t = clock.getElapsedTime();
-    stars.current.children.forEach((star, index) => star.scale.setScalar(0.7 + 0.45 * Math.abs(Math.sin(t * 0.9 + index * 1.7))));
-  });
-  const sky = phase === 'day' ? colors.skyDay : phase === 'dusk' ? colors.skyDusk : colors.skyNight;
   return <group ref={frame} position={[5.2, 4.8, -4.93]} userData={{ label: 'Peek outside' }} onClick={event => { event.stopPropagation(); leap(); }}>
     <mesh><boxGeometry args={[3.2, 2.4, 0.12]} /><meshStandardMaterial color={colors.retroShell} roughness={0.8} /></mesh>
-    <mesh position={[0, 0, 0.065]}><planeGeometry args={[2.9, 2.1]} /><meshBasicMaterial color={sky} toneMapped={false} /></mesh>
-    <WindowLandscape colors={colors} phase={phase} />
+    <mesh position={[0, 0, 0.065]}><planeGeometry args={[2.9, 2.1]} /><meshBasicMaterial color={colors.skyDusk} toneMapped={false} /></mesh>
+    <WindowLandscape colors={colors} />
     <mesh position={[0, 0, 0.09]}><boxGeometry args={[0.08, 2.1, 0.04]} /><meshStandardMaterial color={colors.retroShell} /></mesh>
     <mesh position={[0, 0, 0.09]}><boxGeometry args={[2.9, 0.08, 0.04]} /><meshStandardMaterial color={colors.retroShell} /></mesh>
-    {phase === 'night' && <group ref={stars}>{[[-1, 0.6], [-0.5, 0.25], [0.4, 0.75], [0.95, 0.35], [-0.85, -0.45], [0.6, -0.6]].map(([x, y]) => <mesh key={x + ':' + y} position={[x, y, 0.07]}><planeGeometry args={[0.035, 0.035]} /><meshBasicMaterial color={colors.paper} toneMapped={false} /></mesh>)}</group>}
     <WindowCat ref={cat} colors={colors} still={reducedMotion} onShake={shake} />
   </group>;
 }
 
-function DeskObjects({ view, phase, animate, onOpenDesktop, onOpenApp, colors, decor, onBaseMounted }) {
+function DeskObjects({ view, animate, onOpenDesktop, onOpenApp, colors, decor, onBaseMounted }) {
   useEffect(onBaseMounted, [onBaseMounted]);
   const { noteDeskOpen, unlock, warmLamp, playSound } = useRetroOS();
   const spooked = useCallback(() => { playSound('hiss'); unlock('curiosity'); }, [playSound, unlock]);
@@ -223,7 +213,7 @@ function DeskObjects({ view, phase, animate, onOpenDesktop, onOpenApp, colors, d
       <mesh position={[0, 6, -5]}><planeGeometry args={[80, 30]} /><meshStandardMaterial color={colors.wall} roughness={0.95} /></mesh>
       {/* Room decor mounts one frame after the desk so building the scene never blocks the page in one long task. */}
       {decor && <>
-        <DeskWindow phase={phase} colors={colors} animate={animate} onCat={spooked} />
+        <DeskWindow colors={colors} animate={animate} onCat={spooked} />
         <DeskRoom colors={colors} animate={animate} />
         <CorkBoard colors={colors} onOpen={() => openFromDesk('projects')} />
         <FairyLights colors={colors} animate={animate} lit={warmLamp} onOpenPhoto={openPhoto} />
@@ -676,8 +666,8 @@ function readPalette() {
     wall: readColor('--desk-wall', '#3b3c35'),
     wainscot: readColor('--desk-wainscot'), trim: readColor('--desk-trim'),
     floor: readColor('--desk-floor'), floorAlternate: readColor('--desk-floor-alternate'),
-    landFar: readColor('--desk-land-far'), landNear: readColor('--desk-land-near'), landFarDusk: readColor('--desk-land-far-dusk'), landNearDusk: readColor('--desk-land-near-dusk'), leafLight: readColor('--desk-leaf-light'),
-    skyDay: readColor('--desk-sky-day'), skyDusk: readColor('--desk-sky-dusk'), skyNight: readColor('--desk-sky-night'),
+    landFar: readColor('--desk-land-far'), landNear: readColor('--desk-land-near'), leafLight: readColor('--desk-leaf-light'),
+    skyDusk: readColor('--desk-sky-dusk'), skyNight: readColor('--desk-sky-night'),
     board: readColor('--desk-board', '#544136'),
     frame: readColor('--desk-frame', '#393936'),
     objectDark: readColor('--desk-object-dark', '#1a1b1a'),
@@ -702,9 +692,9 @@ function readPalette() {
     lamp: readColor('--desk-lamp'), mug: readColor('--desk-mug'), coffee: readColor('--desk-coffee'),
     curtain: readColor('--desk-curtain'), curtainRod: readColor('--desk-curtain-rod'), plant: readColor('--desk-plant'), pot: readColor('--desk-pot'),
     rug: readColor('--desk-rug'), rugEdge: readColor('--desk-rug-edge'), cork: readColor('--desk-cork'), pin: readColor('--desk-pin'),
-    books: [readColor('--desk-book-a'), readColor('--desk-book-b'), readColor('--desk-book-c')], nightWarm: readColor('--desk-night-warm'),
+    books: [readColor('--desk-book-a'), readColor('--desk-book-b'), readColor('--desk-book-c')],
     daylight: readColor('--desk-daylight'), keyLight: readColor('--desk-key-light'), frontLight: readColor('--desk-front-light'),
-    sunLight: readColor('--desk-sun-light'), moonLight: readColor('--desk-moon-light'), lampLight: readColor('--desk-lamp-light'),
+    sunLight: readColor('--desk-sun-light'), lampLight: readColor('--desk-lamp-light'),
     bulbLight: readColor('--desk-bulb-light'), screenLight: readColor('--desk-screen-light'),
     fairyBulb: readColor('--desk-fairy-bulb'), fairyWire: readColor('--desk-fairy-wire'),
     catFur: readColor('--desk-cat-fur', '#141414'), catEye: readColor('--desk-cat-eye', '#f2d23c'), catPink: readColor('--desk-cat-pink', '#d98a96')
@@ -730,7 +720,6 @@ export default function DeskScene({ view, theme, reducedMotion, onOpenDesktop, o
     setPalette(current => { const next = readPalette(); return JSON.stringify(next) === JSON.stringify(current) ? current : next; });
   }, [theme]);
   const motionReduced = Boolean(reducedMotion);
-  const phase = roomPhase(useMinuteClock());
   const pageVisible = usePageVisible();
   const [qualityLevel, setQualityLevel] = useState(0);
   useEffect(() => { if (qualityLevel >= QUALITY_STEPS) onStruggling?.(); }, [qualityLevel, onStruggling]);
@@ -749,7 +738,6 @@ export default function DeskScene({ view, theme, reducedMotion, onOpenDesktop, o
     <>
     <Canvas
       className="desk-canvas"
-      data-room-phase={phase}
       dpr={[0.75, 1.25]}
       frameloop="demand"
       events={desktopSceneEvents}
@@ -765,13 +753,13 @@ export default function DeskScene({ view, theme, reducedMotion, onOpenDesktop, o
     >
       <ContextBridge>
         <color attach="background" args={[palette.world]} />
-        <RoomLights phase={phase} theme={theme} colors={palette} lampOn={warmLamp} monitorOn={monitorOn} />
+        <RoomLights theme={theme} colors={palette} lampOn={warmLamp} monitorOn={monitorOn} />
         <AmbientDriver active={animate} />
         <AdaptiveQuality active={animate} onLevel={setQualityLevel} />
-        <ShadowRefresh changeKey={[ready, phase, theme, view, animate, warmLamp].join('|')} />
+        <ShadowRefresh changeKey={[ready, theme, view, animate, warmLamp].join('|')} />
         <DeskCamera view={view} ready={ready} reducedMotion={motionReduced} onOpenDesktop={onOpenDesktop} onBackToDesk={onBackToDesk} onSceneFailure={onSceneFailure} />
         <Suspense fallback={null}>
-          <DeskObjects view={view} phase={phase} animate={animate} onOpenDesktop={onOpenDesktop} onOpenApp={onOpenApp} colors={palette} decor={decor} onBaseMounted={mountDecor} />
+          <DeskObjects view={view} animate={animate} onOpenDesktop={onOpenDesktop} onOpenApp={onOpenApp} colors={palette} decor={decor} onBaseMounted={mountDecor} />
           {decor && <SceneReady onReady={markReady} />}
         </Suspense>
         <ScreenProjection view={view} theme={theme} onOpenResume={onOpenResume} toggleTheme={toggleTheme} onBackToDesk={onBackToDesk} ContextBridge={ContextBridge} portal={screenPortal} />

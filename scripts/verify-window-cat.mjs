@@ -2,7 +2,7 @@ import { chromium, expect } from '@playwright/test';
 import { PerspectiveCamera, Vector3 } from 'three';
 import fs from 'node:fs/promises';
 
-// Clicks the room window in the desk overview and captures the cat's leap, in both themes, by day and night,
+// Clicks the room window in the desk overview and captures the cat's leap, in both themes, early and late,
 // plus a reduced-motion run where the cat appears without the leap.
 const base = process.env.PORTFOLIO_PREVIEW_URL || 'http://127.0.0.1:4173';
 const output = 'test-results/window-cat';
@@ -18,7 +18,7 @@ function point(width, height, x, y, z) {
 }
 const [width, height] = [1440, 900];
 try {
-  for (const [theme, hour, reducedMotion] of [['dark', 10, 'no-preference'], ['light', 22, 'no-preference'], ['dark', 18, 'reduce']]) {
+  for (const [theme, hour, reducedMotion] of [['dark', 10, 'no-preference'], ['light', 22, 'no-preference'], ['dark', 22, 'reduce']]) {
     const context = await browser.newContext({ viewport: { width, height }, reducedMotion, timezoneId: 'Asia/Manila' });
     await context.addInitScript(({ theme, hour }) => {
       localStorage.setItem('portfolio-theme', theme); sessionStorage.setItem('kurt-os-boot-seen', 'true');
