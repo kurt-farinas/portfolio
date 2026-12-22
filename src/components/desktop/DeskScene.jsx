@@ -10,11 +10,12 @@ import { bindDesktopCameraInput, computeDesktopScenePointer } from './desktopCam
 import { DesktopWorkspaceContext } from '../../context/DesktopWorkspaceContext';
 import { ModalContext, useModal } from '../../context/ModalContext';
 import { RetroOSContext, useRetroOS } from '../../context/RetroOSContext';
-import { roomPhase, ROOM_LIGHT } from '../../utils/roomPhase';
+import { roomPhase } from '../../utils/roomPhase';
 import useMinuteClock from './useMinuteClock';
 import DeskRoom, { CorkBoard } from './DeskRoom';
 import { WindowLandscape } from './RoomSurroundings';
 import FairyLights from './FairyLights';
+import RoomLights from './RoomLights';
 import WindowCat from './WindowCat';
 import MergeStatic from './MergeStatic';
 import fitTexture from './fitTexture';
@@ -190,7 +191,7 @@ function DeskObjects({ view, phase, animate, onOpenDesktop, onOpenApp, colors, d
       <RetroMonitor colors={colors} onOpenDesktop={() => { noteDeskOpen('desktop'); onOpenDesktop(); }} onOpenApp={openFromDesk} />
       <RetroKeyboard colors={colors} onOpenProjects={() => openFromDesk('projects')} />
       <RetroMouse colors={colors} onOpenProjects={() => openFromDesk('projects')} />
-      <DeskLamp colors={colors} night={phase === 'night'} /><CoffeeMug colors={colors} /><DeskClock colors={colors} /><RubberDuck colors={colors} />
+      <DeskLamp colors={colors} /><CoffeeMug colors={colors} /><DeskClock colors={colors} /><RubberDuck colors={colors} />
       <DeskPrinter colors={colors} onPrinted={() => { unlock('paper-trail'); openFromDesk('resume'); }} />
       {decor && <FragranceTray colors={colors} onOpenCollection={() => openFromDesk('gear')} onOpenPhoto={openFragrance} />}
       <MergeStatic deps={[colors]}>
@@ -225,7 +226,7 @@ function DeskObjects({ view, phase, animate, onOpenDesktop, onOpenApp, colors, d
         <DeskWindow phase={phase} colors={colors} animate={animate} onCat={spooked} />
         <DeskRoom colors={colors} animate={animate} />
         <CorkBoard colors={colors} onOpen={() => openFromDesk('projects')} />
-        <FairyLights colors={colors} animate={animate} lit={warmLamp || phase === 'night'} onOpenPhoto={openPhoto} />
+        <FairyLights colors={colors} animate={animate} lit={warmLamp} onOpenPhoto={openPhoto} />
       </>}
       <MergeStatic deps={[colors]}><group position={[2.45, 4.75, -4.94]} userData={{ label: 'Recognition' }} onClick={event => { event.stopPropagation(); openFromDesk('recognition'); }}>
         <mesh><boxGeometry args={[1.05, 0.8, 0.06]} /><meshStandardMaterial color={colors.frame} roughness={0.6} /></mesh>
@@ -587,21 +588,32 @@ function AmbientDriver({ active }) {
   return null;
 }
 
-// Light and geometry rarely move, so the shadow map is redrawn at most ~8 times a second, and immediately when the room changes.
+// Light and geometry rarely move, so a shadow map is redrawn at most ~8 times a second, and all of them immediately when the
+// room changes. The lamp and window take turns, so no single frame pays for two shadow passes.
 // When `frozen`, only room changes redraw it: the periodic refresh mainly follows the swaying plant and polaroids.
 function ShadowRefresh({ changeKey, frozen }) {
   const gl = useThree(state => state.gl);
   const invalidate = useThree(state => state.invalidate);
+  const scene = useThree(state => state.scene);
   const last = useRef(0);
+  const casters = useRef([]);
+  const turn = useRef(0);
   useLayoutEffect(() => {
     gl.shadowMap.autoUpdate = false;
     return () => { gl.shadowMap.autoUpdate = true; };
   }, [gl]);
-  useEffect(() => { gl.shadowMap.needsUpdate = true; invalidate(); }, [gl, invalidate, changeKey]);
+  useEffect(() => {
+    casters.current = [];
+    scene.traverse(node => { if (node.isLight && node.castShadow) casters.current.push(node.shadow); });
+    casters.current.forEach(shadow => { shadow.autoUpdate = false; shadow.needsUpdate = true; });
+    gl.shadowMap.needsUpdate = true; invalidate();
+  }, [gl, scene, invalidate, changeKey]);
   useFrame(() => {
     const now = performance.now();
     if (frozen || now - last.current < 125) return;
     last.current = now;
+    turn.current = (turn.current + 1) % casters.current.length;
+    casters.current[turn.current].needsUpdate = true;
     gl.shadowMap.needsUpdate = true;
   });
   return null;
@@ -658,10 +670,15 @@ function SceneReady({ onReady }) {
     const optional = [];
     scene.traverse(node => { if (node.userData.optionalLight) optional.push([node, node.visible]); });
     const compile = async () => {
-      optional.forEach(([light]) => { light.visible = true; });
-      await gl.compileAsync(scene, camera);
-      optional.forEach(([light]) => { light.visible = false; });
-      await gl.compileAsync(scene, camera);
+      for (const on of [true, false]) {
+        optional.forEach(([light]) => { light.visible = on; });
+        await gl.compileAsync(scene, camera);
+        if (cancelled) return;
+        // compileAsync skips the shadow passes' own shaders, so draw each state once with every shadow.
+        scene.traverse(node => { if (node.isLight && node.castShadow) node.shadow.needsUpdate = true; });
+        gl.shadowMap.needsUpdate = true;
+        gl.render(scene, camera);
+      }
     };
     compile().catch(() => {}).finally(() => {
       optional.forEach(([light, visible]) => { light.visible = visible; });
@@ -678,7 +695,7 @@ function readPalette() {
     wall: readColor('--desk-wall', '#3b3c35'),
     wainscot: readColor('--desk-wainscot'), trim: readColor('--desk-trim'),
     floor: readColor('--desk-floor'), floorAlternate: readColor('--desk-floor-alternate'),
-    landFar: readColor('--desk-land-far'), landNear: readColor('--desk-land-near'), leafLight: readColor('--desk-leaf-light'),
+    landFar: readColor('--desk-land-far'), landNear: readColor('--desk-land-near'), landFarDusk: readColor('--desk-land-far-dusk'), landNearDusk: readColor('--desk-land-near-dusk'), leafLight: readColor('--desk-leaf-light'),
     skyDay: readColor('--desk-sky-day'), skyDusk: readColor('--desk-sky-dusk'), skyNight: readColor('--desk-sky-night'),
     board: readColor('--desk-board', '#544136'),
     frame: readColor('--desk-frame', '#393936'),
@@ -705,7 +722,9 @@ function readPalette() {
     curtain: readColor('--desk-curtain'), curtainRod: readColor('--desk-curtain-rod'), plant: readColor('--desk-plant'), pot: readColor('--desk-pot'),
     rug: readColor('--desk-rug'), rugEdge: readColor('--desk-rug-edge'), cork: readColor('--desk-cork'), pin: readColor('--desk-pin'),
     books: [readColor('--desk-book-a'), readColor('--desk-book-b'), readColor('--desk-book-c')], nightWarm: readColor('--desk-night-warm'),
-    daylight: readColor('--desk-daylight'), keyLight: readColor('--desk-key-light'),
+    daylight: readColor('--desk-daylight'), keyLight: readColor('--desk-key-light'), frontLight: readColor('--desk-front-light'),
+    sunLight: readColor('--desk-sun-light'), moonLight: readColor('--desk-moon-light'), lampLight: readColor('--desk-lamp-light'),
+    bulbLight: readColor('--desk-bulb-light'), screenLight: readColor('--desk-screen-light'),
     fairyBulb: readColor('--desk-fairy-bulb'), fairyWire: readColor('--desk-fairy-wire'),
     catFur: readColor('--desk-cat-fur', '#141414'), catEye: readColor('--desk-cat-eye', '#f2d23c'), catPink: readColor('--desk-cat-pink', '#d98a96')
   };
@@ -731,13 +750,12 @@ export default function DeskScene({ view, theme, reducedMotion, onOpenDesktop, o
   }, [theme]);
   const motionReduced = Boolean(reducedMotion);
   const phase = roomPhase(useMinuteClock());
-  const light = ROOM_LIGHT[phase];
   const pageVisible = usePageVisible();
   const [qualityLevel, setQualityLevel] = useState(0);
   useEffect(() => { if (qualityLevel >= QUALITY_STEPS) onStruggling?.(); }, [qualityLevel, onStruggling]);
   const animate = ready && view === 'desk' && !motionReduced && pageVisible && qualityLevel < QUALITY_STEPS;
   // The desk clock ticks softly while the whole room is in view.
-  const { playSound, warmLamp } = useRetroOS();
+  const { playSound, warmLamp, monitorOn } = useRetroOS();
   useEffect(() => {
     if (!ready || view !== 'desk' || !pageVisible) return undefined;
     const id = window.setInterval(() => playSound('tick'), 1000);
@@ -766,13 +784,10 @@ export default function DeskScene({ view, theme, reducedMotion, onOpenDesktop, o
     >
       <ContextBridge>
         <color attach="background" args={[palette.world]} />
-        <ambientLight intensity={light.ambient} color={phase === 'night' ? palette.nightWarm : palette.daylight} />
+        <RoomLights phase={phase} theme={theme} colors={palette} lampOn={warmLamp} monitorOn={monitorOn} />
         <AmbientDriver active={animate} />
         <AdaptiveQuality active={animate} onLevel={setQualityLevel} />
         <ShadowRefresh changeKey={[ready, phase, theme, view, animate, warmLamp].join('|')} frozen={qualityLevel >= 3} />
-        <directionalLight position={[-4, 7, 3]} intensity={light.key} color={palette.keyLight} castShadow shadow-mapSize={[1024, 1024]} shadow-bias={-0.0005} shadow-normalBias={0.02} shadow-camera-left={-7} shadow-camera-right={7} shadow-camera-top={7} shadow-camera-bottom={-7} shadow-camera-near={1} shadow-camera-far={25} />
-        <directionalLight position={[0, 3, 6]} intensity={light.fill} color={palette.daylight} />
-        <directionalLight position={[6, 5, -4]} intensity={light.window} color={phase === 'dusk' ? palette.accent : palette.skyDay} />
         <DeskCamera view={view} ready={ready} reducedMotion={motionReduced} onOpenDesktop={onOpenDesktop} onBackToDesk={onBackToDesk} onSceneFailure={onSceneFailure} />
         <Suspense fallback={null}>
           <DeskObjects view={view} phase={phase} animate={animate} onOpenDesktop={onOpenDesktop} onOpenApp={onOpenApp} colors={palette} decor={decor} onBaseMounted={mountDecor} />

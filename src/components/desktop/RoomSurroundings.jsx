@@ -20,9 +20,10 @@ export function WindowLandscape({ colors, phase }) {
     return shape;
   }), []);
   const night = phase === 'night';
+  const land = phase === 'dusk' ? [colors.landFarDusk, colors.landNearDusk] : [colors.landFar, colors.landNear];
   return <group>
     <mesh position={[0.82, 0.64, 0.071]}><circleGeometry args={[night ? 0.13 : 0.19, 24]} /><meshBasicMaterial color={night ? colors.paper : colors.fairyBulb} toneMapped={false} /></mesh>
-    {hills.map((shape, i) => <mesh key={i} position={[0, 0, 0.073 + i * 0.002]}><shapeGeometry args={[shape]} /><meshBasicMaterial color={night ? colors.frame : i ? colors.landNear : colors.landFar} toneMapped={false} /></mesh>)}
+    {hills.map((shape, i) => <mesh key={i} position={[0, 0, 0.073 + i * 0.002]}><shapeGeometry args={[shape]} /><meshBasicMaterial color={night ? colors.frame : land[i]} toneMapped={false} /></mesh>)}
     {[[-1.12, -0.68], [-0.88, -0.73], [1.15, -0.63]].map(([x, y]) => <group key={x} position={[x, y, 0.079]}>
       <mesh position={[0, 0.05, 0]}><planeGeometry args={[0.025, 0.4]} /><meshBasicMaterial color={night ? colors.objectDark : colors.curtain} toneMapped={false} /></mesh>
       <mesh position={[0, 0.27, 0]} scale={[0.58, 1, 1]}><circleGeometry args={[0.25, 7]} /><meshBasicMaterial color={night ? colors.objectDark : colors.curtain} toneMapped={false} /></mesh>

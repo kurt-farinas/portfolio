@@ -67,6 +67,14 @@ describe('retro portfolio apps', () => {
   // Games load lazily; wait for their chunk so the first render shows them.
   const settle=async()=>act(async()=>{await import('../src/components/desktop/RetroExtraApps');await new Promise(resolve=>setTimeout(resolve,0));});
   const mount=async(path='/#terminal')=>{await act(async()=>root.render(<MemoryRouter initialEntries={[path]}><ThemeProvider><ModalProvider><DesktopWorkspaceProvider><RetroOSProvider><Harness /></RetroOSProvider></DesktopWorkspaceProvider></ModalProvider></ThemeProvider></MemoryRouter>));await settle();};
+  it('the desk lamp starts on and the Start menu turns it off',async()=>{
+    await mount('/#about');
+    await act(async()=>host.querySelector('[aria-label="Open application list"]').click());
+    const lamp=()=>[...host.querySelectorAll('button')].find(button=>button.textContent.startsWith('Desk lamp:'));
+    expect(lamp().textContent).toBe('Desk lamp: On');
+    await act(async()=>lamp().click());
+    expect(lamp().textContent).toBe('Desk lamp: Off');
+  });
   const bootChoice=name=>[...host.querySelector('.retro-boot').querySelectorAll('button')].find(button=>name.test(button.textContent));
   const skipBoot=async()=>act(async()=>bootChoice(/^Creative/).click());
   const click=async text=>act(async()=>{const button=[...host.querySelectorAll('button')].find(element=>element.textContent===text);expect(button,'button '+text).toBeTruthy();button.click();});

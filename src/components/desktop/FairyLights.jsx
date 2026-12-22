@@ -87,8 +87,8 @@ export default function FairyLights({ colors, animate, lit, onOpenPhoto }) {
   return <group>
     <mesh><tubeGeometry args={[wire, 120, 0.008, 6, false]} /><meshStandardMaterial color={colors.fairyWire} roughness={0.6} /></mesh>
     <instancedMesh ref={bulbs} args={[undefined, material, BULB_COUNT]}><sphereGeometry args={[0.045, 12, 10]} /></instancedMesh>
-    {/* Hidden while off so daytime frames skip their lighting math; SceneReady precompiles shaders for both states. */}
-    {GLOW_LIGHTS.map(x => <pointLight key={x} position={[x, 5.1, WALL_Z + 0.5]} color={colors.fairyBulb} intensity={1.5} distance={3.2} decay={2} visible={lit} userData={{ optionalLight: true }} />)}
+    {/* Hidden while off so those frames skip their lighting math; SceneReady precompiles shaders for both states. */}
+    {GLOW_LIGHTS.map(x => <pointLight key={x} position={[x, 5.1, WALL_Z + 0.95]} color={colors.bulbLight} intensity={5} distance={6.5} decay={2} visible={lit} userData={{ optionalLight: true }} />)}
     {PHOTOS.map((photo, index) => <Polaroid key={photo.id} photo={photo} texture={textures[index]} index={index} colors={colors} animate={animate} onOpen={onOpenPhoto} />)}
   </group>;
 }

@@ -1,11 +1,13 @@
 // Frame-time profile of the 3D desk on the real GPU with 4x CPU throttling (a mid-range laptop stand-in).
+// CPU_THROTTLE and VIEWPORT (for example 2560x1440) change the setup. The canvas width shows whether the room lowered its own resolution.
 // Usage: node scripts/profile-desk-performance.mjs [previewUrl]  (default http://localhost:4173)
 import { chromium } from 'playwright';
 
 const base = process.argv[2] || process.env.PORTFOLIO_PREVIEW_URL || 'http://localhost:4173';
 const CPU_THROTTLE = Number(process.env.CPU_THROTTLE || 4);
+const [width, height] = (process.env.VIEWPORT || '1440x900').split('x').map(Number);
 const browser = await chromium.launch({ args: ['--enable-gpu', '--ignore-gpu-blocklist', ...(process.platform === 'win32' ? ['--use-angle=d3d11'] : [])] });
-const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' });
+const context = await browser.newContext({ viewport: { width, height }, reducedMotion: 'no-preference' });
 await context.addInitScript(() => {
   sessionStorage.setItem('kurt-os-boot-seen', 'true');
   const frames = window.__frames = [];
@@ -28,14 +30,15 @@ async function phase(name, action) {
   const gaps = frames.slice(1).map((t, i) => t - frames[i]).sort((a, b) => a - b);
   const pick = q => gaps.length ? gaps[Math.min(gaps.length - 1, Math.floor(q * gaps.length))].toFixed(1) : '-';
   const ms = key => ((after[key] - before[key]) * 1000).toFixed(0);
-  console.log(`${name.padEnd(14)} frames ${String(gaps.length).padStart(4)}  p50 ${pick(0.5)}ms  p95 ${pick(0.95)}ms  max ${pick(1)}ms  >50ms ${gaps.filter(g => g > 50).length}  script ${ms('ScriptDuration')}ms  style ${ms('RecalcStyleDuration')}ms  layout ${ms('LayoutDuration')}ms  task ${ms('TaskDuration')}ms`);
+  const canvas = await page.evaluate(() => document.querySelector('.desk-canvas canvas')?.width ?? '-');
+  console.log(`${name.padEnd(14)} frames ${String(gaps.length).padStart(4)}  p50 ${pick(0.5)}ms  p95 ${pick(0.95)}ms  max ${pick(1)}ms  >50ms ${gaps.filter(g => g > 50).length}  script ${ms('ScriptDuration')}ms  style ${ms('RecalcStyleDuration')}ms  layout ${ms('LayoutDuration')}ms  task ${ms('TaskDuration')}ms  canvas ${canvas}px`);
 }
 
 const renderer = await page.evaluate(() => {
   const gl = document.createElement('canvas').getContext('webgl2');
   return gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info').UNMASKED_RENDERER_WEBGL);
 });
-console.log(`GPU: ${renderer}  CPU throttle: ${CPU_THROTTLE}x`);
+console.log(`GPU: ${renderer}  CPU throttle: ${CPU_THROTTLE}x  viewport: ${width}x${height}`);
 await cdp.send('Emulation.setCPUThrottlingRate', { rate: CPU_THROTTLE });
 await phase('load', async () => {
   await page.goto(base);

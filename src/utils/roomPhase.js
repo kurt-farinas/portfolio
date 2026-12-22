@@ -6,8 +6,9 @@ export function roomPhase(date) {
   return 'night';
 }
 
+// With the lamp off, the higher ambientLampOff keeps the room readable. sun is the beam through the window (the moon at night).
 export const ROOM_LIGHT = {
-  day: { ambient: 0.8, key: 2.2, window: 1.25, fill: 0.3 },
-  dusk: { ambient: 0.65, key: 1.5, window: 0.75, fill: 0.35 },
-  night: { ambient: 0.58, key: 0.7, window: 0, fill: 0.45 }
+  day: { ambient: 0.5, ambientLampOff: 0.8, key: 1.4, fill: 0.12, front: 0.28, window: 0.25, sun: 150, sunGlow: 9 },
+  dusk: { ambient: 0.2, ambientLampOff: 0.65, key: 0.1, fill: 0.12, front: 0.28, window: 0.25, sun: 150, sunGlow: 9 },
+  night: { ambient: 0.2, ambientLampOff: 0.58, key: 0.1, fill: 0.12, front: 0.28, window: 0.25, sun: 35, sunGlow: 2 }
 };
