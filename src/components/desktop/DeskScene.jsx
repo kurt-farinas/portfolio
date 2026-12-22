@@ -604,7 +604,7 @@ function ShadowRefresh({ changeKey, frozen }) {
   }, [gl]);
   useEffect(() => {
     casters.current = [];
-    scene.traverse(node => { if (node.isLight && node.castShadow) casters.current.push(node.shadow); });
+    scene.traverse(node => { if (node.isLight && node.castShadow && node.visible) casters.current.push(node.shadow); });
     casters.current.forEach(shadow => { shadow.autoUpdate = false; shadow.needsUpdate = true; });
     gl.shadowMap.needsUpdate = true; invalidate();
   }, [gl, scene, invalidate, changeKey]);
