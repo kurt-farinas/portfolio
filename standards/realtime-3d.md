@@ -5,7 +5,7 @@ Written 2026-12-22 for card #502; every link was opened that day. Rules marked "
 ## Lights and shadows
 
 1. Every shadow-casting light draws all shadow-casting objects one more time. Keep to two in this room, and never let a point light cast shadows: it draws the scene 6 times. — [three.js manual, Shadows](https://threejs.org/manual/pages/shadows.html).
-2. A bigger shadow map looks better and costs more. Use the smallest that looks right; here at most 1024. — [three.js docs, LightShadow `mapSize`](https://threejs.org/docs/pages/LightShadow.html).
+2. A bigger shadow map looks better and costs more. Use the smallest that looks right; here 1024 for the lamp and 512 for the window. — [three.js docs, LightShadow `mapSize`](https://threejs.org/docs/pages/LightShadow.html).
 3. When little moves, do not redraw shadows every frame: turn `shadowMap.autoUpdate` off and set `needsUpdate` when something changed. — [three.js docs, WebGLRenderer `shadowMap`](https://threejs.org/docs/pages/WebGLRenderer.html).
 
 ## No stalls
