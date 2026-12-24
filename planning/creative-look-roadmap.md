@@ -3,30 +3,31 @@
 ## For your approval
 
 - **You get** the look C room you picked, with repeats 1 to 17 gone. Pictures: [the three looks](https://claude.ai/artifact/W4C2e8HU7eu4p6bDCJy9P2), [the repeats](https://claude.ai/artifact/AQfD4XC182sidAXEtWLuuU).
-- **Part 1, warm light:** the lamp, bulbs and window light the room.
-- **Part 2, new desktop:** a new sunset screen picture that matches the room (you pick it from 3 options before this part starts), 8 big icons, closer camera. The other apps move to Start, and About no longer opens by itself.
+- **Part 1, warm light:** live since Dec 25.
+- **Real materials, the next part (your pick on Dec 24):** wood grain on the desk and floor, plaster on the wall, threads in the rug, real leaves on the desk plant, and soft shade where things touch. Nothing moves. [Picture](https://claude.ai/artifact/6kzy1tWgKTvS18EH4cJpBU). The window you walk up to and "how it was made" are not included.
+- **Part 2, new desktop:** the deep sea with a whale as the screen picture (your pick, Dec 22), 8 big icons, closer camera. The other apps move to Start, and About no longer opens by itself.
 - **Part 3, full wall:** one long string of bulbs, frames with your real projects and certificates, slim name bar. Room repeats go (1 to 5, 15 to 17). The slim bar drops the line about your job and OJT rating; both stay in About and on the Professional side.
 - **Part 4, fewer words:** repeats 6 to 14 go. This is the part people on phones will notice; before it, only the small desk drawing on phones changes a little.
 - **Always sunset (your Dec 22 change):** the room no longer follows the clock. Everyone sees the sunset window and the warm lights, at any hour. Light mode keeps its cream wall and gets the same sunset. You see both before part 1 goes live.
 - **Not included:** sounds, games, phone layout, the résumé file. Nothing is copied from the reel.
 - **Size and time:** medium, about 1 hour of my work per part (rough), plus waiting for your yes.
 - **Risks:** more lights can slow old computers. I have not measured this yet; part 1 does not go live if it fails the speed check. Google will also see less text on your Projects page.
-- **Done when** all 4 parts are live. No saved data changes, and each part can be undone.
+- **Done when** all 5 parts are live. No saved data changes, and each part can be undone.
 - **Your yes covers** building, saving to GitHub and opening a pull request per part. I ask again before each part goes live.
 
 ## Handoff
 
 - Hub: planner-502c. Your end-of-turn report reaches it.
-- Builder: Claude Opus 5.6 at effort medium (Kurt, Dec 22: Opus 5.6 while 2x usage lasts, until Jan 3). `builder-502` built the lights and the speed work; `builder-502b` starts at "Always sunset". Not Gemini, because the risk is 3D speed and shader stalls, which need measuring and not only a good look.
+- Builder: Claude Opus 5.6 at effort medium (Kurt, Dec 22 and 24). `builder-502c` builds Real materials. Not Gemini, because the risk is 3D speed, which needs measuring and not only a good look.
 - Card: #502
-- Kurt's words: "so if my new updated workflow is here, then i wanna try it." / "it's like my portfolio but theirs looks better" / "look C, but remove redundancy" / "but how about the contents and the environment redundancy?" / then yes to 1 to 5 and 6 to 17, and yes to this plan "but change the wallpaper" / then "make the environment just sunset i like the vibe. and make a wallapper that matches it".
+- Kurt's words: "so if my new updated workflow is here, then i wanna try it." / "it's like my portfolio but theirs looks better" / "look C, but remove redundancy" / "but how about the contents and the environment redundancy?" / then yes to 1 to 5 and 6 to 17, and yes to this plan "but change the wallpaper" / then "make the environment just sunset i like the vibe. and make a wallapper that matches it". For Real materials he picked A: "Real materials only (wood grain, plaster wall, real-looking plant, soft shade)".
 - Report: end your turn after each part with the phase report (at most 400 characters).
 - Ask the hub on hard calls. Never use EnterWorktree or switch folders. Whole suites and browser scripts go through `heavy.ps1 "#502 <what>" <command>`, in the background.
-- This plan is `planning/creative-look-roadmap.md` in the worktree `.claude/worktrees/creative-look` (branch `feature/creative-look`, from origin/main 57c6d97). Commit it with part 1.
+- This plan is `planning/creative-look-roadmap.md` in the worktree `.claude/worktrees/creative-look`. Each part has its own branch from the updated main; Real materials is `feature/real-materials`. Commit the plan with the part.
 
 ## Status, goal, scope
 
-- Status: approved by Kurt, Dec 22 (Q948 A). Part 1 is being built. Part 2 is blocked until he picks the screen picture. Parts 3 and 4 are firm on what, provisional on exact positions.
+- Status: approved by Kurt, Dec 22 (Q948 A). Part 1 is live (Dec 25, PR #10, Q168). Real materials is being built (Q166 A). Order after it: parts 2, 3, 4. Parts 3 and 4 are firm on what, provisional on exact positions. The camera ideas (`fix-q502b`) are not in this plan until Kurt picks one.
 - Goal: the Creative room matches [look C cleaned](https://claude.ai/artifact/AQfD4XC182sidAXEtWLuuU) (top picture), at no real cost in speed.
 - Reference values: `C:\Users\Kurtong\.claude-pmpc\briefs\502-look-mock-clean.patch`. It is a picture test. Take numbers from it; never apply or commit it (`mockLook.js`, `?look=`, inline styles).
 
@@ -35,7 +36,10 @@
 - Locked: look C; repeats 1 to 5 out; repeats 6 to 17 out (Kurt, Dec 22, Q933, Q935, Q937).
 - Locked: parts go live one at a time, warm light first; speed on slow computers and light mode are checked before part 1 is done.
 - Locked: the room is always at sunset, in both themes; the clock no longer changes it (Kurt, Dec 22, inbox Q8). This replaces his Q948 answer that it follows the clock. The desk clock and taskbar still show the real time.
-- Locked: the screen picture matches the sunset room, and is not the rice field (Kurt, Q948 and Q8). Open: which one. The hub shows 3 options with real reference screens on a page and asks before part 2; part 1 does not wait.
+- Locked: the screen picture is the deep sea with a whale (Kurt, Dec 22, picked over night space and 90s shapes). It must not be a sunset, because that repeats the window (his words: "maybe having the wallpaper as wallpaper also is quite redundant huh? maybe find others that will fit or a contrast").
+- Locked: Real materials only: wood grain, plaster wall, real-looking plant, soft shade; its own part and go-live question; it must pass the same speed check (Kurt, Dec 24, Q166 A). The window and the steps app of that page are out.
+- Assumption: the desk plant stays. Part 3 was going to remove it as a repeat, but Kurt then picked the picture with that plant made real. Named in the go-live question of Real materials.
+- Delegated (hub): the materials are small pictures made once by a script from the mock's formulas, and the soft shade is one set of dark, see-through pictures. Rejected: working it out live as the mock does (too heavy) and painted light per lamp and theme (three sets, 1 to 2 MB, and it cannot follow the lamp switch).
 - Assumption: lamp and bulbs are on at every hour, as in the pictures. The Start menu "Desk lamp" setting starts On, and Off turns both off.
 - Assumption: light mode keeps its cream wall and gets the warm lights. The test pictures showed dark mode only.
 - Assumption: a framed project opens that project's story; a framed certificate opens its large picture.
@@ -43,22 +47,22 @@
 - Approach: build it into the existing room with colour tokens. Rejected: a second room behind a switch (two rooms to maintain) and baked light pictures (they cannot follow the lamp switch).
 - Standards: `standards/web-portfolio.md` rules 3 to 6 (names, focus, 44px targets, reduced motion). 3D light cost has no sheet: part 1 adds `standards/realtime-3d.md`, a few rules with three.js documentation links, checked when written.
 
-## Part 1: warm light
+## Part 1: warm light (live)
 
 Outcome: the same room and objects at sunset, lit by lamp, bulbs and window, in both themes at every hour.
 
 The tasks below down to "No stalls" are built (three phases). "Always sunset" then takes the phases out again.
 
-- [ ] **Lamp setting.** `src/context/RetroOSContext.jsx`: `warmLamp` starts `true` (the state and the `defaults` object). `DeskPeripherals.jsx:96` `DeskLamp({ colors })` drops `night`; `DeskScene.jsx:228` passes `lit={warmLamp}`. Test first, `tests/retro-os.behavior.test.jsx`, "the desk lamp starts on and the Start menu turns it off": the button reads `Desk lamp: On`, and after one click `Desk lamp: Off`.
-- [ ] **Light table.** `src/utils/roomPhase.js`, `ROOM_LIGHT[phase] = { ambient, ambientLampOff, key, fill, front, window, sun, sunGlow }`. Day 0.5, 0.8, 1.4, 0.12, 0.28, 0.25, 150, 9. Dusk 0.2, 0.65, 0.1, 0.12, 0.28, 0.25, 150, 9. Night 0.2, 0.58, 0.1, 0.12, 0.28, 0.25, 35, 2. `ambientLampOff` is today's value, so a room with the lamp off stays as readable as now. Test first, `tests/roomPhase.test.js`, "every phase sets every light": all three phases have exactly those eight keys with finite numbers.
-- [ ] **Colours.** `src/styles/variables.css`: put the test's dark colours into the existing `--desk-*` tokens. World, wall and board sit in both dark blocks; wainscot, trim, floors, curtain, rug, lamp and dusk sky sit only in `:root`, and light mode inherits lamp and dusk sky from there. New tokens: `--desk-sun-light #ff9a52`, `--desk-moon-light #6f8fd0`, `--desk-lamp-light #ffc27a`, `--desk-bulb-light #ff9c50`, `--desk-front-light #ffd0a0`, `--desk-screen-light #8fd0c4`, `--desk-land-far-dusk #c9705a`, `--desk-land-near-dusk #8a4a50`. Light theme: wall, floor and curtains stay; rug `#9a4a44`, lamp `#2f6b55`. Read them in `readPalette()`; the window landscape uses the dusk land colours only at dusk.
-- [ ] **Lights.** New `src/components/desktop/RoomLights.jsx`, `RoomLights({ phase, theme, colors, lampOn, monitorOn })`. The ambient light and three directional lights in `DeskScene.jsx:769-775` move into it, next to the lamp spot, sun or moon spot, window glow, screen glow and the second front light, at the test's positions. In light theme it multiplies ambient, fill and front by 1.6 (starting value). Monitor off sets the screen glow to 0. Lamp point 14, distance 8. Bulb points 5, distance 6.5, 0.95 off the wall.
-- [ ] **No stalls.** The two spots cast the shadows and the old key light stops. Lamp lights carry `userData.optionalLight`, so `SceneReady` still prepares exactly two states. A phase change alters only strength and colour, never the number of lights.
-- [ ] **Shadows.** Keep the lamp shadow, the window shadow and the screen glow. Redraw the shadow maps only when the room changes, not 8 times a second. The plant and the hanging photos no longer have swaying shadows (hub's call, Dec 22: only removing every shadow passed the gate otherwise).
-- [ ] **Always sunset.** Remove the phase instead of fixing it to one value: `roomPhase()`, the `phase` props, `data-room-phase`, the stars, the moon, and the tokens only day or night used (check each with a search; the gaming screen and `MobileWorkbench.jsx` still use `--desk-sky-night`). `ROOM_LIGHT` becomes one set of values, the dusk row. The window landscape keeps the dusk colours, the sun and the sunset sky. Test first: at 10:30 and at 22:30 the room picture asks for the same file, `/images/room/dark.png` in dark mode and `/images/room/light.png` in light mode.
-- [ ] **Room pictures.** Two instead of six: `dark.png` and `light.png`. Change `capture-room-pictures.mjs`, delete the six old files and their optimized copies, then run it, `node scripts/prepare-portfolio-assets.mjs` and `npm run images`. Click areas do not move in this part.
-- [ ] **Checks that set the clock.** `verify-room-polish`, `verify-fragrance-tray`, `verify-playstation-corner` and `verify-window-cat` loop over day, dusk and night. Each keeps one early and one late hour and expects the same sunset room; nothing else in them is loosened.
-- [ ] **Guides.** Write `standards/realtime-3d.md` and add its row to `standards/README.md`. Update the light rules in `AGENTS.md` and `DESIGN.md`, and every line there that says the room follows the clock or has day, dusk, night, stars or a moon; add look C, "repeats out" and "always sunset" to `DECISIONS.md` as Locked.
+- [x] **Lamp setting.** `src/context/RetroOSContext.jsx`: `warmLamp` starts `true` (the state and the `defaults` object). `DeskPeripherals.jsx:96` `DeskLamp({ colors })` drops `night`; `DeskScene.jsx:228` passes `lit={warmLamp}`. Test first, `tests/retro-os.behavior.test.jsx`, "the desk lamp starts on and the Start menu turns it off": the button reads `Desk lamp: On`, and after one click `Desk lamp: Off`.
+- [x] **Light table.** `src/utils/roomPhase.js`, `ROOM_LIGHT[phase] = { ambient, ambientLampOff, key, fill, front, window, sun, sunGlow }`. Day 0.5, 0.8, 1.4, 0.12, 0.28, 0.25, 150, 9. Dusk 0.2, 0.65, 0.1, 0.12, 0.28, 0.25, 150, 9. Night 0.2, 0.58, 0.1, 0.12, 0.28, 0.25, 35, 2. `ambientLampOff` is today's value, so a room with the lamp off stays as readable as now. Test first, `tests/roomPhase.test.js`, "every phase sets every light": all three phases have exactly those eight keys with finite numbers.
+- [x] **Colours.** `src/styles/variables.css`: put the test's dark colours into the existing `--desk-*` tokens. World, wall and board sit in both dark blocks; wainscot, trim, floors, curtain, rug, lamp and dusk sky sit only in `:root`, and light mode inherits lamp and dusk sky from there. New tokens: `--desk-sun-light #ff9a52`, `--desk-moon-light #6f8fd0`, `--desk-lamp-light #ffc27a`, `--desk-bulb-light #ff9c50`, `--desk-front-light #ffd0a0`, `--desk-screen-light #8fd0c4`, `--desk-land-far-dusk #c9705a`, `--desk-land-near-dusk #8a4a50`. Light theme: wall, floor and curtains stay; rug `#9a4a44`, lamp `#2f6b55`. Read them in `readPalette()`; the window landscape uses the dusk land colours only at dusk.
+- [x] **Lights.** New `src/components/desktop/RoomLights.jsx`, `RoomLights({ phase, theme, colors, lampOn, monitorOn })`. The ambient light and three directional lights in `DeskScene.jsx:769-775` move into it, next to the lamp spot, sun or moon spot, window glow, screen glow and the second front light, at the test's positions. In light theme it multiplies ambient, fill and front by 1.6 (starting value). Monitor off sets the screen glow to 0. Lamp point 14, distance 8. Bulb points 5, distance 6.5, 0.95 off the wall.
+- [x] **No stalls.** The two spots cast the shadows and the old key light stops. Lamp lights carry `userData.optionalLight`, so `SceneReady` still prepares exactly two states. A phase change alters only strength and colour, never the number of lights.
+- [x] **Shadows.** Keep the lamp shadow, the window shadow and the screen glow. Redraw the shadow maps only when the room changes, not 8 times a second. The plant and the hanging photos no longer have swaying shadows (hub's call, Dec 22: only removing every shadow passed the gate otherwise).
+- [x] **Always sunset.** Remove the phase instead of fixing it to one value: `roomPhase()`, the `phase` props, `data-room-phase`, the stars, the moon, and the tokens only day or night used (check each with a search; the gaming screen and `MobileWorkbench.jsx` still use `--desk-sky-night`). `ROOM_LIGHT` becomes one set of values, the dusk row. The window landscape keeps the dusk colours, the sun and the sunset sky. Test first: at 10:30 and at 22:30 the room picture asks for the same file, `/images/room/dark.png` in dark mode and `/images/room/light.png` in light mode.
+- [x] **Room pictures.** Two instead of six: `dark.png` and `light.png`. Change `capture-room-pictures.mjs`, delete the six old files and their optimized copies, then run it, `node scripts/prepare-portfolio-assets.mjs` and `npm run images`. Click areas do not move in this part.
+- [x] **Checks that set the clock.** `verify-room-polish`, `verify-fragrance-tray`, `verify-playstation-corner` and `verify-window-cat` loop over day, dusk and night. Each keeps one early and one late hour and expects the same sunset room; nothing else in them is loosened.
+- [x] **Guides.** Write `standards/realtime-3d.md` and add its row to `standards/README.md`. Update the light rules in `AGENTS.md` and `DESIGN.md`, and every line there that says the room follows the clock or has day, dusk, night, stars or a moon; add look C, "repeats out" and "always sunset" to `DECISIONS.md` as Locked.
 
 Speed gate, before the merge question:
 
@@ -71,11 +75,29 @@ Speed gate, before the merge question:
 
 Checks: `npm test -- --run`, `npm run build`, `npm run theme:check`, `git diff --check`; then `verify-portfolio-ui`, `verify-retro-apps`, `verify-room-polish`, `verify-fragrance-tray`, `verify-gaming-crt`, `verify-playstation-corner`, `verify-window-cat`, `verify-mobile-polish`. The hub looks at both room pictures, plus lamp Off in both themes.
 
-## Part 2: new desktop (after part 1 is live)
+## Real materials (now, after part 1)
 
-- [ ] Gate: Kurt has picked the screen picture.
-- [ ] The picked picture as a committed 1280x760 PNG. If it is pixel art, enlarge it with hard edges. `theme:check` rejects `pixelated` in CSS, so the file itself must be crisp. Wallpaper setting: the new picture (default), Teal, Blue, Plum.
-- [ ] The screen glow changes to match the picked picture: a warm colour taken from it.
+Outcome: the room looks like `img/after.webp` on [the picked page](https://claude.ai/artifact/6kzy1tWgKTvS18EH4cJpBU), at the same speed. That picture also has a small glow on the bulbs and lamp and darker edges; those are the film finish, not part of the pick, so leave them out.
+
+- [ ] **Baseline first.** Build the unchanged main into `test-results/baseline-502/` for the speed gate, replacing the old one.
+- [ ] **Texture script.** `scripts/make-room-textures.mjs` makes seamless pictures from the `KINDS` formulas in `C:\Users\Kurtong\.claude-pmpc\briefs\502-reel-mock\RealLook.jsx` (a picture test: take numbers from it, never import or commit it). Per material one brightness picture and one bump (normal) picture, WebP: desk 1024px; floor, wall, rug, curtain and cork 512px. Same input, same output.
+- [ ] **Materials.** Base colours stay the `--desk-*` tokens; the pictures only multiply them, so both themes work from one set. Give the static meshes picture coordinates by their real size (box projection at build time of the geometry), so `MergeStatic` keeps merging and the grain is the same scale everywhere. No noise in shaders, no post-processing, no environment map, no higher pixel ratio.
+- [ ] **Soft shade.** One set of see-through dark pictures under and behind things: monitor, keyboard, mouse, lamp foot, plant pot, mug, bottles, shelf, desk legs, and where wall meets floor. They cast no shadow, take no clicks and stay out of raycasts.
+- [ ] **Desk plant.** Stems and about 100 leaves as one instanced mesh, from `RealPlant`. It keeps the gentle movement and its place; the shelf plant and the window cactus stay as they are.
+- [ ] **Brightness.** The lamp may need a lower strength because the grain is lighter in places. Match part 1's overall brightness; the welcome card, notes and photos must stay as readable as now.
+- [ ] **Loading.** The pictures load with the 3D room only, never on phones, at most 1 MB together. A picture that fails to load leaves the plain colour and never stops the room. `SceneReady` uploads them behind the loading panel, and leaving the room frees them.
+- [ ] **Tests first.** A material whose picture fails still renders with its token colour; phones and the Professional side request no texture file; the texture files exist and stay under 1 MB together.
+- [ ] **Room pictures.** Retake both and their optimized copies. Click areas do not move.
+- [ ] **Guides.** `AGENTS.md` and `DESIGN.md` (the lines that say plain flat geometry and no external textures), `standards/realtime-3d.md`, `DECISIONS.md`.
+
+Speed: the same gate and limits as part 1, against main with part 1 live. Two things make it steadier and are fixed before the first run: 5 runs per setup instead of 3, and one control round of main against itself, to show how much the numbers move by themselves. A line outside its limit is a fail and is written down as one. If it fails, cut in this order and measure again: bump pictures on wall and curtain, then on floor and rug, then smaller shade pictures. Still failing: stop and ask the hub.
+
+Checks: the same list as part 1, plus `verify-desktop-input` and `verify-camera-zoom`.
+
+## Part 2: new desktop (after Real materials is live)
+
+- [ ] The deep sea as a committed 1280x760 PNG, copied from `C:\Users\Kurtong\.claude-pmpc\briefs\502-wall-a.png`, already crisp (`502-draw-walls.mjs` there made it). `theme:check` rejects `pixelated` in CSS. Wallpaper setting: Deep sea (default), Teal, Blue, Plum.
+- [ ] The screen glow stays `#8fd0c4`, the value of part 1; it matches the sea.
 - [ ] Launcher shows 8 icons on every screen (phones hide it and use Start): Projects, Résumé, About, Contact, Experience, Recognition, After Hours, Terminal. Start still lists all 16.
 - [ ] No window opens first on `/` for the 3D and room-picture desktop, and the "Choose an app" panel goes there. Phones and `/#about` still open About.
 - [ ] `deskPose(aspect)` from the test. Re-measure `ROOM_HOTSPOTS`, retake the 2 room pictures, and check the welcome card does not cover the shelf.
@@ -85,7 +107,7 @@ Checks: `npm test -- --run`, `npm run build`, `npm run theme:check`, `git diff -
 
 - [ ] One long string replaces the short one: 44 bulbs in one instanced mesh, 5 different photos (index 11 becomes 36, the lake). Three wall lights from the test go with it (7.5, at x -8.4, -5.2 and -2) and switch with the lamp; without them the left wall is darker than the picture.
 - [ ] Frames: Verve, Better San Jose, General Merchandise, AI Fluency, and the real OJT certificate where the drawn one hung. Shrink textures with `fitTexture`.
-- [ ] Remove the Projects note, cork board, two desk photos, hidden résumé sheet and desk plant, with their code, click areas and unused tokens.
+- [ ] Remove the Projects note, cork board, two desk photos and hidden résumé sheet, with their code, click areas and unused tokens. The desk plant stays if Kurt confirmed it (see Decisions).
 - [ ] Keyboard, mouse and microphone open their own Gear photos (`mchose-ace60`, `attack-shark-x6`, `fifine-k678`).
 - [ ] Slim name bar: name, role, Professional view, Projects, Résumé PDF. The name becomes the page's `h1`. "Use the lighter view" must still fit at 1100px.
 - [ ] "Desk explorer" must stay reachable: 5 different kinds of object still open something. Mirror removed objects in `MobileWorkbench.jsx`. Same checks and speed gate.
@@ -118,4 +140,4 @@ Checks: `npm test -- --run`, `npm run build`, `npm run theme:check`, `git diff -
 - Old links such as `/projects#gym` and `/#my-computer` still land in the right place (part 4).
 - A narrow 1100px window: the slim bar and the hint do not overlap (part 3).
 
-Next step: part 1, "Shadows" result on the card, then the "Always sunset" test.
+Next step: Real materials, the baseline build, then the texture script.
