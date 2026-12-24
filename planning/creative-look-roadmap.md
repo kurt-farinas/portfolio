@@ -79,16 +79,16 @@ Checks: `npm test -- --run`, `npm run build`, `npm run theme:check`, `git diff -
 
 Outcome: the room looks like `img/after.webp` on [the picked page](https://claude.ai/artifact/6kzy1tWgKTvS18EH4cJpBU), at the same speed. That picture also has a small glow on the bulbs and lamp and darker edges; those are the film finish, not part of the pick, so leave them out.
 
-- [ ] **Baseline first.** Build the unchanged main into `test-results/baseline-502/` for the speed gate, replacing the old one.
-- [ ] **Texture script.** `scripts/make-room-textures.mjs` makes seamless pictures from the `KINDS` formulas in `C:\Users\Kurtong\.claude-pmpc\briefs\502-reel-mock\RealLook.jsx` (a picture test: take numbers from it, never import or commit it). Per material one brightness picture and one bump (normal) picture, WebP: desk 1024px; floor, wall, rug, curtain and cork 512px. Same input, same output.
-- [ ] **Materials.** Base colours stay the `--desk-*` tokens; the pictures only multiply them, so both themes work from one set. Give the static meshes picture coordinates by their real size (box projection at build time of the geometry), so `MergeStatic` keeps merging and the grain is the same scale everywhere. No noise in shaders, no post-processing, no environment map, no higher pixel ratio.
-- [ ] **Soft shade.** One set of see-through dark pictures under and behind things: monitor, keyboard, mouse, lamp foot, plant pot, mug, bottles, shelf, desk legs, and where wall meets floor. They cast no shadow, take no clicks and stay out of raycasts.
-- [ ] **Desk plant.** Stems and about 100 leaves as one instanced mesh, from `RealPlant`. It keeps the gentle movement and its place; the shelf plant and the window cactus stay as they are.
-- [ ] **Brightness.** The lamp may need a lower strength because the grain is lighter in places. Match part 1's overall brightness; the welcome card, notes and photos must stay as readable as now.
-- [ ] **Loading.** The pictures load with the 3D room only, never on phones, at most 1 MB together. A picture that fails to load leaves the plain colour and never stops the room. `SceneReady` uploads them behind the loading panel, and leaving the room frees them.
-- [ ] **Tests first.** A material whose picture fails still renders with its token colour; phones and the Professional side request no texture file; the texture files exist and stay under 1 MB together.
-- [ ] **Room pictures.** Retake both and their optimized copies. Click areas do not move.
-- [ ] **Guides.** `AGENTS.md` and `DESIGN.md` (the lines that say plain flat geometry and no external textures), `standards/realtime-3d.md`, `DECISIONS.md`.
+- [x] **Baseline first.** Build the unchanged main into `test-results/baseline-502/` for the speed gate, replacing the old one.
+- [x] **Texture script.** `scripts/make-room-textures.mjs` makes seamless pictures from the `KINDS` formulas in `C:\Users\Kurtong\.claude-pmpc\briefs\502-reel-mock\RealLook.jsx` (a picture test: take numbers from it, never import or commit it). Per material one brightness picture and one bump (normal) picture, WebP: desk 1024px; floor, wall, rug, curtain and cork 512px. Same input, same output.
+- [x] **Materials.** Base colours stay the `--desk-*` tokens; the pictures only multiply them, so both themes work from one set. Give the static meshes picture coordinates by their real size (box projection at build time of the geometry), so `MergeStatic` keeps merging and the grain is the same scale everywhere. No noise in shaders, no post-processing, no environment map, no higher pixel ratio.
+- [x] **Soft shade.** One set of see-through dark pictures under and behind things: monitor, keyboard, mouse, lamp foot, plant pot, mug, bottles, shelf, desk legs, and where wall meets floor. They cast no shadow, take no clicks and stay out of raycasts.
+- [x] **Desk plant.** Stems and about 100 leaves as one instanced mesh, from `RealPlant`. It keeps the gentle movement and its place; the shelf plant and the window cactus stay as they are.
+- [x] **Brightness.** The lamp may need a lower strength because the grain is lighter in places. Match part 1's overall brightness; the welcome card, notes and photos must stay as readable as now.
+- [x] **Loading.** The pictures load with the 3D room only, never on phones, at most 1 MB together. A picture that fails to load leaves the plain colour and never stops the room. `SceneReady` uploads them behind the loading panel, and leaving the room frees them.
+- [x] **Tests first.** A material whose picture fails still renders with its token colour; phones and the Professional side request no texture file; the texture files exist and stay under 1 MB together.
+- [x] **Room pictures.** Retake both and their optimized copies. Click areas do not move.
+- [x] **Guides.** `AGENTS.md` and `DESIGN.md` (the lines that say plain flat geometry and no external textures), `standards/realtime-3d.md`, `DECISIONS.md`.
 
 Speed: the same gate and limits as part 1, against main with part 1 live. Two things make it steadier and are fixed before the first run: 5 runs per setup instead of 3, and one control round of main against itself, to show how much the numbers move by themselves. A line outside its limit is a fail and is written down as one. If it fails, cut in this order and measure again: bump pictures on wall and curtain, then on floor and rug, then smaller shade pictures. Still failing: stop and ask the hub.
 
@@ -140,4 +140,4 @@ Checks: the same list as part 1, plus `verify-desktop-input` and `verify-camera-
 - Old links such as `/projects#gym` and `/#my-computer` still land in the right place (part 4).
 - A narrow 1100px window: the slim bar and the hint do not overlap (part 3).
 
-Next step: Real materials, the baseline build, then the texture script.
+Next step: Real materials, the speed gate and the go-live question.

@@ -15,9 +15,19 @@ async function open(path, { blocked = false, ...options } = {}) {
   await context.addInitScript(() => {
     sessionStorage.setItem('kurt-os-boot-seen', 'true');
     localStorage.setItem('portfolio-theme', 'light');
-    window.__freed = 0;
-    const free = WebGL2RenderingContext.prototype.deleteTexture;
-    WebGL2RenderingContext.prototype.deleteTexture = function deleteTexture(texture) { window.__freed += 1; return free.call(this, texture); };
+    // Follows the material pictures alone: which GPU textures were filled from /textures/ and which of those were deleted.
+    const live = window.__materials = new Map();
+    const gl = WebGL2RenderingContext.prototype;
+    for (const name of ['texImage2D', 'texSubImage2D']) {
+      const upload = gl[name];
+      gl[name] = function uploadTexture(...args) {
+        const image = args.at(-1);
+        if (image?.src?.includes('/textures/')) live.set(this.getParameter(this.TEXTURE_BINDING_2D), new URL(image.src).pathname);
+        return upload.apply(this, args);
+      };
+    }
+    const free = gl.deleteTexture;
+    gl.deleteTexture = function deleteTexture(texture) { live.delete(texture); return free.call(this, texture); };
   });
   const page = await context.newPage();
   const asked = new Set(), errors = [];
@@ -28,6 +38,15 @@ async function open(path, { blocked = false, ...options } = {}) {
   return { context, page, asked, errors };
 }
 const colourAt = async (png, left, top) => (await sharp(await sharp(png).extract({ left, top, width: 40, height: 20 }).toBuffer()).stats()).channels.slice(0, 3).map(channel => channel.mean);
+
+// Average step between a pixel and the one below it: grain and threads give more than a plain, evenly lit colour does.
+const unevenness = async (png, box) => {
+  const { data, info } = await sharp(png).extract(box).greyscale().raw().toBuffer({ resolveWithObject: true });
+  const row = info.width * info.channels;
+  let sum = 0;
+  for (let i = 0; i < data.length - row; i += 1) sum += Math.abs(data[i + row] - data[i]);
+  return sum / (data.length - row);
+};
 
 const room = async blocked => {
   const { context, page, asked, errors } = await open('/', { blocked });
@@ -42,13 +61,14 @@ const room = async blocked => {
     assert.ok(red > 60 && red > blue, `${name} is lit and warm (${[red, green, blue].map(Math.round)})`);
   }
   if (!blocked) {
-    const before = await page.evaluate(() => window.__freed);
+    assert.equal(await page.evaluate(() => new Set(window.__materials.values()).size), 13, 'all 13 pictures are on the graphics chip');
     await page.getByRole('button', { name: 'Open desktop', exact: true }).press('Enter');
     await page.getByRole('button', { name: 'Expand desktop', exact: true }).click();
-    await page.waitForFunction(start => window.__freed - start >= 13, before, { timeout: 10000 });
+    await page.waitForFunction(() => window.__materials.size === 0, undefined, { timeout: 10000 });
   }
   assert.deepEqual(errors, []);
   await context.close();
+  return png;
 };
 const without = async (name, path, options) => {
   const { context, page, asked, errors } = await open(path, options);
@@ -58,11 +78,16 @@ const without = async (name, path, options) => {
   assert.deepEqual(errors, []);
   await context.close();
 };
-await Promise.all([
+const [loaded, plain] = await Promise.all([
   room(false),
   room(true),
   without('a phone', '/', { viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true }),
   without('the Professional side', '/professional')
 ]);
+for (const [name, box] of [['desk', { left: 330, top: 615, width: 60, height: 40 }], ['rug', { left: 680, top: 740, width: 80, height: 50 }]]) {
+  const [withPicture, bare] = [await unevenness(loaded, box), await unevenness(plain, box)];
+  assert.ok(withPicture > bare * 1.5, `the ${name} shows its picture (${withPicture.toFixed(1)} against ${bare.toFixed(1)} plain)`);
+  console.log(`${name}: unevenness ${withPicture.toFixed(1)} with its picture, ${bare.toFixed(1)} plain`);
+}
 await browser.close();
 console.log('Room materials passed: loaded and freed with the room, optional when they fail, absent on phones and the Professional side.');
