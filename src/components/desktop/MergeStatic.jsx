@@ -1,11 +1,13 @@
 import React, { useLayoutEffect, useRef } from 'react';
 import { useThree } from '@react-three/fiber';
 import { Matrix4, Mesh } from 'three';
+import { projectUv } from './roomMaterials';
+import { SURFACES } from './roomSurfaces';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 function materialKey(material) {
-  return [material.type, material.color?.getHexString(), material.emissive?.getHexString(), material.emissiveIntensity,
-    material.roughness, material.metalness, material.map?.uuid, material.side, material.toneMapped].join('|');
+  return [material.type, material.color?.toArray().join(), material.emissive?.getHexString(), material.emissiveIntensity,
+    material.roughness, material.metalness, material.map?.uuid, material.userData.surface, material.side, material.toneMapped].join('|');
 }
 // Meshes merge only within their nearest interactive ancestor, so hover labels and click handlers keep their targets.
 function ownerOf(node, root) {
@@ -19,6 +21,7 @@ function ownerOf(node, root) {
 // The originals stay mounted (React keeps owning them) but are detached from the scene graph, so three.js no longer
 // walks them each frame or raycasts them; the merged mesh reuses the first original's material, so hover tint still works.
 // The subtree's matrices are then frozen, so three.js stops recomputing them every frame.
+// Meshes with a material picture (SurfaceMaterial) also get their picture coordinates here, by their real size in the room.
 // Only wrap subtrees whose meshes never move; pass every value that changes their materials in `deps`.
 export default function MergeStatic({ children, deps = [] }) {
   const group = useRef(null);
@@ -40,13 +43,15 @@ export default function MergeStatic({ children, deps = [] }) {
     const added = [];
     const detached = [];
     buckets.forEach(({ owner, meshes }) => {
-      if (meshes.length < 2) return;
+      const surface = SURFACES[meshes[0].material.userData.surface];
+      if (meshes.length < 2 && !surface) return;
       const inverse = new Matrix4().copy(owner.matrixWorld).invert();
-      const relative = new Matrix4();
       const parts = meshes.map(mesh => {
         const source = mesh.geometry.index ? mesh.geometry.toNonIndexed() : mesh.geometry.clone();
         Object.keys(source.attributes).forEach(name => { if (!['position', 'normal', 'uv'].includes(name)) source.deleteAttribute(name); });
-        return source.applyMatrix4(relative.multiplyMatrices(inverse, mesh.matrixWorld));
+        source.applyMatrix4(mesh.matrixWorld);
+        if (surface) projectUv(source, surface.tile);
+        return source.applyMatrix4(inverse);
       });
       const names = part => Object.keys(part.attributes).sort().join();
       const geometry = parts.every(part => names(part) === names(parts[0])) ? mergeGeometries(parts) : null;

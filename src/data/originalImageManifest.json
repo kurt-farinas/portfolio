@@ -534,5 +534,57 @@
   "/profile.jpg.png": {
     "width": 500,
     "height": 500
+  },
+  "/textures/cork-normal.webp": {
+    "width": 512,
+    "height": 512
+  },
+  "/textures/cork.webp": {
+    "width": 512,
+    "height": 512
+  },
+  "/textures/curtain-normal.webp": {
+    "width": 512,
+    "height": 512
+  },
+  "/textures/curtain.webp": {
+    "width": 512,
+    "height": 512
+  },
+  "/textures/desk-normal.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/textures/desk.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/textures/floor-normal.webp": {
+    "width": 512,
+    "height": 512
+  },
+  "/textures/floor.webp": {
+    "width": 512,
+    "height": 512
+  },
+  "/textures/rug-normal.webp": {
+    "width": 512,
+    "height": 512
+  },
+  "/textures/rug.webp": {
+    "width": 512,
+    "height": 512
+  },
+  "/textures/shade.webp": {
+    "width": 128,
+    "height": 128
+  },
+  "/textures/wall-normal.webp": {
+    "width": 512,
+    "height": 512
+  },
+  "/textures/wall.webp": {
+    "width": 512,
+    "height": 512
   }
 }

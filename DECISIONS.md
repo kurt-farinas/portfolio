@@ -2,6 +2,12 @@
 
 Project-wide decisions that outlast a single feature, newest first. Labels: **Locked** (Kurt decided), **Delegated** (an agent decided at Kurt's request), **Assumption** (an agent filled it in; Kurt has not confirmed), **Open**.
 
+## 2026-12-24 — Real materials in the 3D room (card #502)
+
+- **Locked — real materials.** The room shows wood grain, plaster, threads and cork, a real-looking desk plant, and soft shade where things touch. It is its own part, with its own go-live question, and must pass the same speed check. The window to walk up to and the "how it was made" app are not wanted now. Decided by Kurt.
+- **Delegated — pictures made once.** A script draws the material pictures, and the soft shade is one set of dark see-through spots. Working it out live was too heavy, and light painted per lamp and theme cannot follow the lamp switch. Decided by the planner.
+- **Assumption — the desk plant stays.** It was going to leave as a repeat, but Kurt picked the picture that shows it made real. To confirm in the go-live question.
+
 ## 2026-12-22 — A warmer Creative room, without repeats (card #502)
 
 - **Locked — look C.** The 3D room gets warm lamp, bulb and window light, a new computer screen, and a full back wall, built in four parts that go live one at a time. Decided by Kurt ("look C, but remove redundancy").
