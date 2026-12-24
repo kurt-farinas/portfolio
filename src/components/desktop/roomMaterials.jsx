@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useEffect, useMemo } from 'react';
 import { useLoader, useThree } from '@react-three/fiber';
 import { BufferAttribute, Color, RepeatWrapping, SRGBColorSpace, TextureLoader } from 'three';
-import { SURFACES, SURFACE_FILES } from './roomSurfaces';
+import { SHADE_FILE, SURFACES, SURFACE_FILES } from './roomSurfaces';
 
 // A material picture is an extra: one that cannot load becomes null, so the room still opens in its plain colours.
 export class OptionalTextureLoader extends TextureLoader {
@@ -16,6 +16,7 @@ const RoomSurfaces = createContext({});
 
 // Loads the pictures once for the whole room, behind the loading panel, and frees them when the room closes.
 export function RoomSurfacesProvider({ children }) {
+  useLoader.preload(OptionalTextureLoader, SHADE_FILE); // so SoftShade does not ask for it only after these
   const loaded = useLoader(OptionalTextureLoader, URLS);
   const gl = useThree(state => state.gl);
   const surfaces = useMemo(() => {
