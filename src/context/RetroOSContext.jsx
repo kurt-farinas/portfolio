@@ -26,7 +26,7 @@ export const SCREEN_BOOT_MS = 2800;
 export const RetroOSContext = createContext(null);
 const noop = () => {};
 const EMPTY_DRAFT = { name: '', email: '', message: '' };
-const defaults = { theme: 'dark', bootOpen: false, introKey: 0, claimIntro: () => false, achievements: [], unlock: noop, noteDeskOpen: noop, soundEnabled: false, soundError: '', screenBooting: false, endScreenBoot: noop, crtEffects: false, warmLamp: false, wallpaper: 0, monitorOn: true, pressedKey: '', contactDraft: EMPTY_DRAFT, contactStatus: { kind: '', message: '' }, sending: false, toggleSound: noop, toggleCrt: noop, toggleLamp: noop, cycleWallpaper: noop, togglePower: noop, powerOn: noop, replayBoot: noop, finishBoot: noop, playSound: noop, pressKey: noop, setContactDraft: noop, sendContact: noop };
+const defaults = { theme: 'dark', bootOpen: false, introKey: 0, claimIntro: () => false, achievements: [], unlock: noop, noteDeskOpen: noop, soundEnabled: false, soundError: '', screenBooting: false, endScreenBoot: noop, crtEffects: false, warmLamp: true, wallpaper: 0, monitorOn: true, pressedKey: '', contactDraft: EMPTY_DRAFT, contactStatus: { kind: '', message: '' }, sending: false, toggleSound: noop, toggleCrt: noop, toggleLamp: noop, cycleWallpaper: noop, togglePower: noop, powerOn: noop, replayBoot: noop, finishBoot: noop, playSound: noop, pressKey: noop, setContactDraft: noop, sendContact: noop };
 
 export function RetroOSProvider({ children }) {
   const location = useLocation();
@@ -48,7 +48,7 @@ export function RetroOSProvider({ children }) {
   const [audioReady, setAudioReady] = useState(false);
   const [soundError, setSoundError] = useState('');
   const [crtEffects, setCrtEffects] = useState(() => { try { return localStorage.getItem(CRT_KEY) === 'on'; } catch { return false; } });
-  const [warmLamp, setWarmLamp] = useState(false);
+  const [warmLamp, setWarmLamp] = useState(true);
   const [wallpaper, setWallpaper] = useState(0);
   const [monitorOn, setMonitorOn] = useState(true);
   const [pressedKey, setPressedKey] = useState('');

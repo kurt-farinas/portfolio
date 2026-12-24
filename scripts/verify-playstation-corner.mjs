@@ -1,6 +1,7 @@
 import { chromium, expect } from '@playwright/test';
 import { PerspectiveCamera, Vector3 } from 'three';
 import fs from 'node:fs/promises';
+import { expectSunsetSky } from './sunset-sky.mjs';
 const base = process.env.PORTFOLIO_PREVIEW_URL || 'http://127.0.0.1:4182';
 const output = 'test-results/playstation-decorative';
 await fs.mkdir(output, { recursive: true });
@@ -25,7 +26,7 @@ const pose = page => page.locator('.desk-projected-html > div').evaluate(el => e
 try {
   for (const theme of ['dark', 'light']) {
     for (const [width, height] of [[1440, 900], [1366, 768], [1100, 768]]) {
-      for (const [phase, hour] of [['day', 10], ['dusk', 18], ['night', 22]]) {
+      for (const hour of [10, 22]) {
         const context = await setup(theme, width, height, hour), page = await context.newPage();
         const errors = []; page.on('pageerror', error => errors.push(error.message));
         await page.goto(base); await expect(page.locator('.desk-loading')).toHaveCount(0, { timeout: 30000 });
@@ -44,8 +45,9 @@ try {
           expect(await pose(page)).toBe(initial); expect(page.url()).toBe(url);
         }
         await page.mouse.move(width - 30, height - 30);
-        await page.screenshot({ path: `${output}/${width}-${theme}-${phase}.png` });
-        expect(errors).toEqual([]); await context.close(); console.log(`${width} ${theme} ${phase}: decorative corner passed`);
+        const shot = await page.screenshot({ path: `${output}/${width}-${theme}-${hour}h.png` });
+        await expectSunsetSky(page, shot, point(width, height, 5.5, 5.5, -4.865));
+        expect(errors).toEqual([]); await context.close(); console.log(`${width} ${theme} ${hour}:30: decorative corner passed`);
       }
     }
     for (const [width, hasTouch] of [[375, false], [1280, true]]) {
@@ -73,5 +75,5 @@ try {
   await expect(page.locator('#desktop-launcher .desktop-icon')).toHaveCount(16);
   await expect(page.getByRole('button', { name: 'Open PlayStation Collection', exact: true })).toHaveCount(0);
   expect(errors).toEqual([]); await context.close();
-  console.log('Decorative PlayStation corner: 18 room combinations, no click/hover effects, mobile/coarse fallback, app removal and optional texture failure passed.');
+  console.log('Decorative PlayStation corner: 12 room combinations, no click/hover effects, mobile/coarse fallback, app removal and optional texture failure passed.');
 } finally { await browser.close(); }

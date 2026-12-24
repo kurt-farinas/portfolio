@@ -2,6 +2,12 @@
 
 Project-wide decisions that outlast a single feature, newest first. Labels: **Locked** (Kurt decided), **Delegated** (an agent decided at Kurt's request), **Assumption** (an agent filled it in; Kurt has not confirmed), **Open**.
 
+## 2026-12-22 — A warmer Creative room, without repeats (card #502)
+
+- **Locked — look C.** The 3D room gets warm lamp, bulb and window light, a new computer screen, and a full back wall, built in four parts that go live one at a time. Decided by Kurt ("look C, but remove redundancy").
+- **Locked — repeats out.** Objects and words that say the same thing twice or open the same window leave the room, the Creative apps and the Professional side (the 17 repeats in planning/creative-look-roadmap.md). Decided by Kurt.
+- **Locked — always sunset.** The 3D room is at sunset in both themes and at every hour; only the desk clock and the taskbar show the real time. Decided by Kurt ("make the environment just sunset i like the vibe"). This replaces his answer earlier the same day that the room follows the visitor's clock.
+
 ## 2026-12-17 — Portfolio brought up to date (card #459)
 
 - **Locked — Verve is shown publicly with the team's OK (Kurt, 2026-12-17).** Credit: Frontend and UI/UX developer. The repo owner and the client are not named anywhere public (Kurt's rule). Verve screenshots come only from logged-out public pages or fake test accounts. Verve is second in the featured order.

@@ -48,6 +48,20 @@ describe('room picture for PCs without WebGL', () => {
     expect(seen.roomPicture).toBe(true);
   });
 
+  it('shows the same sunset picture in the morning and at night', async () => {
+    vi.useFakeTimers();
+    try {
+      for (const hour of [10, 22]) {
+        vi.setSystemTime(new Date(2026, 9, 15, hour, 30));
+        for (const theme of ['dark', 'light']) {
+          await act(async () => root.render(<RoomPicture key={hour + theme} theme={theme} onOpenApp={vi.fn()} onOpenDesktop={vi.fn()} />));
+          // PortfolioImage asks for the WebP copy of the same picture when there is one.
+          expect(host.querySelector('.room-picture img').getAttribute('src').replace(/^\/optimized(.*)\.webp$/, '$1')).toBe(`/images/room/${theme}.png`);
+        }
+      }
+    } finally { vi.useRealTimers(); }
+  });
+
   it('room picture hotspots open apps and the desktop', async () => {
     const onOpenApp = vi.fn(), onOpenDesktop = vi.fn();
     await act(async () => root.render(<RoomPicture theme="dark" onOpenApp={onOpenApp} onOpenDesktop={onOpenDesktop} />));

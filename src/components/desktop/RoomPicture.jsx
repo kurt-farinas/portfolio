@@ -1,6 +1,5 @@
 import React from 'react';
 import PortfolioImage from '../common/PortfolioImage';
-import { roomPhase } from '../../utils/roomPhase';
 
 // The desk overview as still pictures, for PCs without usable WebGL (hardware acceleration off, blocked GPU, or a 3D crash).
 // Pictures come from scripts/capture-room-pictures.mjs at the 1440x900 overview pose.
@@ -18,10 +17,9 @@ export const ROOM_HOTSPOTS = [
 ];
 
 export default function RoomPicture({ theme, onOpenApp, onOpenDesktop }) {
-  const phase = roomPhase(new Date());
-  return <div className="room-picture" data-room-phase={phase}>
+  return <div className="room-picture">
     <div className="room-picture-frame">
-      <PortfolioImage src={`/images/room/${theme === 'light' ? 'light' : 'dark'}-${phase}.png`} alt="Kurt's desk: a beige computer, sticky notes, photos and a fragrance tray" loading="eager" width={1440} height={900} />
+      <PortfolioImage src={`/images/room/${theme === 'light' ? 'light' : 'dark'}.png`} alt="Kurt's desk: a beige computer, sticky notes, photos and a fragrance tray" loading="eager" width={1440} height={900} />
       {ROOM_HOTSPOTS.map(spot => <button key={spot.id} type="button" className="room-picture-spot" aria-label={spot.label} title={spot.label}
         style={{ left: spot.left + '%', top: spot.top + '%', width: spot.width + '%', height: spot.height + '%' }}
         onClick={() => (spot.app === 'desktop' ? onOpenDesktop() : onOpenApp(spot.app))} />)}

@@ -93,9 +93,8 @@ function ProfileStamp({ colors }) {
   </group>;
 }
 
-export function DeskLamp({ colors, night }) {
-  const { warmLamp: lampSetting } = useRetroOS();
-  const warmLamp = lampSetting || night; // the lamp switches itself on after dark
+export function DeskLamp({ colors }) {
+  const { warmLamp } = useRetroOS();
   const arm = <meshStandardMaterial color={colors.retroRecess} metalness={0.35} roughness={0.55} />;
   // Articulated arm: base, lower arm leaning toward the keyboard, upper arm reaching over, domed shade aimed down.
   return <MergeStatic deps={[colors, warmLamp]}><group position={[-4.4,0.8,-0.8]} rotation={[0,-0.55,0]}>
@@ -112,7 +111,7 @@ export function DeskLamp({ colors, night }) {
           <group position={[0,-0.12,0]} rotation={[-0.5,0.53,0.05,'YXZ']}><group position={[0,0,0.315]}><ProfileStamp colors={colors} /></group></group>
           <mesh position={[0,-0.06,0]}><sphereGeometry args={[0.09,16,10]} /><meshStandardMaterial color={colors.retroKey} emissive={colors.paper} emissiveIntensity={warmLamp?1.2:0} /></mesh>
           {/* Hidden rather than unmounted while off; SceneReady precompiles shaders for both states, so toggling never stutters. */}
-          <pointLight position={[0,-0.3,0]} color={colors.paper} intensity={5} distance={7} decay={2} visible={warmLamp} userData={{ optionalLight: true }} />
+          <pointLight position={[0,-0.3,0]} color={colors.paper} intensity={14} distance={8} decay={2} visible={warmLamp} userData={{ optionalLight: true }} />
         </group>
       </group>
     </group>
@@ -172,6 +171,7 @@ export function DeskPrinter({ colors, onPrinted }) {
     if (!printing || !paper.current) return;
     progress.current = Math.min(1, progress.current + Math.min(delta, 0.05) / PRINT_SECONDS);
     paper.current.position.y = 0.33 - PAPER_HEIGHT / 2 + PAPER_HEIGHT * progress.current;
+    state.gl.shadowMap.needsUpdate = true;
     if (progress.current < 1) { invalidate(); return; }
     setPrinting(false); onPrinted();
   });

@@ -1,5 +1,7 @@
 import { chromium, expect } from '@playwright/test';
 import fs from 'node:fs/promises';
+import sharp from 'sharp';
+import { expectSunsetSky } from './sunset-sky.mjs';
 const base = process.env.PORTFOLIO_PREVIEW_URL || 'http://127.0.0.1:4182';
 const output = 'test-results/room-polish';
 await fs.mkdir(output, { recursive: true });
@@ -26,20 +28,25 @@ const pose = page => page.locator('.desk-projected-html > div').evaluate(el => e
 try {
   if (!process.env.ROOM_POLISH_INTERACTIONS_ONLY) {
   for (const theme of ['dark', 'light']) {
-    for (const [phase, hour] of [['day', 10], ['dusk', 18], ['night', 22]]) {
+    // The room is at sunset whatever the visitor's clock says: the same window, with the sunset sky, early and late.
+    const windows = [];
+    for (const hour of [10, 22]) {
       const context = await contextFor(theme, 1440, 900, hour);
       const page = await context.newPage();
       const errors = []; page.on('pageerror', error => errors.push(error.message));
       await page.goto(base); await ready(page);
-      await expect(page.locator('.desk-canvas')).toHaveAttribute('data-room-phase', phase);
-      await page.screenshot({ path: `${output}/1440-${theme}-${phase}.png` });
+      await page.mouse.move(1439, 899);
+      const shot = await page.screenshot({ path: `${output}/1440-${theme}-${hour}h.png` });
+      windows.push(await sharp(shot).extract({ left: 950, top: 100, width: 350, height: 300 }).removeAlpha().raw().toBuffer());
+      await expectSunsetSky(page, shot, [1075, 215]);
       expect(errors).toEqual([]); await context.close();
     }
+    expect(windows[0].equals(windows[1])).toBe(true);
     for (const [width, height] of [[1366, 768], [1100, 768]]) {
       const context = await contextFor(theme, width, height);
       const page = await context.newPage(); await page.goto(base); await ready(page);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-      await page.screenshot({ path: `${output}/${width}-${theme}-day.png` });
+      await page.screenshot({ path: `${output}/${width}-${theme}.png` });
       await context.close();
     }
     const context = await contextFor(theme, 375, 812);
@@ -52,7 +59,7 @@ try {
     await page.screenshot({ path: `${output}/375-${theme}-workstation.png` });
     expect(sceneRequests).toEqual([]); await context.close();
   }
-  console.log('Room composition captured in both themes, three lighting phases, desktop breakpoints and 375px fallback.');
+  console.log('Room composition captured in both themes, the same sunset at 10:30 and 22:30, desktop breakpoints and 375px fallback.');
 
   // Escape independently from both real loading stages, then allow the late request to finish.
   for (const stage of ['module', 'assets']) {

@@ -319,27 +319,11 @@
     "width": 1440,
     "height": 900
   },
-  "/images/room/dark-day.png": {
+  "/images/room/dark.png": {
     "width": 1440,
     "height": 900
   },
-  "/images/room/dark-dusk.png": {
-    "width": 1440,
-    "height": 900
-  },
-  "/images/room/dark-night.png": {
-    "width": 1440,
-    "height": 900
-  },
-  "/images/room/light-day.png": {
-    "width": 1440,
-    "height": 900
-  },
-  "/images/room/light-dusk.png": {
-    "width": 1440,
-    "height": 900
-  },
-  "/images/room/light-night.png": {
+  "/images/room/light.png": {
     "width": 1440,
     "height": 900
   },
@@ -515,27 +499,15 @@
     "width": 1440,
     "height": 900
   },
-  "/optimized/images/room/dark-day.png.webp": {
+  "/optimized/images/projects/verve-landing.png.webp": {
     "width": 1440,
     "height": 900
   },
-  "/optimized/images/room/dark-dusk.png.webp": {
+  "/optimized/images/room/dark.png.webp": {
     "width": 1440,
     "height": 900
   },
-  "/optimized/images/room/dark-night.png.webp": {
-    "width": 1440,
-    "height": 900
-  },
-  "/optimized/images/room/light-day.png.webp": {
-    "width": 1440,
-    "height": 900
-  },
-  "/optimized/images/room/light-dusk.png.webp": {
-    "width": 1440,
-    "height": 900
-  },
-  "/optimized/images/room/light-night.png.webp": {
+  "/optimized/images/room/light.png.webp": {
     "width": 1440,
     "height": 900
   },
