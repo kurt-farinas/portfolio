@@ -70,7 +70,7 @@ export default function DeskPlant({ colors, animate }) {
     </MergeStatic>
     <group ref={sway} position={[0, 0.4, 0]}>
       <mesh geometry={plant.stem} raycast={noRaycast}><meshStandardMaterial color={colors.board} roughness={0.9} /></mesh>
-      <instancedMesh ref={mesh} args={[plant.leaf, undefined, plant.leaves.length]} raycast={noRaycast}><meshStandardMaterial roughness={0.5} side={DoubleSide} /></instancedMesh>
+      <instancedMesh ref={mesh} args={[plant.leaf, undefined, plant.leaves.length]} raycast={noRaycast}><meshStandardMaterial roughness={0.5} side={DoubleSide} /><meshDepthMaterial attach="customDepthMaterial" /></instancedMesh>
     </group>
   </group>;
 }

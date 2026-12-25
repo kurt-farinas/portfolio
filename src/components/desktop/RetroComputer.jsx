@@ -85,8 +85,7 @@ export function RetroKeyboard({ colors, onOpenProjects }) {
     </MergeStatic>
     <mesh geometry={shapes.under}><meshStandardMaterial color={colors.retroRecess} roughness={0.9} /></mesh>
     <mesh geometry={shapes.lights}><meshStandardMaterial color={colors.led} emissive={colors.led} emissiveIntensity={0.5} /></mesh>
-    {/* shortcut: a wide key casts the shadow of a one-unit key, which the case around it hides; give it its own depth shader if a board without a case comes. */}
-    <instancedMesh ref={caps} args={[shapes.cap, undefined, KEYS.length]}><ObjectMaterial map={letters} roughness={0.55} onBeforeCompile={spreadCaps} /></instancedMesh>
+    <instancedMesh ref={caps} args={[shapes.cap, undefined, KEYS.length]}><ObjectMaterial map={letters} roughness={0.55} onBeforeCompile={spreadCaps} /><meshDepthMaterial attach="customDepthMaterial" onBeforeCompile={spreadCaps} /></instancedMesh>
   </group>;
 }
 
