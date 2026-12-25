@@ -1,6 +1,6 @@
 # Realtime 3D standards
 
-Written 2026-12-22 for card #502; every link was opened that day. Rules marked "project rule" come from measuring this room, not from the documentation.
+Written 2026-12-22 for card #502; every link was opened that day; the Reflections section and its links are from 2026-12-25. Rules marked "project rule" come from measuring this room, not from the documentation.
 
 ## Lights and shadows
 
@@ -21,10 +21,16 @@ Written 2026-12-22 for card #502; every link was opened that day. Rules marked "
 9. Colour pictures are marked sRGB; bump (normal) pictures are not. — [three.js manual, Color Management](https://threejs.org/manual/pages/color-management.html).
 10. Free a picture with `dispose()` when the room closes; three.js does not do it by itself. — [three.js manual, How to dispose of objects](https://threejs.org/manual/pages/how-to-dispose-of-objects.html).
 
+## Reflections
+
+11. Shiny things need something to reflect; without it metal and glass look like dark paint. Three.js first blurs a reflection for every roughness, from a mirror to fully rough. — [three.js docs, PMREMGenerator](https://threejs.org/docs/pages/PMREMGenerator.html).
+12. Do that blurring once in a script and ship the picture in the finished layout, instead of drawing the room six times and blurring it on every visit. The layout is internal to three.js (`cube_uv_reflection_fragment`, read in version 0.186.1), so check the reflections by eye after a three.js update. — Project rule.
+13. Draw glass once: a see-through material with darker edges and the reflection on top. `MeshPhysicalMaterial` costs more per pixel. — [three.js docs, MeshPhysicalMaterial](https://threejs.org/docs/pages/MeshPhysicalMaterial.html); the once-only glass is a project rule.
+
 ## Measuring
 
-11. Compare a change with the previous build on the real graphics chip, the two taking turns (live-branch, branch-live), and use the middle of 6 runs: single runs vary. Also measure a large window, which strains the graphics chip. — Project rule.
-12. A room that lowers its own resolution or stops its motion hides a slowdown. Throw such a run away: check the canvas width of every frame and the "lighter view" link, because the width goes back up by itself. — Project rule.
-13. Measure what one room frame costs, not how many frames come out or how busy the page is. Frame times jump in steps of 16.7 ms, and a page that is already busy all the time cannot get busier: on 2026-12-25 both ways failed when live was compared with itself. — Project rule.
-14. Limit of `scripts/speed-gate.mjs`: processor ms and graphics ms per room frame at most 10% above live, for the still room and for a pointer moving over it, at 1440x900 and 2560x1440. One exception: processor ms with the moving pointer may be 15% above, because pointer moves land unevenly between frames. A line outside is a fail and is written down as one. — Project rule.
-15. Check the measure itself when it changes: live against live must pass, and live against live with 15% extra processor work in every room frame (`EXTRA_MS`) must fail its processor lines. On 2026-12-25 the slowed build was caught on both lines, but live against live failed 1 of 8 lines (2560x1440, moving pointer, processor: 11.2% above). That line's limit became 15% from those runs, before any new part was measured; the added work showed as 19% there, so it is still caught. Do not loosen it again. — Project rule.
+14. Compare a change with the previous build on the real graphics chip, the two taking turns (live-branch, branch-live), and use the middle of 6 runs: single runs vary. Also measure a large window, which strains the graphics chip. — Project rule.
+15. A room that lowers its own resolution or stops its motion hides a slowdown. Throw such a run away: check the canvas width of every frame and the "lighter view" link, because the width goes back up by itself. — Project rule.
+16. Measure what one room frame costs, not how many frames come out or how busy the page is. Frame times jump in steps of 16.7 ms, and a page that is already busy all the time cannot get busier: on 2026-12-25 both ways failed when live was compared with itself. — Project rule.
+17. Limit of `scripts/speed-gate.mjs`: processor ms and graphics ms per room frame at most 10% above live, for the still room and for a pointer moving over it, at 1440x900 and 2560x1440. One exception: processor ms with the moving pointer may be 15% above, because pointer moves land unevenly between frames. A line outside is a fail and is written down as one. — Project rule.
+18. Check the measure itself when it changes: live against live must pass, and live against live with 15% extra processor work in every room frame (`EXTRA_MS`) must fail its processor lines. On 2026-12-25 the slowed build was caught on both lines, but live against live failed 1 of 8 lines (2560x1440, moving pointer, processor: 11.2% above). That line's limit became 15% from those runs, before any new part was measured; the added work showed as 19% there, so it is still caught. Do not loosen it again. — Project rule.

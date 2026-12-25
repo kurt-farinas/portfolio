@@ -8,14 +8,14 @@ import { SHADE_FILE } from './roomSurfaces';
 // turn follows the object's own rotation; wall shades stand upright behind an object instead of lying under it.
 const DESK = 0.782, MAT = 0.803, FLOOR = -1.468;
 const SHADES = [
-  { at: [0, DESK, -1.42], size: [4.7, 0.9], soft: 0.5, dark: 0.75 }, // monitor
-  { at: [0, MAT, 1.28], size: [2.85, 1.03], soft: 0.2, dark: 0.7 }, // keyboard
-  { at: [2.14, 0.798, 1.25], size: [0.28, 0.6], soft: 0.17, dark: 0.75, turn: -0.25 }, // mouse
+  { at: [0, DESK, -1.55], size: [4.7, 1.3], soft: 0.5, dark: 0.75 }, // monitor
+  { at: [0, MAT, 1.28], size: [3.2, 1.12], soft: 0.2, dark: 0.7 }, // keyboard
+  { at: [2.14, 0.798, 1.25], size: [0.36, 0.66], soft: 0.14, dark: 0.75, turn: -0.25 }, // mouse
   { at: [-4.4, DESK, -0.8], size: [0.5, 0.5], soft: 0.4, dark: 0.7 }, // lamp foot
   { at: [-5.3, DESK, -2.5], size: [0.2, 0.2], soft: 0.4, dark: 0.8 }, // plant pot
   { at: [3.55, DESK, 1.65], size: [0.45, 0.45], soft: 0.27, dark: 0.7 }, // coaster
   { at: [3.55, 0.8115, 1.65], size: [0.22, 0.22], soft: 0.2, dark: 0.7 }, // mug
-  { at: [3.05, DESK, -1.15], size: [0.3, 0.3], soft: 0.27, dark: 0.7 }, // microphone
+  { at: [3.05, DESK, -1.15], size: [0.4, 0.4], soft: 0.27, dark: 0.7 }, // microphone
   { at: [3.65, DESK, -2.5], size: [1.1, 0.65], soft: 0.27, dark: 0.7, turn: -0.35 }, // printer
   { at: [-2.3, DESK, 0.75], size: [0.55, 0.18], soft: 0.2, dark: 0.7, turn: 0.35 }, // clock
   { at: [-2.7, DESK, 1.9], size: [0.76, 1], soft: 0.15, dark: 0.6, turn: 0.12 }, // notebook

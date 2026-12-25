@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { DoubleSide, Mesh, MeshBasicMaterial, Raycaster, Vector3 } from 'three';
+import { BufferGeometry, DoubleSide, Float32BufferAttribute, Mesh, MeshBasicMaterial, Raycaster, Vector3 } from 'three';
 import { KEYS, KEY_DROP, keyHeight, keyboardShapes } from '../src/components/desktop/keyboardShapes';
 import { monitorShapes } from '../src/components/desktop/monitorShapes';
+import { afnanShapes, brunShapes, hawasShapes, jaguarShapes, paintByHeight } from '../src/components/desktop/bottleShapes';
+import { microphoneShapes } from '../src/components/desktop/DeskMicrophone';
 import { mouseShapes } from '../src/components/desktop/mouseShapes';
 
 const box = geometry => { geometry.computeBoundingBox(); return geometry.boundingBox; };
@@ -82,5 +84,44 @@ describe('1990s mouse', () => {
     expect(z).toBeLessThan(-0.75);
     expect(x).toBeLessThan(2.5);
     expect(triangles(shell) + triangles(skirt) + triangles(cord)).toBeLessThan(4000);
+  });
+});
+
+describe('perfumes and microphone', () => {
+  const bottles = [hawasShapes, afnanShapes, brunShapes, jaguarShapes];
+  it('stands every bottle on the tray, about 1 unit tall and inside its own 0.52 / 0.75 wide place', () => {
+    for (const shapes of bottles.map(build => Object.values(build()))) {
+      const boxes = shapes.map(box);
+      expect(Math.abs(Math.min(...boxes.map(({ min }) => min.y)))).toBeLessThan(0.02);
+      expect(Math.max(...boxes.map(({ max }) => max.y))).toBeGreaterThan(1.05);
+      expect(Math.max(...boxes.map(({ max }) => max.y))).toBeLessThan(1.2);
+      expect(Math.max(...boxes.map(({ max, min }) => max.x - min.x))).toBeLessThan(0.69);
+    }
+  });
+
+  it('keeps the perfume inside its glass', () => {
+    for (const { juice, glass } of [hawasShapes(), jaguarShapes()]) {
+      const [inside, outside] = [box(juice), box(glass)];
+      for (const axis of ['x', 'y', 'z']) {
+        expect(inside.min[axis]).toBeGreaterThan(outside.min[axis]);
+        expect(inside.max[axis]).toBeLessThan(outside.max[axis]);
+      }
+    }
+  });
+
+  it('colours the perfume by height: the first colour at the bottom, half of each in the middle, the last at the top', () => {
+    const geometry = new BufferGeometry();
+    geometry.setAttribute('position', new Float32BufferAttribute([0, 0, 0, 0, 0.5, 0, 0, 2, 0], 3));
+    paintByHeight(geometry, [[0, '#000000'], [1, '#ff0000']]);
+    expect([0, 1, 2].map(i => geometry.attributes.color.getX(i))).toEqual([0, 0.5, 1]);
+  });
+
+  it('stands the microphone on its foot, 1.07 tall, with everything under 12,000 triangles', () => {
+    const shapes = Object.values(microphoneShapes()), boxes = shapes.map(box);
+    expect(Math.min(...boxes.map(({ min }) => min.y))).toBeCloseTo(0);
+    // The head starts 0.2 above the desk and its dome ends 0.7 + 0.165 above that.
+    expect(Math.max(...boxes.map(({ max }) => max.y))).toBeCloseTo(1.065);
+    expect(shapes.reduce((sum, geometry) => sum + triangles(geometry), 0)).toBeLessThan(12000);
+    expect(bottles.flatMap(build => Object.values(build())).reduce((sum, geometry) => sum + triangles(geometry), 0)).toBeLessThan(25000);
   });
 });

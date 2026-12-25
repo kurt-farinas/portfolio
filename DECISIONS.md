@@ -2,6 +2,11 @@
 
 Project-wide decisions that outlast a single feature, newest first. Labels: **Locked** (Kurt decided), **Delegated** (an agent decided at Kurt's request), **Assumption** (an agent filled it in; Kurt has not confirmed), **Open**.
 
+## 2026-12-25 — Real 1990s things on the desk (card #502)
+
+- **Locked — a real 1990s desk, with Kurt's own perfumes and mic.** An old tube monitor, a lettered 101-key keyboard and a corded mouse; the four perfumes and the FIFINE mic look like his. No new lights. Picked by Kurt over his own computer things and over today's shapes with a new surface (inbox Q235 A).
+- **Delegated — reflections from one ready-made picture.** A script draws it once, and only these objects show it. The rest of the room keeps its rule of no environment map. Decided by the planner.
+
 ## 2026-12-25 — A new desktop on the room's screen (card #502)
 
 - **Locked — the deep sea with a whale.** It is the default wallpaper of the Creative desktop. It must not be a sunset, because the window already shows one. Picked by Kurt over night space and 90s shapes (Dec 22).

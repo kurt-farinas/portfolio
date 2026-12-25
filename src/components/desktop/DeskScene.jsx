@@ -21,6 +21,7 @@ import { RoomSurfacesProvider, SurfaceMaterial } from './roomMaterials';
 import fitTexture from './fitTexture';
 import optimized from '../../data/optimizedImageManifest.json';
 import FragranceTray from './FragranceTray';
+import DeskMicrophone from './DeskMicrophone';
 import RubberDuck from './RubberDuck';
 import { cameraFollowTarget, easeToward, FOLLOW_TAU, zoomProgress } from './deskCameraFollow';
 import { CoffeeMug, DeskClock, DeskLamp, DeskPrinter, DESK_CAMERA_POSITION, DESK_CAMERA_TARGET } from './DeskPeripherals';
@@ -168,14 +169,8 @@ function DeskObjects({ view, animate, onOpenDesktop, onOpenApp, colors, decor, o
       <DeskLamp colors={colors} /><CoffeeMug colors={colors} /><DeskClock colors={colors} /><RubberDuck colors={colors} />
       <DeskPrinter colors={colors} onPrinted={() => { unlock('paper-trail'); openFromDesk('resume'); }} />
       {decor && <FragranceTray colors={colors} onOpenCollection={() => openFromDesk('gear')} onOpenPhoto={openFragrance} />}
+      <DeskMicrophone colors={colors} onOpen={() => openFromDesk('contact')} />
       <MergeStatic deps={[colors]}>
-      <group position={[3.05, 0.78, -1.15]} rotation={[0, -0.4, 0]} userData={{ label: 'Contact' }} onClick={event => { event.stopPropagation(); openFromDesk('contact'); }}>
-        <mesh position={[0, 0.025, 0]}><cylinderGeometry args={[0.26, 0.28, 0.05, 32]} /><meshStandardMaterial color={colors.objectDark} roughness={0.5} metalness={0.3} /></mesh>
-        <mesh position={[0, 0.23, 0]}><cylinderGeometry args={[0.03, 0.03, 0.38, 12]} /><meshStandardMaterial color={colors.objectDark} roughness={0.4} metalness={0.5} /></mesh>
-        <mesh position={[0, 0.58, 0]} rotation={[0, 0, Math.PI]}><torusGeometry args={[0.17, 0.018, 8, 24, Math.PI]} /><meshStandardMaterial color={colors.objectDark} roughness={0.4} metalness={0.5} /></mesh>
-        <mesh position={[0, 0.58, 0]} rotation={[0.18, 0, 0]}><capsuleGeometry args={[0.13, 0.42, 8, 24]} /><meshStandardMaterial color={colors.hardwareBlack} roughness={0.55} /></mesh>
-        <mesh position={[0, 0.77, 0.035]} rotation={[0.18, 0, 0]}><cylinderGeometry args={[0.134, 0.134, 0.2, 32]} /><meshStandardMaterial color={colors.hardwareEdge} roughness={0.3} metalness={0.7} /></mesh>
-      </group>
       <group position={[-3.9, 0.81, 0.4]} rotation={[-Math.PI / 2, 0, 0]} userData={{ label: 'After Hours' }} onClick={event => { event.stopPropagation(); photoClick(); }}>
         <mesh position={[0.02, 0, -0.025]}><boxGeometry args={[0.82, 1.02, 0.04]} /><meshStandardMaterial color={colors.frame} /></mesh>
         <PhotoPrint src="/images/outside/10.jpg" onClick={photoClick} paper={colors.paper} />
@@ -659,6 +654,7 @@ function readPalette() {
     hawasCap: readColor('--desk-hawas-cap'), hawasInk: readColor('--desk-hawas-ink'),
     fragranceStone: readColor('--desk-fragrance-stone'), fragranceBrown: readColor('--desk-fragrance-brown'), fragranceGold: readColor('--desk-fragrance-gold'),
     fragranceRed: readColor('--desk-fragrance-red'), fragranceSilver: readColor('--desk-fragrance-silver'),
+    fragranceRedDeep: readColor('--desk-fragrance-red-deep'), fragranceWine: readColor('--desk-fragrance-wine'), fragranceInk: readColor('--desk-fragrance-ink'),
     screen: readColor('--desk-screen', '#151617'),
     key: readColor('--desk-key', '#202125'),
     accent: readColor('--desk-accent', '#ad7852'),
