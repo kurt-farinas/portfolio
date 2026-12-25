@@ -88,5 +88,5 @@ function JaguarClassicRed({ colors }) {
 const BOTTLES = { 'hawas-ice': HawasIce, 'afnan-sce': AfnanSupremacy, 'liquid-brun': LiquidBrun, 'jaguar-red': JaguarClassicRed };
 export default function PerfumeBottle({ item, colors, position, turn, onOpen }) {
   const Bottle = BOTTLES[item.id];
-  return <group position={position} rotation={[0, turn, 0]} scale={0.75} userData={{ label: item.title }} onClick={event => { event.stopPropagation(); onOpen(item); }}><Bottle colors={colors} /></group>;
+  return <group position={position} rotation={[0, turn, 0]} scale={0.75} userData={{ label: item.title }} onClick={event => onOpen(item, event)}><Bottle colors={colors} /></group>;
 }

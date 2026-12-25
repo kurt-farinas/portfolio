@@ -1,12 +1,12 @@
 import React, { Suspense, startTransition, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Canvas, events, useFrame, useThree, useLoader } from '@react-three/fiber';
-import { CameraControls, Html, PerspectiveCamera, RoundedBox, useContextBridge, useCursor } from '@react-three/drei';
+import { Canvas, events, invalidate, useFrame, useThree, useLoader } from '@react-three/fiber';
+import { Html, PerspectiveCamera, RoundedBox, useContextBridge, useCursor } from '@react-three/drei';
 import { domToCanvas } from 'modern-screenshot';
-import { Box3, CanvasTexture, Color, SRGBColorSpace, Spherical, Vector3, TextureLoader } from 'three';
+import { Box3, CanvasTexture, Color, SRGBColorSpace, Vector3, TextureLoader } from 'three';
 import DesktopWorkspace from './DesktopWorkspace';
 import { POST_LINES } from './BootScreen';
-import { createDeskCameraMotion } from './deskCameraMotion';
-import { bindDesktopCameraInput, computeDesktopScenePointer } from './desktopCameraInput';
+import { createDeskCamera, INTRO_MS, introPose, screenPose, seatPose, WINDOW_POSE } from './deskCamera';
+import { computeDesktopScenePointer } from './desktopCameraInput';
 import { DesktopWorkspaceContext } from '../../context/DesktopWorkspaceContext';
 import { ModalContext, useModal } from '../../context/ModalContext';
 import { RetroOSContext, useRetroOS } from '../../context/RetroOSContext';
@@ -23,8 +23,7 @@ import optimized from '../../data/optimizedImageManifest.json';
 import FragranceTray from './FragranceTray';
 import DeskMicrophone from './DeskMicrophone';
 import RubberDuck from './RubberDuck';
-import { cameraFollowTarget, easeToward, FOLLOW_TAU, zoomProgress } from './deskCameraFollow';
-import { CoffeeMug, DeskClock, DeskLamp, DeskPrinter, DESK_CAMERA_POSITION, DESK_CAMERA_TARGET } from './DeskPeripherals';
+import { CoffeeMug, DeskClock, DeskLamp, DeskPrinter } from './DeskPeripherals';
 import { RetroKeyboard, RetroMonitor, RetroMouse } from './RetroComputer';
 import { MONITOR_CENTER_Y, MONITOR_SCREEN_Z } from './monitorShapes';
 
@@ -32,10 +31,10 @@ function readColor(name, fallback) {
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
 }
 
-function desktopSceneEvents(store) {
+const desktopSceneEvents = rig => store => {
   const manager = events(store);
-  return { ...manager, compute: (event, state, previous) => computeDesktopScenePointer(event, state, previous, manager.compute) };
-}
+  return { ...manager, compute: (event, state, previous) => computeDesktopScenePointer(event, state, previous, manager.compute, rig) };
+};
 
 const PRINT_ASPECT = 0.66 / 0.82;
 function PhotoPrint({ src, onClick, paper }) {
@@ -64,11 +63,11 @@ function labelledAncestor(object) {
 }
 
 // Hovering a clickable desk object tints it with the accent colour and shows a Win98 tooltip naming what it opens.
-function useDeskHover(enabled, accent) {
+function useDeskHover(enabled, accent, rig) {
   const [hovered, setHovered] = useState(null);
   // Hovering a desk object shows the pixel hand; '' afterwards hands the cursor back to the stylesheet instead of the system arrow.
   useCursor(Boolean(hovered), "url('/cursors/retro-hand.svg') 11 1, pointer", '');
-  useEffect(() => { if (!enabled) setHovered(null); }, [enabled]);
+  useEffect(() => { if (!enabled) { rig.named = null; setHovered(null); } }, [enabled, rig]);
   useEffect(() => {
     if (!hovered) return undefined;
     const saved = [];
@@ -84,8 +83,13 @@ function useDeskHover(enabled, accent) {
   }, [hovered, accent]);
   // The wall and floor share this root group, so 'over' fires only once; track the nearest hit on every move instead.
   const handlers = {
-    onPointerMove: event => { event.stopPropagation(); setHovered(enabled ? labelledAncestor(event.object) : null); },
-    onPointerLeave: () => setHovered(null)
+    onPointerMove: event => {
+      event.stopPropagation();
+      const thing = enabled && !(rig.pressed && rig.dragged()) ? labelledAncestor(event.object) : null;
+      rig.named = thing && { point: event.point.clone(), x: event.clientX, y: event.clientY };
+      setHovered(thing);
+    },
+    onPointerLeave: () => { rig.named = null; setHovered(null); }
   };
   const tooltipPosition = useMemo(() => {
     if (!hovered) return null;
@@ -97,33 +101,40 @@ function useDeskHover(enabled, accent) {
   return { handlers, tooltip };
 }
 
-function DeskWindow({ colors, animate, onCat }) {
+function DeskWindow({ colors, animate, onCat, rig, leanThen }) {
   const frame = useRef(null);
   const cat = useRef(null);
   const { reducedMotion } = useContext(DesktopWorkspaceContext);
-  const controls = useThree(state => state.controls);
-  const zoomBack = useRef(0);
-  // The jumpscare pulls the camera in on the window, then returns to where the visitor was looking.
+  const returning = useRef(0);
   const leap = useCallback(() => {
-    if (!cat.current?.leap()) return;
+    if (!cat.current?.leap()) return false;
     onCat();
-    if (!controls || reducedMotion) return;
-    const position = controls.getPosition(new Vector3()), target = controls.getTarget(new Vector3());
-    void controls.setLookAt(4.75, 5.05, 0.2, 4.6, 5.0, -4.9, true);
-    window.clearTimeout(zoomBack.current);
-    zoomBack.current = window.setTimeout(() => { void controls.setLookAt(position.x, position.y, position.z, target.x, target.y, target.z, true); }, 2300);
-  }, [onCat, controls, reducedMotion]);
-  useEffect(() => () => window.clearTimeout(zoomBack.current), []);
+    return true;
+  }, [onCat]);
+  // The cat that comes by itself draws the visitor's eye to the window and back, but only from the chair and with no button held.
+  const surprise = useCallback(() => {
+    const free = rig.place === 'seat' && !rig.moving && !rig.pressed;
+    if (!leap() || !free) return;
+    rig.go(WINDOW_POSE, 'lean');
+    const back = () => {
+      if (rig.heading !== WINDOW_POSE) return;
+      if (rig.pressed) returning.current = window.setTimeout(back, 300);
+      else rig.go(seatPose(rig.aspect), 'seat', { ms: 900 });
+    };
+    window.clearTimeout(returning.current);
+    returning.current = window.setTimeout(back, 2300);
+  }, [leap, rig]);
+  useEffect(() => () => window.clearTimeout(returning.current), []);
   // Every minute or two, while the overview is visible and moving, a cat jumps up at the glass. Clicking the window calls it too.
   useEffect(() => {
     if (!animate) return undefined;
     let timer = 0;
-    const schedule = () => { timer = window.setTimeout(() => { leap(); schedule(); }, 60000 + Math.random() * 60000); };
+    const schedule = () => { timer = window.setTimeout(() => { surprise(); schedule(); }, 60000 + Math.random() * 60000); };
     schedule();
     return () => window.clearTimeout(timer);
-  }, [animate, leap]);
+  }, [animate, surprise]);
   const shake = useCallback(offset => { if (frame.current) frame.current.position.x = 5.2 + offset; }, []);
-  return <group ref={frame} position={[5.2, 4.8, -4.93]} userData={{ label: 'Peek outside' }} onClick={event => { event.stopPropagation(); leap(); }}>
+  return <group ref={frame} position={[5.2, 4.8, -4.93]} userData={{ label: 'Peek outside' }} onClick={event => leanThen(event, leap)}>
     <mesh><boxGeometry args={[3.2, 2.4, 0.12]} /><meshStandardMaterial color={colors.retroShell} roughness={0.8} /></mesh>
     <mesh position={[0, 0, 0.065]}><planeGeometry args={[2.9, 2.1]} /><meshBasicMaterial color={colors.skyDusk} toneMapped={false} /></mesh>
     <WindowLandscape colors={colors} />
@@ -133,25 +144,33 @@ function DeskWindow({ colors, animate, onCat }) {
   </group>;
 }
 
-function DeskObjects({ view, animate, onOpenDesktop, onOpenApp, colors, decor, onBaseMounted }) {
+function DeskObjects({ rig, view, leaned, onLean, animate, onOpenDesktop, onBackToDesk, onOpenApp, colors, decor, onBaseMounted }) {
   useEffect(onBaseMounted, [onBaseMounted]);
   const { noteDeskOpen, unlock, warmLamp, playSound } = useRetroOS();
   const spooked = useCallback(() => { playSound('hiss'); unlock('curiosity'); }, [playSound, unlock]);
-  const openFromDesk = appId => { noteDeskOpen(appId); onOpenApp(appId); };
+  // At the screen, a click on the room only goes back to the chair.
+  const act = action => (view === 'screen' ? onBackToDesk() : action());
+  const openApp = appId => { noteDeskOpen(appId); onOpenApp(appId); };
+  const openFromDesk = appId => act(() => openApp(appId));
+  // Leans toward the clicked thing, and does what it does on arrival.
+  const leanThen = (event, action) => {
+    event.stopPropagation();
+    act(() => { rig.lean(new Box3().setFromObject(event.eventObject), { then: action }); onLean(true); });
+  };
   const { openLightbox } = useModal();
-  const openPhoto = photo => { noteDeskOpen('after-hours'); openLightbox(photo.src, photo.caption); };
-  const openFragrance = item => {
+  const openPhoto = (photo, event) => leanThen(event, () => { noteDeskOpen('after-hours'); openLightbox(photo.src, photo.caption); });
+  const openFragrance = (item, event) => leanThen(event, () => {
     noteDeskOpen('gear');
     const photo = item.images[0];
     openLightbox(photo.src, photo.caption, item.url, 'View product');
-  };
+  });
   const photoClick = () => openFromDesk('after-hours');
   const root = useRef(null);
-  const { handlers, tooltip } = useDeskHover(view === 'desk', colors.accent);
+  const { handlers, tooltip } = useDeskHover(view === 'desk', colors.accent, rig);
   // Every desk mesh casts and receives shadows; set once here instead of on each mesh.
   useEffect(() => { root.current?.traverse(node => { if (node.isMesh && !node.material?.transparent) { node.castShadow = true; node.receiveShadow = true; } }); });
   return (
-    <group ref={root} {...handlers}>
+    <group ref={root} {...handlers} onClick={() => { if (view === 'screen') onBackToDesk(); else if (leaned) onLean(false); }}>
       {tooltip}
       <MergeStatic deps={[colors]}>
       <RoundedBox args={[12, 0.28, 6.8]} radius={0.045} smoothness={2} position={[0, 0.64, 0]}><SurfaceMaterial kind="desk" color={colors.board} /></RoundedBox>
@@ -163,11 +182,11 @@ function DeskObjects({ view, animate, onOpenDesktop, onOpenApp, colors, decor, o
       <RoundedBox args={[3.5, 0.02, 1.55]} radius={0.01} smoothness={2} position={[0, 0.79, 1.28]}><meshStandardMaterial color={colors.objectDark} roughness={0.95} /></RoundedBox>
       <RoundedBox args={[0.95, 0.015, 0.95]} radius={0.01} smoothness={2} position={[2.14, 0.787, 1.23]}><meshStandardMaterial color={colors.objectDark} roughness={0.95} /></RoundedBox>
       </MergeStatic>
-      <RetroMonitor colors={colors} onOpenDesktop={() => { noteDeskOpen('desktop'); onOpenDesktop(); }} onOpenApp={openFromDesk} />
+      <RetroMonitor colors={colors} onOpenDesktop={() => act(() => { noteDeskOpen('desktop'); onOpenDesktop(); })} onOpenApp={openFromDesk} onPower={(event, toggle) => (view === 'screen' ? toggle() : leanThen(event, toggle))} />
       <RetroKeyboard colors={colors} onOpenProjects={() => openFromDesk('projects')} />
       <RetroMouse colors={colors} onOpenProjects={() => openFromDesk('projects')} />
-      <DeskLamp colors={colors} /><CoffeeMug colors={colors} /><DeskClock colors={colors} /><RubberDuck colors={colors} />
-      <DeskPrinter colors={colors} onPrinted={() => { unlock('paper-trail'); openFromDesk('resume'); }} />
+      <DeskLamp colors={colors} /><CoffeeMug colors={colors} /><DeskClock colors={colors} /><RubberDuck colors={colors} onPress={leanThen} />
+      <DeskPrinter colors={colors} onPress={act} onPrinted={() => { unlock('paper-trail'); openApp('resume'); }} />
       {decor && <FragranceTray colors={colors} onOpenCollection={() => openFromDesk('gear')} onOpenPhoto={openFragrance} />}
       <DeskMicrophone colors={colors} onOpen={() => openFromDesk('contact')} />
       <MergeStatic deps={[colors]}>
@@ -175,7 +194,7 @@ function DeskObjects({ view, animate, onOpenDesktop, onOpenApp, colors, decor, o
         <mesh position={[0.02, 0, -0.025]}><boxGeometry args={[0.82, 1.02, 0.04]} /><meshStandardMaterial color={colors.frame} /></mesh>
         <PhotoPrint src="/images/outside/10.jpg" onClick={photoClick} paper={colors.paper} />
       </group>
-      <group position={[-3.3, 0.83, 0.36]} rotation={[-Math.PI / 2, 0, 0.16]} userData={{ label: 'After Hours' }} onClick={photoClick}>
+      <group position={[-3.3, 0.83, 0.36]} rotation={[-Math.PI / 2, 0, 0.16]} userData={{ label: 'After Hours' }} onClick={event => { event.stopPropagation(); photoClick(); }}>
         <mesh position={[0, 0, -0.02]}><boxGeometry args={[0.8, 1, 0.04]} /><meshStandardMaterial color={colors.frame} /></mesh>
         <PhotoPrint src="/images/outside/11.jpg" onClick={photoClick} paper={colors.paper} />
       </group>
@@ -192,7 +211,7 @@ function DeskObjects({ view, animate, onOpenDesktop, onOpenApp, colors, decor, o
       <SoftShade colors={colors} />
       {/* Room decor mounts one frame after the desk so building the scene never blocks the page in one long task. */}
       {decor && <>
-        <DeskWindow colors={colors} animate={animate} onCat={spooked} />
+        <DeskWindow colors={colors} animate={animate} onCat={spooked} rig={rig} leanThen={leanThen} />
         <DeskRoom colors={colors} animate={animate} />
         <CorkBoard colors={colors} onOpen={() => openFromDesk('projects')} />
         <FairyLights colors={colors} animate={animate} lit={warmLamp} onOpenPhoto={openPhoto} />
@@ -295,15 +314,11 @@ function useScreenSnapshot(node, active) {
 function ScreenProjection({ view, theme, onOpenResume, toggleTheme, onBackToDesk, ContextBridge, portal }) {
   const { screenBooting } = useRetroOS();
   const invalidate = useThree(state => state.invalidate);
-  const controls = useThree(state => state.controls);
-  const inputCleanup = useRef(null);
   const scrollCleanup = useRef(null);
   const [frameNode, setFrameNode] = useState(null);
   const snapshot = useScreenSnapshot(frameNode, view === 'desk' && !screenBooting);
   const screenReady = useCallback(node => {
     setFrameNode(node);
-    inputCleanup.current?.();
-    inputCleanup.current = node && view === 'screen' && controls ? bindDesktopCameraInput(node, controls) : null;
     scrollCleanup.current?.();
     scrollCleanup.current = null;
     // scrollIntoView/focus inside the screen also scrolls this overflow-hidden 3D wrapper, which throws the screen out of view.
@@ -314,14 +329,14 @@ function ScreenProjection({ view, theme, onOpenResume, toggleTheme, onBackToDesk
       scrollCleanup.current = () => wrapper.removeEventListener('scroll', pin);
     }
     if (node) invalidate();
-  }, [view, controls, invalidate]);
-  useEffect(() => () => { inputCleanup.current?.(); scrollCleanup.current?.(); }, []);
+  }, [invalidate]);
+  useEffect(() => () => scrollCleanup.current?.(), []);
   // One fixed size and scale in both views: switching them made the page repaint at the new size before drei re-placed it (a zoom flash).
   // 1280x760 CSS px at distanceFactor 1.2 (1.2/400 units per px) is 3.84x2.28 world units.
   return (
     <>
     {snapshot && <mesh position={[0, MONITOR_CENTER_Y, MONITOR_SCREEN_Z]} raycast={() => null}><planeGeometry args={[3.84, 2.28]} /><meshBasicMaterial map={snapshot} toneMapped={false} /></mesh>}
-    <Html portal={portal} transform scale={1} position={[0, MONITOR_CENTER_Y, MONITOR_SCREEN_Z]} distanceFactor={1.2} style={{ width: '1280px', height: '760px', overflow: 'hidden', pointerEvents: view === 'desk' ? 'none' : 'auto' }} wrapperClass={'desk-projected-html' + (snapshot ? ' desk-projected-snapshot' : '')} prepend>
+    <Html portal={portal} transform scale={1} position={[0, MONITOR_CENTER_Y, MONITOR_SCREEN_Z]} distanceFactor={1.2} pointerEvents={view === 'desk' ? 'none' : 'auto'} style={{ width: '1280px', height: '760px', overflow: 'hidden', pointerEvents: view === 'desk' ? 'none' : 'auto' }} wrapperClass={'desk-projected-html' + (view === 'desk' ? '' : ' desk-projected-live') + (snapshot ? ' desk-projected-snapshot' : '')} prepend>
       <div ref={screenReady} className={'desk-projection-frame' + (view === 'desk' ? ' desk-projection-overview' : '')} inert={view === 'desk' ? true : undefined} aria-hidden={view === 'desk' || undefined}>
         <ContextBridge>
           <DesktopWorkspace presentation={view === 'desk' ? 'preview' : 'screen'} theme={theme} toggleTheme={toggleTheme} onBackToDesk={onBackToDesk} />
@@ -334,209 +349,69 @@ function ScreenProjection({ view, theme, onOpenResume, toggleTheme, onBackToDesk
   );
 }
 
-// Fit the glass plus a narrow bezel margin in both dimensions at the camera's 38-degree FOV.
-function screenPose(aspect) {
-  const halfHeight = Math.max(2.6 / 2, 4.12 / (2 * aspect));
-  const distance = halfHeight / Math.tan(38 * Math.PI / 360) / 0.92;
-  return [0, MONITOR_CENTER_Y, MONITOR_SCREEN_Z + distance, 0, MONITOR_CENTER_Y, MONITOR_SCREEN_Z];
-}
-// The desk view was framed on a 2.21 aspect screen; narrower screens back the camera up along the same line so the desk still fits.
-function deskPose(aspect) {
-  const k = Math.min(1.4, Math.max(1, 2.21 / aspect));
-  const position = DESK_CAMERA_POSITION.map((value, index) => DESK_CAMERA_TARGET[index] + (value - DESK_CAMERA_TARGET[index]) * k);
-  return [...position, ...DESK_CAMERA_TARGET];
-}
-// The boot intro starts high on the left of the room and orbits round to the desk view (inside the controls' distance and angle limits).
-const INTRO_SMOOTH_TIME = 1.0;
-function introPose([px, py, pz, tx, ty, tz]) {
-  const radius = Math.min(17.5, Math.hypot(px - tx, py - ty, pz - tz) * 1.08);
-  const azimuth = -0.6, polar = 1.12;
-  return [tx + radius * Math.sin(polar) * Math.sin(azimuth), ty + radius * Math.cos(polar), tz + radius * Math.sin(polar) * Math.cos(azimuth), tx, ty, tz];
-}
-const SMOOTH_TIME = 0.15;
-// Scrolling in only explores the room (LOCK still scales the cursor drift); scrolling the monitor view out past UNLOCK returns to the desk.
-const LOCK_DISTANCE = 5.5;
-const UNLOCK_DISTANCE = 6;
-// Resting the cursor on the monitor glass (3.98x2.42, as built in monitorShapes) this long zooms in; leaving the desktop zooms out.
-const HOVER_DWELL_MS = 60;
-const GLASS_HALF_WIDTH = 1.99;
-const GLASS_HALF_HEIGHT = 1.21;
-
-function DeskCamera({ view, ready, reducedMotion, onOpenDesktop, onBackToDesk, onSceneFailure }) {
+// Drives the camera from the view, the pointer and the intro; the moves themselves are in deskCamera.js.
+function DeskCamera({ rig, view, leaned, ready, reducedMotion }) {
   const { introKey, claimIntro, endScreenBoot } = useRetroOS();
-  const controls = useRef(null);
-  const camera = useThree(state => state.camera);
-  const canvas = useThree(state => state.gl.domElement);
-  const setFrameloop = useThree(state => state.setFrameloop);
-  const clock = useThree(state => state.clock);
+  const { camera, gl: { domElement: canvas }, events: { handlers } } = useThree();
   const aspect = useThree(state => state.size.width / Math.max(1, state.size.height));
-  const DESK_POSE = useMemo(() => deskPose(aspect), [aspect]);
-  const SCREEN_POSE = useMemo(() => screenPose(aspect), [aspect]);
   const previous = useRef(null);
-  const handoff = useRef(null);
-  const recheckHover = useRef(null);
   const introActive = useRef(false);
-  const motion = useMemo(() => createDeskCameraMotion(() => controls.current, clock, setFrameloop), [clock, setFrameloop]);
-  useEffect(() => () => motion.dispose(), [motion]);
-  useEffect(() => {
+  const lastMove = useRef(null);
+  const wasMoving = useRef(false);
+  useLayoutEffect(() => { rig.calm = reducedMotion; }, [rig, reducedMotion]);
+  useLayoutEffect(() => {
     const prior = previous.current;
-    previous.current = { camera, view, aspect };
-    const pose = view === 'screen' ? SCREEN_POSE : DESK_POSE;
-    const transition = { view };
-    handoff.current = transition;
-    const move = (destination, animate, smoothing = SMOOTH_TIME) => {
-      void motion.move(destination, animate, smoothing).then(() => {
-        if (handoff.current === transition) handoff.current = null;
-      }).catch(onSceneFailure);
-    };
+    previous.current = { view, leaned, aspect };
+    rig.aspect = aspect;
     // A request to read an app takes precedence over an unfinished boot introduction.
     if (view !== 'desk') claimIntro(introKey);
     if (ready && view === 'desk' && claimIntro(introKey)) {
-      // A slow orbit into the desk while the monitor powers on. Starting on the monitor read as a flash of the zoomed-in screen.
-      if (reducedMotion) { move(DESK_POSE, false); return; }
-      controls.current?.setLookAt(...introPose(DESK_POSE), false);
       introActive.current = true;
-      void motion.move(DESK_POSE, true, INTRO_SMOOTH_TIME).then(() => {
-        introActive.current = false;
-        if (handoff.current === transition) handoff.current = null;
-      }).catch(onSceneFailure);
+      rig.go(seatPose(aspect), 'seat', { from: introPose(aspect), ms: INTRO_MS, lift: 0, then: () => { introActive.current = false; } });
       return;
     }
-    follow.current = { x: 0, y: 0, azimuth: 0, polar: 0 };
-    followTarget.current = { x: 0, y: 0, azimuth: 0, polar: 0 };
-    controls.current?.setFocalOffset(0, 0, 0, false);
-    const animate = ready && !reducedMotion && prior?.camera === camera && prior.view !== view && prior.aspect === aspect;
-    move(pose, animate);
-  }, [camera, view, ready, aspect, reducedMotion, introKey, claimIntro, motion, DESK_POSE, SCREEN_POSE, onSceneFailure]);
-  // Any click, scroll or key press during the intro skips straight to the finished desk view.
+    const resized = prior?.aspect !== aspect;
+    const ms = time => ready && !resized ? time : 0;
+    if (view === 'screen') { if (resized || prior.view !== view) rig.go(screenPose(aspect), 'screen', { ms: ms(1000) }); }
+    else if (leaned) { if (resized) rig.lean(null, { ms: 0 }); }
+    else if (resized || prior.view !== view || prior.leaned) rig.go(seatPose(aspect), 'seat', { ms: ms(900) });
+  }, [rig, view, leaned, ready, aspect, introKey, claimIntro]);
+  // Any click, scroll or key press during the intro skips straight to the chair.
   useEffect(() => {
     const skip = () => {
       if (!introActive.current) return;
-      introActive.current = false;
       endScreenBoot();
-      void motion.move(DESK_POSE, false).catch(onSceneFailure);
+      rig.finish(); rig.frame(0, camera);
     };
     const options = { capture: true, passive: true };
     ['pointerdown', 'wheel', 'keydown'].forEach(type => window.addEventListener(type, skip, options));
     return () => ['pointerdown', 'wheel', 'keydown'].forEach(type => window.removeEventListener(type, skip, options));
-  }, [motion, DESK_POSE, endScreenBoot, onSceneFailure]);
-  const spherical = useMemo(() => new Spherical(), []);
-  const cursor = useRef([0, 0]);
-  const follow = useRef({ x: 0, y: 0, azimuth: 0, polar: 0 });
-  const followTarget = useRef({ x: 0, y: 0, azimuth: 0, polar: 0 });
-  const invalidate = useThree(state => state.invalidate);
+  }, [rig, camera, endScreenBoot]);
   useEffect(() => {
     const host = canvas.parentElement;
-    if (!host) return undefined;
-    const wheel = event => {
-      if (!handoff.current || !controls.current?.enabled || !event.deltaY || event.ctrlKey || event.target.closest?.('.desk-projection-frame')) return;
-      // Consume only room zoom during a handoff. Desktop scrolling remains native.
-      event.preventDefault();
-      event.stopPropagation();
-      const next = event.deltaY < 0 ? 'screen' : 'desk';
-      if (next === handoff.current.view) return;
-      handoff.current = { view: next };
-      if (next === 'screen') onOpenDesktop(); else onBackToDesk();
-    };
-    host.addEventListener('wheel', wheel, { capture: true, passive: false });
-    return () => host.removeEventListener('wheel', wheel, true);
-  }, [canvas, onOpenDesktop, onBackToDesk]);
-  // Wheel input fires 'control' before the smoothed camera moves, so compare the destination distance.
-  // Passed as a prop because drei recreates the controls instance once the default camera is set.
-  const onControl = useCallback(() => {
-    if (handoff.current) return;
-    if (controls.current) controls.current.smoothTime = SMOOTH_TIME;
-    const distance = controls.current?.getSpherical(spherical, true).radius;
-    if (view === 'desk' && !reducedMotion) {
-      // Scrolling in eases the view toward the monitor before the lock.
-      const deskDistance = Math.hypot(DESK_POSE[0] - DESK_POSE[3], DESK_POSE[1] - DESK_POSE[4], DESK_POSE[2] - DESK_POSE[5]);
-      followTarget.current = cameraFollowTarget(cursor.current[0], cursor.current[1], zoomProgress(distance, deskDistance, LOCK_DISTANCE), [0, MONITOR_CENTER_Y - DESK_CAMERA_TARGET[1]]);
-      invalidate();
-    }
-    // Scrolling in only explores the room; hovering or clicking the monitor opens it. Scrolling out of the monitor still returns to the desk.
-    if (view === 'screen' && distance > UNLOCK_DISTANCE) { handoff.current = { view: 'desk' }; onBackToDesk(); }
-  }, [view, reducedMotion, DESK_POSE, onOpenDesktop, onBackToDesk, spherical, invalidate]);
-  // The camera follows the cursor: resting on the monitor glass zooms in, leaving the projected desktop zooms out.
-  useEffect(() => {
-    const host = canvas.parentElement;
-    if (!host || (view !== 'desk' && view !== 'screen')) return undefined;
-    const corner = new Vector3();
-    let timer = 0, pending = null;
-    const clear = () => { clearTimeout(timer); timer = 0; pending = null; };
-    const overGlass = event => {
-      const rect = canvas.getBoundingClientRect();
-      const x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
-      const y = -(((event.clientY - rect.top) / rect.height) * 2 - 1);
-      const xs = [], ys = [];
-      for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
-        corner.set(sx * GLASS_HALF_WIDTH, MONITOR_CENTER_Y + sy * GLASS_HALF_HEIGHT, MONITOR_SCREEN_Z).project(camera);
-        xs.push(corner.x); ys.push(corner.y);
-      }
-      return x >= Math.min(...xs) && x <= Math.max(...xs) && y >= Math.min(...ys) && y <= Math.max(...ys);
-    };
-    let last = null;
-    const evaluate = event => {
-      // Window drags/resizes and camera orbits (buttons held) never switch views, nor does a running transition.
-      if (handoff.current || event.buttons) return clear();
-      const inside = view === 'desk' ? overGlass(event) : Boolean(event.target.closest?.('.desk-projection-frame'));
-      const next = view === 'desk' ? (inside ? 'screen' : null) : (inside ? null : 'desk');
-      if (next === pending) return;
-      clear();
-      if (!next) return;
-      pending = next;
-      timer = setTimeout(() => {
-        clear();
-        if (handoff.current) return;
-        handoff.current = { view: next };
-        if (next === 'screen') onOpenDesktop(); else onBackToDesk();
-      }, HOVER_DWELL_MS);
-    };
-    const move = event => { last = { clientX: event.clientX, clientY: event.clientY, buttons: event.buttons, target: event.target }; evaluate(last); };
-    // The camera keeps easing under a still cursor (cursor follow), so re-test the last pointer position each frame, not only on pointer moves.
-    recheckHover.current = view === 'desk' ? () => { if (last) evaluate(last); } : null;
-    host.addEventListener('pointermove', move, { passive: true });
-    const leave = () => { last = null; clear(); };
-    host.addEventListener('pointerleave', leave);
-    window.addEventListener('blur', clear);
-    return () => { recheckHover.current = null; clear(); host.removeEventListener('pointermove', move); host.removeEventListener('pointerleave', leave); window.removeEventListener('blur', clear); };
-  }, [canvas, camera, view, onOpenDesktop, onBackToDesk]);
-  // The desk view turns and drifts with the cursor, eased per frame (a ~0.1 s response); it returns to centre when the cursor leaves.
-  useEffect(() => {
-    const host = canvas.parentElement;
-    if (!host || view !== 'desk' || reducedMotion) return undefined;
-    const zero = { x: 0, y: 0, azimuth: 0, polar: 0 };
-    const settle = () => { cursor.current = [0, 0]; followTarget.current = zero; invalidate(); };
     const move = event => {
-      if (handoff.current || event.buttons || event.target.closest?.('.desk-projection-frame')) return;
+      if (event.pointerType !== 'mouse') return;
+      lastMove.current = event;
       const rect = canvas.getBoundingClientRect();
-      cursor.current = [((event.clientX - rect.left) / rect.width) * 2 - 1, -(((event.clientY - rect.top) / rect.height) * 2 - 1)];
-      const distance = controls.current?.getSpherical(spherical, false).radius;
-      const deskDistance = Math.hypot(DESK_POSE[0] - DESK_POSE[3], DESK_POSE[1] - DESK_POSE[4], DESK_POSE[2] - DESK_POSE[5]);
-      followTarget.current = cameraFollowTarget(cursor.current[0], cursor.current[1], zoomProgress(distance, deskDistance, LOCK_DISTANCE), [0, MONITOR_CENTER_Y - DESK_CAMERA_TARGET[1]]);
-      invalidate();
+      rig.point((event.clientX - rect.left) / rect.width * 2 - 1, 1 - (event.clientY - rect.top) / rect.height * 2);
     };
-    host.addEventListener('pointermove', move, { passive: true });
-    host.addEventListener('pointerleave', settle);
-    window.addEventListener('blur', settle);
-    return () => { host.removeEventListener('pointermove', move); host.removeEventListener('pointerleave', settle); window.removeEventListener('blur', settle); settle(); };
-  }, [canvas, view, reducedMotion, DESK_POSE, spherical, invalidate]);
-  useFrame((_, delta) => {
-    recheckHover.current?.();
-    const c = controls.current, f = follow.current, t = followTarget.current;
-    if (!c || (f.x === t.x && f.y === t.y && f.azimuth === t.azimuth && f.polar === t.polar)) return;
-    const dt = Math.min(delta, 0.05);
-    const next = view === 'desk' && !reducedMotion
-      ? { x: easeToward(f.x, t.x, dt, FOLLOW_TAU), y: easeToward(f.y, t.y, dt, FOLLOW_TAU), azimuth: easeToward(f.azimuth, t.azimuth, dt, FOLLOW_TAU), polar: easeToward(f.polar, t.polar, dt, FOLLOW_TAU) }
-      : { ...t };
-    // Snap the last sliver so the scene can sleep.
-    const near = Math.abs(next.x - t.x) + Math.abs(next.y - t.y) + Math.abs(next.azimuth - t.azimuth) + Math.abs(next.polar - t.polar) < 1e-3;
-    const applied = near ? { ...t } : next;
-    c.setFocalOffset(applied.x, applied.y, 0, false);
-    c.rotate(applied.azimuth - f.azimuth, applied.polar - f.polar, false);
-    follow.current = applied;
-    if (!near) invalidate();
+    const leave = () => { lastMove.current = null; rig.point(0, 0); };
+    const press = event => { if (event.isPrimary && !event.button && !event.target.closest('.desk-projection-frame')) rig.press(event.clientX, event.clientY); };
+    const drag = event => { if (event.isPrimary) rig.drag(event.clientX, event.clientY, canvas.clientWidth, canvas.clientHeight); };
+    const release = event => { if (event.isPrimary) rig.release(); };
+    const blur = () => { rig.release(); leave(); };
+    const listeners = [[host, 'pointermove', move], [host, 'pointerleave', leave], [host, 'pointerdown', press], [window, 'pointermove', drag], [window, 'pointerup', release], [window, 'pointercancel', release], [window, 'blur', blur]];
+    listeners.forEach(([node, type, listener]) => node.addEventListener(type, listener, { passive: true }));
+    return () => listeners.forEach(([node, type, listener]) => node.removeEventListener(type, listener));
+  }, [rig, canvas]);
+  useFrame((state, delta) => {
+    const moving = rig.frame(delta, camera);
+    if (moving) state.invalidate();
+    // The view eased under a still mouse: name what is under it now.
+    else if (wasMoving.current && lastMove.current && !rig.pressed && view === 'desk') handlers.onPointerMove(lastMove.current);
+    wasMoving.current = moving;
   });
-  return <><PerspectiveCamera makeDefault position={DESK_CAMERA_POSITION} fov={38} /><CameraControls ref={controls} makeDefault onControl={onControl} smoothTime={SMOOTH_TIME} draggingSmoothTime={0.18} dollySpeed={0.75} restThreshold={0.01} minDistance={3.5} maxDistance={18} minPolarAngle={0.65} maxPolarAngle={1.42} maxAzimuthAngle={0.8} minAzimuthAngle={-0.8} /></>;
+  return <PerspectiveCamera makeDefault fov={47} />;
 }
 
 // Requests ~30 frames a second only while ambient motion is active; otherwise the demand-rendered scene sleeps.
@@ -680,8 +555,10 @@ function readPalette() {
   };
 }
 
-export default function DeskScene({ view, theme, reducedMotion, onOpenDesktop, onOpenApp, onOpenResume, toggleTheme, onBackToDesk, onSceneFailure, onLoading, onReady, onStruggling }) {
+export default function DeskScene({ view, leaned, onLean, theme, reducedMotion, onOpenDesktop, onOpenApp, onOpenResume, toggleTheme, onBackToDesk, onSceneFailure, onLoading, onReady, onStruggling }) {
   const contextLostCleanup = useRef(null);
+  const [rig] = useState(() => createDeskCamera(() => invalidate()));
+  const [sceneEvents] = useState(() => desktopSceneEvents(rig));
   const screenPortal = useRef(null);
   const [ready, setReady] = useState(false);
   const markReady = useCallback(() => { setReady(true); onReady(); }, [onReady]);
@@ -719,7 +596,7 @@ export default function DeskScene({ view, theme, reducedMotion, onOpenDesktop, o
       className="desk-canvas"
       dpr={[0.75, 1.25]}
       frameloop="demand"
-      events={desktopSceneEvents}
+      events={sceneEvents}
       shadows
       gl={{ antialias: (window.devicePixelRatio || 1) < 1.5, alpha: false, powerPreference: 'high-performance' }}
       onCreated={({ gl }) => {
@@ -736,9 +613,9 @@ export default function DeskScene({ view, theme, reducedMotion, onOpenDesktop, o
         <AmbientDriver active={animate} />
         <AdaptiveQuality active={animate} onLevel={setQualityLevel} />
         <ShadowRefresh changeKey={[ready, theme, view, animate, warmLamp].join('|')} />
-        <DeskCamera view={view} ready={ready} reducedMotion={motionReduced} onOpenDesktop={onOpenDesktop} onBackToDesk={onBackToDesk} onSceneFailure={onSceneFailure} />
+        <DeskCamera rig={rig} view={view} leaned={leaned} ready={ready} reducedMotion={motionReduced} />
         <Suspense fallback={null}>
-          <RoomSurfacesProvider><DeskObjects view={view} animate={animate} onOpenDesktop={onOpenDesktop} onOpenApp={onOpenApp} colors={palette} decor={decor} onBaseMounted={mountDecor} /></RoomSurfacesProvider>
+          <RoomSurfacesProvider><DeskObjects rig={rig} view={view} leaned={leaned} onLean={onLean} animate={animate} onOpenDesktop={onOpenDesktop} onBackToDesk={onBackToDesk} onOpenApp={onOpenApp} colors={palette} decor={decor} onBaseMounted={mountDecor} /></RoomSurfacesProvider>
           {decor && <SceneReady onReady={markReady} />}
         </Suspense>
         <ScreenProjection view={view} theme={theme} onOpenResume={onOpenResume} toggleTheme={toggleTheme} onBackToDesk={onBackToDesk} ContextBridge={ContextBridge} portal={screenPortal} />

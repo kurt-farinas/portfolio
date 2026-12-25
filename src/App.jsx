@@ -94,6 +94,16 @@ function ImmersivePortfolio() {
   const renderScene = canUse3D && !sceneFailed && (view === 'desk' || view === 'screen');
   const renderPicture = !renderScene && roomPicture && view === 'desk';
   const presentation = view === 'workspace' ? 'workspace' : 'expanded';
+  // Leaned toward a thing in the 3D room; Back, Escape or an empty spot returns to the chair.
+  const [leaned, setLeaned] = useState(false);
+  const canGoBack = leaned && renderScene && view === 'desk';
+  useEffect(() => {
+    if (!canGoBack) { setLeaned(false); return undefined; }
+    // Capture runs before an open dialog closes itself, so the same Escape does not also go back.
+    const back = event => { if (event.key === 'Escape' && !document.querySelector('[aria-modal="true"]')) setLeaned(false); };
+    window.addEventListener('keydown', back, true);
+    return () => window.removeEventListener('keydown', back, true);
+  }, [canGoBack]);
 
   return (
     <div className={'immersive-portfolio-shell theme-' + theme} data-view={view} onKeyDownCapture={event => {
@@ -109,6 +119,8 @@ function ImmersivePortfolio() {
               key={sceneRetryKey}
               onUse2D={expandDesktop}
               view={view}
+              leaned={leaned}
+              onLean={setLeaned}
               theme={theme}
               reducedMotion={reducedMotion}
               onOpenDesktop={focusMonitor}
@@ -123,7 +135,7 @@ function ImmersivePortfolio() {
 
           {view === 'desk' && (
             <main className="desk-welcome">
-              <div className="desk-welcome-copy">
+              {canGoBack ? <button type="button" className="desktop-toolbar-button desk-back" onClick={() => setLeaned(false)}>Back</button> : <div className="desk-welcome-copy">
                 <p className="desktop-eyebrow">KURT FARIÑAS<br />JUNIOR FULL-STACK DEVELOPER</p>
                 <h1>A closer look at how I work.</h1>
                 <p className="desk-welcome-proof">{portfolioProfile.proof}</p>
@@ -135,7 +147,7 @@ function ImmersivePortfolio() {
                 </div>
                 {roomStruggling && renderScene && <button type="button" className="desk-text-action desk-welcome-lighter" onClick={switchToLighterRoom}>Room running slowly? Use the lighter view</button>}
                 <a className="desk-text-action desk-welcome-resume" href="/resume.pdf" target="_blank" rel="noopener noreferrer">Résumé PDF <span aria-hidden="true">↗</span></a>
-              </div>
+              </div>}
               <div className="desk-welcome-toolbar">
                 <button type="button" className="desktop-toolbar-button desk-icon-button" onClick={toggleCommandPalette} aria-label="Search portfolio apps (Ctrl K)" title="Search  Ctrl K">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
@@ -146,7 +158,7 @@ function ImmersivePortfolio() {
                     : <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>}
                 </button>
               </div>
-              <p className="desk-scene-hint">{renderPicture ? 'Click an object to open its app' : 'Drag to look around · Click an object to open its app'}</p>
+              <p className="desk-scene-hint">{renderPicture ? 'Click an object to open its app' : 'Drag to look around · Click a thing to lean closer'}</p>
             </main>
           )}
 
