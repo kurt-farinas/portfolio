@@ -28,7 +28,7 @@ export function RetroMonitor({ colors, onOpenDesktop, onOpenApp }) {
   const shapes = useShapes(monitorShapes);
   const plate = useDrawing(256, 56, (context, width, height) => {
     context.fillStyle = colors.fragranceSilver; context.fillRect(0, 0, width, height);
-    context.fillStyle = colors.noteInk; context.font = '700 40px Tahoma, Arial, sans-serif'; context.textAlign = 'center'; context.textBaseline = 'middle';
+    context.fillStyle = colors.noteInk; context.font = '400 40px Tahoma, Arial, sans-serif'; context.textAlign = 'center'; context.textBaseline = 'middle';
     context.fillText('Kurt-OS', width / 2, height * 0.54);
   }, [colors.fragranceSilver, colors.noteInk]);
   return <MergeStatic deps={[colors, monitorOn]}><group onClick={event => { event.stopPropagation(); onOpenDesktop(); }}>
@@ -57,8 +57,8 @@ function drawLetters(context, colors) {
     if (grey) { context.fillStyle = colors.keyGrey; context.fillRect(left - 1, middle - depth * scale / 2 - 1, width * scale + 2, depth * scale + 2); }
     context.fillStyle = colors.noteInk;
     const [upper, lower] = label === '||\\' ? ['|', '\\'] : label.length > 2 ? label.split('|') : [label];
-    if (lower) { context.font = '600 11px Arial'; context.fillText(upper, left + 9, middle - 10); context.fillText(lower, left + 9, middle + 3); }
-    else { context.font = label.length === 1 ? '600 15px Arial' : '500 9px Arial'; context.fillText(label, left + (label.length === 1 ? 9 : 8), middle - 7, width * scale - 13); }
+    if (lower) { context.font = '400 11px Arial'; context.fillText(upper, left + 9, middle - 10); context.fillText(lower, left + 9, middle + 3); }
+    else { context.font = label.length === 1 ? '400 15px Arial' : '400 9px Arial'; context.fillText(label, left + (label.length === 1 ? 9 : 8), middle - 7, width * scale - 13); }
   }
 }
 
@@ -93,10 +93,10 @@ export function RetroMouse({ colors, onOpenProjects }) {
   const shapes = useShapes(mouseShapes);
   // The gap round the two buttons, with a light edge below it.
   const shell = useDrawing(256, 320, (context, width, height) => {
-    const across = lift => { context.beginPath(); context.moveTo(0, height * (0.27 + lift)); context.quadraticCurveTo(width / 2, height * (0.24 + lift), width, height * (0.27 + lift)); context.stroke(); };
+    const across = lift => { context.beginPath(); context.moveTo(0, height * (0.45 + lift)); context.quadraticCurveTo(width / 2, height * (0.42 + lift), width, height * (0.45 + lift)); context.stroke(); };
     context.fillStyle = colors.retroShell; context.fillRect(0, 0, width, height);
     context.strokeStyle = colors.retroRecess; context.lineWidth = 3; across(0);
-    context.beginPath(); context.moveTo(width / 2, 0); context.lineTo(width / 2, height * 0.255); context.stroke();
+    context.beginPath(); context.moveTo(width / 2, 0); context.lineTo(width / 2, height * 0.435); context.stroke();
     context.strokeStyle = colors.retroKey; context.lineWidth = 1.5; across(0.009);
   }, [colors.retroShell, colors.retroRecess, colors.retroKey]);
   return <group position={[2.14, 0.796, 1.25]} rotation={[0, -0.25, 0]} userData={{ label: 'Projects' }} onClick={event => { event.stopPropagation(); onOpenProjects(); }}>
