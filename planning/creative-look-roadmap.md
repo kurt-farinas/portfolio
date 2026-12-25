@@ -20,17 +20,17 @@
 
 ## Handoff
 
-- Hub: planner-502e, from planner-502d. Your end-of-turn report reaches it.
-- Builder: Claude Opus 5.6 at effort medium (Kurt, Dec 22 and 24). `builder-502g` builds part 2b. Not Gemini, because the risk is 3D speed, which needs measuring and not only a good look.
+- Hub: planner-502f, from planner-502e. Your end-of-turn report reaches it.
+- Builder: Claude Opus 5.6 at effort medium (Kurt, Dec 22 and 24). The next builder is `builder-502h`, for part 2c. Not Gemini, because the risk is 3D speed, which needs measuring and not only a good look.
 - Card: #502
 - Kurt's words: "so if my new updated workflow is here, then i wanna try it." / "it's like my portfolio but theirs looks better" / "look C, but remove redundancy" / "but how about the contents and the environment redundancy?" / then yes to 1 to 5 and 6 to 17, and yes to this plan "but change the wallpaper" / then "make the environment just sunset i like the vibe. and make a wallapper that matches it". For Real materials he picked A: "Real materials only (wood grain, plaster wall, real-looking plant, soft shade)".
 - Report: end your turn after each part with the phase report (at most 400 characters).
 - Ask the hub on hard calls. Never use EnterWorktree or switch folders. Whole suites and browser scripts go through `heavy.ps1 "#502 <what>" <command>`, in the background.
-- This plan is `planning/creative-look-roadmap.md` in the worktree `.claude/worktrees/creative-look`. Each part has its own branch from the updated main; part 2b is `feature/sit-down`, whose first commit is the deploy log of the desk objects. Commit the plan with the part.
+- This plan is `planning/creative-look-roadmap.md` in the worktree `.claude/worktrees/creative-look`. Each part has its own branch from the updated main; part 2c is `feature/stop-buttons`, whose first commit is the deploy log of part 2b. Commit the plan with the part.
 
 ## Status, goal, scope
 
-- Status: approved by Kurt, Dec 22 (Q948 A). Part 1 (PR #10) and Real materials (PR #11) are live since Dec 25, and so is card #533 (game corner out, books and radio on the shelf, PRs #12 and #13). Part 2a (PR #14) is live since Dec 25 and the real 1990s desk objects (PR #15) since Dec 26. Next: parts 2b, 2c, 3 and 4. Parts 3 and 4 are firm on what, provisional on exact positions.
+- Status: approved by Kurt, Dec 22 (Q948 A). Part 1 (PR #10) and Real materials (PR #11) are live since Dec 25, and so is card #533 (game corner out, books and radio on the shelf, PRs #12 and #13). Part 2a (PR #14) is live since Dec 25 and the real 1990s desk objects (PR #15) and part 2b (PR #16) since Dec 26. Next: parts 2c, 3 and 4. Parts 3 and 4 are firm on what, provisional on exact positions.
 - Goal: the Creative room matches [look C cleaned](https://claude.ai/artifact/AQfD4XC182sidAXEtWLuuU) (top picture), at no real cost in speed.
 - Reference values: `C:\Users\Kurtong\.claude-pmpc\briefs\502-look-mock-clean.patch`. It is a picture test. Take numbers from it; never apply or commit it (`mockLook.js`, `?look=`, inline styles).
 
@@ -146,7 +146,7 @@ Reference: the options page's source, `C:\Users\Kurtong\.claude-pmpc\briefs\502-
 - [x] Checks: the list of 2a, plus `verify-room-materials`.
 - Result (Dec 26): 200 unit tests, 9 of 10 browser checks and all 8 speed lines pass; `verify-camera-zoom` fails at the same line on live. Draw calls 158 before, 157 after; triangles 68,125 before, 66,473 after; 0 new shaders on lamp, monitor and theme changes. Two attackers: no serious findings.
 
-## Part 2b: sit down (after the desk objects are live)
+## Part 2b: sit down (live)
 
 Reference: the camera page's source, `C:\Users\Kurtong\.claude-pmpc\briefs\502-camera-page\room.js` (a picture test: take numbers from it, never import or commit it): `seat()` line 34, the head turn in `tick()` lines 108-114 and `dead()`, `leanTo()` lines 129-141, the click rules in the pointer handlers lines 177-206.
 
@@ -225,4 +225,4 @@ Tasks:
 - Old links such as `/projects#gym` and `/#my-computer` still land in the right place (part 4).
 - A narrow 1100px window: the slim bar and the hint do not overlap (part 3).
 
-Next step: part 2b (builder-502g).
+Next step: part 2c. Ask Kurt first which stop replaces "Games".
