@@ -1,13 +1,14 @@
-// Is the branch slower than the live version? Runs profile-desk-performance.mjs on both in turns and compares the middle of the runs.
+// Does one frame of the 3D room cost more than on the live version? Runs profile-desk-performance.mjs on both in turns and compares the middle of the runs.
 // Serve the live build on 4181 and the branch build on 4182 first; nothing else heavy may run meanwhile.
-// Usage: node scripts/speed-gate.mjs 4:1440x900:6 6:1440x900:6 4:2560x1440:6   (CPU slowdown : window : pairs of runs)
-// EXTRA_MS=2 slows only the branch side down on purpose, to check that the gate can see a real slowdown.
+// Usage: node scripts/speed-gate.mjs 1440x900:6 2560x1440:6   (window : pairs of runs)
+// EXTRA_MS (see the profile script) slows only the branch side down on purpose, to check that the gate can see a real slowdown.
 import { execFileSync, spawn } from 'node:child_process';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 
 const URLS = { live: 'http://localhost:4181', branch: 'http://localhost:4182' };
 const PHASES = ['idle', 'sweep'];
+const MEASURES = ['cpu', 'gpu'];
 const RUN_LIMIT_MS = 100000;
 const CALM_LIMIT_MS = 30 * 60000;
 
@@ -15,14 +16,11 @@ const middle = values => {
   const sorted = [...values].sort((a, b) => a - b), half = sorted.length / 2;
   return (sorted[Math.ceil(half) - 1] + sorted[Math.floor(half)]) / 2;
 };
-// The canvas is the narrowest of all runs, not the middle: a room that lowered its resolution even once hides a slowdown.
-const summary = runs => ({ busy: middle(runs.map(r => r.busy)), gap: middle(runs.map(r => r.gap)), long: middle(runs.map(r => r.long)), canvas: Math.min(...runs.map(r => r.canvas)) });
-const round = value => Math.round(value * 100) / 100;
+const round = value => Math.round(value * 1000) / 1000;
 
 export function judge(liveRuns, branchRuns) {
-  const live = summary(liveRuns), branch = summary(branchRuns);
-  const limit = { busy: round(live.busy * 1.15), gap: round(live.gap * 1.1), long: live.long + 2, canvas: live.canvas };
-  return { live, branch, limit, pass: branch.busy <= limit.busy && branch.gap <= limit.gap && branch.long <= limit.long && branch.canvas >= limit.canvas };
+  const live = round(middle(liveRuns)), branch = round(middle(branchRuns)), limit = round(live * 1.1);
+  return { live, branch, limit, pass: branch <= limit };
 }
 
 const cpuTimes = () => os.cpus().reduce(([busy, all], { times }) => {
@@ -46,8 +44,8 @@ async function calm() {
   }
 }
 
-function profile(side, cpu, viewport) {
-  const env = { ...process.env, CPU_THROTTLE: cpu, VIEWPORT: viewport, ROOM_ONLY: '1' };
+function profile(side, viewport) {
+  const env = { ...process.env, CPU_THROTTLE: '1', VIEWPORT: viewport, ROOM_ONLY: '1' };
   if (side === 'live') delete env.EXTRA_MS;
   return new Promise(done => {
     const child = spawn(process.execPath, [fileURLToPath(new URL('./profile-desk-performance.mjs', import.meta.url)), URLS[side]], { env });
@@ -63,36 +61,38 @@ function profile(side, cpu, viewport) {
   });
 }
 
+// '-' means the graphics chip gave no timings.
 const read = (text, phase) => {
-  const found = text.match(new RegExp(`^${phase} .*busy ([\\d.]+)ms/s  gap ([\\d.]+)ms  long (\\d+)  canvas (\\d+)px`, 'm'));
-  return found && { busy: +found[1], gap: +found[2], long: +found[3], canvas: +found[4] };
+  const found = text.match(new RegExp(`^${phase} .*cpu ([\\d.]+)ms  gpu ([\\d.]+|-)ms`, 'm'));
+  return found && { cpu: +found[1], gpu: found[2] === '-' ? null : +found[2] };
 };
-const show = r => `busy ${r.busy.toFixed(0)}  gap ${r.gap.toFixed(2)}  long ${r.long}  canvas ${r.canvas}`;
 
-async function run(side, cpu, viewport, number) {
+async function run(side, viewport, number) {
   for (let attempt = 1; attempt <= 3; attempt += 1) {
     const load = await calm();
-    const [code, text] = await profile(side, cpu, viewport);
+    const [code, text] = await profile(side, viewport);
     const result = Object.fromEntries(PHASES.map(phase => [phase, read(text, phase)]));
     if (code === 0 && PHASES.every(phase => result[phase])) {
-      console.log(`${side.padEnd(6)} ${cpu}x ${viewport} run ${number} load ${load}% | ${PHASES.map(phase => `${phase}: ${show(result[phase])}`).join(' | ')}`);
+      console.log(`${side.padEnd(6)} ${viewport} run ${number} load ${load}% | ${PHASES.map(phase => `${phase}: cpu ${result[phase].cpu}  gpu ${result[phase].gpu ?? '-'}`).join(' | ')}`);
       return result;
     }
-    console.log(`${side} ${cpu}x ${viewport} run ${number} try ${attempt} did not finish (${code}): ${text.slice(-400)}`);
+    console.log(`${side} ${viewport} run ${number} try ${attempt} did not finish (${code}): ${text.slice(-400)}`);
   }
   throw new Error('A run failed 3 times');
 }
 
 async function main(setups) {
   let failed = 0;
-  for (const [cpu, viewport, pairs] of setups.map(setup => setup.split(':'))) {
+  for (const [viewport, pairs] of setups.map(setup => setup.split(':'))) {
     const runs = { live: [], branch: [] };
     // live-branch, branch-live, ...: a PC that slowly gets busier hurts both sides alike.
-    for (let i = 0; i < Number(pairs); i += 1) for (const side of i % 2 ? ['branch', 'live'] : ['live', 'branch']) runs[side].push(await run(side, cpu, viewport, i + 1));
-    for (const phase of PHASES) {
-      const { live, branch, limit, pass } = judge(runs.live.map(r => r[phase]), runs.branch.map(r => r[phase]));
+    for (let i = 0; i < Number(pairs); i += 1) for (const side of i % 2 ? ['branch', 'live'] : ['live', 'branch']) runs[side].push(await run(side, viewport, i + 1));
+    for (const phase of PHASES) for (const measure of MEASURES) {
+      const [liveRuns, branchRuns] = [runs.live, runs.branch].map(side => side.map(r => r[phase][measure]));
+      if ([...liveRuns, ...branchRuns].includes(null)) { console.log(`GATE ${viewport} ${phase} ${measure}: NOT MEASURED, the graphics chip gave no timings`); continue; }
+      const { live, branch, limit, pass } = judge(liveRuns, branchRuns);
       if (!pass) failed += 1;
-      console.log(`GATE ${cpu}x ${viewport} ${phase}: ${pass ? 'PASS' : 'FAIL'}\n  live   ${show(live)}\n  branch ${show(branch)}\n  limit  ${show(limit)}`);
+      console.log(`GATE ${viewport} ${phase} ${measure}: ${pass ? 'PASS' : 'FAIL'}  live ${live}  branch ${branch}  limit ${limit}`);
     }
   }
   console.log(failed ? `${failed} line(s) FAILED` : 'All lines passed');
@@ -100,5 +100,5 @@ async function main(setups) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  if (process.argv.length < 3) { console.error('Usage: node scripts/speed-gate.mjs <cpu:viewport:pairs ...>'); process.exitCode = 1; } else await main(process.argv.slice(2));
+  if (process.argv.length < 3) { console.error('Usage: node scripts/speed-gate.mjs <window:pairs ...>'); process.exitCode = 1; } else await main(process.argv.slice(2));
 }

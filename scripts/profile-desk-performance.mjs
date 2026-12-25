@@ -1,6 +1,7 @@
-// Frame-time profile of the 3D desk on the real GPU with 4x CPU throttling (a mid-range laptop stand-in).
-// CPU_THROTTLE and VIEWPORT (for example 2560x1440) change the setup. The canvas width shows whether the room lowered its own resolution.
-// ROOM_ONLY=1 stops after the idle and sweep steps, which scripts/speed-gate.mjs compares. EXTRA_MS adds that much busy work to every frame.
+// What one frame of the 3D desk costs on the real graphics chip, plus older frame-time numbers for reading only.
+// cpu and gpu are ms per room frame. The default 4x CPU slowdown stands in for a mid-range laptop; CPU_THROTTLE and VIEWPORT (for example 2560x1440) change it.
+// ROOM_ONLY=1 stops after the idle and sweep steps, which scripts/speed-gate.mjs compares at CPU_THROTTLE=1.
+// EXTRA_MS=0.5,0.7 adds that much busy work to every idle and sweep frame, to check that the gate can see it.
 // Usage: node scripts/profile-desk-performance.mjs [previewUrl]  (default http://localhost:4173)
 import { chromium } from 'playwright';
 
@@ -9,23 +10,66 @@ const CPU_THROTTLE = Number(process.env.CPU_THROTTLE || 4);
 const [width, height] = (process.env.VIEWPORT || '1440x900').split('x').map(Number);
 const browser = await chromium.launch({ args: ['--enable-gpu', '--ignore-gpu-blocklist', ...(process.platform === 'win32' ? ['--use-angle=d3d11'] : [])] });
 const context = await browser.newContext({ viewport: { width, height }, reducedMotion: 'no-preference' });
-await context.addInitScript(extraMs => {
+const [idleExtra, sweepExtra] = (process.env.EXTRA_MS || '0,0').split(',').map(Number);
+const FRAMES = 300;
+await context.addInitScript(() => {
   sessionStorage.setItem('kurt-os-boot-seen', 'true');
   const frames = window.__frames = [];
-  const tick = now => {
-    frames.push(now);
-    if (extraMs) for (const until = performance.now() + extraMs; performance.now() < until;);
-    requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
-}, Number(process.env.EXTRA_MS || 0));
+  // Times every animation-frame callback that draws the room. It lives here so the site itself carries no measuring code.
+  const room = window.__room = { cpu: [], gpu: [], canvas: Infinity, extra: 0 };
+  const waiting = [];
+  let gl = null, timer = null, query = null;
+  const GL = WebGL2RenderingContext.prototype;
+  for (const name of ['clear', 'drawElements', 'drawArrays', 'drawElementsInstanced', 'drawArraysInstanced']) {
+    const draw = GL[name];
+    GL[name] = function (...args) {
+      if (!gl && this.canvas.closest?.('.desk-canvas')) {
+        gl = this;
+        timer = gl.getExtension('EXT_disjoint_timer_query_webgl2');
+        if (timer) { query = gl.createQuery(); gl.beginQuery(timer.TIME_ELAPSED_EXT, query); }
+      }
+      return draw.apply(this, args);
+    };
+  }
+  const nextFrame = window.requestAnimationFrame.bind(window);
+  window.requestAnimationFrame = callback => nextFrame(now => {
+    gl = null;
+    const start = performance.now();
+    callback(now);
+    if (!gl) return;
+    if (room.extra) for (const until = performance.now() + room.extra; performance.now() < until;);
+    room.cpu.push(performance.now() - start);
+    room.canvas = Math.min(room.canvas, gl.canvas.width);
+    if (!query) return;
+    gl.endQuery(timer.TIME_ELAPSED_EXT);
+    waiting.push(query); query = null;
+    const disturbed = gl.getParameter(timer.GPU_DISJOINT_EXT);
+    while (waiting.length && gl.getQueryParameter(waiting[0], gl.QUERY_RESULT_AVAILABLE)) {
+      const done = waiting.shift();
+      if (!disturbed) room.gpu.push(gl.getQueryParameter(done, gl.QUERY_RESULT) / 1e6);
+      gl.deleteQuery(done);
+    }
+  });
+  const tick = now => { frames.push(now); nextFrame(tick); };
+  nextFrame(tick);
+});
 const page = await context.newPage();
 const cdp = await context.newCDPSession(page);
 page.on('console', m => { if (m.text().startsWith('[perf]')) console.log('   ', m.text()); });
 await cdp.send('Performance.enable');
 const metrics = async () => Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(m => [m.name, m.value]));
 
-async function phase(name, action) {
+// The browser's clock ticks in 0.1 ms steps, too coarse for a middle frame, so average the middle 80% of frames.
+const typical = values => {
+  if (values.length < FRAMES * 0.8) return '-';
+  const kept = values.slice(0, FRAMES).sort((a, b) => a - b), cut = Math.floor(kept.length / 10);
+  const inner = kept.slice(cut, kept.length - cut);
+  return (inner.reduce((a, b) => a + b) / inner.length).toFixed(3);
+};
+const roomFrames = count => page.waitForFunction(wanted => window.__room.cpu.length >= wanted, count, { timeout: 30000 });
+
+async function phase(name, action, extra = 0) {
+  await page.evaluate(ms => { Object.assign(window.__room ?? {}, { cpu: [], gpu: [], canvas: Infinity, extra: ms }); }, extra);
   const before = await metrics();
   const start = await page.evaluate(() => performance.now());
   await action();
@@ -35,10 +79,11 @@ async function phase(name, action) {
   const gaps = frames.slice(1).map((t, i) => t - frames[i]).sort((a, b) => a - b);
   const pick = q => gaps.length ? gaps[Math.min(gaps.length - 1, Math.floor(q * gaps.length))].toFixed(1) : '-';
   const ms = key => ((after[key] - before[key]) * 1000).toFixed(0);
-  const canvas = await page.evaluate(() => document.querySelector('.desk-canvas canvas')?.width ?? '-');
+  const room = await page.evaluate(() => window.__room);
   const seconds = (end - start) / 1000;
-  const room = `busy ${((after.TaskDuration - before.TaskDuration) * 1000 / seconds).toFixed(0)}ms/s  gap ${(seconds * 1000 / frames.length).toFixed(2)}ms  long ${gaps.filter(g => g > 50).length}  canvas ${canvas}px`;
-  console.log(`${name.padEnd(14)} frames ${String(gaps.length).padStart(4)}  p50 ${pick(0.5)}ms  p95 ${pick(0.95)}ms  max ${pick(1)}ms  script ${ms('ScriptDuration')}ms  style ${ms('RecalcStyleDuration')}ms  layout ${ms('LayoutDuration')}ms  ${room}`);
+  const older = `busy ${((after.TaskDuration - before.TaskDuration) * 1000 / seconds).toFixed(0)}ms/s  gap ${(seconds * 1000 / frames.length).toFixed(2)}ms  long ${gaps.filter(g => g > 50).length}`;
+  console.log(`${name.padEnd(14)} frames ${String(gaps.length).padStart(4)}  p50 ${pick(0.5)}ms  p95 ${pick(0.95)}ms  max ${pick(1)}ms  script ${ms('ScriptDuration')}ms  style ${ms('RecalcStyleDuration')}ms  layout ${ms('LayoutDuration')}ms  ${older}  cpu ${typical(room.cpu)}ms  gpu ${typical(room.gpu)}ms`);
+  return room;
 }
 
 const renderer = await page.evaluate(() => {
@@ -53,16 +98,21 @@ await phase('load', async () => {
   await page.mouse.move(0.6 * width, 0.06 * height);
   await page.waitForTimeout(3000);
 });
-await phase('idle', () => page.waitForTimeout(15000));
+// A room that lowered its resolution or stopped its motion did less work, so its numbers do not count.
+const sameWork = async room => {
+  if (room.canvas !== width || await page.locator('.desk-welcome-lighter').count()) throw new Error(`The room stepped down (canvas ${room.canvas}px).`);
+};
+await sameWork(await phase('idle', () => roomFrames(FRAMES), idleExtra));
 if (await page.locator('.desk-tooltip').count()) throw new Error('The parked pointer rests on an object; park it on the bare wall.');
 // From the shelf down past the plant, along the front of the desk, up past the bottles to the window, and back the same way: 40 points
 // that never cross the monitor glass, wherever the camera has turned.
 const between = ([ax, ay], [bx, by], count) => Array.from({ length: count }, (_, i) => [ax + (bx - ax) * i / count, ay + (by - ay) * i / count]);
 const out = [...between([0.14, 0.42], [0.3, 0.66], 7), ...between([0.34, 0.7], [0.74, 0.7], 6), ...between([0.76, 0.66], [0.82, 0.28], 7)];
 const path = [...out, ...out.toReversed()];
-await phase('sweep', async () => {
-  for (let i = 0; i < 3; i += 1) for (const [x, y] of path) { await page.mouse.move(x * width, y * height); await page.waitForTimeout(80); }
-});
+await sameWork(await phase('sweep', async () => {
+  // Three frames per move, so every run draws the same places however fast it is.
+  for (let i = 0; i < FRAMES / 3; i += 1) { await page.mouse.move(path[i % 40][0] * width, path[i % 40][1] * height); await roomFrames((i + 1) * 3); }
+}, sweepExtra));
 if (!await page.locator('.desk-projection-overview').count()) throw new Error('The sweep opened the monitor, so its numbers do not count.');
 if (process.env.ROOM_ONLY) { await browser.close(); process.exit(); }
 await phase('to monitor', async () => {
