@@ -23,7 +23,7 @@ function StickyNote({ label, color, position, rotation, colors, onClick }) {
 const REFLECT_ONLY = ShaderChunk.lights_fragment_begin.replace(/#pragma unroll_loop_start[\s\S]*?#pragma unroll_loop_end/g, '');
 const reflectOnly = shader => { shader.fragmentShader = shader.fragmentShader.replace('#include <lights_fragment_begin>', REFLECT_ONLY); };
 
-export function RetroMonitor({ colors, onOpenDesktop, onOpenApp }) {
+export function RetroMonitor({ colors, onOpenDesktop, onOpenApp, onPower }) {
   const { monitorOn, togglePower } = useRetroOS();
   const shapes = useShapes(monitorShapes);
   const plate = useDrawing(256, 56, (context, width, height) => {
@@ -39,7 +39,7 @@ export function RetroMonitor({ colors, onOpenDesktop, onOpenApp }) {
     <mesh geometry={shapes.mask}><ObjectMaterial color={colors.objectDark} roughness={0.35} /></mesh>
     <mesh geometry={shapes.dark}><ObjectMaterial color={colors.objectDark} roughness={0.8} /></mesh>
     <mesh position={[-1.98, MONITOR_CHIN_Y, MONITOR_FRONT_Z + 0.0125]}><planeGeometry args={[0.43, 0.094]} /><ObjectMaterial map={plate} roughness={0.35} /></mesh>
-    <mesh geometry={shapes.power} userData={{ label: 'Monitor power' }} onClick={event => { event.stopPropagation(); togglePower(); }}><ObjectMaterial color={colors.retroEdge} /></mesh>
+    <mesh geometry={shapes.power} userData={{ label: 'Monitor power' }} onClick={event => { event.stopPropagation(); onPower(event, togglePower); }}><ObjectMaterial color={colors.retroEdge} /></mesh>
     <mesh position={[1.73, MONITOR_CHIN_Y, MONITOR_FRONT_Z + 0.004]}><sphereGeometry args={[0.018, 14, 10]} /><meshStandardMaterial color={monitorOn ? colors.led : colors.retroRecess} emissive={monitorOn ? colors.led : colors.retroRecess} emissiveIntensity={monitorOn ? 1 : 0} /></mesh>
     <mesh geometry={shapes.glass} raycast={() => null}><ObjectMaterial color="black" roughness={0.1} shine={0.38} transparent blending={AdditiveBlending} depthWrite={false} onBeforeCompile={reflectOnly} /></mesh>
     <StickyNote label="Projects" color={colors.noteYellow} position={[2.74, 2.94, MONITOR_FRONT_Z + 0.015]} rotation={[0, 0, -0.09]} colors={colors} onClick={() => onOpenApp('projects')} />

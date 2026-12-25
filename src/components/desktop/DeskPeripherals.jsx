@@ -9,9 +9,6 @@ import { portfolioProfile } from '../../data/portfolioFacts';
 import MergeStatic from './MergeStatic';
 import fitTexture from './fitTexture';
 
-export const DESK_CAMERA_POSITION = [2.0, 4.2, 11.5];
-export const DESK_CAMERA_TARGET = [0, 2.5, 0];
-
 // Postage-stamp portrait taped to the lamp shade: paper border, perforated edge, cropped photo.
 const STAMP_W = 0.24, STAMP_H = 0.28, STAMP_HOLE = 0.04;
 const stampHoles = [];
@@ -89,7 +86,7 @@ const PRINT_SECONDS = 1.4;
 const PAPER_HEIGHT = 1.1;
 
 // A dot-matrix printer that feeds out a résumé page, then opens the Résumé app.
-export function DeskPrinter({ colors, onPrinted }) {
+export function DeskPrinter({ colors, onPress, onPrinted }) {
   const { reducedMotion } = useDesktopWorkspace();
   const { playSound } = useRetroOS();
   const invalidate = useThree(state => state.invalidate);
@@ -118,6 +115,9 @@ export function DeskPrinter({ colors, onPrinted }) {
   });
   const print = event => {
     event.stopPropagation();
+    onPress(feed);
+  };
+  const feed = () => {
     if (printing) return;
     if (reducedMotion) { onPrinted(); return; }
     progress.current = 0; setPrinted(true); setPrinting(true); playSound('print'); invalidate();

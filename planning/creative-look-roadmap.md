@@ -20,17 +20,17 @@
 
 ## Handoff
 
-- Hub: planner-502d, from planner-502c. Your end-of-turn report reaches it.
-- Builder: Claude Opus 5.6 at effort medium (Kurt, Dec 22 and 24). `builder-502d` builds the speed check and part 2a. Not Gemini, because the risk is 3D speed, which needs measuring and not only a good look.
+- Hub: planner-502e, from planner-502d. Your end-of-turn report reaches it.
+- Builder: Claude Opus 5.6 at effort medium (Kurt, Dec 22 and 24). `builder-502g` builds part 2b. Not Gemini, because the risk is 3D speed, which needs measuring and not only a good look.
 - Card: #502
 - Kurt's words: "so if my new updated workflow is here, then i wanna try it." / "it's like my portfolio but theirs looks better" / "look C, but remove redundancy" / "but how about the contents and the environment redundancy?" / then yes to 1 to 5 and 6 to 17, and yes to this plan "but change the wallpaper" / then "make the environment just sunset i like the vibe. and make a wallapper that matches it". For Real materials he picked A: "Real materials only (wood grain, plaster wall, real-looking plant, soft shade)".
 - Report: end your turn after each part with the phase report (at most 400 characters).
 - Ask the hub on hard calls. Never use EnterWorktree or switch folders. Whole suites and browser scripts go through `heavy.ps1 "#502 <what>" <command>`, in the background.
-- This plan is `planning/creative-look-roadmap.md` in the worktree `.claude/worktrees/creative-look`. Each part has its own branch from the updated main; part 2a is `feature/new-desktop`, whose first commit is the deploy log of Real materials, then a merge of main with card #533's two PRs. Commit the plan with the part.
+- This plan is `planning/creative-look-roadmap.md` in the worktree `.claude/worktrees/creative-look`. Each part has its own branch from the updated main; part 2b is `feature/sit-down`, whose first commit is the deploy log of the desk objects. Commit the plan with the part.
 
 ## Status, goal, scope
 
-- Status: approved by Kurt, Dec 22 (Q948 A). Part 1 (PR #10) and Real materials (PR #11) are live since Dec 25, and so is card #533 (game corner out, books and radio on the shelf, PRs #12 and #13). Next: the new speed check, then parts 2a, 2b, 2c, 3 and 4. Parts 3 and 4 are firm on what, provisional on exact positions.
+- Status: approved by Kurt, Dec 22 (Q948 A). Part 1 (PR #10) and Real materials (PR #11) are live since Dec 25, and so is card #533 (game corner out, books and radio on the shelf, PRs #12 and #13). Part 2a (PR #14) is live since Dec 25 and the real 1990s desk objects (PR #15) since Dec 26. Next: parts 2b, 2c, 3 and 4. Parts 3 and 4 are firm on what, provisional on exact positions.
 - Goal: the Creative room matches [look C cleaned](https://claude.ai/artifact/AQfD4XC182sidAXEtWLuuU) (top picture), at no real cost in speed.
 - Reference values: `C:\Users\Kurtong\.claude-pmpc\briefs\502-look-mock-clean.patch`. It is a picture test. Take numbers from it; never apply or commit it (`mockLook.js`, `?look=`, inline styles).
 
@@ -129,7 +129,7 @@ If a later part fails a line: cut what that part added, in the order its section
 - [x] Retake the 2 room pictures (the screen changed). Click areas do not move.
 - [x] Update icon counts (16 to 8) and the checks that expect About to be open (`verify-portfolio-ui.mjs:175`, `verify-retro-apps.mjs:89`, `verify-room-polish.mjs:120`), without loosening any check. Update `AGENTS.md` ("About opens first", "About (starts open)") and `DESIGN.md`.
 - [ ] Checks: `npm test -- --run`, `npm run build`, `npm run theme:check`, `git diff --check`; then `verify-portfolio-ui`, `verify-retro-apps`, `verify-room-polish`, `verify-fragrance-tray`, `verify-window-cat`, `verify-mobile-polish`, `verify-desktop-input`, `verify-readable-monitor`, `verify-room-materials`, `verify-camera-zoom` (it failed the same way on live on Dec 25: name it as pre-existing if it still does), and the new speed check. The game-corner checks left with card #533.
-- Result (Dec 25): every check passes except `verify-camera-zoom`, which fails the same way on live, and the speed check: 6 of 8 lines pass, 2 fail (1440x900 idle gpu 8.553 against a limit of 6.269; 2560x1440 sweep cpu 2.941 against 2.823). All runs are on the card. Open: the hub decides.
+- Result (Dec 25): every check passes except `verify-camera-zoom`, which fails the same way on live, and the speed check: 6 of 8 lines pass, 2 fail (1440x900 idle gpu 8.553 against a limit of 6.269; 2560x1440 sweep cpu 2.941 against 2.823). All runs are on the card. The hub had the whole gate run once more: all 8 lines passed, so no line failed twice.
 
 ## Real 1990s desk objects (after 2a is live)
 
@@ -150,15 +150,39 @@ Reference: the options page's source, `C:\Users\Kurtong\.claude-pmpc\briefs\502-
 
 Reference: the camera page's source, `C:\Users\Kurtong\.claude-pmpc\briefs\502-camera-page\room.js` (a picture test: take numbers from it, never import or commit it): `seat()` line 34, the head turn in `tick()` lines 108-114 and `dead()`, `leanTo()` lines 129-141, the click rules in the pointer handlers lines 177-206.
 
-- [ ] Seat pose for a wide screen: eye (0.35, 3.45, 6.3), looking at (0.1, 2.62, -0.9), lens 47. It replaces `DESK_POSE` and the "narrower screens back up" rule; re-check it at 1100, 1366, 1440 and 2560 widths.
-- [ ] Drag turns the head, up to 0.5 rad left and right and 0.4 up and down, as far as the shelf and the window; the eye stays in the chair. Resting the pointer near an edge turns it a little (0.17 and 0.09 rad, with a still zone in the middle quarter), eased over 0.18 s. Off with reduced motion, over the projected desktop, or while a button is held. Today's slide and swing with the cursor go.
-- [ ] Click: see the click Assumption in Decisions. A lean is a 1 s glide with a slow start and stop and a small rise, to a view that fits the thing, never closer than the thing and never further than 80% of the chair's distance. Back, Escape or a click on an empty spot glides back to the seat.
-- [ ] The screen opens on a click on the glass (or Open desktop), never on hover. The 60 ms hover lock, the hover exit and the wheel dolly and lock go; the wheel does nothing over the room. Back to desk and a click on the room outside the screen go back to the seat. Desktop input isolation stays as it is.
-- [ ] The first-visit intro pulls back from the monitor to the seat. Reduced motion: every move is instant.
-- [ ] The welcome card covers no click target at 1100 to 2560 widths; move it if it does (it becomes the slim bar in part 3).
-- [ ] Retake the 2 room pictures from the seat and re-measure `ROOM_HOTSPOTS`.
-- [ ] Rewrite `verify-camera-zoom.mjs` for the new moves (open on click, back, lean and back, drag limits, damping tail and sleep, reduced motion) and the "Smooth camera zoom" and desk paragraphs of `AGENTS.md` and `DESIGN.md`; `DECISIONS.md` gets the camera as Locked.
-- [ ] Checks: as 2a. Speed check; if it fails, cut the pointer head turn first.
+Outcome: you sit in the chair. The room holds still while you aim, drag turns your head, a click leans you toward a thing, and the screen opens only on a click.
+
+Hub's calls for this part (Delegated, Dec 26):
+
+- The room gets its own small camera driver, one file, from the page's `glide()` and `tick()`. drei's `CameraControls` goes, with `deskCameraMotion.js`, `deskCameraFollow.js`, `bindDesktopCameraInput` and their tests: it turns around a point in front of the eye, and here the eye stays and the head turns. `computeDesktopScenePointer` stays.
+- At the screen the camera holds still: no drag, no pointer turn, no wheel. The desktop owns its input because nothing else listens. Today a drag beside the screen turns the camera; that goes.
+- The intro is the page's: from behind the chair (eye (1.6, 5.2, 9.6), looking at (0, 2.3, -0.9)) down into the seat in 1.7 s. An intro that starts on the monitor was tried before and read as a flash.
+- Closing a picture leaves you leaned in, so the next bottle or photo is one click away. Then Back, Escape or an empty spot goes to the seat.
+- The cat that jumps by itself pulls the camera to the window only from the seat, with no button held, and returns it to the seat. Leaned in, it jumps without moving you. A click on the window leans there and stays until you go back.
+
+Tasks:
+
+- [x] **Seat.** Eye (0.35, 3.45, 6.3), looking at (0.1, 2.62, -0.9), lens 47. It replaces `DESK_POSE` and the "narrower screens back up" rule; the screen pose keeps its 38 lens and its fit. Look at it at 1100, 1366, 1440 and 2560 widths: monitor, keyboard, mouse, bottles, notes and string photos are in view without dragging. If 1100 cuts one off, move only the narrow seat back and write down by how much.
+- [x] **Look around.** Drag turns the head, up to 0.5 rad left and right and 0.4 up and down, as far as the shelf and the window; the eye stays in the chair. Resting the pointer near an edge turns it a little (0.17 and 0.09 rad, still zone in the middle quarter), eased over 0.18 s. Leaned in, both are smaller (drag 0.12 and 0.06, pointer 0.03 and 0.02). The pointer turn is off with reduced motion and while a button is held. Today's slide and swing go. Touch drag must not scroll the page.
+- [x] **Click.** The click rule is Locked in Decisions. A press that moved more than 6 px is a drag and opens nothing. A lean is a 1 s glide with a slow start and stop and a small rise, to a view that fits the thing, never closer than the thing and never further than 80% of the chair's distance (`leanTo()`). Things that open a picture open it when the lean arrives. A click means the thing whose name was shown, even if the view eased a little under the mouse. A new click during a glide starts from the visible pose.
+- [x] **Going back.** While leaned in, a visible Back button (44px, keyboard focus) replaces the welcome card. Back, Escape or a click on an empty spot glides to the seat in 0.9 s. Escape closes an open dialog first.
+- [x] **The screen** opens on a click on the glass or Open desktop, never on hover. The 60 ms hover lock, the hover exit and the wheel dolly and lock go; the wheel does nothing over the room, and Ctrl plus wheel still zooms the page. Back to desk, or a click on the room outside the screen, goes back to the seat, and that click opens nothing (the monitor's power button still works there).
+- [x] **Intro and calm.** The intro above; any click, scroll or key skips it. With reduced motion every move is instant. At rest the room sleeps as today.
+- [x] **Welcome card** covers no click target at 1100 to 2560 widths; make it smaller or move it if it does (it becomes the slim bar in part 3). The hint reads "Drag to look around · Click a thing to lean closer"; the room picture keeps its own.
+- [x] **Tests first,** plain numbers worked out by hand: the still zone and the edge turn, the drag limits, the lean's distance limits on a small and a large thing, the glide's start, middle and end.
+- [x] Retake the 2 room pictures from the seat and re-measure `ROOM_HOTSPOTS`.
+- [x] Rewrite `verify-camera-zoom.mjs` for the new moves: hover for 1 s does not open the screen, click does, back, lean and back by all three ways, drag limits, a drag opens nothing, wheel does nothing, no jump at the end of a glide, sleep at rest, reduced motion. `verify-desktop-input.mjs` drops only its two lines on dragging beside the screen and hovering back in; its other checks stay. Other scripts get new mouse positions only.
+- [x] Guides: the "Smooth camera zoom", "Projected desktop input", "Room and transition polish" and desk paragraphs of `AGENTS.md`, and `DESIGN.md`; `DECISIONS.md` gets the camera and the click rule as Locked.
+- [x] Checks: as 2a, plus `verify-room-materials`.
+- [x] **Speed check.** First set the pointer path and parking spot of `profile-desk-performance.mjs`: one path for both builds that never crosses the glass and parks on bare wall in both the live view and the seat, shown in a picture for each, fixed before the first number. Then an early run at 1440 once the seat and the look-around work, and the whole gate once on the final code. If a line fails, cut the pointer head turn first and measure that line again. Still failing: stop and ask the hub.
+
+### Built (2b, 2026-12-26)
+
+- The chair rolls back along its line of sight in windows narrower than about 2.1:1, not only at 1100: the picked seat cut off two of the four bottles at 1440 and 2560 too. 1.1 units at 16:9, 1.9 at 1440x900, 2.9 at 1100x768.
+- Felt wrong in use and changed: a press just after the mouse moved could hit the neighbour (a click now means the thing whose name was shown); coming back from the screen started with a jerk (the head turn is now part of the glide); the hover tint washed out a bottle up close (leaned in, only the name shows); Back by keyboard lost the focus (it goes to Open desktop).
+- From the attack: a double-click on a note went to the screen and straight back (fixed); a resize during a lean dropped the picture (fixed).
+- Speed on the final code: all 8 lines pass on a quiet PC. Two earlier runs during a virus scan each failed a different idle line at 1440 (cpu 2.762 over 2.565, then gpu 5.809 over 5.234) with uneven numbers for the live build too; all runs are on the card. After the hub's last change the whole check ran once more: all 8 lines pass, none more than 5.1% above live.
+- Hub's call (Dec 26): a pointer that went straight to a thing near the edge saw it slide while the head turned (Hawas Ice about 118 px at 1440). The view now holds still while a thing is named, because the camera page promised "the view stays calm while you aim".
 
 ## Part 2c: stop buttons (after 2b is live)
 
@@ -201,4 +225,4 @@ Reference: the camera page's source, `C:\Users\Kurtong\.claude-pmpc\briefs\502-c
 - Old links such as `/projects#gym` and `/#my-computer` still land in the right place (part 4).
 - A narrow 1100px window: the slim bar and the hint do not overlap (part 3).
 
-Next step: the new speed check and its self-check, then part 2a (builder-502d).
+Next step: part 2b (builder-502g).

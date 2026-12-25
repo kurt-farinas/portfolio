@@ -42,7 +42,7 @@ function Polaroid({ photo, texture, index, colors, animate, onOpen }) {
   return <group position={[anchor.x, anchor.y, WALL_Z + 0.03]}>
     <group ref={swing} rotation={[0, 0, TILT[index]]} userData={{ label: 'Photo: ' + photo.subtitle }}
       onPointerOver={() => { hovered.current = true; }} onPointerOut={() => { hovered.current = false; }}
-      onClick={event => { event.stopPropagation(); onOpen(photo); }}>
+      onClick={event => onOpen(photo, event)}>
       <mesh position={[0, -0.01, 0.02]}><boxGeometry args={[0.06, 0.14, 0.03]} /><meshStandardMaterial color={colors.accent} roughness={0.8} /></mesh>
       <mesh position={[0, -0.4, 0]}><boxGeometry args={[0.58, 0.7, 0.008]} /><meshStandardMaterial color={colors.paper} roughness={0.92} /></mesh>
       <mesh position={[0, -0.35, 0.006]}><planeGeometry args={[0.5, 0.5]} /><meshBasicMaterial map={texture} toneMapped={false} /></mesh>

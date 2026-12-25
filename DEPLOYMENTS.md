@@ -1,3 +1,12 @@
+## 2026-12-26 01:07 — 8741082 — Real 1990s desk objects (PR #15, look C)
+- By: Claude Code (planner-502d, builder-502f), requested by Kurt Fariñas (yes via inbox Q249)
+- Card: #502
+- Code: 5dbc549 → 8741082 (merge of PR #15, feature/desk-objects; reviewed at 1487bcc)
+- Migrations: none
+- Backup: none (static site; roll back by redeploying 5dbc549 in Vercel)
+- Data changes: none
+- Verified: read-only checks on https://kurt-farinas-portfolio.vercel.app, before and after: /, /professional and /projects (1440×900) return 200 with no console or page errors. After: new build index-D5UF7sqo.js; the 3D room loads with no errors and shows the 1990s monitor, lettered keyboard, corded mouse, the FIFINE mic and the four perfumes; the screen still shows the 8 icons and no open window; /textures/reflection.webp is 200 (19 KB); /#about on a 390×844 phone opens About. Speed check on the final code: 8 of 8 lines. Not checked on live: light mode, a real phone, the picture for computers without 3D.
+
 ## 2026-12-25 22:52 — 5dbc549 — Deep sea screen with 8 big icons (PR #14, look C part 2a)
 - By: Claude Code (planner-502d, builder-502d, builder-502e), requested by Kurt Fariñas (yes via inbox Q239)
 - Card: #502

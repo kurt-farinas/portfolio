@@ -104,10 +104,10 @@ const sameWork = async room => {
 };
 await sameWork(await phase('idle', () => roomFrames(FRAMES), idleExtra));
 if (await page.locator('.desk-tooltip').count()) throw new Error('The parked pointer rests on an object; park it on the bare wall.');
-// From the shelf down past the plant, along the front of the desk, up past the bottles to the window, and back the same way: 40 points
-// that never cross the monitor glass, wherever the camera has turned.
+// From the shelf down past the plant, across below the monitor glass, up past the bottles to the window, and back the same way: 40 points
+// that never cross the monitor glass, from the chair (2026-12-26) and from the older, further view alike, wherever the camera has turned.
 const between = ([ax, ay], [bx, by], count) => Array.from({ length: count }, (_, i) => [ax + (bx - ax) * i / count, ay + (by - ay) * i / count]);
-const out = [...between([0.14, 0.42], [0.3, 0.66], 7), ...between([0.34, 0.7], [0.74, 0.7], 6), ...between([0.76, 0.66], [0.82, 0.28], 7)];
+const out = [...between([0.12, 0.42], [0.26, 0.7], 7), ...between([0.3, 0.78], [0.74, 0.78], 6), ...between([0.8, 0.7], [0.84, 0.28], 7)];
 const path = [...out, ...out.toReversed()];
 await sameWork(await phase('sweep', async () => {
   // Three frames per move, so every run draws the same places however fast it is.

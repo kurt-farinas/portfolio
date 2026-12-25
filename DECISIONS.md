@@ -2,6 +2,12 @@
 
 Project-wide decisions that outlast a single feature, newest first. Labels: **Locked** (Kurt decided), **Delegated** (an agent decided at Kurt's request), **Assumption** (an agent filled it in; Kurt has not confirmed), **Open**.
 
+## 2026-12-26 — Sitting at the desk (card #502)
+
+- **Locked — sit down.** In the 3D room the visitor sits in the chair at eye height: drag to turn the head, click a thing to lean toward it, and Back, Escape or an empty spot to sit back. The screen opens on a click, not when the mouse passes over it. Picked by Kurt over today's floating camera, named stops and a walk in (Dec 25, inbox Q177 A), "with B's seven buttons added after".
+- **Locked — what a click does.** A thing that opens an app goes to the screen with that app open. A thing that opens a picture leans closer and then opens it. The window, the duck and the monitor's power button lean closer and then do what they always did. Approved by Kurt (Dec 25, "aight looks good").
+- **Delegated — the chair rolls back in narrower windows.** The picked seat cuts off half of the fragrance tray in most windows, so the chair moves back just enough to keep the last bottle in view. Decided by the builder.
+
 ## 2026-12-25 — Real 1990s things on the desk (card #502)
 
 - **Locked — a real 1990s desk, with Kurt's own perfumes and mic.** An old tube monitor, a lettered 101-key keyboard and a corded mouse; the four perfumes and the FIFINE mic look like his. No new lights. Picked by Kurt over his own computer things and over today's shapes with a new surface (inbox Q235 A).

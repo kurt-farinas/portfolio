@@ -2,6 +2,7 @@ import { chromium, expect } from '@playwright/test';
 import fs from 'node:fs/promises';
 import sharp from 'sharp';
 import { expectSunsetSky } from './sunset-sky.mjs';
+import { seatPoint, THINGS } from './seat-view.mjs';
 const base = process.env.PORTFOLIO_PREVIEW_URL || 'http://127.0.0.1:4182';
 const output = 'test-results/room-polish';
 await fs.mkdir(output, { recursive: true });
@@ -38,7 +39,7 @@ try {
       await page.mouse.move(1439, 899);
       const shot = await page.screenshot({ path: `${output}/1440-${theme}-${hour}h.png` });
       windows.push(await sharp(shot).extract({ left: 950, top: 100, width: 350, height: 300 }).removeAlpha().raw().toBuffer());
-      await expectSunsetSky(page, shot, [1075, 215]);
+      await expectSunsetSky(page, shot, seatPoint(1440, 900, [5.5, 5.5, -4.865]));
       expect(errors).toEqual([]); await context.close();
     }
     expect(windows[0].equals(windows[1])).toBe(true);
@@ -95,20 +96,21 @@ try {
   const page = await context.newPage(); const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(base); await ready(page);
-  // Coordinates are grounded in the 1440px overview capture. Test actual mesh hit targets.
-  await page.mouse.move(938, 410);
+  // Test actual mesh hit targets.
+  await page.mouse.move(...seatPoint(1440, 900, THINGS.projectsNote)); await page.waitForTimeout(1000);
   await expect(page.locator('.desk-tooltip')).toContainText('Projects');
-  await page.mouse.click(938, 410);
+  await page.mouse.click(...seatPoint(1440, 900, THINGS.projectsNote));
   await expect(page.locator('[data-app-id="projects"]')).toHaveClass(/is-maximized/);
   await page.waitForTimeout(1500);
   await page.getByRole('button', { name: 'Back to desk', exact: true }).press('Enter');
   await expect(page.locator('.immersive-portfolio-shell')).toHaveAttribute('data-view', 'desk');
-  await page.waitForTimeout(1500);
-  await page.mouse.move(695, 266);
+  await page.mouse.move(720, 450); await page.waitForTimeout(1500);
+  await page.mouse.move(...seatPoint(1440, 900, THINGS.photo)); await page.waitForTimeout(1000);
   await expect(page.locator('.desk-tooltip')).toContainText('Photo:');
-  await page.mouse.click(695, 266);
+  await page.mouse.click(...seatPoint(1440, 900, THINGS.photo));
   await expect(page.locator('#screenshotModal')).toBeVisible();
-  await page.keyboard.press('Escape');
+  // The first Escape closes the photo, the second goes back to the chair.
+  await page.keyboard.press('Escape'); await expect(page.locator('#screenshotModal')).toHaveCount(0); await page.keyboard.press('Escape');
   for (let iteration = 0; iteration < 3; iteration += 1) {
     await page.getByRole('main').getByRole('button', { name: 'Open desktop', exact: true }).press('Enter');
     await page.getByRole('button', { name: 'Back to desk', exact: true }).press('Enter');
