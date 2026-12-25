@@ -74,8 +74,6 @@ export function createSoundKit(context) {
     power: at => { burst({ at, freq: 120, q: 0.7, peak: 0.25, decay: 0.12, type: 'lowpass' }); tone({ at: at + 0.02, freq: 55, decay: 0.45, peak: 0.06, type: 'sawtooth', slideTo: 38 }); },
     // Desk clock tick.
     tick: at => burst({ at, freq: 5000, q: 8, peak: 0.03, decay: 0.008 }),
-    // Fighting-game demo on the small CRT: a quick chiptune hit.
-    chip: at => { const base = [330, 392, 440, 523][Math.floor(Math.random() * 4)]; tone({ at, freq: base * 2, decay: 0.05, peak: 0.018 }); tone({ at: at + 0.05, freq: base, decay: 0.07, peak: 0.014, type: 'triangle' }); },
     // Arcade "zap" for BugHunter.
     zap: at => tone({ at, freq: 1400, decay: 0.12, peak: 0.04, slideTo: 220 }),
     // A wet low crunch when a bug is squashed.

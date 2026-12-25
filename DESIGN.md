@@ -93,14 +93,9 @@ A compact walnut tray in the existing right-hand perfume area displays Hawas Ice
 The printer sits slightly back and left of the fragrance tray so its résumé action remains visible. Run node scripts/verify-fragrance-tray.mjs for all four bottle photos/product links, dialog focus, tray and adjacent shortcuts, both themes, an early and a late hour at 1440/1366/1100px, and mobile/coarse-pointer scene exclusion. Comparison captures are saved under test-results/fragrance-tray/.
 
 
-## Decorative PlayStation corner
+## Left wall shelf
 
-The expanded left background shelf combines existing books and a trailing plant with a stylized original gray PlayStation, circular disc lid, wired controller, memory card, continuously lit power indicator, and four game cases. Keep the upper-left welcome panel clear and the monitor dominant. The games selected by Kurt are Tekken 3, the original Resident Evil, Final Fantasy VII, and Metal Gear Solid; do not invent ownership, playtime, ratings, or personal stories.
-
-The entire gaming corner is decorative: no click handlers, hover labels or highlights, hand cursor, controller-button response, collection app, launcher entry, or app hash. Keep the console, controller, and cases static while preserving the existing room ambience. Cover metadata and source links remain in the shared collection definition, with optimized local North American cover artwork attributed in Credits. Optional cover textures must not fail the room and must be disposed on unmount. No emulator, ROMs, extra audio, lights, dependencies, or independent rendering loops.
-
-Mobile mirrors the shelf decor in inline SVG, without miniature targets or 3D imports. Preserve the classic portfolio, project order, camera/input isolation, fragrance tray, and surrounding shortcuts. Run node scripts/verify-playstation-corner.mjs alongside the portfolio, retro-app, room, desktop-input, and camera checks. Verify that hovering/clicking the console, controller, and cases opens nothing, shows no tooltip, and preserves the active app and camera view. Review all desktop widths in both themes.
-
+The back-left wall shelf holds its books and trailing vine, three lying books with a small globe, a 1990s radio and a second row of books (decorative: nothing opens). The retro game corner (PlayStation, controller, game cases and the small game TV with its sound and Credits cover list) was removed on Kurt's request (DECISIONS.md, 2026-12-25); do not bring it back. Mobile mirrors the shelf and these things in inline SVG.
 
 ## Mobile navigation and visual polish
 
@@ -117,13 +112,6 @@ Section headers keep their titles without generic category labels or explanatory
 ## PMPC contribution coverage
 
 The PIS, WorkForce/DTR, and General Merchandise cards remain compact Decision/Result summaries. Their existing case-study dialogs group the contributions since September 16, 2026 (ongoing, no end date) without introducing a changelog interface. PIS includes accounting work and the later deployed loan, assistant, statement, and redesign work. WorkForce and General Merchandise describe confirmed releases (the General Merchandise audit overhaul deployed on November 19); the caveats that are still true stay visible (no live check of the Dues page, Payroll day button, and Step 3; no live test of the cashier punch, scanner, and printer). Keep inherited ownership, original project order, screenshots, links, and classic layout. See docs/pmpc-contribution-audit.md for evidence and limits.
-
-## Quiet gaming CRT
-
-A compact gray 4:3 CRT sits beside the decorative PlayStation on the widened, slightly lower 4.8-unit shelf, framed by existing books, trailing greenery, and four cover cases. Keep the entire CRT below the welcome panel at all desktop breakpoints and secondary to the portfolio monitor. The screen shows an original silent PS1-inspired fighting vignette: polygonal figures, perspective arena, small health bars, slow exchanges, retreat, and reset over 12 seconds. No actual game footage, recognizable characters, tiny text, flashes, app launch, hover feedback, or interactions.
-
-One reusable 160x120 canvas texture uses nearest-neighbor sampling and updates at most 12 times per second through the existing overview frame driver. Advance only during the visible, motion-enabled desk overview. Freeze for monitor view, hidden tabs, and reduced motion; do not catch up after pauses. Keep the phase in the existing in-memory room state across expanded-view scene unmounts. The console power indicator stays lit and brightens gently once per reset. Dispose the generated texture on replacement/unmount. Add no lights, external models, dependencies, audio, timers, or rendering loops. Mirror a static CRT fighting pose in the mobile SVG without loading 3D. Preserve camera input isolation, window/scroll state, original covers, and Credits attribution. Run node scripts/verify-playstation-corner.mjs and node scripts/verify-gaming-crt.mjs with the existing browser suites; capture idle, exchange, and reset frames and check rendering sleep.
-
 
 ## Recruiter-facing polish
 
