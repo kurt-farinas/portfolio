@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import React, { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { BrowserRouter } from 'react-router-dom';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
 import { ModalProvider, useModal } from './context/ModalContext';
@@ -96,11 +96,12 @@ function ImmersivePortfolio() {
   const presentation = view === 'workspace' ? 'workspace' : 'expanded';
   // Leaned toward a thing in the 3D room; Back, Escape or an empty spot returns to the chair.
   const [leaned, setLeaned] = useState(false);
+  const backByKey = useRef(false); // the Back button goes away with the focus in it: hand the focus to the welcome card
   const canGoBack = leaned && renderScene && view === 'desk';
   useEffect(() => {
     if (!canGoBack) { setLeaned(false); return undefined; }
     // Capture runs before an open dialog closes itself, so the same Escape does not also go back.
-    const back = event => { if (event.key === 'Escape' && !document.querySelector('[aria-modal="true"]')) setLeaned(false); };
+    const back = event => { if (event.key === 'Escape' && !document.querySelector('[aria-modal="true"]')) { backByKey.current = Boolean(document.activeElement?.closest('.desk-back')); setLeaned(false); } };
     window.addEventListener('keydown', back, true);
     return () => window.removeEventListener('keydown', back, true);
   }, [canGoBack]);
@@ -135,13 +136,13 @@ function ImmersivePortfolio() {
 
           {view === 'desk' && (
             <main className="desk-welcome">
-              {canGoBack ? <button type="button" className="desktop-toolbar-button desk-back" onClick={() => setLeaned(false)}>Back</button> : <div className="desk-welcome-copy">
+              {canGoBack ? <button type="button" className="desktop-toolbar-button desk-back" onClick={event => { backByKey.current = event.detail === 0; setLeaned(false); }}>Back</button> : <div className="desk-welcome-copy">
                 <p className="desktop-eyebrow">KURT FARIÑAS<br />JUNIOR FULL-STACK DEVELOPER</p>
                 <h1>A closer look at how I work.</h1>
                 <p className="desk-welcome-proof">{portfolioProfile.proof}</p>
                 <div className="desk-welcome-actions">
                   {/* Keyboard route to the monitor; visible only on focus. */}
-                  <button type="button" className="studio-action desk-skip-link" onClick={renderPicture ? expandDesktop : focusMonitor}>Open desktop</button>
+                  <button type="button" className="studio-action desk-skip-link" ref={node => { if (node && backByKey.current) { backByKey.current = false; node.focus(); } }} onClick={renderPicture ? expandDesktop : focusMonitor}>Open desktop</button>
                   <button type="button" className="studio-action" onClick={() => openApplication('classic')}>Professional view</button>
                   <button type="button" className="studio-action studio-action-outline" onClick={() => openApplication('projects')}>Projects</button>
                 </div>

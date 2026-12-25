@@ -120,6 +120,7 @@ async function moves(theme) {
     else if (way === 'the Back button') { await back.focus(); await page.keyboard.press('Enter'); }
     else await page.mouse.click(720, 60);
     await expect(back, way).toHaveCount(0);
+    if (way === 'the Back button') await expect(page.getByRole('main').getByRole('button', { name: 'Open desktop', exact: true }), 'the keyboard keeps its place').toBeFocused();
     await expect(page.locator('.desk-welcome-copy')).toBeVisible();
     await page.mouse.move(720, 450);
     await expectSeat([0, 0], 'back with ' + way);
