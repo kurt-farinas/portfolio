@@ -663,7 +663,6 @@ function readPalette() {
     paper: readColor('--desk-paper', '#f0e9df'),
     hardwareBlack: readColor('--desk-hardware-black', '#151619'),
     hardwareEdge: readColor('--desk-hardware-edge', '#303237'),
-
     displayGlass: readColor('--desk-display-glass', '#11151b'),
     purpleLed: readColor('--desk-purple-led', '#8e47e6'),
     keyLegend: readColor('--desk-key-legend', '#aaa1ba'),
