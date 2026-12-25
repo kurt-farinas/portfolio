@@ -95,7 +95,7 @@ The printer sits slightly back and left of the fragrance tray so its résumé ac
 
 ## Left wall shelf
 
-The back-left wall shelf holds only its books and trailing vine. The retro game corner (PlayStation, controller, game cases and the small game TV with its sound and Credits cover list) was removed on Kurt's request (DECISIONS.md, 2026-12-25); do not bring it back. Mobile mirrors the shelf board and vine in inline SVG.
+The back-left wall shelf holds its books and trailing vine, three lying books with a small globe, a 1990s radio and a second row of books (decorative: nothing opens). The retro game corner (PlayStation, controller, game cases and the small game TV with its sound and Credits cover list) was removed on Kurt's request (DECISIONS.md, 2026-12-25); do not bring it back. Mobile mirrors the shelf and these things in inline SVG.
 
 ## Mobile navigation and visual polish
 
