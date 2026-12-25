@@ -75,6 +75,14 @@ describe('retro portfolio apps', () => {
     await act(async()=>lamp().click());
     expect(lamp().textContent).toBe('Desk lamp: Off');
   });
+  it('the wallpaper starts on the deep sea and cycles through the plain colours',async()=>{
+    await mount('/#about');
+    await act(async()=>host.querySelector('[aria-label="Open application list"]').click());
+    const button=()=>[...host.querySelectorAll('button')].find(item=>item.textContent.startsWith('Wallpaper:'));
+    const seen=[];
+    for(let turn=0;turn<5;turn+=1){seen.push([button().textContent,host.querySelector('.desktop-workspace').dataset.wallpaper]);await act(async()=>button().click());}
+    expect(seen).toEqual([['Wallpaper: Deep sea','0'],['Wallpaper: Teal','1'],['Wallpaper: Blue','2'],['Wallpaper: Plum','3'],['Wallpaper: Deep sea','0']]);
+  });
   const bootChoice=name=>[...host.querySelector('.retro-boot').querySelectorAll('button')].find(button=>name.test(button.textContent));
   const skipBoot=async()=>act(async()=>bootChoice(/^Creative/).click());
   const click=async text=>act(async()=>{const button=[...host.querySelectorAll('button')].find(element=>element.textContent===text);expect(button,'button '+text).toBeTruthy();button.click();});

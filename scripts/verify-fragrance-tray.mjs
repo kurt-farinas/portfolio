@@ -38,7 +38,7 @@ try {
         await expectSunsetSky(page, shot, point(width, height, 5.5, 5.5, -4.865));
         if (width === 1440) await page.screenshot({ path: `${output}/${theme}-${hour}h-tray.png`, clip: { x: 970, y: 500, width: 270, height: 155 } });
         const initial = await pose(page);
-        const active = await page.locator('.desktop-window.is-active').getAttribute('data-app-id');
+        await expect(page.locator('.desktop-window')).toHaveCount(0);
         for (const [index, item] of items.entries()) {
           const [x, y] = point(width, height, 3.87 + index * 0.52, 1.14, index % 2 ? 0.10 : 0.26);
           await page.mouse.move(x, y);
@@ -62,7 +62,8 @@ try {
           expect(await page.evaluate(() => ({ tag: document.activeElement.tagName, label: document.activeElement.getAttribute('aria-label') }))).toEqual(focus);
           expect(await pose(page)).toBe(initial);
           await expect(page.locator('.immersive-portfolio-shell')).toHaveAttribute('data-view', 'desk');
-          await expect(page.locator('.desktop-window.is-active')).toHaveAttribute('data-app-id', active);
+          // A photo opens no app: the desktop stays empty.
+          await expect(page.locator('.desktop-window')).toHaveCount(0);
         }
         const rim = point(width, height, 4.65, 0.86, 0.485);
         await page.mouse.move(...rim); await expect(page.locator('.desk-tooltip')).toHaveText('Gear & Collections');

@@ -2,6 +2,12 @@
 
 Project-wide decisions that outlast a single feature, newest first. Labels: **Locked** (Kurt decided), **Delegated** (an agent decided at Kurt's request), **Assumption** (an agent filled it in; Kurt has not confirmed), **Open**.
 
+## 2026-12-25 — A new desktop on the room's screen (card #502)
+
+- **Locked — the deep sea with a whale.** It is the default wallpaper of the Creative desktop. It must not be a sunset, because the window already shows one. Picked by Kurt over night space and 90s shapes (Dec 22).
+- **Locked — eight icons, nothing open.** The large-screen desktop shows eight big icons and no window; the other apps are in Start. Phones still start on About. Approved by Kurt with the plan.
+- **Delegated — windows open beside the icons.** They do not cover them, so the main apps stay one click away. Decided by the builder.
+
 ## 2026-12-25 — The game corner leaves the room (card #533)
 
 - **Locked — no game corner.** The game items at the back left are removed. Decided by Kurt ("remove the game thingy on the left behind").
@@ -12,7 +18,7 @@ Project-wide decisions that outlast a single feature, newest first. Labels: **Lo
 
 - **Locked — real materials.** The room shows wood grain, plaster, threads and cork, a real-looking desk plant, and soft shade where things touch. It is its own part, with its own go-live question, and must pass the same speed check. The window to walk up to and the "how it was made" app are not wanted now. Decided by Kurt.
 - **Delegated — pictures made once.** A script draws the material pictures, and the soft shade is one set of dark see-through spots. Working it out live was too heavy, and light painted per lamp and theme cannot follow the lamp switch. Decided by the planner.
-- **Assumption — the desk plant stays.** It was going to leave as a repeat, but Kurt picked the picture that shows it made real. To confirm in the go-live question.
+- **Locked — the desk plant stays.** It was going to leave as a repeat, but Kurt picked the picture that shows it made real, and approved going live with this named (Dec 25, Q176).
 
 ## 2026-12-22 — A warmer Creative room, without repeats (card #502)
 

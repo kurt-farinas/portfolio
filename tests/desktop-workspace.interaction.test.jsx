@@ -103,6 +103,75 @@ describe('portfolio desktop workspace', () => {
     });
   }
 
+  it('starts on an empty desktop on a large screen, and on About on a phone or its own link', async () => {
+    const at = async (path, width) => {
+      await renderWorkspace(path, width);
+      const state = ['windows', 'active'].map(id => host.querySelector(`[data-testid="${id}"]`).textContent);
+      await act(async () => root.unmount());
+      root = createRoot(host);
+      return state;
+    };
+    expect(await at('/', 1440)).toEqual(['', '']);
+    expect(await at('/#about', 1440)).toEqual(['about', 'about']);
+    expect(await at('/projects', 1440)).toEqual(['projects', 'projects']);
+    expect(await at('/', 375)).toEqual(['about', 'about']);
+    HTMLCanvasElement.prototype.getContext.mockReturnValue(null);
+    expect(await at('/', 1440)).toEqual(['', '']);
+  });
+
+  it('goes back to the empty desktop on the home URL instead of opening About', async () => {
+    await renderWorkspace();
+    const click = async label => act(async () => [...host.querySelectorAll('button')].find(button => button.textContent === label).click());
+    await click('Open projects');
+    await click('Browser back');
+    expect(host.querySelector('[data-testid="location"]').textContent).toBe('/');
+    expect(host.querySelector('[data-testid="windows"]').textContent).toBe('projects:min');
+    expect(host.querySelector('[data-testid="active"]').textContent).toBe('');
+  });
+
+  it('opens About when an empty desktop shrinks to phone width', async () => {
+    await renderWorkspace();
+    const resize = async width => act(async () => {
+      Object.defineProperty(window, 'innerWidth', { configurable: true, writable: true, value: width });
+      window.dispatchEvent(new Event('resize'));
+    });
+    await resize(375);
+    expect(host.querySelector('[data-testid="windows"]').textContent).toBe('about');
+    expect(host.querySelector('[data-testid="active"]').textContent).toBe('about');
+    // A phone that closed About keeps it closed while the browser bar comes and goes.
+    await act(async () => host.querySelector('[aria-label="Close About window"]').click());
+    await resize(376);
+    expect(host.querySelector('[data-testid="windows"]').textContent).toBe('');
+  });
+
+  it('shows the eight main apps as icons and all sixteen in Start', async () => {
+    await renderWorkspace();
+    const labels = root => [...host.querySelectorAll(root + ' .desktop-icon-label')].map(label => label.textContent);
+    expect(labels('#desktop-launcher')).toEqual(['Projects', 'Résumé', 'About', 'Contact', 'Experience', 'Recognition', 'After Hours', 'Terminal']);
+    await act(async () => host.querySelector('[aria-label="Open application list"]').click());
+    expect(labels('.retro-start-items')).toHaveLength(16);
+  });
+
+  it('opens About when only minimized apps are left on a desktop that shrinks to phone width', async () => {
+    await renderWorkspace();
+    const click = async label => act(async () => [...host.querySelectorAll('button')].find(button => button.textContent === label).click());
+    await click('Open projects');
+    await click('Browser back');
+    await act(async () => {
+      Object.defineProperty(window, 'innerWidth', { configurable: true, writable: true, value: 900 });
+      window.dispatchEvent(new Event('resize'));
+    });
+    expect(host.querySelector('[data-testid="windows"]').textContent).toBe('projects:min,about');
+    expect(host.querySelector('[data-testid="active"]').textContent).toBe('about');
+  });
+
+  it('marks the empty desktop with a heading and a hint', async () => {
+    await renderWorkspace();
+    // verify-retro-apps.mjs checks in a browser that it shows on phones and only screen readers get it on large screens.
+    expect(host.querySelector('.desktop-empty-state h1').textContent).toBe('Choose an app to open');
+    expect(host.querySelector('.desktop-empty-state p').textContent).toBe('Use Start to see every app.');
+  });
+
   it('opens one existing app, updates the URL, and restores it through browser history', async () => {
     await renderWorkspace();
     await act(async () => host.querySelectorAll('button')[0].click());
@@ -114,11 +183,12 @@ describe('portfolio desktop workspace', () => {
     await act(async () => host.querySelectorAll('button')[3].click());
     expect(host.querySelector('[data-testid="location"]').textContent).toBe('/projects');
     expect(host.querySelector('[data-testid="active"]').textContent).toBe('projects');
-    expect(host.querySelectorAll('.desktop-window[aria-labelledby]')).toHaveLength(3);
+    expect(host.querySelectorAll('.desktop-window[aria-labelledby]')).toHaveLength(2);
   });
 
   it('maximizes Projects in the monitor and preserves its restore rectangle on reopening', async () => {
     await renderWorkspace();
+    await act(async () => host.querySelector('[aria-label="Home: Open About app"]').click());
     await act(async () => host.querySelector('[data-testid="active"]').parentNode.querySelector('button').click());
     const projectWindow = () => host.querySelector('#desktop-window-title-projects').closest('.desktop-window');
     expect(projectWindow().classList.contains('is-maximized')).toBe(true);
@@ -141,6 +211,7 @@ describe('portfolio desktop workspace', () => {
 
   it('provides keyboard move and resize controls and restores minimized windows', async () => {
     await renderWorkspace();
+    await act(async () => host.querySelector('[aria-label="Home: Open About app"]').click());
     const title = host.querySelector('#desktop-window-title-about');
     const initialLeft = host.querySelector('.desktop-window').style.left;
     await act(async () => host.querySelector('[aria-label="Move About window"]').click());
@@ -191,6 +262,7 @@ describe('portfolio desktop workspace', () => {
 
   it('raises a covered window when keyboard focus enters its content', async () => {
     await renderWorkspace();
+    await act(async () => host.querySelector('[aria-label="Home: Open About app"]').click());
     await act(async () => host.querySelector('button').click());
     expect(host.querySelector('[data-testid="active"]').textContent).toBe('projects');
     await act(async () => host.querySelector('[data-app-id="about"] a').focus());

@@ -18,6 +18,7 @@ export const ACHIEVEMENTS = [
   { id: 'duck', label: 'Rubber-ducked', hint: 'Hear the duck out' }
 ];
 const ACHIEVEMENT_KEY = 'kurt-os-achievements';
+export const WALLPAPERS = ['Deep sea', 'Teal', 'Blue', 'Plum'];
 const SOUND_KEY = 'kurt-os-sound';
 const CRT_KEY = 'kurt-os-crt';
 // Length of the 3D monitor power-on shown during the room intro (matches the CSS animation in retro-os.css).
@@ -173,6 +174,6 @@ export function RetroOSProvider({ children }) {
     } finally { postGate.current = false; setSending(false); }
   }, [contactDraft]);
 
-  return <RetroOSContext.Provider value={{ theme, bootOpen, introKey, claimIntro, achievements, unlock, noteDeskOpen, soundEnabled, soundError, screenBooting, endScreenBoot, crtEffects, warmLamp, wallpaper, monitorOn, pressedKey, contactDraft, contactStatus, sending, toggleSound, playSound, pressKey, finishBoot, replayBoot: () => setBootOpen(true), toggleCrt: () => setCrtEffects(value => { try { localStorage.setItem(CRT_KEY, value ? 'off' : 'on'); } catch { /* Storage is optional. */ } return !value; }), toggleLamp: () => setWarmLamp(value => !value), cycleWallpaper: () => setWallpaper(value => (value + 1) % 3), togglePower, powerOn: () => { setMonitorOn(true); playSound('power'); }, setContactDraft, sendContact }}>{children}</RetroOSContext.Provider>;
+  return <RetroOSContext.Provider value={{ theme, bootOpen, introKey, claimIntro, achievements, unlock, noteDeskOpen, soundEnabled, soundError, screenBooting, endScreenBoot, crtEffects, warmLamp, wallpaper, monitorOn, pressedKey, contactDraft, contactStatus, sending, toggleSound, playSound, pressKey, finishBoot, replayBoot: () => setBootOpen(true), toggleCrt: () => setCrtEffects(value => { try { localStorage.setItem(CRT_KEY, value ? 'off' : 'on'); } catch { /* Storage is optional. */ } return !value; }), toggleLamp: () => setWarmLamp(value => !value), cycleWallpaper: () => setWallpaper(value => (value + 1) % WALLPAPERS.length), togglePower, powerOn: () => { setMonitorOn(true); playSound('power'); }, setContactDraft, sendContact }}>{children}</RetroOSContext.Provider>;
 }
 export function useRetroOS() { return useContext(RetroOSContext) || defaults; }

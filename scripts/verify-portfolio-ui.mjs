@@ -172,7 +172,10 @@ try {
           await page.getByRole('button', { name: 'Open desktop', exact: true }).press('Enter');
           await page.locator('[data-testid="desktop-workspace"]').waitFor({ timeout: 20000 });
         }
-        await expect(page.locator('.desktop-window.is-active')).toHaveAttribute('data-app-id', 'about');
+        // The desktop starts empty: the sea, eight icons and no window.
+        await expect(page.locator('.desktop-window')).toHaveCount(0);
+        await expect(page.locator('#desktop-launcher .desktop-icon:visible')).toHaveCount(8);
+        await expect(page.getByRole('heading', { name: 'Choose an app to open' })).toHaveCount(1);
         await page.waitForTimeout(1800);
         await page.screenshot({ path: path.join(output, width + '-' + scheme + '-monitor.png'), fullPage: true });
       }
@@ -191,7 +194,8 @@ try {
       }
       await expect(page.getByRole('button', { name: 'Open application list' })).toBeVisible();
       await page.getByRole('button', { name: 'Open application list' }).click();
-      await expect(page.locator('#desktop-launcher .desktop-icon')).toHaveCount(16);
+      await expect(page.locator('#desktop-launcher .desktop-icon')).toHaveCount(8);
+      await expect(page.locator('.retro-start-items .desktop-icon')).toHaveCount(16);
 
       const apps = [
         ['about', 'About'],
@@ -206,7 +210,8 @@ try {
         ['kurtordle', 'KurtOrdle'], ['bughunter', 'BugHunter 3D'], ['terminal', 'Terminal'], ['credits', 'Credits']
       ];
       for (const [appId, label] of apps) {
-        if (mobile && !await page.locator('#desktop-launcher').evaluate(element => element.classList.contains('is-open'))) {
+        // Start lists every app; the desktop shows only eight of them as icons.
+        if (!await page.locator('#desktop-launcher').evaluate(element => element.classList.contains('is-open'))) {
           await page.getByRole('button', { name: 'Open application list' }).click();
         }
         const shortcut = page.getByRole('button', { name: 'Open ' + label, exact: true });
