@@ -92,6 +92,17 @@ describe('moving', () => {
     expect(camera.position.x).toBeCloseTo(0, 9);
   });
 
+  it('a window resized during a lean still opens the picture, once', () => {
+    const [rig, camera] = start(), done = vi.fn();
+    rig.aspect = 1.6;
+    rig.lean(new Box3(new Vector3(-1, 4, -5), new Vector3(0, 5, -5)), { then: done });
+    run(rig, camera, 0.3);
+    rig.aspect = 1.5;
+    rig.lean(null, { ms: 0 });
+    rig.lean(null, { ms: 0 });
+    expect(done).toHaveBeenCalledTimes(1);
+  });
+
   it('moves at once with reduced motion, and the pointer turns nothing', () => {
     const [rig, camera] = start(), done = vi.fn();
     rig.calm = true;

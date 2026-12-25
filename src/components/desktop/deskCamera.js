@@ -76,7 +76,7 @@ export function createDeskCamera(wake) {
       const to = leanPose(camera.box, camera.aspect);
       // Already there: a hanging photo sways a little, so near is there.
       if (!move && camera.place === 'lean' && Math.hypot(...to.at.map((v, i) => v - pose.at[i])) < 0.05 && options.ms !== 0) options.then?.();
-      else camera.go(to, 'lean', options);
+      else camera.go(to, 'lean', box ? options : { then: move?.then, ...options });
     },
     finish() { if (move) { arrive(); wake(); } },
     point(x, y) { if (!press) { pointer = { x, y }; if (camera.place !== 'screen') wake(); } },

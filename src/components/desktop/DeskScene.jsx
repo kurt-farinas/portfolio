@@ -384,6 +384,7 @@ function DeskCamera({ rig, view, leaned, ready, reducedMotion }) {
       if (!introActive.current) return;
       endScreenBoot();
       rig.finish(); rig.frame(0, camera);
+      introActive.current = false; // also when a resize replaced the intro
     };
     const options = { capture: true, passive: true };
     ['pointerdown', 'wheel', 'keydown'].forEach(type => window.addEventListener(type, skip, options));
