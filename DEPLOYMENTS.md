@@ -1,3 +1,12 @@
+## 2026-12-25 12:23 — 24b0f8c — Real materials in the 3D room (PR #11)
+- By: Claude Code (planner-502c, builder-502c), requested by Kurt Fariñas (yes via inbox Q176)
+- Card: #502
+- Code: d9b2f0c → 24b0f8c (merge of PR #11, feature/real-materials; reviewed at 7a9652b)
+- Migrations: none
+- Backup: none (static site; roll back by redeploying d9b2f0c in Vercel)
+- Data changes: none
+- Verified: read-only checks on https://kurt-farinas-portfolio.vercel.app, before and after: /, /professional and /projects return 200 with no console or page errors. After: Vercel production build succeeded; at 1440×900 the room shows the new materials in dark and light mode, and all 13 material pictures load; /professional, /projects and a 390px phone view load none of them; /resume.pdf is 200 and /no-such-page 404. The speed check was not a full pass (4 of 6 lines inside the limits; the live version against itself 2 of 6); Kurt approved knowing that. Not checked on live: lamp off, a real phone, the picture for computers without 3D.
+
 ## 2026-12-25 00:57 — d9b2f0c — Warm sunset light in the 3D room (PR #10, look C part 1)
 - By: Claude Code (planner-502c, builder-502, builder-502b), requested by Kurt Fariñas (yes via inbox Q168)
 - Card: #502

@@ -4,7 +4,7 @@
 
 - **You get** the look C room you picked, with repeats 1 to 17 gone. Pictures: [the three looks](https://claude.ai/artifact/W4C2e8HU7eu4p6bDCJy9P2), [the repeats](https://claude.ai/artifact/AQfD4XC182sidAXEtWLuuU).
 - **Part 1, warm light:** live since Dec 25.
-- **Real materials, the next part (your pick on Dec 24):** wood grain on the desk and floor, plaster on the wall, threads in the rug, real leaves on the desk plant, and soft shade where things touch. Nothing moves. [Picture](https://claude.ai/artifact/6kzy1tWgKTvS18EH4cJpBU). The window you walk up to and "how it was made" are not included.
+- **Real materials:** live since Dec 25.
 - **Part 2, new desktop:** the deep sea with a whale as the screen picture (your pick, Dec 22), 8 big icons, closer camera. The other apps move to Start, and About no longer opens by itself.
 - **Part 3, full wall:** one long string of bulbs, frames with your real projects and certificates, slim name bar. Room repeats go (1 to 5, 15 to 17). The slim bar drops the line about your job and OJT rating; both stay in About and on the Professional side.
 - **Part 4, fewer words:** repeats 6 to 14 go. This is the part people on phones will notice; before it, only the small desk drawing on phones changes a little.
@@ -17,17 +17,17 @@
 
 ## Handoff
 
-- Hub: planner-502c. Your end-of-turn report reaches it.
+- Hub: planner-502d, from planner-502c. Your end-of-turn report reaches it.
 - Builder: Claude Opus 5.6 at effort medium (Kurt, Dec 22 and 24). `builder-502c` builds Real materials. Not Gemini, because the risk is 3D speed, which needs measuring and not only a good look.
 - Card: #502
 - Kurt's words: "so if my new updated workflow is here, then i wanna try it." / "it's like my portfolio but theirs looks better" / "look C, but remove redundancy" / "but how about the contents and the environment redundancy?" / then yes to 1 to 5 and 6 to 17, and yes to this plan "but change the wallpaper" / then "make the environment just sunset i like the vibe. and make a wallapper that matches it". For Real materials he picked A: "Real materials only (wood grain, plaster wall, real-looking plant, soft shade)".
 - Report: end your turn after each part with the phase report (at most 400 characters).
 - Ask the hub on hard calls. Never use EnterWorktree or switch folders. Whole suites and browser scripts go through `heavy.ps1 "#502 <what>" <command>`, in the background.
-- This plan is `planning/creative-look-roadmap.md` in the worktree `.claude/worktrees/creative-look`. Each part has its own branch from the updated main; Real materials is `feature/real-materials`. Commit the plan with the part.
+- This plan is `planning/creative-look-roadmap.md` in the worktree `.claude/worktrees/creative-look`. Each part has its own branch from the updated main; part 2 is `feature/new-desktop`, whose first commit is the deploy log of Real materials. Commit the plan with the part.
 
 ## Status, goal, scope
 
-- Status: approved by Kurt, Dec 22 (Q948 A). Part 1 is live (Dec 25, PR #10, Q168). Real materials is being built (Q166 A). Order after it: parts 2, 3, 4. Parts 3 and 4 are firm on what, provisional on exact positions. The camera ideas (`fix-q502b`) are not in this plan until Kurt picks one.
+- Status: approved by Kurt, Dec 22 (Q948 A). Part 1 (PR #10) and Real materials (PR #11) are live since Dec 25. Next: part 2, then 3 and 4. Parts 3 and 4 are firm on what, provisional on exact positions.
 - Goal: the Creative room matches [look C cleaned](https://claude.ai/artifact/AQfD4XC182sidAXEtWLuuU) (top picture), at no real cost in speed.
 - Reference values: `C:\Users\Kurtong\.claude-pmpc\briefs\502-look-mock-clean.patch`. It is a picture test. Take numbers from it; never apply or commit it (`mockLook.js`, `?look=`, inline styles).
 
@@ -38,7 +38,10 @@
 - Locked: the room is always at sunset, in both themes; the clock no longer changes it (Kurt, Dec 22, inbox Q8). This replaces his Q948 answer that it follows the clock. The desk clock and taskbar still show the real time.
 - Locked: the screen picture is the deep sea with a whale (Kurt, Dec 22, picked over night space and 90s shapes). It must not be a sunset, because that repeats the window (his words: "maybe having the wallpaper as wallpaper also is quite redundant huh? maybe find others that will fit or a contrast").
 - Locked: Real materials only: wood grain, plaster wall, real-looking plant, soft shade; its own part and go-live question; it must pass the same speed check (Kurt, Dec 24, Q166 A). The window and the steps app of that page are out.
-- Assumption: the desk plant stays. Part 3 was going to remove it as a repeat, but Kurt then picked the picture with that plant made real. Named in the go-live question of Real materials.
+- Locked: the desk plant stays (Kurt, Dec 25, Q176, approved with this named).
+- Locked: the game corner at the back left goes (Kurt, Dec 25, Q176). It is its own small job, card #533, and part 2 starts after it is live, because both change the room and its pictures.
+- Open: the camera. Kurt has not picked yet on [the camera page](https://claude.ai/artifact/RAFWEHzBZm95vShdUHcyK7) (sit down, stops, walk in, or keep). It replaces the `deskPose` line of part 2.
+- Open: the speed test. Its limits are finer than its own noise: the live room against itself failed 4 of 6 lines on Dec 25. Agree on a steadier measure, with its limits, before measuring part 2.
 - Delegated (hub): the materials are small pictures made once by a script from the mock's formulas, and the soft shade is one set of dark, see-through pictures. Rejected: working it out live as the mock does (too heavy) and painted light per lamp and theme (three sets, 1 to 2 MB, and it cannot follow the lamp switch).
 - Assumption: lamp and bulbs are on at every hour, as in the pictures. The Start menu "Desk lamp" setting starts On, and Off turns both off.
 - Assumption: light mode keeps its cream wall and gets the warm lights. The test pictures showed dark mode only.
@@ -75,7 +78,7 @@ Speed gate, before the merge question:
 
 Checks: `npm test -- --run`, `npm run build`, `npm run theme:check`, `git diff --check`; then `verify-portfolio-ui`, `verify-retro-apps`, `verify-room-polish`, `verify-fragrance-tray`, `verify-gaming-crt`, `verify-playstation-corner`, `verify-window-cat`, `verify-mobile-polish`. The hub looks at both room pictures, plus lamp Off in both themes.
 
-## Real materials (now, after part 1)
+## Real materials (live)
 
 Outcome: the room looks like `img/after.webp` on [the picked page](https://claude.ai/artifact/6kzy1tWgKTvS18EH4cJpBU), at the same speed. That picture also has a small glow on the bulbs and lamp and darker edges; those are the film finish, not part of the pick, so leave them out.
 
@@ -107,7 +110,7 @@ Checks: the same list as part 1, plus `verify-desktop-input` and `verify-camera-
 
 - [ ] One long string replaces the short one: 44 bulbs in one instanced mesh, 5 different photos (index 11 becomes 36, the lake). Three wall lights from the test go with it (7.5, at x -8.4, -5.2 and -2) and switch with the lamp; without them the left wall is darker than the picture.
 - [ ] Frames: Verve, Better San Jose, General Merchandise, AI Fluency, and the real OJT certificate where the drawn one hung. Shrink textures with `fitTexture`.
-- [ ] Remove the Projects note, cork board, two desk photos and hidden résumé sheet, with their code, click areas and unused tokens. The desk plant stays if Kurt confirmed it (see Decisions).
+- [ ] Remove the Projects note, cork board, two desk photos and hidden résumé sheet, with their code, click areas and unused tokens. The desk plant stays.
 - [ ] Keyboard, mouse and microphone open their own Gear photos (`mchose-ace60`, `attack-shark-x6`, `fifine-k678`).
 - [ ] Slim name bar: name, role, Professional view, Projects, Résumé PDF. The name becomes the page's `h1`. "Use the lighter view" must still fit at 1100px.
 - [ ] "Desk explorer" must stay reachable: 5 different kinds of object still open something. Mirror removed objects in `MobileWorkbench.jsx`. Same checks and speed gate.
@@ -140,4 +143,4 @@ Checks: the same list as part 1, plus `verify-desktop-input` and `verify-camera-
 - Old links such as `/projects#gym` and `/#my-computer` still land in the right place (part 4).
 - A narrow 1100px window: the slim bar and the hint do not overlap (part 3).
 
-Next step: Real materials, the speed gate and the go-live question.
+Next step: part 2, once card #533 is live and Kurt has picked a camera.
