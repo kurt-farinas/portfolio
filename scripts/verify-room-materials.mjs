@@ -51,7 +51,7 @@ const unevenness = async (png, box) => {
 const room = async blocked => {
   const { context, page, asked, errors } = await open('/', { blocked });
   await page.locator('.desk-loading').waitFor({ state: 'detached', timeout: 60000 });
-  assert.equal(asked.size, 13, 'the room asks for its 13 pictures');
+  assert.equal(asked.size, 14, 'the room asks for its 14 pictures');
   await page.mouse.move(1439, 899);
   await page.waitForTimeout(1500);
   const png = await page.screenshot({ path: `${output}${blocked ? 'pictures-blocked' : 'pictures-loaded'}.png` });
@@ -61,7 +61,7 @@ const room = async blocked => {
     assert.ok(red > 60 && red > blue, `${name} is lit and warm (${[red, green, blue].map(Math.round)})`);
   }
   if (!blocked) {
-    assert.equal(await page.evaluate(() => new Set(window.__materials.values()).size), 13, 'all 13 pictures are on the graphics chip');
+    assert.equal(await page.evaluate(() => new Set(window.__materials.values()).size), 14, 'all 14 pictures are on the graphics chip');
     await page.getByRole('button', { name: 'Open desktop', exact: true }).press('Enter');
     await page.getByRole('button', { name: 'Expand desktop', exact: true }).click();
     await page.waitForFunction(() => window.__materials.size === 0, undefined, { timeout: 10000 });

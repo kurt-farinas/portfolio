@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useEffect, useMemo } from 'react';
 import { useLoader, useThree } from '@react-three/fiber';
-import { BufferAttribute, Color, RepeatWrapping, SRGBColorSpace, TextureLoader } from 'three';
-import { SHADE_FILE, SURFACES, SURFACE_FILES } from './roomSurfaces';
+import { BufferAttribute, Color, CubeUVReflectionMapping, LinearFilter, RepeatWrapping, SRGBColorSpace, TextureLoader } from 'three';
+import { REFLECTION_FILE, REFLECTION_GAIN, SHADE_FILE, SURFACES, SURFACE_FILES } from './roomSurfaces';
 
 // A material picture is an extra: one that cannot load becomes null, so the room still opens in its plain colours.
 export class OptionalTextureLoader extends TextureLoader {
@@ -11,7 +11,7 @@ export class OptionalTextureLoader extends TextureLoader {
 }
 
 const KINDS = Object.keys(SURFACES);
-const URLS = KINDS.flatMap(kind => SURFACE_FILES[kind]);
+const URLS = [...KINDS.flatMap(kind => SURFACE_FILES[kind]), REFLECTION_FILE];
 const RoomSurfaces = createContext({});
 
 // Loads the pictures once for the whole room, behind the loading panel, and frees them when the room closes.
@@ -21,7 +21,15 @@ export function RoomSurfacesProvider({ children }) {
   const gl = useThree(state => state.gl);
   const surfaces = useMemo(() => {
     const anisotropy = Math.min(4, gl.capabilities.getMaxAnisotropy());
-    return Object.fromEntries(KINDS.map((kind, i) => {
+    const reflection = loaded.at(-1);
+    if (reflection) {
+      // Already in the layout three.js reflects from, so it goes to the graphics chip as it is: nothing is drawn or blurred at load.
+      reflection.mapping = CubeUVReflectionMapping;
+      reflection.colorSpace = SRGBColorSpace;
+      reflection.generateMipmaps = false;
+      reflection.minFilter = LinearFilter;
+    }
+    const pictures = Object.fromEntries(KINDS.map((kind, i) => {
       const pair = [loaded[i * 2], loaded[i * 2 + 1]];
       pair.forEach((texture, index) => {
         if (!texture) return;
@@ -31,6 +39,7 @@ export function RoomSurfacesProvider({ children }) {
       });
       return [kind, pair];
     }));
+    return { ...pictures, reflection };
   }, [loaded, gl]);
   useEffect(() => () => loaded.forEach(texture => texture?.dispose()), [loaded]);
   return <RoomSurfaces.Provider value={surfaces}>{children}</RoomSurfaces.Provider>;
@@ -47,7 +56,16 @@ export function surfaceLook(kind, token, surfaces) {
 export function SurfaceMaterial({ kind, color, ...props }) {
   const surfaces = useContext(RoomSurfaces);
   const look = useMemo(() => surfaceLook(kind, color, surfaces), [kind, color, surfaces]);
-  return <meshStandardMaterial {...look} roughness={SURFACES[kind].roughness} userData={{ surface: kind }} {...props} />;
+  return <meshStandardMaterial {...look} roughness={SURFACES[kind].roughness} userData={{ surface: kind, tile: SURFACES[kind].tile }} {...props} />;
+}
+
+// For the monitor, keyboard, mouse, microphone and perfumes only: they reflect the room picture. grain (0 to 1) adds the fine
+// bumps of moulded plastic, borrowed from the plaster picture at a much smaller size; inside MergeStatic only, like SurfaceMaterial.
+const PLASTIC_TILE = [0.9, 0.9];
+export function ObjectMaterial({ grain = 0, shine = 1, roughness = 0.5, ...props }) {
+  const { reflection, wall } = useContext(RoomSurfaces);
+  return <meshStandardMaterial envMap={reflection ?? null} envMapIntensity={REFLECTION_GAIN * shine} roughness={roughness}
+    {...(grain > 0 && { normalMap: wall?.[1] ?? null, normalScale: [grain, grain], userData: { surface: 'plastic', tile: PLASTIC_TILE } })} {...props} />;
 }
 
 // Lays a picture over geometry by its real size. Each triangle takes the side it faces most (x, y or z), so the grain

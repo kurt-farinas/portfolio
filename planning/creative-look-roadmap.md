@@ -6,6 +6,7 @@
 - **Part 1, warm light:** live since Dec 25.
 - **Real materials:** live since Dec 25.
 - **Part 2a, new desktop:** the deep sea with a whale as the screen picture (your pick, Dec 22), 8 big icons. The other apps move to Start, and About no longer opens by itself.
+- **Real 1990s desk objects (your pick, Dec 25, Q235 A):** an old tube monitor, a lettered 101-key keyboard, a corded two-button mouse, and your own four perfumes and FIFINE mic as they look in your photos. No new lights. Its own speed check and go-live question. Pictures: [the options page](https://claude.ai/artifact/4f6a8hsbJ9B9oG51x8tpCy).
 - **Part 2b, sit down (your camera pick, Dec 25):** you sit in the chair, drag to look around, click a thing to lean closer; the screen opens on a click, not when the mouse passes over it.
 - **Part 2c, stop buttons:** the named stops from option B, added after 2b (your words).
 - **Part 3, full wall:** one long string of bulbs, frames with your real projects and certificates, slim name bar. Room repeats go (1 to 5, 15 to 17). The slim bar drops the line about your job and OJT rating; both stay in About and on the Professional side.
@@ -45,7 +46,10 @@
 - Locked: the camera is "Sit down" from [the camera page](https://claude.ai/artifact/RAFWEHzBZm95vShdUHcyK7): drag to look, click to lean closer, "with B's seven buttons added after" (Kurt, Dec 25, Q177 A). It replaces the old `deskPose` line of part 2.
 - Delegated (hub, Dec 25): part 2 is cut in three, each with its own PR and go-live question (Kurt's small-parts rule): 2a new desktop, 2b sit down, 2c stop buttons. 2a changes only the screen, so it can go live while the camera is built.
 - Delegated (hub, Dec 25, twice): the speed check is replaced, see "Speed check (from part 2a)". The old one compared p50 and p95 of 5 short runs; those jump in 16.7 ms steps, so a 10% limit was finer than its own noise (live against itself failed 4 of 6 lines on Dec 25).
-- Assumption (hub, Dec 25; shown to Kurt with part 2b's go-live question): with Sit down, a click on a thing that opens an app (notes, keyboard, mouse, microphone, certificate, tray rim, the printed page) glides to the screen with that app open, as today, because that is where the app shows. A thing that opens a picture (photos on the string, bottles) leans toward it and then opens the picture. The window, the duck, the lamp and the monitor power button lean toward the thing and then do what they do today.
+- Locked: the desk objects become "A. A real 1990s desk, with your own perfumes and mic" from [the options page](https://claude.ai/artifact/4f6a8hsbJ9B9oG51x8tpCy), as its own part with its own speed check and go-live question, no new lights (Kurt, Dec 25, Q235 A). It comes after 2a and before 2b: 2b had not started, so going first costs nothing.
+- Delegated (hub, Dec 25): the objects' reflections come from one small picture of the room, made once by a script and shipped like the material pictures, on these objects only. The page's live cube camera and PMREM are out (a render of the whole room at load, and the Real materials rule of no environment map for the room).
+- Locked (Kurt, Dec 25, "aight looks good" in answer to it): with Sit down, a click on a thing that opens an app (notes, keyboard, mouse, microphone, certificate, tray rim, the printed page) glides to the screen with that app open, as today, because that is where the app shows. A thing that opens a picture (photos on the string, bottles) leans toward it and then opens the picture. The window, the duck, the lamp and the monitor power button lean toward the thing and then do what they do today.
+- Open (ask when part 3 starts): the keyboard and mouse are now 1990s ones, not Kurt's own, so repeat 15 (they open their Gear photos) fits only the microphone. Keep the keyboard and mouse opening Projects, or drop them as click targets?
 - Open (ask when 2c starts): option B had a "Games" stop, and the game corner is gone. Which stop takes its place, or six stops.
 - Delegated (hub): the materials are small pictures made once by a script from the mock's formulas, and the soft shade is one set of dark, see-through pictures. Rejected: working it out live as the mock does (too heavy) and painted light per lamp and theme (three sets, 1 to 2 MB, and it cannot follow the lamp switch).
 - Assumption: lamp and bulbs are on at every hour, as in the pictures. The Start menu "Desk lamp" setting starts On, and Off turns both off.
@@ -127,7 +131,22 @@ If a later part fails a line: cut what that part added, in the order its section
 - [ ] Checks: `npm test -- --run`, `npm run build`, `npm run theme:check`, `git diff --check`; then `verify-portfolio-ui`, `verify-retro-apps`, `verify-room-polish`, `verify-fragrance-tray`, `verify-window-cat`, `verify-mobile-polish`, `verify-desktop-input`, `verify-readable-monitor`, `verify-room-materials`, `verify-camera-zoom` (it failed the same way on live on Dec 25: name it as pre-existing if it still does), and the new speed check. The game-corner checks left with card #533.
 - Result (Dec 25): every check passes except `verify-camera-zoom`, which fails the same way on live, and the speed check: 6 of 8 lines pass, 2 fail (1440x900 idle gpu 8.553 against a limit of 6.269; 2560x1440 sweep cpu 2.941 against 2.823). All runs are on the card. Open: the hub decides.
 
-## Part 2b: sit down (after 2a is live)
+## Real 1990s desk objects (after 2a is live)
+
+Reference: the options page's source, `C:\Users\Kurtong\.claude-pmpc\briefs\502-objects-page\objects.js` (a picture test: take shapes, sizes and numbers from it, never import or commit it), and its text in `words.js`, option A. Target pictures: option A on [the options page](https://claude.ai/artifact/4f6a8hsbJ9B9oG51x8tpCy).
+
+- [x] **Monitor:** sloped frame round a dark glass, deep back with air slots, round foot, buttons and a small Kurt-OS plate. The glass only adds reflections; the desktop picture on it and its 1280x760 alignment (`MONITOR_CENTER_Y`, `MONITOR_SCREEN_Z`) do not move. Power button, monitor power and the screen glow work as today.
+- [x] **Keyboard:** full 101 keys, grey and cream, real letters, hollowed tops, raised rim, three small lights. Pressed keys still move (the mock draws all keys as one mesh; keep the instanced caps). Mouse: two buttons, no wheel, cord running behind the monitor.
+- [x] **Perfumes and mic:** the four bottles as the page's text describes them (thick glass and rope cap on Hawas Ice, speckled stone and hoop on Afnan, eight-sided Liquid Brun with its gold stone, chrome frame on Jaguar); each still opens its own photo and the tray rim Gear & Collections. The FIFINE K678 on a short foot, opening Contact.
+- [x] **Reflections:** one small room picture made by a script next to `scripts/make-room-textures.mjs` (same input, same output), set on these objects' materials only, loaded with the other room pictures, freed on leaving, never on phones. Glass and shiny parts draw once (no second render of the room).
+- [x] **Speed:** no new lights; draw calls at most 178 (today 155) and triangles at most 100k (today 67k), printed before and after. Shaders for the new materials compile behind the loading panel (0 new shaders on lamp, monitor and theme changes). The speed check, all lines. If a line fails, cut in this order and measure again: reflections on the keyboard and mouse, then key letters as one picture instead of per-key, then the bottles' inner liquid.
+- [x] **Keep:** sticky notes stay on the monitor edge (0.165 forward of the new frame), the sheet behind the keyboard, hover tint and tooltips on every object, `SoftShade` entries moved with any object that moved, light theme, the mobile drawing's monitor, keyboard and mouse to match.
+- [x] Retake the 2 room pictures; click areas move only if an object moved.
+- [x] Guides: `AGENTS.md` (the lines on the CRT, keyboard caps, mouse, bottles and the no-environment-map rule), `DESIGN.md`, `standards/realtime-3d.md`, `DECISIONS.md`.
+- [x] Checks: the list of 2a, plus `verify-room-materials`.
+- Result (Dec 26): 200 unit tests, 9 of 10 browser checks and all 8 speed lines pass; `verify-camera-zoom` fails at the same line on live. Draw calls 158 before, 157 after; triangles 68,125 before, 66,473 after; 0 new shaders on lamp, monitor and theme changes. Two attackers: no serious findings.
+
+## Part 2b: sit down (after the desk objects are live)
 
 Reference: the camera page's source, `C:\Users\Kurtong\.claude-pmpc\briefs\502-camera-page\room.js` (a picture test: take numbers from it, never import or commit it): `seat()` line 34, the head turn in `tick()` lines 108-114 and `dead()`, `leanTo()` lines 129-141, the click rules in the pointer handlers lines 177-206.
 

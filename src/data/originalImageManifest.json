@@ -551,6 +551,10 @@
     "width": 512,
     "height": 512
   },
+  "/textures/reflection.webp": {
+    "width": 384,
+    "height": 512
+  },
   "/textures/rug-normal.webp": {
     "width": 512,
     "height": 512

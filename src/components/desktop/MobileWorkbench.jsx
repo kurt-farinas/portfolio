@@ -41,9 +41,13 @@ export default function MobileWorkbench() {
       <path fill="var(--desk-pot)" d="M13 62h9l-1 7h-7z" />
       <path fill="var(--desk-plant)" d="M17 64q-10-12-9-1t3 16q9 5 2 7-7-10-1-14 4-3 5-8z" />
       <g transform="translate(4 -2)">
-      <path fill="var(--desk-retro-edge)" d="M229 19 239 26v66h-10z" />
-      <path fill="var(--desk-retro-shell)" d="M117 19h112v73H117z" />
-      <path fill="var(--desk-retro-recess)" d="M124 26h98v56h-98z" />
+      {/* A tube monitor: deep back with air slots, sloped frame, dark glass. */}
+      <path fill="var(--desk-retro-edge)" d="M228 20 241 29v52l-13 10z" />
+      <path stroke="var(--desk-retro-recess)" d="M232 70v13m3-14v12m3-13v11" />
+      <rect x="115" y="17" width="115" height="75" rx="4" fill="var(--desk-retro-shell)" />
+      <path fill="var(--desk-retro-edge)" d="M121 23h104v58H121z" />
+      <path fill="var(--desk-retro-key)" d="m121 81 4-4h96l4 4z" />
+      <path fill="var(--desk-object-dark)" d="M125 27h96v54h-96z" />
       {/* The screen: the deep sea with its whale, and two columns of icons. */}
       <path fill="var(--desk-sea-light)" d="M128 30h90v14h-90z" />
       <path fill="var(--desk-sea)" d="M128 44h90v18h-90z" />
@@ -51,12 +55,18 @@ export default function MobileWorkbench() {
       <path fill="var(--desk-whale)" d="M166 55q6-10 20-9 10 1 18 6l8-5v12l-8-3q-10 5-22 5-13 0-16-6z" />
       <path fill="var(--desk-whale-belly)" d="M166 55q8 4 20 3-8 5-13 3-5-1-7-6z" />
       <path fill="var(--desk-paper)" d="M133 34h7v6h-7zm12 0h7v6h-7zm-12 11h7v6h-7zm12 0h7v6h-7zm-12 11h7v6h-7zm12 0h7v6h-7zm-12 11h7v6h-7zm12 0h7v6h-7z" />
-      <path fill="var(--desk-retro-edge)" d="M160 92h27v8h-27z" />
+      <path fill="var(--desk-retro-edge)" d="M185 85h28v3h-28zm32 0h7v3h-7zM120 85h12v3h-12z" />
+      <ellipse cx="173" cy="96" rx="24" ry="4" fill="var(--desk-retro-edge)" />
       </g>
       <path fill="var(--desk-board)" d="M14 99 307 94 330 105 35 113Z" />
       <path fill="var(--desk-frame)" d="M35 113 330 105v7L35 120Z" />
       <path fill="var(--desk-frame)" d="M28 111h7v13h-7zm277 0h7v13h-7z" />
-      <path fill="var(--desk-retro-key)" d="M137 101h73v6h-73z" />
+      {/* A full-size keyboard with its number block, and a mouse whose cord runs behind the monitor. */}
+      <path fill="var(--desk-retro-shell)" d="M131 100h86l2 8h-90z" />
+      <path fill="var(--desk-retro-key)" d="M134 102h51v4h-52zm64 0h17v4h-17z" />
+      <path fill="var(--desk-key-grey)" d="M187 102h9v4h-9zm-54 3h9v1h-9zm44 0h9v1h-9z" />
+      <path stroke="var(--desk-retro-edge)" fill="none" d="M229 101q-1-5 6-6 3-1-2-3" />
+      <ellipse cx="228" cy="104" rx="4" ry="3.5" fill="var(--desk-retro-shell)" />
       <path fill="var(--desk-mug)" d="m83 101 23-1 1 8-23 1z" />
       <path fill="var(--desk-paper)" d="m85 101 20-1 1 6-20 1z" />
       <path stroke="var(--desk-note-yellow)" strokeWidth="2" d="m110 100 3 8" />
@@ -67,13 +77,14 @@ export default function MobileWorkbench() {
       <path fill="var(--desk-lamp)" d="m50 59 22-7 7 16H47z" />
       <path fill="var(--desk-mug)" d="M267 88h12v13h-12z" />
       <path stroke="var(--desk-mug)" strokeWidth="3" fill="none" d="M279 91q10 0 0 7" />
-      <path fill="var(--desk-hardware-edge)" d="M250 78h5v17h-5zm-3-12h11v14h-11z" />
+      <path fill="var(--desk-hardware-edge)" d="M256 86h3v9h-3zm-4 9h11v2h-11zm0-17h2v6h7v-6h2v8h-11zm2-1h7v6h-7z" />
+      <rect x="253" y="66" width="9" height="13" rx="4.5" fill="var(--desk-hardware-edge)" />
       <path fill="var(--desk-board)" d="M284 96h43v5h-43z" />
       <rect x="287" y="84" width="8" height="13" rx="2" fill="var(--desk-hawas-blue)" />
       <path fill="var(--desk-hawas-cap)" d="M289 80h4v5h-4z" />
       <rect x="297" y="84" width="8" height="13" rx="1" fill="var(--desk-fragrance-stone)" />
       <path stroke="var(--desk-object-dark)" strokeWidth="2" fill="none" d="M300 84v-3m-1-3a2 2 0 1 0 4 0 2 2 0 1 0-4 0" />
-      <path fill="var(--desk-fragrance-brown)" d="m307 84-1 13h8l-1-13zm-1-7h8v5h-8z" />
+      <path fill="var(--desk-fragrance-brown)" d="m308 83-2 14h8l-2-14zm-1-6h6v5h-6z" />
       <path stroke="var(--desk-fragrance-gold)" strokeWidth="2" d="M307 84h6m-6 12h6" />
       <rect x="316" y="84" width="8" height="13" rx="2" fill="var(--desk-fragrance-silver)" />
       <path fill="var(--desk-fragrance-red)" d="M317 86h6v10h-6z" />

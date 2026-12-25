@@ -1,9 +1,9 @@
-// Draws the small material pictures of the 3D room (wood, plaster, cloth, cork) and the soft shade spot.
-// Every picture repeats without a seam, and the same input always gives the same picture.
+// Draws the small material pictures of the 3D room (wood, plaster, cloth, cork), the soft shade spot and the picture that shiny
+// desk objects reflect. Every material picture repeats without a seam, and the same input always gives the same picture.
 // Usage: node scripts/make-room-textures.mjs, then node scripts/prepare-portfolio-assets.mjs
 import fs from 'node:fs/promises';
 import sharp from 'sharp';
-import { SHADE_FILE, SURFACES, SURFACE_FILES } from '../src/components/desktop/roomSurfaces.js';
+import { REFLECTION_FILE, REFLECTION_GAIN, SHADE_FILE, SURFACES, SURFACE_FILES } from '../src/components/desktop/roomSurfaces.js';
 
 const PUBLIC = new URL('../public', import.meta.url);
 const wrap = (value, period) => ((value % period) + period) % period;
@@ -61,8 +61,8 @@ const RECIPES = {
 
 const toScreen = value => Math.round(255 * (value <= 0.0031308 ? value * 12.92 : 1.055 * value ** (1 / 2.4) - 0.055));
 const clamp = value => Math.min(1, Math.max(0, value));
-async function save(file, pixels, size, options) {
-  await sharp(pixels, { raw: { width: size, height: size, channels: 3 } }).webp({ effort: 6, ...options }).toFile(new URL('.' + file, PUBLIC + '/').pathname.replace(/^\/(\w:)/, '$1'));
+async function save(file, pixels, [width, height], options) {
+  await sharp(pixels, { raw: { width, height, channels: 3 } }).webp({ effort: 6, ...options }).toFile(new URL('.' + file, PUBLIC + '/').pathname.replace(/^\/(\w:)/, '$1'));
 }
 
 await fs.mkdir(new URL('textures', PUBLIC + '/'), { recursive: true });
@@ -80,8 +80,8 @@ for (const [kind, { height, tint, bump }] of Object.entries(RECIPES)) {
     const length = Math.hypot(...slope, 1);
     [-slope[0] / length, -slope[1] / length, 1 / length].forEach((value, i) => { normal[out + i] = Math.round((value * 0.5 + 0.5) * 255); });
   }
-  await save(SURFACE_FILES[kind][0], colour, size, { quality: 82 });
-  await save(SURFACE_FILES[kind][1], normal, size, { quality: 82 });
+  await save(SURFACE_FILES[kind][0], colour, [size, size], { quality: 82 });
+  await save(SURFACE_FILES[kind][1], normal, [size, size], { quality: 82 });
 }
 // One round spot, dark in the middle and gone at the rim; SoftShade stretches its middle to fit each object.
 const SPOT = 128, spot = Buffer.alloc(SPOT * SPOT * 3);
@@ -89,10 +89,81 @@ for (let i = 0; i < SPOT * SPOT; i += 1) {
   const reach = Math.hypot((i % SPOT) + 0.5 - SPOT / 2, Math.floor(i / SPOT) + 0.5 - SPOT / 2) / (SPOT / 2 - 1);
   spot.fill(Math.round(255 * (1 - step(0, 1, reach)) ** 1.5), i * 3, i * 3 + 3);
 }
-await save(SHADE_FILE, spot, SPOT, { quality: 90 });
+await save(SHADE_FILE, spot, [SPOT, SPOT], { quality: 90 });
+
+// The reflection. Walls, desk and floor are big flat planes; the window, lamp, screen and the light parts of the room behind the
+// visitor are cards. [width, height, colour, strength, centre, turn].
+const linear = hex => [1, 3, 5].map(i => { const v = parseInt(hex.slice(i, i + 2), 16) / 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
+const EYE = [2, 1.9, 1.6];
+const CARDS = [
+  [1.4, 1, '#ffae6a', 14, [4.45, 5.35, -4.7]], [1.4, 1, '#ffae6a', 14, [5.95, 5.35, -4.7]], [1.4, 1, '#ff9a5c', 9, [4.45, 4.25, -4.7]], [1.4, 1, '#ff9a5c', 9, [5.95, 4.25, -4.7]],
+  [0.5, 0.5, '#ffd9a0', 30, [-3.45, 1.75, -0.1]], [3.8, 2.2, '#9fc0c0', 0.8, [0, 2.54, -0.8]],
+  [7, 5, '#d9a273', 2.2, [-7, 4.5, 10], 0.5], [1.2, 5, '#ffe2bd', 5, [-2.2, 4, 11]], [1, 5, '#ffd0a0', 4, [13, 3.5, 3], 1.4], [1, 4, '#ffd0a0', 3, [-8.5, 3, 3], 1.4], [3, 5, '#ffb27a', 1.8, [9, 4, 9], 0.6]
+].map(([width, height, colour, strength, centre, turn = 0]) => ({ width, height, colour: linear(colour).map(value => value * strength), centre, side: [Math.cos(turn), 0, -Math.sin(turn)], out: [Math.sin(turn), 0, Math.cos(turn)] }));
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const unit = a => { const length = Math.hypot(...a); return a.map(value => value / length); };
+function seen(way) {
+  let near = Infinity, colour = [0.04, 0.03, 0.022]; // the dark room behind the visitor
+  const plane = (axis, place, hit) => { const far = (place - EYE[axis]) / way[axis]; if (far > 0 && far < near) { const at = way.map((value, i) => EYE[i] + value * far), found = hit(at); if (found) { near = far; colour = found; } } };
+  plane(1, 0.78, ([x, , z]) => Math.abs(x) < 6 && Math.abs(z) < 3.4 && [0.2, 0.08, 0.035]);
+  plane(1, -1.5, () => [0.03, 0.018, 0.012]);
+  plane(2, -5, () => [0.04, 0.04, 0.032]);
+  for (const { width, height, colour: light, centre, side, out } of CARDS) {
+    const from = centre.map((value, i) => value - EYE[i]), far = dot(from, out) / dot(way, out);
+    if (!(far > 0 && far < near)) continue;
+    const at = way.map((value, i) => value * far - from[i]);
+    if (Math.abs(dot(at, side)) < width / 2 && Math.abs(at[1]) < height / 2) { near = far; colour = light; }
+  }
+  return colour;
+}
+// Faces and their order as in three.js (cube_uv_reflection_fragment): +x, +y, +z, then -x, -y, -z.
+const FACES = [(u, v) => [1, v, u], (u, v) => [-u, 1, -v], (u, v) => [-u, v, 1], (u, v) => [-1, v, -u], (u, v) => [-u, -1, v], (u, v) => [u, v, -1]];
+const FACE = 128, WIDE = 3 * FACE, HIGH = 4 * FACE;
+const mirror = Buffer.alloc(WIDE * HIGH * 3);
+// The whole view as 6 x 64 x 64 pixels, each with the share of the sphere it covers, for the very blurred copies.
+const VIEW = FACES.flatMap(face => Array.from({ length: 4096 }, (_, i) => {
+  const at = face(((i % 64) + 0.5) / 32 - 1, (Math.floor(i / 64) + 0.5) / 32 - 1), way = unit(at);
+  return [...way, ...seen(way).map(value => value * Math.hypot(...at) ** -3), Math.hypot(...at) ** -3];
+}));
+// [face size, how many blurred copies of that size come before it, roughness three.js expects there]
+const COPIES = [[128, 0, 0], [64, 0, 0.108], [32, 0, 0.152], [16, 0, 0.21], [16, 1, 0.305], [16, 2, 0.4], [16, 3, 0.533], [16, 4, 0.667], [16, 5, 0.8], [16, 6, 1]];
+for (const [size, before, rough] of COPIES) {
+  const left = 3 * 16 * before, low = 4 * (FACE - size), count = rough ? 512 : 9, spread = rough ** 4;
+  FACES.forEach((face, index) => {
+    for (let y = 0; y < size; y += 1) for (let x = 0; x < size; x += 1) {
+      // Each face carries a border of one pixel that repeats its neighbour.
+      const way = (dx, dy) => unit(face(((x + dx - 1) / (size - 2)) * 2 - 1, ((y + dy - 1) / (size - 2)) * 2 - 1));
+      const middle = way(0.5, 0.5), sum = [0, 0, 0];
+      const across = unit(Math.abs(middle[1]) < 0.99 ? [middle[2], 0, -middle[0]] : [0, middle[2], -middle[1]]);
+      const up = [middle[1] * across[2] - middle[2] * across[1], middle[2] * across[0] - middle[0] * across[2], middle[0] * across[1] - middle[1] * across[0]];
+      let weight = 0;
+      if (size === 16) for (const pixel of VIEW) {
+        const facing = middle[0] * pixel[0] + middle[1] * pixel[1] + middle[2] * pixel[2];
+        if (facing <= 0) continue;
+        const part = facing / (((1 + facing) / 2) * (spread - 1) + 1) ** 2;
+        sum[0] += pixel[3] * part; sum[1] += pixel[4] * part; sum[2] += pixel[5] * part; weight += pixel[6] * part;
+      } else for (let i = 0; i < count; i += 1) {
+        let look = null, part = 1;
+        if (rough) {
+          // Spread like light on a surface this rough (GGX): the reflection of a view from straight above.
+          const slice = (i + 0.5) / count, tilt = Math.sqrt((1 - slice) / (1 + (spread - 1) * slice)), around = i * 2.399963;
+          const lean = Math.sqrt(1 - tilt * tilt) * 2 * tilt;
+          part = 2 * tilt * tilt - 1;
+          if (part <= 0) continue;
+          look = middle.map((value, k) => value * part + across[k] * lean * Math.cos(around) + up[k] * lean * Math.sin(around));
+        } else look = way((i % 3) / 3 + 1 / 6, Math.floor(i / 3) / 3 + 1 / 6);
+        seen(look).forEach((value, k) => { sum[k] += value * part; });
+        weight += part;
+      }
+      const row = low + y + (index > 2 ? size : 0), column = left + x + (index % 3) * size;
+      sum.forEach((value, k) => { mirror[((HIGH - 1 - row) * WIDE + column) * 3 + k] = toScreen(clamp(value / weight / REFLECTION_GAIN)); });
+    }
+  });
+}
+await save(REFLECTION_FILE, mirror, [WIDE, HIGH], { lossless: true });
 let total = 0;
-for (const file of [...Object.values(SURFACE_FILES).flat(), SHADE_FILE]) {
+for (const file of [...Object.values(SURFACE_FILES).flat(), SHADE_FILE, REFLECTION_FILE]) {
   const { size } = await fs.stat(new URL('.' + file, PUBLIC + '/'));
   total += size; console.log(file, Math.round(size / 1024) + ' KB');
 }
-console.log(`13 pictures, ${Math.round(total / 1024)} KB together`);
+console.log(`14 pictures, ${Math.round(total / 1024)} KB together`);
