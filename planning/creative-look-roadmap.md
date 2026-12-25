@@ -117,14 +117,15 @@ If a later part fails a line: cut what that part added, in the order its section
 
 ## Part 2a: new desktop
 
-- [ ] The deep sea as a committed 1280x760 PNG, copied from `C:\Users\Kurtong\.claude-pmpc\briefs\502-wall-a.png`, already crisp (`502-draw-walls.mjs` there made it). `theme:check` rejects `pixelated` in CSS. Wallpaper setting: Deep sea (default), Teal, Blue, Plum.
-- [ ] The screen glow stays `#8fd0c4`, the value of part 1; it matches the sea.
-- [ ] Launcher shows 8 big icons on every desktop screen (phones hide it and use Start): Projects, Résumé, About, Contact, Experience, Recognition, After Hours, Terminal. Start still lists all 16. Sizes from the mock (`502-look-mock-clean.patch`): 2 columns, 92px pictures, 27px labels.
-- [ ] No window opens first on `/` for the 3D and room-picture desktop. The "Choose an app to open" panel is not shown; its heading stays for screen readers only. Phones and `/#about` still open About.
-- [ ] The overview snapshot shows the sea and icons; the capture takes no more than 10% longer than today (measure it).
-- [ ] Retake the 2 room pictures (the screen changed). Click areas do not move.
-- [ ] Update icon counts (16 to 8) and the checks that expect About to be open (`verify-portfolio-ui.mjs:175`, `verify-retro-apps.mjs:89`, `verify-room-polish.mjs:120`), without loosening any check. Update `AGENTS.md` ("About opens first", "About (starts open)") and `DESIGN.md`.
+- [x] The deep sea as a committed 1280x760 PNG, copied from `C:\Users\Kurtong\.claude-pmpc\briefs\502-wall-a.png`, already crisp (`502-draw-walls.mjs` there made it). `theme:check` rejects `pixelated` in CSS. Wallpaper setting: Deep sea (default), Teal, Blue, Plum.
+- [x] The screen glow stays `#8fd0c4`, the value of part 1; it matches the sea.
+- [x] Launcher shows 8 big icons on every desktop screen (phones hide it and use Start): Projects, Résumé, About, Contact, Experience, Recognition, After Hours, Terminal. Start still lists all 16. Sizes from the mock (`502-look-mock-clean.patch`): 2 columns, 92px pictures, 27px labels.
+- [x] No window opens first on `/` for the 3D and room-picture desktop. The "Choose an app to open" panel is not shown; its heading stays for screen readers only. Phones and `/#about` still open About.
+- [x] The overview snapshot shows the sea and icons; the capture takes no more than 10% longer than today (measure it).
+- [x] Retake the 2 room pictures (the screen changed). Click areas do not move.
+- [x] Update icon counts (16 to 8) and the checks that expect About to be open (`verify-portfolio-ui.mjs:175`, `verify-retro-apps.mjs:89`, `verify-room-polish.mjs:120`), without loosening any check. Update `AGENTS.md` ("About opens first", "About (starts open)") and `DESIGN.md`.
 - [ ] Checks: `npm test -- --run`, `npm run build`, `npm run theme:check`, `git diff --check`; then `verify-portfolio-ui`, `verify-retro-apps`, `verify-room-polish`, `verify-fragrance-tray`, `verify-window-cat`, `verify-mobile-polish`, `verify-desktop-input`, `verify-readable-monitor`, `verify-room-materials`, `verify-camera-zoom` (it failed the same way on live on Dec 25: name it as pre-existing if it still does), and the new speed check. The game-corner checks left with card #533.
+- Result (Dec 25): every check passes except `verify-camera-zoom`, which fails the same way on live, and the speed check: 6 of 8 lines pass, 2 fail (1440x900 idle gpu 8.553 against a limit of 6.269; 2560x1440 sweep cpu 2.941 against 2.823). All runs are on the card. Open: the hub decides.
 
 ## Part 2b: sit down (after 2a is live)
 
