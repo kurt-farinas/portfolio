@@ -29,8 +29,8 @@ export default function MobileWorkbench() {
       <path fill="var(--desk-book-b)" d="M23 65h22v4H23z" />
       <path fill="var(--desk-book-a)" d="M25 61h19v4H25z" />
       <path fill="var(--desk-book-c)" d="M26 58h17v3H26z" />
-      <circle cx="34" cy="52" r="5" fill="var(--desk-curtain)" />
-      <path stroke="var(--desk-rug-edge)" fill="none" d="M38 47a7 7 0 0 1-6 11m2-1v1" />
+      <circle cx="29" cy="52" r="5" fill="var(--desk-curtain)" />
+      <path stroke="var(--desk-rug-edge)" fill="none" d="M33 47a7 7 0 0 1-6 11m2-1v1" />
       <path fill="var(--desk-paper)" d="M77 55h22v14H77z" />
       <circle cx="82" cy="63" r="3.5" fill="var(--desk-object-dark)" />
       <circle cx="94" cy="63" r="3.5" fill="var(--desk-object-dark)" />

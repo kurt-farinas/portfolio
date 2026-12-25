@@ -62,6 +62,7 @@ function ShelfThings({ colors }) {
       </group>)}
       <mesh position={[0, 0.3, 0.16]}><boxGeometry args={[0.2, 0.1, 0.02]} /><meshStandardMaterial color={colors.objectDark} roughness={0.8} /></mesh>
       <mesh position={[0, 0.16, 0.16]}><boxGeometry args={[0.2, 0.025, 0.025]} /><meshStandardMaterial color={colors.pin} roughness={0.8} /></mesh>
+      {[-0.23, 0.23].map(x => <mesh key={x} position={[x, 0.485, 0]}><boxGeometry args={[0.035, 0.05, 0.05]} /><meshStandardMaterial color={colors.objectDark} roughness={0.8} /></mesh>)}
       <mesh position={[0, 0.52, 0]}><boxGeometry args={[0.5, 0.035, 0.05]} /><meshStandardMaterial color={colors.objectDark} roughness={0.8} /></mesh>
       <mesh position={[0.55, 0.68, 0]} rotation={[0, 0, -0.55]}><cylinderGeometry args={[0.008, 0.008, 0.6, 8]} /><meshStandardMaterial color={colors.frame} roughness={0.8} /></mesh>
     </group>
