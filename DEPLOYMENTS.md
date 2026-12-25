@@ -1,3 +1,12 @@
+## 2026-12-25 14:55 — 4420d65 — Game items removed from the 3D room (PR #12)
+- By: Claude Code (fix-533), requested by Kurt Fariñas (yes via inbox Q194)
+- Card: #533
+- Code: 24b0f8c → 4420d65 (merge of PR #12, fix/remove-game; reviewed at 4afe02d)
+- Migrations: none
+- Backup: none (static site; roll back by redeploying 24b0f8c in Vercel)
+- Data changes: none
+- Verified: read-only checks on https://kurt-farinas-portfolio.vercel.app, before and after: /, /professional, /projects (1440×900) and / (390×844) return 200 with no console or page errors. After: Vercel deployment succeeded; the page serves the same JS and CSS files as a build of the reviewed code; the room shows the shelf with only books and vine; /images/room/dark.png is identical to the repo file; a removed cover picture is 404; /resume.pdf is 200, unchanged; /no-such-page is 404. Not checked on live: light mode, the Credits app, a real phone.
+
 ## 2026-12-25 00:57 — d9b2f0c — Warm sunset light in the 3D room (PR #10, look C part 1)
 - By: Claude Code (planner-502c, builder-502, builder-502b), requested by Kurt Fariñas (yes via inbox Q168)
 - Card: #502

@@ -5,7 +5,7 @@ Project-wide decisions that outlast a single feature, newest first. Labels: **Lo
 ## 2026-12-25 — The game corner leaves the room (card #533)
 
 - **Locked — no game corner.** The game items at the back left are removed. Decided by Kurt ("remove the game thingy on the left behind").
-- **Assumption — what goes with it.** The PlayStation, controller, game cases, small game TV, its sound and the cover list in Credits go; the shelf keeps its books and vine. Decided by the builder. To confirm in the go-live question.
+- **Locked — what goes with it.** The PlayStation, controller, game cases, small game TV, its sound and the cover list in Credits go; the shelf keeps its books and vine. Decided by the builder, confirmed by Kurt at go-live (inbox Q194).
 
 ## 2026-12-24 — Real materials in the 3D room (card #502)
 
