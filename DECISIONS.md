@@ -6,6 +6,7 @@ Project-wide decisions that outlast a single feature, newest first. Labels: **Lo
 
 - **Locked — no game corner.** The game items at the back left are removed. Decided by Kurt ("remove the game thingy on the left behind").
 - **Locked — what goes with it.** The PlayStation, controller, game cases, small game TV, its sound and the cover list in Credits go; the shelf keeps its books and vine. Decided by the builder, confirmed by Kurt at go-live (inbox Q194).
+- **Locked — books and a radio on the shelf.** The shelf, empty after the removal, gets book piles, a small globe and a 1990s radio. Picked by Kurt over plants and framed projects (inbox Q198).
 
 ## 2026-12-24 — Real materials in the 3D room (card #502)
 

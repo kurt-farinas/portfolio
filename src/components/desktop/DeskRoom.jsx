@@ -28,18 +28,52 @@ function Curtains({ colors }) {
 }
 
 const BOOKS = [[0.12, 0.42, 0], [0.09, 0.36, 1], [0.14, 0.46, 2], [0.1, 0.4, 0], [0.13, 0.33, 1]];
+const MORE_BOOKS = [[0.1, 0.44, 0], [0.13, 0.5, 2], [0.09, 0.4, 1], [0.12, 0.47, 0]];
+function Books({ list, from, colors }) {
+  let x = from;
+  return list.map(([width, height, color], index) => {
+    const book = <group key={index} position={[x + width / 2, 0.03 + height / 2, 0]}>
+      <mesh><boxGeometry args={[width, height, 0.24]} /><meshStandardMaterial color={colors.books[color]} roughness={0.8} /></mesh>
+      {[-0.3, 0.3].map(y => <mesh key={y} position={[0, height * y, 0.122]}><planeGeometry args={[width * 0.8, 0.015]} /><meshStandardMaterial color={colors.rugEdge} /></mesh>)}
+    </group>;
+    x += width + 0.015;
+    return book;
+  });
+}
+
+// Lying books with a small globe, a 1990s radio and a second row of books; decorative, nothing opens. Heights are from the shelf top.
+const PILE = [[0.62, 0.1, 1, 0.05], [0.54, 0.09, 0, 0.145], [0.46, 0.08, 2, 0.23]];
+function ShelfThings({ colors }) {
+  return <group position={[0, 0.04, 0]}>
+    {PILE.map(([width, height, color, y], index) => <group key={index} position={[index % 2 ? -1.07 : -1.1, y, 0]}>
+      <mesh><boxGeometry args={[width, height, 0.42]} /><meshStandardMaterial color={colors.books[color]} roughness={0.8} /></mesh>
+      <mesh position={[0, 0, 0.212]}><boxGeometry args={[width * 0.96, height * 0.6, 0.012]} /><meshStandardMaterial color={colors.paper} roughness={0.8} /></mesh>
+    </group>)}
+    <group position={[-1.08, 0.46, 0]}>
+      <mesh><sphereGeometry args={[0.15, 20, 16]} /><meshStandardMaterial color={colors.curtain} roughness={0.45} /></mesh>
+      <mesh rotation={[0, 0, 0.4]}><torusGeometry args={[0.175, 0.012, 8, 40, Math.PI * 1.25]} /><meshStandardMaterial color={colors.rugEdge} roughness={0.8} /></mesh>
+      <mesh position={[0, -0.175, 0]}><cylinderGeometry args={[0.09, 0.11, 0.025, 20]} /><meshStandardMaterial color={colors.rugEdge} roughness={0.8} /></mesh>
+    </group>
+    <group position={[0.55, 0, 0]}>
+      <mesh position={[0, 0.24, 0]}><boxGeometry args={[0.95, 0.44, 0.3]} /><meshStandardMaterial color={colors.paper} roughness={0.8} /></mesh>
+      {[-0.29, 0.29].map(x => <group key={x} position={[x, 0.22, 0]}>
+        <mesh position={[0, 0, 0.16]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.14, 0.14, 0.03, 24]} /><meshStandardMaterial color={colors.objectDark} roughness={0.8} /></mesh>
+        <mesh position={[0, 0, 0.17]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.05, 0.05, 0.04, 16]} /><meshStandardMaterial color={colors.frame} roughness={0.8} /></mesh>
+      </group>)}
+      <mesh position={[0, 0.3, 0.16]}><boxGeometry args={[0.2, 0.1, 0.02]} /><meshStandardMaterial color={colors.objectDark} roughness={0.8} /></mesh>
+      <mesh position={[0, 0.16, 0.16]}><boxGeometry args={[0.2, 0.025, 0.025]} /><meshStandardMaterial color={colors.pin} roughness={0.8} /></mesh>
+      <mesh position={[0, 0.52, 0]}><boxGeometry args={[0.5, 0.035, 0.05]} /><meshStandardMaterial color={colors.objectDark} roughness={0.8} /></mesh>
+      <mesh position={[0.55, 0.68, 0]} rotation={[0, 0, -0.55]}><cylinderGeometry args={[0.008, 0.008, 0.6, 8]} /><meshStandardMaterial color={colors.frame} roughness={0.8} /></mesh>
+    </group>
+    <group position={[0, -0.04, 0]}><Books list={MORE_BOOKS} from={1.33} colors={colors} /></group>
+  </group>;
+}
+
 function WallShelf({ colors }) {
-  let x = -2.32;
   return <group position={[-6, 1.62, -4.35]}>
     <mesh><boxGeometry args={[4.8, 0.08, 1.1]} /><SurfaceMaterial kind="desk" color={colors.board} /></mesh>
-    {BOOKS.map(([width, height, color], index) => {
-      const book = <group key={index} position={[x + width / 2, 0.03 + height / 2, 0]}>
-        <mesh><boxGeometry args={[width, height, 0.24]} /><meshStandardMaterial color={colors.books[color]} roughness={0.8} /></mesh>
-        {[-0.3, 0.3].map(y => <mesh key={y} position={[0, height * y, 0.122]}><planeGeometry args={[width * 0.8, 0.015]} /><meshStandardMaterial color={colors.rugEdge} /></mesh>)}
-      </group>;
-      x += width + 0.015;
-      return book;
-    })}
+    <Books list={BOOKS} from={-2.32} colors={colors} />
+    <ShelfThings colors={colors} />
     <group position={[-2.24, 0.17, 0.38]}>
       <mesh><cylinderGeometry args={[0.12, 0.09, 0.25, 10]} /><meshStandardMaterial color={colors.pot} roughness={0.9} /></mesh>
       {[0, 1, 2].map(vine => <group key={vine} position={[-0.04 + vine * 0.045, 0.07, 0.1]}>

@@ -25,6 +25,19 @@ export default function MobileWorkbench() {
       <path fill="var(--desk-rug)" d="m39 44 8-8 9 12zm42-4 8-9 8 13z" />
       {/* Wall shelf with its vine. */}
       <path fill="var(--desk-board)" d="M8 69h101v4H8z" />
+      {/* Lying books, a small globe, a 1990s radio and more books. */}
+      <path fill="var(--desk-book-b)" d="M23 65h22v4H23z" />
+      <path fill="var(--desk-book-a)" d="M25 61h19v4H25z" />
+      <path fill="var(--desk-book-c)" d="M26 58h17v3H26z" />
+      <circle cx="34" cy="52" r="5" fill="var(--desk-curtain)" />
+      <path stroke="var(--desk-rug-edge)" fill="none" d="M38 47a7 7 0 0 1-6 11m2-1v1" />
+      <path fill="var(--desk-paper)" d="M77 55h22v14H77z" />
+      <circle cx="82" cy="63" r="3.5" fill="var(--desk-object-dark)" />
+      <circle cx="94" cy="63" r="3.5" fill="var(--desk-object-dark)" />
+      <path fill="var(--desk-object-dark)" d="M82 53h12v2H82zm4 4h4v3h-4z" />
+      <path stroke="var(--desk-frame)" d="m96 55 8-12" />
+      <path fill="var(--desk-book-a)" d="M101 56h3v13h-3z" />
+      <path fill="var(--desk-book-c)" d="M104 54h4v15h-4z" />
       <path fill="var(--desk-pot)" d="M13 62h9l-1 7h-7z" />
       <path fill="var(--desk-plant)" d="M17 64q-10-12-9-1t3 16q9 5 2 7-7-10-1-14 4-3 5-8z" />
       <g transform="translate(4 -2)">
