@@ -649,7 +649,7 @@ function readPalette() {
     wainscot: readColor('--desk-wainscot'), trim: readColor('--desk-trim'),
     floor: readColor('--desk-floor'), floorAlternate: readColor('--desk-floor-alternate'),
     landFar: readColor('--desk-land-far'), landNear: readColor('--desk-land-near'), leafLight: readColor('--desk-leaf-light'),
-    skyDusk: readColor('--desk-sky-dusk'), skyNight: readColor('--desk-sky-night'),
+    skyDusk: readColor('--desk-sky-dusk'),
     board: readColor('--desk-board', '#544136'),
     frame: readColor('--desk-frame', '#393936'), shade: readColor('--desk-shade'),
     objectDark: readColor('--desk-object-dark', '#1a1b1a'),

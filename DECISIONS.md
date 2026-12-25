@@ -2,6 +2,10 @@
 
 Project-wide decisions that outlast a single feature, newest first. Labels: **Locked** (Kurt decided), **Delegated** (an agent decided at Kurt's request), **Assumption** (an agent filled it in; Kurt has not confirmed), **Open**.
 
+## 2026-12-25 — The game corner leaves the room (card #533)
+
+- **Locked — no game corner.** The PlayStation, controller, game cases and small game TV at the back left are removed, with the TV's sound and the cover list in Credits. The shelf keeps its books and vine. Decided by Kurt ("remove the game thingy on the left behind").
+
 ## 2026-12-24 — Real materials in the 3D room (card #502)
 
 - **Locked — real materials.** The room shows wood grain, plaster, threads and cork, a real-looking desk plant, and soft shade where things touch. It is its own part, with its own go-live question, and must pass the same speed check. The window to walk up to and the "how it was made" app are not wanted now. Decided by Kurt.

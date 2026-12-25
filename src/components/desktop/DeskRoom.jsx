@@ -4,7 +4,6 @@ import { RoundedBox } from '@react-three/drei';
 import { DoubleSide, PlaneGeometry } from 'three';
 import RoomSurroundings from './RoomSurroundings';
 import DeskPlant from './DeskPlant';
-import PlayStationCorner from './PlayStationCorner';
 import MergeStatic from './MergeStatic';
 import { SurfaceMaterial } from './roomMaterials';
 
@@ -104,7 +103,6 @@ export default function DeskRoom({ colors, animate }) {
     <Curtains colors={colors} />
     <DeskPlant colors={colors} animate={animate} />
     <MergeStatic deps={[colors]}><WallShelf colors={colors} /><Rug colors={colors} /></MergeStatic>
-    <PlayStationCorner colors={colors} animate={animate} />
     <Steam colors={colors} animate={animate} />
   </>;
 }

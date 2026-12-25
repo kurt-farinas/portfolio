@@ -23,20 +23,8 @@ export default function MobileWorkbench() {
       <path stroke="var(--desk-fairy-wire)" fill="none" d="M22 15q50 24 100 0" />
       <path fill="var(--desk-paper)" d="m39 25 20 3-3 24-20-3zm38 1 20-3 3 24-20 3z" />
       <path fill="var(--desk-rug)" d="m39 44 8-8 9 12zm42-4 8-9 8 13z" />
-      {/* Decorative gaming shelf with no miniature interaction targets. */}
+      {/* Wall shelf with its vine. */}
       <path fill="var(--desk-board)" d="M8 69h101v4H8z" />
-      <rect x="23" y="53" width="22" height="17" rx="1" fill="var(--desk-fragrance-stone)" />
-      <path fill="var(--desk-hardware-edge)" d="M25 55h17v13H25z" />
-      <path fill="var(--desk-sky-night)" d="M26 56h14v10H26z" />
-      <path fill="var(--desk-curtain)" d="M26 62h14v4H26z" />
-      <path stroke="var(--desk-fragrance-stone)" strokeWidth="1.5" fill="none" d="M29 59v4l-1 2m1-3 2 3m-2-5 3 1" />
-      <path stroke="var(--desk-fragrance-red)" strokeWidth="1.5" fill="none" d="M37 59v4l1 2m-1-3-2 3m2-5-3 1" />
-      <rect x="47" y="59" width="28" height="10" rx="2" fill="var(--desk-fragrance-stone)" />
-      <ellipse cx="61" cy="60" rx="9" ry="3" fill="var(--desk-hardware-detail)" />
-      <path stroke="var(--desk-hardware-edge)" fill="none" d="M55 68q-12 9 4 10t12-8" />
-      <path fill="var(--desk-fragrance-stone)" d="m60 73 3-3h9l4 5-3 2-3-3h-5l-3 3z" />
-      <path fill="var(--desk-book-b)" d="M78 54h11v15H78z" />
-      <path fill="var(--desk-paper)" d="M91 54h11v15H91zM79 66h22v2H79z" />
       <path fill="var(--desk-pot)" d="M13 62h9l-1 7h-7z" />
       <path fill="var(--desk-plant)" d="M17 64q-10-12-9-1t3 16q9 5 2 7-7-10-1-14 4-3 5-8z" />
       <g transform="translate(4 -2)">
