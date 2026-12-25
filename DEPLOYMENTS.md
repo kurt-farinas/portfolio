@@ -1,3 +1,12 @@
+## 2026-12-25 22:52 — 5dbc549 — Deep sea screen with 8 big icons (PR #14, look C part 2a)
+- By: Claude Code (planner-502d, builder-502d, builder-502e), requested by Kurt Fariñas (yes via inbox Q239)
+- Card: #502
+- Code: c750ba9 → 5dbc549 (merge of PR #14, feature/new-desktop; reviewed at d390758)
+- Migrations: none
+- Backup: none (static site; roll back by redeploying c750ba9 in Vercel)
+- Data changes: none
+- Verified: read-only checks on https://kurt-farinas-portfolio.vercel.app, before and after: /, /professional and /projects (1440×900) return 200 with no console or page errors. After: Vercel status success, new build index-DjS7MxUH.js; the 3D room loads with no errors, the desktop shows the 8 icons (Projects, Résumé, About, Contact, Experience, Recognition, After Hours, Terminal) and no open window; /#about on a 390×844 phone opens About. Speed check: run 1 passed 6 of 8 lines, the hub's rerun passed 8 of 8; no line failed twice; the part changes no 3D code. Not checked on live: light mode, a real phone, the picture for computers without 3D.
+
 ## 2026-12-25 16:38 — c750ba9 — Books, a globe and a radio on the wall shelf (PR #13)
 - By: Claude Code (fix-533), requested by Kurt Fariñas (yes via inbox Q205)
 - Card: #533
