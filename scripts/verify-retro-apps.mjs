@@ -75,6 +75,10 @@ try {
     await page.locator('.retro-boot').getByRole('button',{name:/^Creative/}).click();
     await expect(page.locator('.desktop-window.is-active')).toHaveAttribute('data-app-id','contact');
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+    // Phones have no icons, so an empty desktop says what to do.
+    while (await page.locator('.desktop-window.is-active').count()) await page.locator('.desktop-window.is-active').getByRole('button',{name:/^Close /}).click();
+    await expect(page.getByRole('heading',{name:'Choose an app to open'})).toBeInViewport({ratio:1});
+    await page.screenshot({path:output+'/375-'+theme+'-empty.png'});
     expect(scenes).toEqual([]);
     await context.close();
   }
@@ -88,6 +92,21 @@ try {
   await expect(page.locator('.desktop-fallback-note')).toBeVisible();
   await expect(page.locator('.desktop-window')).toHaveCount(0);
   await expect(page.locator('#desktop-launcher .desktop-icon:visible')).toHaveCount(8);
+  // Large screens keep the empty desktop's hint for screen readers; the icons say it already.
+  expect(await page.locator('.desktop-empty-state').boundingBox()).toMatchObject({width:1,height:1});
+  // Each wallpaper shows what its name says (dark theme: teal, blue, plum).
+  const desktop=page.locator('.desktop-workspace');
+  await page.getByRole('button',{name:'Open application list'}).click();
+  for (const [name,color] of [['Deep sea',null],['Teal','rgb(18, 59, 60)'],['Blue','rgb(24, 49, 79)'],['Plum','rgb(57, 44, 72)']]) {
+    const button=page.getByRole('button',{name:'Wallpaper: '+name,exact:true});await expect(button).toBeVisible();
+    if (color) {await expect(desktop).toHaveCSS('background-image','none');await expect(desktop).toHaveCSS('background-color',color);}
+    else {
+      const sea=(await desktop.evaluate(el=>getComputedStyle(el).backgroundImage)).match(/^url\("(.*deep-sea.*\.png)"\)$/)?.[1];
+      expect(sea,'the deep sea picture is set').toBeTruthy();
+      expect(await page.evaluate(async src=>{const image=new Image();image.src=src;await image.decode();return [image.naturalWidth,image.naturalHeight];},sea)).toEqual([1280,760]);
+    }
+    await button.click();
+  }
   await failed.close();
   const lost = await browser.newContext({viewport:{width:1440,height:900}});
   await lost.addInitScript(()=>sessionStorage.setItem('kurt-os-boot-seen','true'));

@@ -179,7 +179,7 @@ export default function DesktopWorkspace({ presentation = 'expanded', toggleThem
             const app = appById.get(item.appId);
             return app ? <DesktopWindow key={app.id} appId={app.id} app={app} item={item} active={activeAppId === app.id} areaRef={areaRef} /> : null;
           })}
-          {visibleWindows.length === 0 && <h1 className="desktop-empty-heading">Choose an app to open</h1>}
+          {visibleWindows.length === 0 && <div className="desktop-empty-state"><h1>Choose an app to open</h1><p>Use Start to see every app.</p></div>}
         </div>
         {appsOpen && <nav id="retro-start-menu" className="retro-start-menu" aria-label="Start menu" ref={menuRef}>
           <div className="retro-start-banner">KURT-OS</div><div className="retro-start-items">

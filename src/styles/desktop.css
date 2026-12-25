@@ -429,8 +429,8 @@
 .desktop-taskbar-home:hover { border-color: var(--border); background: var(--surface-soft); }
 .desktop-taskbar-home { border-color: var(--border); font-weight: 600; }
 .desktop-taskbar-clock { padding: 0 5px; color: var(--muted); font-size: 12px; white-space: nowrap; }
-/* Read by screen readers only: the icons already show what to do. */
-.desktop-empty-heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Large screens: read by screen readers only, because the icons already show what to do. */
+.desktop-empty-state { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .desktop-about-app { min-height: 100%; }
 .desktop-about-app .studio-hero { padding-top: 24px; }
@@ -494,6 +494,10 @@
   .desktop-icon { flex-direction: column; justify-content: center; gap: 4px; min-height: 64px; padding: 5px; text-align: center; }
   .desktop-icon-label { max-width: 100%; font-size: 12px; }
   .desktop-window-area { inset: 60px 8px 68px; }
+  /* Phones have no icons, so the hint shows. */
+  .desktop-empty-state { inset: 0; display: grid; align-content: center; justify-items: center; gap: 10px; width: auto; height: auto; clip-path: none; white-space: normal; text-align: center; }
+  .desktop-empty-state :is(h1, p) { padding: 4px 12px; background: var(--retro-icon-label); color: var(--retro-icon-label-ink); }
+  .desktop-empty-state h1 { font: 600 24px/1.2 var(--font-display); }
   .desktop-window {
     left: 0 !important;
     top: 0 !important;

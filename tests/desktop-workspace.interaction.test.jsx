@@ -152,12 +152,24 @@ describe('portfolio desktop workspace', () => {
     expect(labels('.retro-start-items')).toHaveLength(16);
   });
 
-  it('keeps the empty desktop heading for screen readers only', async () => {
+  it('opens About when only minimized apps are left on a desktop that shrinks to phone width', async () => {
     await renderWorkspace();
-    const heading = host.querySelector('.desktop-window-area h1');
-    expect(heading.textContent).toBe('Choose an app to open');
-    expect(heading.className).toBe('desktop-empty-heading');
-    expect(host.querySelector('.desktop-empty-state')).toBeNull();
+    const click = async label => act(async () => [...host.querySelectorAll('button')].find(button => button.textContent === label).click());
+    await click('Open projects');
+    await click('Browser back');
+    await act(async () => {
+      Object.defineProperty(window, 'innerWidth', { configurable: true, writable: true, value: 900 });
+      window.dispatchEvent(new Event('resize'));
+    });
+    expect(host.querySelector('[data-testid="windows"]').textContent).toBe('projects:min,about');
+    expect(host.querySelector('[data-testid="active"]').textContent).toBe('about');
+  });
+
+  it('marks the empty desktop with a heading and a hint', async () => {
+    await renderWorkspace();
+    // verify-retro-apps.mjs checks in a browser that it shows on phones and only screen readers get it on large screens.
+    expect(host.querySelector('.desktop-empty-state h1').textContent).toBe('Choose an app to open');
+    expect(host.querySelector('.desktop-empty-state p').textContent).toBe('Use Start to see every app.');
   });
 
   it('opens one existing app, updates the URL, and restores it through browser history', async () => {

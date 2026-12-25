@@ -264,7 +264,7 @@ export function DesktopWorkspaceProvider({ children }) {
       else if (!wasAvailable && !picture && window.location.pathname === '/' && !window.location.hash) setView('desk');
       // Phones hide the icons, so an empty desktop that shrinks to one starts on About, like any phone.
       if (wasLarge && !available && !picture) {
-        setWindows(current => current.length ? current : [initialWindow]);
+        setWindows(current => current.some(item => !item.minimized) ? current : [...current.filter(item => item.appId !== 'about'), initialWindow]);
         setActiveAppId(current => current || 'about');
       }
       wasAvailable = available;
