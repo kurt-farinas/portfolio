@@ -23,5 +23,8 @@ Written 2026-12-22 for card #502; every link was opened that day. Rules marked "
 
 ## Measuring
 
-11. Compare a change with the previous build on the real graphics chip, the two taking turns, and use the middle of at least 3 runs: single runs vary. Slowing the processor does not strain the graphics chip, so also measure a large window. — Project rule.
+11. Compare a change with the previous build on the real graphics chip, the two taking turns (live-branch, branch-live), and use the middle of 6 runs: single runs vary. Slowing the processor does not strain the graphics chip, so also measure a large window. — Project rule.
 12. A room that lowers its own resolution can hide a slowdown, so record the canvas width next to the frame times. — Project rule.
+13. Compare how busy the page is, not the middle or slowest frame time. Frame times jump in steps of 16.7 ms, so a 10% limit on them is finer than their own noise: on 2026-12-25 the live version failed against itself on 4 of 6 lines. — Project rule.
+14. Limits of `scripts/speed-gate.mjs`, for the still room and for a pointer moving over it: busy time per second at most 15% above live, mean time between frames at most 10% above, at most 2 more frames over 50 ms, and the canvas never narrower. A line outside is a fail and is written down as one. — Project rule.
+15. Check the measure itself when it changes: live against live must pass, and live against live with `EXTRA_MS=2` (2 ms more work in every frame) must fail. On 2026-12-25 it failed both: one of six live-against-live lines failed, and the slowed idle line passed. Do not rely on its verdict until this check passes. — Project rule.
