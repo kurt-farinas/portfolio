@@ -113,6 +113,15 @@ describe('moving', () => {
     expect(camera.position.toArray()).toEqual([0, 0, 0]);
   });
 
+  it('a slow computer drops frames, not speed, and a long sleep before the first frame is not skipped over', () => {
+    const [rig, camera] = start();
+    rig.go(pose([10, 0, 0]), 'lean');
+    rig.frame(30, camera); // asleep for 30 s: counts as 0.05 s
+    expect(camera.position.x).toBeLessThan(0.01);
+    for (let i = 0; i < 5; i += 1) rig.frame(0.2, camera); // 5 frames a second for 1 s
+    expect(camera.position.x).toBeCloseTo(10, 9);
+  });
+
   it('the head turn starts as slowly as the glide it belongs to', () => {
     const [rig, camera] = start();
     rig.go(pose([0, 0, 5]), 'screen', { ms: 0 }); rig.point(1, 0);

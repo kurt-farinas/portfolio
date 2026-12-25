@@ -47,7 +47,7 @@ const turn = new Quaternion();
 
 // `wake` asks for a frame. frame() draws the pose on the camera and says whether it is still moving, so the room can sleep.
 export function createDeskCamera(wake) {
-  let pose = null, move = null, press = null, moved = false;
+  let pose = null, move = null, press = null, moved = false, awake = false;
   let drag = { x: 0, y: 0 }, pointer = { x: 0, y: 0 };
   // `aim` follows the pointer and the drag; `look` is what is drawn. They differ only during a move, which blends the turn in.
   let aim = { x: 0, y: 0 }, look = aim;
@@ -90,7 +90,7 @@ export function createDeskCamera(wake) {
     release() { press = null; },
     frame(delta, view) {
       if (!pose) return false;
-      const seconds = Math.min(delta, 0.05); // the first frame after a sleep reports the whole sleep
+      const seconds = Math.min(delta, awake ? 0.2 : 0.05); // the first frame after a sleep reports the whole sleep
       const goal = want(camera.place), step = camera.calm ? 1 : 1 - Math.exp(-seconds / TURN_SECONDS);
       aim = { x: aim.x + (goal.x - aim.x) * step, y: aim.y + (goal.y - aim.y) * step };
       const turning = Math.abs(goal.x - aim.x) + Math.abs(goal.y - aim.y) > 4e-4;
@@ -112,7 +112,8 @@ export function createDeskCamera(wake) {
       view.rotateX(look.y);
       if (view.fov !== pose.lens) { view.fov = pose.lens; view.updateProjectionMatrix(); }
       view.updateMatrixWorld();
-      return Boolean(move) || turning;
+      awake = Boolean(move) || turning;
+      return awake;
     }
   };
   return camera;

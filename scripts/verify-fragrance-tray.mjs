@@ -1,7 +1,7 @@
 import { chromium, expect } from '@playwright/test';
-import { PerspectiveCamera, Vector3 } from 'three';
 import fs from 'node:fs/promises';
 import { expectSunsetSky } from './sunset-sky.mjs';
+import { seatPoint } from './seat-view.mjs';
 import { gearCatalogData } from '../src/data/projectData.js';
 
 const base = process.env.PORTFOLIO_PREVIEW_URL || 'http://127.0.0.1:4182';
@@ -9,16 +9,8 @@ const output = 'test-results/fragrance-tray';
 const items = ['hawas-ice', 'afnan-sce', 'liquid-brun', 'jaguar-red'].map(id => gearCatalogData.find(item => item.id === id));
 await fs.mkdir(output, { recursive: true });
 const browser = await chromium.launch();
-// Project reference points on the visible bottle faces using the approved overview pose.
-function point(width, height, x, y, z) {
-  const aspect = width / height, k = Math.min(1.4, Math.max(1, 2.21 / aspect));
-  const camera = new PerspectiveCamera(38, aspect, 0.1, 100);
-  const target = new Vector3(0, 2.5, 0);
-  camera.position.set(2 * k, 2.5 + 1.7 * k, 11.5 * k);
-  camera.lookAt(target); camera.updateMatrixWorld();
-  const p = new Vector3(x, y, z).project(camera);
-  return [(p.x + 1) * width / 2, (1 - p.y) * height / 2];
-}
+// Reference points on the visible bottle faces, from the chair.
+const point = (width, height, x, y, z) => seatPoint(width, height, [x, y, z]);
 const pose = page => page.locator('.desk-projected-html > div').evaluate(el => el.style.transform);
 try {
   for (const theme of ['dark', 'light']) {
@@ -36,7 +28,7 @@ try {
         await expect(page.locator('.desk-canvas canvas')).toBeVisible();
         const shot = await page.screenshot({ path: `${output}/${width}-${theme}-${hour}h.png` });
         await expectSunsetSky(page, shot, point(width, height, 5.5, 5.5, -4.865));
-        if (width === 1440) await page.screenshot({ path: `${output}/${theme}-${hour}h-tray.png`, clip: { x: 970, y: 500, width: 270, height: 155 } });
+        if (width === 1440) await page.screenshot({ path: `${output}/${theme}-${hour}h-tray.png`, clip: { x: 1100, y: 530, width: 340, height: 250 } });
         const initial = await pose(page);
         await expect(page.locator('.desktop-window')).toHaveCount(0);
         for (const [index, item] of items.entries()) {
@@ -60,7 +52,10 @@ try {
           await page.keyboard.press('Tab'); await expect(close).toBeFocused();
           await page.keyboard.press('Escape'); await expect(dialog).toHaveCount(0);
           expect(await page.evaluate(() => ({ tag: document.activeElement.tagName, label: document.activeElement.getAttribute('aria-label') }))).toEqual(focus);
-          expect(await pose(page)).toBe(initial);
+          // Closing the picture leaves the visitor leaned in; Back returns to the same view from the chair.
+          expect(await pose(page)).not.toBe(initial);
+          await page.getByRole('button', { name: 'Back', exact: true }).click();
+          await expect.poll(() => pose(page)).toBe(initial);
           await expect(page.locator('.immersive-portfolio-shell')).toHaveAttribute('data-view', 'desk');
           // A photo opens no app: the desktop stays empty.
           await expect(page.locator('.desktop-window')).toHaveCount(0);
@@ -71,7 +66,7 @@ try {
         await page.getByRole('button', { name: 'Back to desk', exact: true }).press('Enter');
         for (const [label, reference, app] of [
           ['Contact', [3.05, 1.3, -1.15], 'contact'],
-          ['Print résumé', [3.65, 0.99, -2.5], 'resume']
+          ['Print résumé', [4.1, 0.99, -2.5], 'resume']
         ]) {
           const location = point(width, height, ...reference);
           await page.mouse.move(...location); await expect(page.locator('.desk-tooltip')).toHaveText(label);

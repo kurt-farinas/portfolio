@@ -69,7 +69,8 @@ function useDeskHover(enabled, accent, rig) {
   useCursor(Boolean(hovered), "url('/cursors/retro-hand.svg') 11 1, pointer", '');
   useEffect(() => { if (!enabled) { rig.named = null; setHovered(null); } }, [enabled, rig]);
   useEffect(() => {
-    if (!hovered) return undefined;
+    // Up close a thing keeps its own colours; the name is enough.
+    if (!hovered || !accent) return undefined;
     const saved = [];
     const tint = new Color(accent);
     hovered.traverse(node => {
@@ -166,7 +167,7 @@ function DeskObjects({ rig, view, leaned, onLean, animate, onOpenDesktop, onBack
   });
   const photoClick = () => openFromDesk('after-hours');
   const root = useRef(null);
-  const { handlers, tooltip } = useDeskHover(view === 'desk', colors.accent, rig);
+  const { handlers, tooltip } = useDeskHover(view === 'desk', leaned ? null : colors.accent, rig);
   // Every desk mesh casts and receives shadows; set once here instead of on each mesh.
   useEffect(() => { root.current?.traverse(node => { if (node.isMesh && !node.material?.transparent) { node.castShadow = true; node.receiveShadow = true; } }); });
   return (
@@ -363,6 +364,7 @@ function DeskCamera({ rig, view, leaned, ready, reducedMotion }) {
     const prior = previous.current;
     previous.current = { view, leaned, aspect };
     rig.aspect = aspect;
+    wasMoving.current = true; // also after an instant move, name what is under the mouse now
     // A request to read an app takes precedence over an unfinished boot introduction.
     if (view !== 'desk') claimIntro(introKey);
     if (ready && view === 'desk' && claimIntro(introKey)) {
