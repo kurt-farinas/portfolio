@@ -1,3 +1,12 @@
+## 2026-12-25 00:57 — d9b2f0c — Warm sunset light in the 3D room (PR #10, look C part 1)
+- By: Claude Code (planner-502c, builder-502, builder-502b), requested by Kurt Fariñas (yes via inbox Q168)
+- Card: #502
+- Code: 57c6d97 → d9b2f0c (merge of PR #10, feature/creative-look; reviewed at c0f1515)
+- Migrations: none
+- Backup: none (static site; roll back by redeploying 57c6d97 in Vercel)
+- Data changes: none
+- Verified: read-only checks on https://kurt-farinas-portfolio.vercel.app at 1440×900, before and after: /, /professional and /projects return 200 with no console or page errors. After: Vercel production build succeeded; the page serves the same JS and CSS files that were tested; at 00:57 the room shows the sunset window, lamp and bulbs on; /images/room/dark.png is 200 and the removed dark-night.png is 404; /resume.pdf is 200, unchanged. The speed check was not a full pass (5 of 6 lines inside the limits in each of three runs, a different line outside each time); Kurt approved knowing that. Not checked on live: light mode, phones, the picture for computers without 3D.
+
 ## 2026-12-18 02:10 — 36a6693 — Résumé matches the updated portfolio (PR #8)
 - By: Claude Code (fix-460), requested by Kurt Fariñas (yes via inbox Q420)
 - Card: #460

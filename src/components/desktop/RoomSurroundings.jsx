@@ -1,8 +1,9 @@
 import React, { useMemo } from 'react';
 import { Shape } from 'three';
 import MergeStatic from './MergeStatic';
+import { SurfaceMaterial } from './roomMaterials';
 
-// Decorative geometry uses the room's existing frame driver and introduces no extra lights or assets.
+// Decorative geometry uses the room's existing frame driver and introduces no extra lights.
 export function WindowLandscape({ colors }) {
   const hills = useMemo(() => [
     [[-1.45, -0.25], [-1, 0.08], [-0.3, -0.28], [0.45, 0.02], [1.45, -0.15]],
@@ -55,12 +56,12 @@ function WorkInProgress({ colors }) {
 export default function RoomSurroundings({ colors }) {
   return <MergeStatic deps={[colors]}>
     {/* The low dado and baseboard give the wall a floor junction without filling the welcome area. */}
-    <mesh position={[0, -0.43, -4.96]}><boxGeometry args={[40, 2.15, 0.045]} /><meshStandardMaterial color={colors.wainscot} roughness={0.95} /></mesh>
+    <mesh position={[0, -0.43, -4.96]}><boxGeometry args={[40, 2.15, 0.045]} /><SurfaceMaterial kind="wall" color={colors.wainscot} /></mesh>
     {[0.66, -1.38].map(y => <mesh key={y} position={[0, y, -4.87]}><boxGeometry args={[40, 0.1, 0.12]} /><meshStandardMaterial color={colors.trim} roughness={0.8} /></mesh>)}
-    {Array.from({ length: 15 }, (_, i) => <mesh key={i} position={[(i - 7) * 1.15, -1.505, 0]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[1.13, 25]} /><meshStandardMaterial color={i % 3 ? colors.floor : colors.floorAlternate} roughness={0.9} /></mesh>)}
+    {Array.from({ length: 15 }, (_, i) => <mesh key={i} position={[(i - 7) * 1.15, -1.505, 0]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[1.15, 25]} /><SurfaceMaterial kind="floor" color={i % 3 ? colors.floor : colors.floorAlternate} /></mesh>)}
     <mesh position={[5.2, 3.53, -4.67]}><boxGeometry args={[3.45, 0.12, 0.52]} /><meshStandardMaterial color={colors.retroShell} roughness={0.75} /></mesh>
     <SillPlant colors={colors} />
     <WorkInProgress colors={colors} />
-    <mesh position={[3.55, 0.797, 1.65]}><cylinderGeometry args={[0.37, 0.37, 0.025, 24]} /><meshStandardMaterial color={colors.cork} roughness={1} /></mesh>
+    <mesh position={[3.55, 0.797, 1.65]}><cylinderGeometry args={[0.37, 0.37, 0.025, 24]} /><SurfaceMaterial kind="cork" color={colors.cork} /></mesh>
   </MergeStatic>;
 }

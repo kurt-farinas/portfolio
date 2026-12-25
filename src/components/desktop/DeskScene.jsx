@@ -16,6 +16,8 @@ import FairyLights from './FairyLights';
 import RoomLights from './RoomLights';
 import WindowCat from './WindowCat';
 import MergeStatic from './MergeStatic';
+import SoftShade from './SoftShade';
+import { RoomSurfacesProvider, SurfaceMaterial } from './roomMaterials';
 import fitTexture from './fitTexture';
 import optimized from '../../data/optimizedImageManifest.json';
 import FragranceTray from './FragranceTray';
@@ -141,27 +143,6 @@ function DeskObjects({ view, animate, onOpenDesktop, onOpenApp, colors, decor, o
     openLightbox(photo.src, photo.caption, item.url, 'View product');
   };
   const photoClick = () => openFromDesk('after-hours');
-  // A small deterministic wood map gives the existing desk a material identity without another asset request.
-  const wood = useMemo(() => {
-    const canvas = document.createElement('canvas'); canvas.width = 256; canvas.height = 128;
-    const context = canvas.getContext('2d');
-    context.fillStyle = colors.board; context.fillRect(0, 0, 256, 128);
-    context.strokeStyle = colors.coffee;
-    for (let band = 0, y = 1; y < 128; band += 1) {
-      y += 1.8 + (Math.sin(band * 4.7) + 1) * 1.5;
-      context.globalAlpha = 0.025 + (Math.sin(band * 2.7) + 1) * 0.02;
-      context.lineWidth = 0.4 + (Math.cos(band * 1.3) + 1) * 0.3;
-      context.beginPath();
-      for (let x = 0; x <= 256; x += 4) {
-        const grain = y + Math.sin(x * 0.019 + band * 0.8) * 0.9 + Math.sin(x * 0.047 + band) * 0.25;
-        if (x === 0) context.moveTo(x, grain); else context.lineTo(x, grain);
-      }
-      context.stroke();
-    }
-    const texture = new CanvasTexture(canvas); texture.colorSpace = SRGBColorSpace;
-    return texture;
-  }, [colors.board, colors.coffee]);
-  useEffect(() => () => wood.dispose(), [wood]);
   const root = useRef(null);
   const { handlers, tooltip } = useDeskHover(view === 'desk', colors.accent);
   // Every desk mesh casts and receives shadows; set once here instead of on each mesh.
@@ -169,8 +150,9 @@ function DeskObjects({ view, animate, onOpenDesktop, onOpenApp, colors, decor, o
   return (
     <group ref={root} {...handlers}>
       {tooltip}
-      <RoundedBox args={[12, 0.28, 6.8]} radius={0.045} smoothness={2} position={[0, 0.64, 0]} receiveShadow><meshStandardMaterial map={wood} roughness={0.76} /></RoundedBox>
       <MergeStatic deps={[colors]}>
+      <RoundedBox args={[12, 0.28, 6.8]} radius={0.045} smoothness={2} position={[0, 0.64, 0]}><SurfaceMaterial kind="desk" color={colors.board} /></RoundedBox>
+      <mesh position={[0, 6, -5]}><planeGeometry args={[80, 30]} /><SurfaceMaterial kind="wall" color={colors.wall} /></mesh>
       <mesh position={[-4.8, -0.4, -2.2]}><boxGeometry args={[0.22, 2.05, 0.22]} /><meshStandardMaterial color={colors.frame} /></mesh>
       <mesh position={[4.8, -0.4, -2.2]}><boxGeometry args={[0.22, 2.05, 0.22]} /><meshStandardMaterial color={colors.frame} /></mesh>
       <mesh position={[-4.8, -0.4, 2.1]}><boxGeometry args={[0.22, 2.05, 0.22]} /><meshStandardMaterial color={colors.frame} /></mesh>
@@ -210,7 +192,7 @@ function DeskObjects({ view, animate, onOpenDesktop, onOpenApp, colors, decor, o
       </group>
       </MergeStatic>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.52, 0]} receiveShadow><planeGeometry args={[80, 80]} /><meshStandardMaterial color={colors.world} roughness={0.92} /></mesh>
-      <mesh position={[0, 6, -5]}><planeGeometry args={[80, 30]} /><meshStandardMaterial color={colors.wall} roughness={0.95} /></mesh>
+      <SoftShade colors={colors} />
       {/* Room decor mounts one frame after the desk so building the scene never blocks the page in one long task. */}
       {decor && <>
         <DeskWindow colors={colors} animate={animate} onCat={spooked} />
@@ -669,7 +651,7 @@ function readPalette() {
     landFar: readColor('--desk-land-far'), landNear: readColor('--desk-land-near'), leafLight: readColor('--desk-leaf-light'),
     skyDusk: readColor('--desk-sky-dusk'), skyNight: readColor('--desk-sky-night'),
     board: readColor('--desk-board', '#544136'),
-    frame: readColor('--desk-frame', '#393936'),
+    frame: readColor('--desk-frame', '#393936'), shade: readColor('--desk-shade'),
     objectDark: readColor('--desk-object-dark', '#1a1b1a'),
     hawasTop: readColor('--desk-hawas-top'), hawasBlue: readColor('--desk-hawas-blue'), hawasBase: readColor('--desk-hawas-base'),
     hawasCap: readColor('--desk-hawas-cap'), hawasInk: readColor('--desk-hawas-ink'),
@@ -759,7 +741,7 @@ export default function DeskScene({ view, theme, reducedMotion, onOpenDesktop, o
         <ShadowRefresh changeKey={[ready, theme, view, animate, warmLamp].join('|')} />
         <DeskCamera view={view} ready={ready} reducedMotion={motionReduced} onOpenDesktop={onOpenDesktop} onBackToDesk={onBackToDesk} onSceneFailure={onSceneFailure} />
         <Suspense fallback={null}>
-          <DeskObjects view={view} animate={animate} onOpenDesktop={onOpenDesktop} onOpenApp={onOpenApp} colors={palette} decor={decor} onBaseMounted={mountDecor} />
+          <RoomSurfacesProvider><DeskObjects view={view} animate={animate} onOpenDesktop={onOpenDesktop} onOpenApp={onOpenApp} colors={palette} decor={decor} onBaseMounted={mountDecor} /></RoomSurfacesProvider>
           {decor && <SceneReady onReady={markReady} />}
         </Suspense>
         <ScreenProjection view={view} theme={theme} onOpenResume={onOpenResume} toggleTheme={toggleTheme} onBackToDesk={onBackToDesk} ContextBridge={ContextBridge} portal={screenPortal} />
