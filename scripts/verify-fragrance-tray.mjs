@@ -77,8 +77,10 @@ try {
         console.log(`${width} ${theme} ${hour}:30: four photos/links, focus, unchanged room pose and tray shortcut passed.`);
       }
     }
+    // A browser that has drawn many rooms in software may refuse a screenshot, so the phone pages get a fresh one.
+    const phones = await chromium.launch();
     for (const [width, touch] of [[375, true], [1280, true]]) {
-      const context = await browser.newContext({ viewport: { width, height: 812 }, hasTouch: touch });
+      const context = await phones.newContext({ viewport: { width, height: 812 }, hasTouch: touch });
       await context.addInitScript(theme => { localStorage.setItem('portfolio-theme', theme); sessionStorage.setItem('kurt-os-boot-seen', 'true'); }, theme);
       const page = await context.newPage(), requests = [];
       page.on('request', r => { if (/DeskScene-.*\.js/.test(r.url())) requests.push(r.url()); });
@@ -88,5 +90,6 @@ try {
       await page.screenshot({ path: `${output}/${width}-${theme}-fallback.png` });
       await context.close();
     }
+    await phones.close();
   }
 } finally { await browser.close(); }
