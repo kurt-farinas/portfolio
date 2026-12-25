@@ -181,7 +181,7 @@ Tasks:
 - The chair rolls back along its line of sight in windows narrower than about 2.1:1, not only at 1100: the picked seat cut off two of the four bottles at 1440 and 2560 too. 1.1 units at 16:9, 1.9 at 1440x900, 2.9 at 1100x768.
 - Felt wrong in use and changed: a press just after the mouse moved could hit the neighbour (a click now means the thing whose name was shown); coming back from the screen started with a jerk (the head turn is now part of the glide); the hover tint washed out a bottle up close (leaned in, only the name shows); Back by keyboard lost the focus (it goes to Open desktop).
 - From the attack: a double-click on a note went to the screen and straight back (fixed); a resize during a lean dropped the picture (fixed).
-- Speed on the final code: all 8 lines pass on a quiet PC. Two earlier runs during a virus scan each failed a different idle line at 1440 (cpu 2.762 over 2.565, then gpu 5.809 over 5.234) with uneven numbers for the live build too; all runs are on the card.
+- Speed on the final code: all 8 lines pass on a quiet PC. Two earlier runs during a virus scan each failed a different idle line at 1440 (cpu 2.762 over 2.565, then gpu 5.809 over 5.234) with uneven numbers for the live build too; all runs are on the card. After the hub's last change the whole check ran once more: all 8 lines pass, none more than 5.1% above live.
 - Hub's call (Dec 26): a pointer that went straight to a thing near the edge saw it slide while the head turned (Hawas Ice about 118 px at 1440). The view now holds still while a thing is named, because the camera page promised "the view stays calm while you aim".
 
 ## Part 2c: stop buttons (after 2b is live)
