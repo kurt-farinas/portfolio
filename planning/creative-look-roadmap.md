@@ -174,13 +174,14 @@ Tasks:
 - [x] Rewrite `verify-camera-zoom.mjs` for the new moves: hover for 1 s does not open the screen, click does, back, lean and back by all three ways, drag limits, a drag opens nothing, wheel does nothing, no jump at the end of a glide, sleep at rest, reduced motion. `verify-desktop-input.mjs` drops only its two lines on dragging beside the screen and hovering back in; its other checks stay. Other scripts get new mouse positions only.
 - [x] Guides: the "Smooth camera zoom", "Projected desktop input", "Room and transition polish" and desk paragraphs of `AGENTS.md`, and `DESIGN.md`; `DECISIONS.md` gets the camera and the click rule as Locked.
 - [x] Checks: as 2a, plus `verify-room-materials`.
-- [ ] **Speed check.** First set the pointer path and parking spot of `profile-desk-performance.mjs`: one path for both builds that never crosses the glass and parks on bare wall in both the live view and the seat, shown in a picture for each, fixed before the first number. Then an early run at 1440 once the seat and the look-around work, and the whole gate once on the final code. If a line fails, cut the pointer head turn first and measure that line again. Still failing: stop and ask the hub.
+- [x] **Speed check.** First set the pointer path and parking spot of `profile-desk-performance.mjs`: one path for both builds that never crosses the glass and parks on bare wall in both the live view and the seat, shown in a picture for each, fixed before the first number. Then an early run at 1440 once the seat and the look-around work, and the whole gate once on the final code. If a line fails, cut the pointer head turn first and measure that line again. Still failing: stop and ask the hub.
 
 ### Built (2b, 2026-12-26)
 
 - The chair rolls back along its line of sight in windows narrower than about 2.1:1, not only at 1100: the picked seat cut off two of the four bottles at 1440 and 2560 too. 1.1 units at 16:9, 1.9 at 1440x900, 2.9 at 1100x768.
 - Felt wrong in use and changed: a press just after the mouse moved could hit the neighbour (a click now means the thing whose name was shown); coming back from the screen started with a jerk (the head turn is now part of the glide); the hover tint washed out a bottle up close (leaned in, only the name shows); Back by keyboard lost the focus (it goes to Open desktop).
 - From the attack: a double-click on a note went to the screen and straight back (fixed); a resize during a lean dropped the picture (fixed).
+- Speed on the final code: all 8 lines pass on a quiet PC. Two earlier runs during a virus scan each failed a different idle line at 1440 (cpu 2.762 over 2.565, then gpu 5.809 over 5.234) with uneven numbers for the live build too; all runs are on the card.
 - Left for a decision: a pointer that goes straight to a thing near the edge and rests there sees it slide a little while the head turns, by the plan's own 0.17 and 0.09 rad (Hawas Ice about 118 px at 1440), so its name can change.
 
 ## Part 2c: stop buttons (after 2b is live)
