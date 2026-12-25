@@ -5,7 +5,9 @@
 - **You get** the look C room you picked, with repeats 1 to 17 gone. Pictures: [the three looks](https://claude.ai/artifact/W4C2e8HU7eu4p6bDCJy9P2), [the repeats](https://claude.ai/artifact/AQfD4XC182sidAXEtWLuuU).
 - **Part 1, warm light:** live since Dec 25.
 - **Real materials:** live since Dec 25.
-- **Part 2, new desktop:** the deep sea with a whale as the screen picture (your pick, Dec 22), 8 big icons, closer camera. The other apps move to Start, and About no longer opens by itself.
+- **Part 2a, new desktop:** the deep sea with a whale as the screen picture (your pick, Dec 22), 8 big icons. The other apps move to Start, and About no longer opens by itself.
+- **Part 2b, sit down (your camera pick, Dec 25):** you sit in the chair, drag to look around, click a thing to lean closer; the screen opens on a click, not when the mouse passes over it.
+- **Part 2c, stop buttons:** the named stops from option B, added after 2b (your words).
 - **Part 3, full wall:** one long string of bulbs, frames with your real projects and certificates, slim name bar. Room repeats go (1 to 5, 15 to 17). The slim bar drops the line about your job and OJT rating; both stay in About and on the Professional side.
 - **Part 4, fewer words:** repeats 6 to 14 go. This is the part people on phones will notice; before it, only the small desk drawing on phones changes a little.
 - **Always sunset (your Dec 22 change):** the room no longer follows the clock. Everyone sees the sunset window and the warm lights, at any hour. Light mode keeps its cream wall and gets the same sunset. You see both before part 1 goes live.
@@ -18,16 +20,16 @@
 ## Handoff
 
 - Hub: planner-502d, from planner-502c. Your end-of-turn report reaches it.
-- Builder: Claude Opus 5.6 at effort medium (Kurt, Dec 22 and 24). `builder-502c` builds Real materials. Not Gemini, because the risk is 3D speed, which needs measuring and not only a good look.
+- Builder: Claude Opus 5.6 at effort medium (Kurt, Dec 22 and 24). `builder-502d` builds the speed check and part 2a. Not Gemini, because the risk is 3D speed, which needs measuring and not only a good look.
 - Card: #502
 - Kurt's words: "so if my new updated workflow is here, then i wanna try it." / "it's like my portfolio but theirs looks better" / "look C, but remove redundancy" / "but how about the contents and the environment redundancy?" / then yes to 1 to 5 and 6 to 17, and yes to this plan "but change the wallpaper" / then "make the environment just sunset i like the vibe. and make a wallapper that matches it". For Real materials he picked A: "Real materials only (wood grain, plaster wall, real-looking plant, soft shade)".
 - Report: end your turn after each part with the phase report (at most 400 characters).
 - Ask the hub on hard calls. Never use EnterWorktree or switch folders. Whole suites and browser scripts go through `heavy.ps1 "#502 <what>" <command>`, in the background.
-- This plan is `planning/creative-look-roadmap.md` in the worktree `.claude/worktrees/creative-look`. Each part has its own branch from the updated main; part 2 is `feature/new-desktop`, whose first commit is the deploy log of Real materials. Commit the plan with the part.
+- This plan is `planning/creative-look-roadmap.md` in the worktree `.claude/worktrees/creative-look`. Each part has its own branch from the updated main; part 2a is `feature/new-desktop`, whose first commit is the deploy log of Real materials, then a merge of main with card #533's two PRs. Commit the plan with the part.
 
 ## Status, goal, scope
 
-- Status: approved by Kurt, Dec 22 (Q948 A). Part 1 (PR #10) and Real materials (PR #11) are live since Dec 25. Next: part 2, then 3 and 4. Parts 3 and 4 are firm on what, provisional on exact positions.
+- Status: approved by Kurt, Dec 22 (Q948 A). Part 1 (PR #10) and Real materials (PR #11) are live since Dec 25, and so is card #533 (game corner out, books and radio on the shelf, PRs #12 and #13). Next: the new speed check, then parts 2a, 2b, 2c, 3 and 4. Parts 3 and 4 are firm on what, provisional on exact positions.
 - Goal: the Creative room matches [look C cleaned](https://claude.ai/artifact/AQfD4XC182sidAXEtWLuuU) (top picture), at no real cost in speed.
 - Reference values: `C:\Users\Kurtong\.claude-pmpc\briefs\502-look-mock-clean.patch`. It is a picture test. Take numbers from it; never apply or commit it (`mockLook.js`, `?look=`, inline styles).
 
@@ -40,8 +42,11 @@
 - Locked: Real materials only: wood grain, plaster wall, real-looking plant, soft shade; its own part and go-live question; it must pass the same speed check (Kurt, Dec 24, Q166 A). The window and the steps app of that page are out.
 - Locked: the desk plant stays (Kurt, Dec 25, Q176, approved with this named).
 - Locked: the game corner at the back left goes (Kurt, Dec 25, Q176). It is its own small job, card #533, and part 2 starts after it is live, because both change the room and its pictures.
-- Open: the camera. Kurt has not picked yet on [the camera page](https://claude.ai/artifact/RAFWEHzBZm95vShdUHcyK7) (sit down, stops, walk in, or keep). It replaces the `deskPose` line of part 2.
-- Open: the speed test. Its limits are finer than its own noise: the live room against itself failed 4 of 6 lines on Dec 25. Agree on a steadier measure, with its limits, before measuring part 2.
+- Locked: the camera is "Sit down" from [the camera page](https://claude.ai/artifact/RAFWEHzBZm95vShdUHcyK7): drag to look, click to lean closer, "with B's seven buttons added after" (Kurt, Dec 25, Q177 A). It replaces the old `deskPose` line of part 2.
+- Delegated (hub, Dec 25): part 2 is cut in three, each with its own PR and go-live question (Kurt's small-parts rule): 2a new desktop, 2b sit down, 2c stop buttons. 2a changes only the screen, so it can go live while the camera is built.
+- Delegated (hub, Dec 25): the speed check is replaced, see "Speed check (from part 2a)". The old one compared p50 and p95 of 5 short runs; those jump in 16.7 ms steps, so a 10% limit was finer than its own noise (live against itself failed 4 of 6 lines on Dec 25).
+- Assumption (hub, Dec 25; shown to Kurt with part 2b's go-live question): with Sit down, a click on a thing that opens an app (notes, keyboard, mouse, microphone, certificate, tray rim, the printed page) glides to the screen with that app open, as today, because that is where the app shows. A thing that opens a picture (photos on the string, bottles) leans toward it and then opens the picture. The window, the duck, the lamp and the monitor power button lean toward the thing and then do what they do today.
+- Open (ask when 2c starts): option B had a "Games" stop, and the game corner is gone. Which stop takes its place, or six stops.
 - Delegated (hub): the materials are small pictures made once by a script from the mock's formulas, and the soft shade is one set of dark, see-through pictures. Rejected: working it out live as the mock does (too heavy) and painted light per lamp and theme (three sets, 1 to 2 MB, and it cannot follow the lamp switch).
 - Assumption: lamp and bulbs are on at every hour, as in the pictures. The Start menu "Desk lamp" setting starts On, and Off turns both off.
 - Assumption: light mode keeps its cream wall and gets the warm lights. The test pictures showed dark mode only.
@@ -97,16 +102,50 @@ Speed: the same gate and limits as part 1, against main with part 1 live. Two th
 
 Checks: the same list as part 1, plus `verify-desktop-input` and `verify-camera-zoom`.
 
-## Part 2: new desktop (after Real materials is live)
+## Speed check (from part 2a)
+
+Replaces the gate of part 1 and Real materials. Built and checked once, before part 2a is measured, then used by every later part.
+
+- [ ] `scripts/profile-desk-performance.mjs` gets the run: after load and 3 s of rest, **idle** is 15 s with the pointer parked off every object, and **sweep** is one fixed path of 40 points across the room, three times (about 10 s), that never crosses the monitor glass, so live and branch do the same work even when hover no longer flies in (part 2b).
+- [ ] Per phase it prints **busy** (main-thread task ms per second, from the CDP `TaskDuration` metric), **gap** (mean ms between frames: phase time / frames), **long** (frames over 50 ms) and the canvas width. p50 and p95 stay in the print for reading only.
+- [ ] New `scripts/speed-gate.mjs <cpu:viewport:pairs ...>` serves nothing itself: live on 4181, branch on 4182. Per setup, 6 pairs in the order live-branch, branch-live, and so on, so a PC that slowly gets busier hurts both alike. Before each run it waits for the PC load to be at most 40% and no game running (as `test-results/gate-mat.mjs` does), gives each run 100 s, retries a failed run up to 3 times, and prints each run at once.
+- [ ] Setups: 4x and 6x at 1440x900, 4x at 2560x1440. One line per setup and phase, 6 lines. A line passes when the branch's median of 6 runs has busy at most 15% above live, gap at most 10% above live, long at most 2 more than live, and the canvas never narrower. A line outside is a FAIL, written down as one.
+- [ ] **Self-check, once, before 2a is measured** (the rule is fixed now, before any number is seen): (1) live against live, served twice: all 6 lines must pass. If not, rerun with 10 pairs; still failing, stop and ask the hub. (2) live against live with `EXTRA_MS=2` (the profile adds 2 ms of busy work to every frame; only this check uses it), 4x 1440x900 only: both lines must FAIL. If one passes, the measure cannot see a real slowdown: stop and ask the hub.
+- [ ] Rebuild `test-results/baseline-502/` from main as it is now (before 2a), as the live build.
+- [ ] `AGENTS.md` (Rendering performance) and `standards/realtime-3d.md`: how to run it and its limits.
+
+If a later part fails a line: cut what that part added, in the order its section names, and measure that line again. Still failing: stop and ask the hub.
+
+## Part 2a: new desktop
 
 - [ ] The deep sea as a committed 1280x760 PNG, copied from `C:\Users\Kurtong\.claude-pmpc\briefs\502-wall-a.png`, already crisp (`502-draw-walls.mjs` there made it). `theme:check` rejects `pixelated` in CSS. Wallpaper setting: Deep sea (default), Teal, Blue, Plum.
 - [ ] The screen glow stays `#8fd0c4`, the value of part 1; it matches the sea.
-- [ ] Launcher shows 8 icons on every screen (phones hide it and use Start): Projects, Résumé, About, Contact, Experience, Recognition, After Hours, Terminal. Start still lists all 16.
-- [ ] No window opens first on `/` for the 3D and room-picture desktop, and the "Choose an app" panel goes there. Phones and `/#about` still open About.
-- [ ] `deskPose(aspect)` from the test. Re-measure `ROOM_HOTSPOTS`, retake the 2 room pictures, and check the welcome card does not cover the shelf.
-- [ ] Update icon counts (16 to 8), click positions, and the checks that expect About to be open (`verify-portfolio-ui.mjs:175`, `verify-retro-apps.mjs:89`, `verify-room-polish.mjs:120`), without loosening any check. Add `verify-camera-zoom`, `verify-desktop-input` and `verify-readable-monitor`. Same speed gate.
+- [ ] Launcher shows 8 big icons on every desktop screen (phones hide it and use Start): Projects, Résumé, About, Contact, Experience, Recognition, After Hours, Terminal. Start still lists all 16. Sizes from the mock (`502-look-mock-clean.patch`): 2 columns, 92px pictures, 27px labels.
+- [ ] No window opens first on `/` for the 3D and room-picture desktop. The "Choose an app to open" panel is not shown; its heading stays for screen readers only. Phones and `/#about` still open About.
+- [ ] The overview snapshot shows the sea and icons; the capture takes no more than 10% longer than today (measure it).
+- [ ] Retake the 2 room pictures (the screen changed). Click areas do not move.
+- [ ] Update icon counts (16 to 8) and the checks that expect About to be open (`verify-portfolio-ui.mjs:175`, `verify-retro-apps.mjs:89`, `verify-room-polish.mjs:120`), without loosening any check. Update `AGENTS.md` ("About opens first", "About (starts open)") and `DESIGN.md`.
+- [ ] Checks: `npm test -- --run`, `npm run build`, `npm run theme:check`, `git diff --check`; then `verify-portfolio-ui`, `verify-retro-apps`, `verify-room-polish`, `verify-fragrance-tray`, `verify-window-cat`, `verify-mobile-polish`, `verify-desktop-input`, `verify-readable-monitor`, `verify-room-materials`, `verify-camera-zoom` (it failed the same way on live on Dec 25: name it as pre-existing if it still does), and the new speed check. The game-corner checks left with card #533.
 
-## Part 3: full wall and room repeats (after part 2 is live)
+## Part 2b: sit down (after 2a is live)
+
+Reference: the camera page's source, `C:\Users\Kurtong\.claude-pmpc\briefs\502-camera-page\room.js` (a picture test: take numbers from it, never import or commit it): `seat()` line 34, the head turn in `tick()` lines 108-114 and `dead()`, `leanTo()` lines 129-141, the click rules in the pointer handlers lines 177-206.
+
+- [ ] Seat pose for a wide screen: eye (0.35, 3.45, 6.3), looking at (0.1, 2.62, -0.9), lens 47. It replaces `DESK_POSE` and the "narrower screens back up" rule; re-check it at 1100, 1366, 1440 and 2560 widths.
+- [ ] Drag turns the head, up to 0.5 rad left and right and 0.4 up and down, as far as the shelf and the window; the eye stays in the chair. Resting the pointer near an edge turns it a little (0.17 and 0.09 rad, with a still zone in the middle quarter), eased over 0.18 s. Off with reduced motion, over the projected desktop, or while a button is held. Today's slide and swing with the cursor go.
+- [ ] Click: see the click Assumption in Decisions. A lean is a 1 s glide with a slow start and stop and a small rise, to a view that fits the thing, never closer than the thing and never further than 80% of the chair's distance. Back, Escape or a click on an empty spot glides back to the seat.
+- [ ] The screen opens on a click on the glass (or Open desktop), never on hover. The 60 ms hover lock, the hover exit and the wheel dolly and lock go; the wheel does nothing over the room. Back to desk and a click on the room outside the screen go back to the seat. Desktop input isolation stays as it is.
+- [ ] The first-visit intro pulls back from the monitor to the seat. Reduced motion: every move is instant.
+- [ ] The welcome card covers no click target at 1100 to 2560 widths; move it if it does (it becomes the slim bar in part 3).
+- [ ] Retake the 2 room pictures from the seat and re-measure `ROOM_HOTSPOTS`.
+- [ ] Rewrite `verify-camera-zoom.mjs` for the new moves (open on click, back, lean and back, drag limits, damping tail and sleep, reduced motion) and the "Smooth camera zoom" and desk paragraphs of `AGENTS.md` and `DESIGN.md`; `DECISIONS.md` gets the camera as Locked.
+- [ ] Checks: as 2a. Speed check; if it fails, cut the pointer head turn first.
+
+## Part 2c: stop buttons (after 2b is live)
+
+- [ ] The named stops of option B as buttons over the room, one glide each, working with a keyboard. Which stop replaces "Games" is asked first (Decisions). Phones are not in this part.
+
+## Part 3: full wall and room repeats (after part 2c is live)
 
 - [ ] One long string replaces the short one: 44 bulbs in one instanced mesh, 5 different photos (index 11 becomes 36, the lake). Three wall lights from the test go with it (7.5, at x -8.4, -5.2 and -2) and switch with the lamp; without them the left wall is darker than the picture.
 - [ ] Frames: Verve, Better San Jose, General Merchandise, AI Fluency, and the real OJT certificate where the drawn one hung. Shrink textures with `fitTexture`.
@@ -143,4 +182,4 @@ Checks: the same list as part 1, plus `verify-desktop-input` and `verify-camera-
 - Old links such as `/projects#gym` and `/#my-computer` still land in the right place (part 4).
 - A narrow 1100px window: the slim bar and the hint do not overlap (part 3).
 
-Next step: part 2, once card #533 is live and Kurt has picked a camera.
+Next step: the new speed check and its self-check, then part 2a (builder-502d).
