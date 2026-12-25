@@ -1,13 +1,14 @@
 // Sitting at the desk: look around, lean closer, the screen, and back. Usage: PORTFOLIO_PREVIEW_URL=... node scripts/verify-camera-zoom.mjs
 import { chromium, expect } from '@playwright/test';
 import fs from 'node:fs/promises';
-import { pointAt, seatPoint, THINGS } from './seat-view.mjs';
+import { seatPoint, THINGS } from './seat-view.mjs';
 
 const base = process.env.PORTFOLIO_PREVIEW_URL || 'http://127.0.0.1:4182';
 const output = 'test-results/camera-zoom';
 await fs.mkdir(output, { recursive: true });
 const [width, height] = [1440, 900];
-const at = thing => pointAt(width, height, THINGS[thing]);
+// Move there from the middle: the view holds still once the thing is named.
+const at = thing => seatPoint(width, height, THINGS[thing]);
 // The outline of the 3.84 x 2.28 desktop picture, as the chair sees it.
 const seen = turn => {
   const corners = [[-1.92, 1.4], [1.92, 1.4], [1.92, 3.68], [-1.92, 3.68]].map(([x, y]) => seatPoint(width, height, [x, y, -0.86], turn));
@@ -114,6 +115,10 @@ async function moves(theme) {
   // The pointer near an edge turns the head a little; the middle is still.
   await page.mouse.move(1439, 450); await expectSeat([0.17, 0], 'the right edge');
   await page.mouse.move(810, 520); await expectSeat([0, 0], 'the still middle');
+  // Over a thing near the edge the view holds still, so the thing stays under the pointer.
+  await page.mouse.move(...at('hawas')); await page.waitForTimeout(1000);
+  await expectSeat([0, 0], 'aiming at a bottle'); await expect(page.locator('.desk-tooltip')).toHaveText(/Hawas/);
+  await page.mouse.move(720, 450); await settled();
 
   // Leaning: the photo opens on arrival, and closing it leaves the visitor there, with three ways back.
   for (const [way, thing] of [['Escape', 'photo'], ['the Back button', 'hawas'], ['an empty spot', 'photo']]) {

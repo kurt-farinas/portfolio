@@ -78,7 +78,7 @@ Run node scripts/verify-room-polish.mjs against the production preview for the s
 
 ## Sitting at the desk
 
-The view is a person's, not a floating camera's: the eye stays in the chair, the head turns, and things are close and big. The room holds still while the visitor aims (a still zone in the middle quarter), and a pointer near an edge turns the head only a little. A click leans closer and leaves the visitor there until Back, Escape or an empty spot. Moves start and stop slowly and rise a little on the way, so they read as a head moving and not a zoom. The numbers and rules are in AGENTS.md, Sitting at the desk; run node scripts/verify-camera-zoom.mjs after a change.
+The view is a person's, not a floating camera's: the eye stays in the chair, the head turns, and things are close and big. The room holds still while the visitor aims (a still zone in the middle quarter, and no turning while a thing is named under the pointer), and a pointer near an edge turns the head only a little. A click leans closer and leaves the visitor there until Back, Escape or an empty spot. Moves start and stop slowly and rise a little on the way, so they read as a head moving and not a zoom. The numbers and rules are in AGENTS.md, Sitting at the desk; run node scripts/verify-camera-zoom.mjs after a change.
 
 ## Personal fragrance tray
 

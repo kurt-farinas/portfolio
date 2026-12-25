@@ -2,7 +2,7 @@ import { chromium, expect } from '@playwright/test';
 import fs from 'node:fs/promises';
 import sharp from 'sharp';
 import { expectSunsetSky } from './sunset-sky.mjs';
-import { pointAt, seatPoint, THINGS } from './seat-view.mjs';
+import { seatPoint, THINGS } from './seat-view.mjs';
 const base = process.env.PORTFOLIO_PREVIEW_URL || 'http://127.0.0.1:4182';
 const output = 'test-results/room-polish';
 await fs.mkdir(output, { recursive: true });
@@ -97,17 +97,17 @@ try {
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(base); await ready(page);
   // Test actual mesh hit targets.
-  await page.mouse.move(...pointAt(1440, 900, THINGS.projectsNote)); await page.waitForTimeout(1000);
+  await page.mouse.move(...seatPoint(1440, 900, THINGS.projectsNote)); await page.waitForTimeout(1000);
   await expect(page.locator('.desk-tooltip')).toContainText('Projects');
-  await page.mouse.click(...pointAt(1440, 900, THINGS.projectsNote));
+  await page.mouse.click(...seatPoint(1440, 900, THINGS.projectsNote));
   await expect(page.locator('[data-app-id="projects"]')).toHaveClass(/is-maximized/);
   await page.waitForTimeout(1500);
   await page.getByRole('button', { name: 'Back to desk', exact: true }).press('Enter');
   await expect(page.locator('.immersive-portfolio-shell')).toHaveAttribute('data-view', 'desk');
-  await page.waitForTimeout(1500);
-  await page.mouse.move(...pointAt(1440, 900, THINGS.photo)); await page.waitForTimeout(1000);
+  await page.mouse.move(720, 450); await page.waitForTimeout(1500);
+  await page.mouse.move(...seatPoint(1440, 900, THINGS.photo)); await page.waitForTimeout(1000);
   await expect(page.locator('.desk-tooltip')).toContainText('Photo:');
-  await page.mouse.click(...pointAt(1440, 900, THINGS.photo));
+  await page.mouse.click(...seatPoint(1440, 900, THINGS.photo));
   await expect(page.locator('#screenshotModal')).toBeVisible();
   // The first Escape closes the photo, the second goes back to the chair.
   await page.keyboard.press('Escape'); await expect(page.locator('#screenshotModal')).toHaveCount(0); await page.keyboard.press('Escape');

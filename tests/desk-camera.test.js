@@ -61,6 +61,22 @@ describe('leaning toward a thing', () => {
   });
 });
 
+describe('aiming at a thing near the edge', () => {
+  it('holds the view still while a thing is named, and turns on over bare wall', () => {
+    const rig = createDeskCamera(() => {}), camera = new PerspectiveCamera(), facing = () => new Vector3(0, 0, -1).applyQuaternion(camera.quaternion).toArray();
+    rig.go(pose([0, 0, 0]), 'seat', { ms: 0 });
+    rig.point(1, 0); run(rig, camera, 0.1);
+    const before = facing();
+    rig.named = {}; run(rig, camera, 1);
+    expect(facing()).toEqual(before.map(n => expect.closeTo(n, 9)));
+    // A drag still turns the head: a quarter of the window is 0.2 rad.
+    rig.press(500, 100); rig.drag(140, 100, 1440, 900); run(rig, camera, 3);
+    expect(facing()[0]).toBeCloseTo(0.3616, 3); // sin(0.17 + 0.2)
+    rig.release(); rig.named = null; rig.go(pose([0, 0, 0]), 'seat', { ms: 0 }); run(rig, camera, 3);
+    expect(facing()[0]).toBeCloseTo(0.1692, 3); // sin(0.17)
+  });
+});
+
 describe('moving', () => {
   const start = () => { const rig = createDeskCamera(() => {}), camera = new PerspectiveCamera(); rig.go(pose([0, 0, 0]), 'seat', { ms: 0 }); rig.frame(0.01, camera); return [rig, camera]; };
 

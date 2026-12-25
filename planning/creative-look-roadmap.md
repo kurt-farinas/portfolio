@@ -182,7 +182,7 @@ Tasks:
 - Felt wrong in use and changed: a press just after the mouse moved could hit the neighbour (a click now means the thing whose name was shown); coming back from the screen started with a jerk (the head turn is now part of the glide); the hover tint washed out a bottle up close (leaned in, only the name shows); Back by keyboard lost the focus (it goes to Open desktop).
 - From the attack: a double-click on a note went to the screen and straight back (fixed); a resize during a lean dropped the picture (fixed).
 - Speed on the final code: all 8 lines pass on a quiet PC. Two earlier runs during a virus scan each failed a different idle line at 1440 (cpu 2.762 over 2.565, then gpu 5.809 over 5.234) with uneven numbers for the live build too; all runs are on the card.
-- Left for a decision: a pointer that goes straight to a thing near the edge and rests there sees it slide a little while the head turns, by the plan's own 0.17 and 0.09 rad (Hawas Ice about 118 px at 1440), so its name can change.
+- Hub's call (Dec 26): a pointer that went straight to a thing near the edge saw it slide while the head turned (Hawas Ice about 118 px at 1440). The view now holds still while a thing is named, because the camera page promised "the view stays calm while you aim".
 
 ## Part 2c: stop buttons (after 2b is live)
 

@@ -1,7 +1,7 @@
 import { chromium, expect } from '@playwright/test';
 import fs from 'node:fs/promises';
 import { expectSunsetSky } from './sunset-sky.mjs';
-import { pointAt, seatPoint, THINGS } from './seat-view.mjs';
+import { seatPoint, THINGS } from './seat-view.mjs';
 
 // Clicks the room window from the chair, leans toward it and captures the cat's leap on arrival, in both themes, early and late,
 // plus a reduced-motion run where the cat appears without the leap.
@@ -23,7 +23,7 @@ try {
     await page.goto(base); await expect(page.locator('.desk-loading')).toHaveCount(0, { timeout: 30000 });
     await page.waitForTimeout(reducedMotion === 'reduce' ? 500 : 2500);
     await expectSunsetSky(page, await page.screenshot(), seatPoint(width, height, [5.5, 5.5, -4.865]));
-    const [x, y] = (reducedMotion === 'reduce' ? seatPoint : pointAt)(width, height, THINGS.window);
+    const [x, y] = seatPoint(width, height, THINGS.window);
     await page.mouse.move(x, y); await page.waitForTimeout(1000);
     const before = await page.evaluate(() => sessionStorage.getItem('kurt-os-achievements'));
     await page.mouse.click(x, y);

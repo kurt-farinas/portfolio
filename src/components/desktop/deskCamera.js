@@ -91,7 +91,8 @@ export function createDeskCamera(wake) {
     frame(delta, view) {
       if (!pose) return false;
       const seconds = Math.min(delta, awake ? 0.2 : 0.05); // the first frame after a sleep reports the whole sleep
-      const goal = want(camera.place), step = camera.calm ? 1 : 1 - Math.exp(-seconds / TURN_SECONDS);
+      // While a thing is named under the pointer the head holds still, so the thing does not slide away from it.
+      const goal = camera.named && !press && !move ? aim : want(camera.place), step = camera.calm ? 1 : 1 - Math.exp(-seconds / TURN_SECONDS);
       aim = { x: aim.x + (goal.x - aim.x) * step, y: aim.y + (goal.y - aim.y) * step };
       const turning = Math.abs(goal.x - aim.x) + Math.abs(goal.y - aim.y) > 4e-4;
       look = aim = turning ? aim : goal;
