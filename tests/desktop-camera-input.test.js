@@ -33,6 +33,13 @@ describe('what a press on the room or the projected desktop aims at', () => {
     aim({ target: outside, type: 'click', detail: 1 });
     expect(state.raycaster.camera).toBeNull();
   });
+  it('the second click of a double-click that opened the screen does not leave it again', () => {
+    rig.place = 'screen';
+    aim({ target: outside, type: 'click', detail: 2 });
+    expect(state.raycaster.camera).toBeNull();
+    aim({ target: outside, type: 'click', detail: 1 });
+    expect(compute).toHaveBeenCalledOnce();
+  });
   it('a click means the thing whose name was shown, even if the view eased a little under the mouse', () => {
     rig.named = { point: new Vector3(3, 0, -4), x: 200, y: 100 };
     aim({ target: outside, type: 'click', detail: 1, clientX: 202, clientY: 100 });

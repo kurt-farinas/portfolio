@@ -150,7 +150,9 @@ function DeskObjects({ rig, view, leaned, onLean, animate, onOpenDesktop, onBack
   const { noteDeskOpen, unlock, warmLamp, playSound } = useRetroOS();
   const spooked = useCallback(() => { playSound('hiss'); unlock('curiosity'); }, [playSound, unlock]);
   // At the screen, a click on the room only goes back to the chair.
-  const act = action => (view === 'screen' ? onBackToDesk() : action());
+  // A second click on the way to the screen (a double-click) is not a click beside it.
+  const leaveScreen = () => { if (!rig.moving) onBackToDesk(); };
+  const act = action => (view === 'screen' ? leaveScreen() : action());
   const openApp = appId => { noteDeskOpen(appId); onOpenApp(appId); };
   const openFromDesk = appId => act(() => openApp(appId));
   // Leans toward the clicked thing, and does what it does on arrival.
@@ -171,7 +173,7 @@ function DeskObjects({ rig, view, leaned, onLean, animate, onOpenDesktop, onBack
   // Every desk mesh casts and receives shadows; set once here instead of on each mesh.
   useEffect(() => { root.current?.traverse(node => { if (node.isMesh && !node.material?.transparent) { node.castShadow = true; node.receiveShadow = true; } }); });
   return (
-    <group ref={root} {...handlers} onClick={() => { if (view === 'screen') onBackToDesk(); else if (leaned) onLean(false); }}>
+    <group ref={root} {...handlers} onClick={() => { if (view === 'screen') leaveScreen(); else if (leaned) onLean(false); }}>
       {tooltip}
       <MergeStatic deps={[colors]}>
       <RoundedBox args={[12, 0.28, 6.8]} radius={0.045} smoothness={2} position={[0, 0.64, 0]}><SurfaceMaterial kind="desk" color={colors.board} /></RoundedBox>

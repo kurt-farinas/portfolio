@@ -100,12 +100,22 @@ async function moves(theme) {
   await page.mouse.move(...note); await page.mouse.down(); await page.mouse.move(note[0] + 60, note[1], { steps: 4 }); await page.mouse.move(note[0], note[1], { steps: 4 }); await page.mouse.up();
   await page.waitForTimeout(300);
   await expect(shell).toHaveAttribute('data-view', 'desk');
+  const press = async thing => { await page.mouse.move(...at(thing)); await page.waitForTimeout(700); await page.mouse.click(...at(thing)); };
+  // A double-click, or an impatient second click, still ends at the screen with the app open.
+  for (const gap of [40, 300]) {
+    await press('projectsNote'); await page.waitForTimeout(gap); await page.mouse.down(); await page.mouse.up();
+    await settled();
+    await expect(shell, `second click after ${gap} ms`).toHaveAttribute('data-view', 'screen');
+    await expect(page.locator('.desktop-window')).toHaveCount(1);
+    await page.getByRole('button', { name: 'Close Projects window', exact: true }).click();
+    await page.getByRole('button', { name: 'Back to desk', exact: true }).press('Enter');
+    await page.mouse.move(720, 450); await expectSeat([0, 0], 'back after a double-click');
+  }
   // The pointer near an edge turns the head a little; the middle is still.
   await page.mouse.move(1439, 450); await expectSeat([0.17, 0], 'the right edge');
   await page.mouse.move(810, 520); await expectSeat([0, 0], 'the still middle');
 
   // Leaning: the photo opens on arrival, and closing it leaves the visitor there, with three ways back.
-  const press = async thing => { await page.mouse.move(...at(thing)); await page.waitForTimeout(700); await page.mouse.click(...at(thing)); };
   for (const [way, thing] of [['Escape', 'photo'], ['the Back button', 'hawas'], ['an empty spot', 'photo']]) {
     await press(thing);
     await expect(dialog, thing).toHaveCount(0);
@@ -125,7 +135,7 @@ async function moves(theme) {
     await page.mouse.move(720, 450);
     await expectSeat([0, 0], 'back with ' + way);
   }
-  // A second click during a glide wins: the first photo never opens.
+  // Escape during a glide wins: the photo never opens.
   await press('photo'); await page.waitForTimeout(200);
   await page.keyboard.press('Escape'); await page.mouse.move(720, 450);
   await expectSeat([0, 0], 'an interrupted lean goes back'); await expect(dialog).toHaveCount(0);

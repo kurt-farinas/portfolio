@@ -4,7 +4,7 @@ export function computeDesktopScenePointer(event, state, previous, compute, came
   // Keep its original event path; a keyboard click has no scene pointer coordinates.
   const path = (event.nativeEvent || event).composedPath?.() || [];
   const click = event.type === 'click';
-  if (click && (event.detail === 0 || camera.dragged()) || event.target?.closest?.('.desk-projection-frame') || path.some(node => node?.classList?.contains('desk-projection-frame'))) {
+  if (click && (event.detail === 0 || camera.dragged() || (event.detail > 1 && camera.place === 'screen')) || event.target?.closest?.('.desk-projection-frame') || path.some(node => node?.classList?.contains('desk-projection-frame'))) {
     state.raycaster.camera = null;
     return;
   }
