@@ -11,3 +11,7 @@ export const SURFACES = {
 };
 export const SURFACE_FILES = Object.fromEntries(Object.keys(SURFACES).map(kind => [kind, [`/textures/${kind}.webp`, `/textures/${kind}-normal.webp`]]));
 export const SHADE_FILE = '/textures/shade.webp';
+// What the shiny desk objects reflect: the room as seen from the middle of the desk, already blurred for every roughness in the
+// layout three.js uses for reflections. Its colours are stored divided by the gain, because the window is brighter than 1.
+export const REFLECTION_FILE = '/textures/reflection.webp';
+export const REFLECTION_GAIN = 8;

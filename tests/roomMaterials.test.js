@@ -1,7 +1,8 @@
 import fs from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { BufferAttribute, BufferGeometry, Color, Texture, TextureLoader } from 'three';
-import { SHADE_FILE, SURFACES, SURFACE_FILES } from '../src/components/desktop/roomSurfaces';
+import sharp from 'sharp';
+import { REFLECTION_FILE, SHADE_FILE, SURFACES, SURFACE_FILES } from '../src/components/desktop/roomSurfaces';
 import { OptionalTextureLoader, projectUv, surfaceLook } from '../src/components/desktop/roomMaterials';
 import { shadeGeometry } from '../src/components/desktop/SoftShade';
 import { growPlant } from '../src/components/desktop/DeskPlant';
@@ -14,10 +15,24 @@ const triangle = (...points) => {
 
 describe('room materials', () => {
   it('ships every picture, and all of them together stay under 1 MB', () => {
-    const files = [...Object.values(SURFACE_FILES).flat(), SHADE_FILE];
-    expect(files).toHaveLength(13);
+    const files = [...Object.values(SURFACE_FILES).flat(), SHADE_FILE, REFLECTION_FILE];
+    expect(files).toHaveLength(14);
     const bytes = files.reduce((sum, file) => sum + fs.statSync('public' + file).size, 0);
     expect(bytes).toBeLessThan(1048576);
+  });
+
+  it('ships a reflection that is dark in most places and brightest at the window', async () => {
+    const { data, info } = await sharp('public' + REFLECTION_FILE).raw().toBuffer({ resolveWithObject: true });
+    // three.js reads a ready-made reflection as 6 faces of 128px plus their blurred copies: 3 x 128 by 4 x 128.
+    expect([info.width, info.height]).toEqual([384, 512]);
+    // The sharpest copy fills the lowest 256 rows; looking back (-z) is the upper right face of it, x 256 to 383, rows 256 to 383.
+    const at = (x, y) => data[(y * info.width + x) * info.channels];
+    const bright = [];
+    for (let y = 256; y < 384; y += 1) for (let x = 256; x < 384; x += 1) if (at(x, y) > 240) bright.push(x - 256);
+    // The window hangs at x 5.2, right of the desk's middle: its middle is 3.2 to the right over 6.3 back, so column 64 + 64 * 3.2 / 6.3 = 97.
+    expect(bright.length).toBeGreaterThan(100);
+    expect(bright.reduce((a, b) => a + b) / bright.length).toBeGreaterThan(90);
+    expect(bright.reduce((a, b) => a + b) / bright.length).toBeLessThan(104);
   });
 
   it('keeps the plain token colour when a picture fails to load', () => {

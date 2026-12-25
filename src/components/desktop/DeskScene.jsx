@@ -23,7 +23,9 @@ import optimized from '../../data/optimizedImageManifest.json';
 import FragranceTray from './FragranceTray';
 import RubberDuck from './RubberDuck';
 import { cameraFollowTarget, easeToward, FOLLOW_TAU, zoomProgress } from './deskCameraFollow';
-import { CoffeeMug, DeskClock, DeskLamp, DeskPrinter, DESK_CAMERA_POSITION, DESK_CAMERA_TARGET, RetroMonitor, MONITOR_CENTER_Y, MONITOR_SCREEN_Z, RetroKeyboard, RetroMouse } from './DeskPeripherals';
+import { CoffeeMug, DeskClock, DeskLamp, DeskPrinter, DESK_CAMERA_POSITION, DESK_CAMERA_TARGET } from './DeskPeripherals';
+import { RetroKeyboard, RetroMonitor, RetroMouse } from './RetroComputer';
+import { MONITOR_CENTER_Y, MONITOR_SCREEN_Z } from './monitorShapes';
 
 function readColor(name, fallback) {
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
@@ -360,10 +362,10 @@ const SMOOTH_TIME = 0.15;
 // Scrolling in only explores the room (LOCK still scales the cursor drift); scrolling the monitor view out past UNLOCK returns to the desk.
 const LOCK_DISTANCE = 5.5;
 const UNLOCK_DISTANCE = 6;
-// Resting the cursor on the monitor glass (4.22x2.48, as built in RetroMonitor) this long zooms in; leaving the desktop zooms out.
+// Resting the cursor on the monitor glass (3.98x2.42, as built in monitorShapes) this long zooms in; leaving the desktop zooms out.
 const HOVER_DWELL_MS = 60;
-const GLASS_HALF_WIDTH = 2.11;
-const GLASS_HALF_HEIGHT = 1.24;
+const GLASS_HALF_WIDTH = 1.99;
+const GLASS_HALF_HEIGHT = 1.21;
 
 function DeskCamera({ view, ready, reducedMotion, onOpenDesktop, onBackToDesk, onSceneFailure }) {
   const { introKey, claimIntro, endScreenBoot } = useRetroOS();
@@ -667,7 +669,7 @@ function readPalette() {
     purpleLed: readColor('--desk-purple-led', '#8e47e6'),
     keyLegend: readColor('--desk-key-legend', '#aaa1ba'),
     retroShell: readColor('--desk-retro-shell'), retroEdge: readColor('--desk-retro-edge'),
-    retroKey: readColor('--desk-retro-key'), retroRecess: readColor('--desk-retro-recess'),
+    retroKey: readColor('--desk-retro-key'), retroRecess: readColor('--desk-retro-recess'), keyGrey: readColor('--desk-key-grey'),
     noteYellow: readColor('--desk-note-yellow'), noteGreen: readColor('--desk-note-green'),
     noteInk: readColor('--desk-note-ink'), badge: readColor('--desk-badge'), led: readColor('--desk-led'),
     lamp: readColor('--desk-lamp'), mug: readColor('--desk-mug'), coffee: readColor('--desk-coffee'),
