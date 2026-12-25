@@ -123,6 +123,7 @@ try {
   const frame = await page.locator('.desk-projection-frame').boundingBox();
   expect(frame.x).toBeGreaterThanOrEqual(0); expect(frame.y).toBeGreaterThanOrEqual(0);
   expect(frame.x + frame.width).toBeLessThanOrEqual(1440); expect(frame.y + frame.height).toBeLessThanOrEqual(900);
+  await page.getByRole('button', { name: 'Open About', exact: true }).click();
   await page.getByRole('button', { name: 'Open Projects', exact: true }).click();
   // Tab backwards into About: keyboard focus must raise the previously covered app.
   await page.getByRole('button', { name: 'Minimize Projects window', exact: true }).focus();

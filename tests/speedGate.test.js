@@ -11,4 +11,10 @@ describe('speed gate', () => {
     expect(judge([4, 4], [4.4, 4.4]).pass).toBe(true);
     expect(judge([4, 4], [4.41, 4.41]).pass).toBe(false);
   });
+
+  it('allows 15% more on the processor line of the moving pointer only', () => {
+    expect(judge([4, 4], [4.6, 4.6], 'sweep', 'cpu')).toEqual({ live: 4, branch: 4.6, limit: 4.6, pass: true });
+    expect(judge([4, 4], [4.61, 4.61], 'sweep', 'cpu').pass).toBe(false);
+    for (const [phase, measure] of [['idle', 'cpu'], ['idle', 'gpu'], ['sweep', 'gpu']]) expect(judge([4, 4], [4.41, 4.41], phase, measure).pass).toBe(false);
+  });
 });

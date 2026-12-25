@@ -14,10 +14,15 @@ try {
     await expect(page.locator('.desktop-workspace-screen')).toBeVisible();await page.waitForTimeout(1800);
     // Anchor scrolls (e.g. #about) must not scroll the 3D wrapper and throw the screen out of view.
     const icons=page.locator('.desktop-workspace-screen .desktop-icon');
-    for (let index=0;index<await icons.count();index++) {
-      const label=await icons.nth(index).getAttribute('aria-label');
-      if (label==='Open Professional') continue; // leaves the desktop for the Professional side
-      await icons.nth(index).click();await page.waitForTimeout(700);
+    const start=page.getByRole('button',{name:'Open application list'});
+    // The eight icons, then all sixteen apps in Start.
+    await expect(icons).toHaveCount(8);await start.click();
+    await expect(page.locator('.retro-start-items .desktop-icon')).toHaveCount(16);await start.click();
+    for (const [list,inStart] of [[page.locator('#desktop-launcher .desktop-icon'),false],[page.locator('.retro-start-items .desktop-icon'),true]]) for (let index=0;index<(inStart?16:8);index++) {
+      if (inStart) await start.click();
+      const label=await list.nth(index).getAttribute('aria-label');
+      if (label==='Open Professional') {await start.click();continue;} // leaves the desktop for the Professional side
+      await list.nth(index).click();await page.waitForTimeout(700);
       const state=await page.evaluate(()=>{const wrapper=document.querySelector('.desk-projected-html');const frame=document.querySelector('.desk-projection-frame').getBoundingClientRect();return {scroll:[wrapper.scrollTop,wrapper.scrollLeft],inView:frame.bottom>0&&frame.top<innerHeight};});
       expect(state,label+' must keep the projected screen in view').toEqual({scroll:[0,0],inView:true});
     }
@@ -66,7 +71,7 @@ try {
     await expect(page.locator('.retro-terminal-output')).toContainText('STI College San Jose');expect(await pose()).toBe(restored);
     await page.getByRole('button',{name:'Open app search'}).click();
     await expect(page.getByRole('dialog',{name:'Command palette'})).toBeVisible();await page.keyboard.press('Escape');
-    await page.getByRole('button',{name:'Open BugHunter 3D',exact:true}).click();
+    await start.click();await page.getByRole('button',{name:'Open BugHunter 3D',exact:true}).click();
     const arena=page.locator('.retro-bug-arena canvas');await arena.focus();await page.keyboard.press('Space');
     await expect(page.locator('[data-app-scroll="bughunter"]')).toContainText('Bugs squashed: 1');expect(await pose()).toBe(restored);
     await page.screenshot({path:output+'/'+theme+'-monitor.png'});

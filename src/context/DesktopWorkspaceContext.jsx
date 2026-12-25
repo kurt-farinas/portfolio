@@ -27,10 +27,10 @@ const GAME_APPS = ['kurtordle', 'bugsweeper', 'bughunter'];
 const READING_APPS = ['projects', 'experience', 'resume'];
 // Short apps open as windows sized to their content (percent of the window area).
 const APP_RECTS = {
-  about: { x: 14, y: 3, width: 60, height: 92 },
-  recognition: { x: 24, y: 6, width: 60, height: 88 },
-  stack: { x: 32, y: 14, width: 56, height: 64 },
-  contact: { x: 40, y: 2, width: 54, height: 94 }
+  about: { x: 6, y: 3, width: 72, height: 92 },
+  recognition: { x: 16, y: 6, width: 72, height: 88 },
+  stack: { x: 24, y: 14, width: 66, height: 64 },
+  contact: { x: 33, y: 2, width: 65, height: 94 }
 };
 
 // Matches the <title> in index.html.
@@ -115,11 +115,12 @@ const initialWindow = {
 export function DesktopWorkspaceProvider({ children }) {
   const location = useLocation();
   const navigate = useNavigate();
-  const [windows, setWindows] = useState([initialWindow]);
-  const [activeAppId, setActiveAppId] = useState('about');
   const [canUse3D, setCanUse3D] = useState(() => canUseWebGL());
   // Large screens without usable WebGL (or after a 3D crash) show the room as a still picture with clickable objects.
   const [roomPicture, setRoomPicture] = useState(() => isLargeFine() && !canUseWebGL());
+  // The room's desktop starts empty; phones start on About. A link to an app opens only that app.
+  const [windows, setWindows] = useState(() => canUse3D || roomPicture ? [] : [initialWindow]);
+  const [activeAppId, setActiveAppId] = useState(() => canUse3D || roomPicture ? null : 'about');
   // A visitor whose room stays slow can switch to the picture for this visit.
   const preferPicture = useRef(false);
   const [view, setView] = useState(() => (canUse3D || roomPicture) && location.pathname === '/' && !location.hash ? 'desk' : 'workspace');
@@ -210,6 +211,12 @@ export function DesktopWorkspaceProvider({ children }) {
     }
     didSyncRoute.current = true;
     if (!nextApp) return;
+    // Back to the home URL on a large screen shows the empty desktop; the apps stay in the taskbar.
+    if (location.pathname === '/' && !location.hash && (canUse3D || roomPicture)) {
+      setWindows(current => current.map(item => ({ ...item, minimized: true })));
+      setActiveAppId(null);
+      return;
+    }
     setWindows(current => {
       const found = current.find(item => item.appId === nextApp);
       if (found) return current.map(item => item.appId === nextApp ? { ...item, minimized: false } : item);
@@ -247,7 +254,7 @@ export function DesktopWorkspaceProvider({ children }) {
   useEffect(() => {
     const largeQuery = window.matchMedia('(min-width: 1100px) and (pointer: fine)');
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let wasAvailable = canUse3D;
+    let wasAvailable = canUse3D, wasLarge = canUse3D || roomPicture;
     const updateDisplay = () => {
       const available = largeQuery.matches && !preferPicture.current && canUseWebGL();
       const picture = isLargeFine() && !available;
@@ -255,7 +262,13 @@ export function DesktopWorkspaceProvider({ children }) {
       setRoomPicture(picture);
       if (!available && !picture) setView('workspace');
       else if (!wasAvailable && !picture && window.location.pathname === '/' && !window.location.hash) setView('desk');
+      // Phones hide the icons, so an empty desktop that shrinks to one starts on About, like any phone.
+      if (wasLarge && !available && !picture) {
+        setWindows(current => current.length ? current : [initialWindow]);
+        setActiveAppId(current => current || 'about');
+      }
       wasAvailable = available;
+      wasLarge = available || picture;
     };
     const updateMotion = () => setReducedMotion(motionQuery.matches);
     largeQuery.addEventListener('change', updateDisplay);

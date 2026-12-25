@@ -44,11 +44,13 @@ export default function MobileWorkbench() {
       <path fill="var(--desk-retro-edge)" d="M229 19 239 26v66h-10z" />
       <path fill="var(--desk-retro-shell)" d="M117 19h112v73H117z" />
       <path fill="var(--desk-retro-recess)" d="M124 26h98v56h-98z" />
-      <path fill="var(--retro-wallpaper-0)" d="M128 30h90v48h-90z" />
-      <path fill="var(--retro-chrome)" d="M144 37h64v34h-64z" />
-      <path fill="var(--retro-title)" d="M146 39h60v7h-60z" />
-      <path fill="var(--desk-paper)" d="M150 51h24v15h-24z" />
-      <path stroke="var(--retro-ink)" strokeWidth="2" d="M180 52h21m-21 6h16m-16 6h19" />
+      {/* The screen: the deep sea with its whale, and two columns of icons. */}
+      <path fill="var(--desk-sea-light)" d="M128 30h90v14h-90z" />
+      <path fill="var(--desk-sea)" d="M128 44h90v18h-90z" />
+      <path fill="var(--desk-sea-deep)" d="M128 62h90v16h-90z" />
+      <path fill="var(--desk-whale)" d="M166 55q6-10 20-9 10 1 18 6l8-5v12l-8-3q-10 5-22 5-13 0-16-6z" />
+      <path fill="var(--desk-whale-belly)" d="M166 55q8 4 20 3-8 5-13 3-5-1-7-6z" />
+      <path fill="var(--desk-paper)" d="M133 34h7v6h-7zm12 0h7v6h-7zm-12 11h7v6h-7zm12 0h7v6h-7zm-12 11h7v6h-7zm12 0h7v6h-7zm-12 11h7v6h-7zm12 0h7v6h-7z" />
       <path fill="var(--desk-retro-edge)" d="M160 92h27v8h-27z" />
       </g>
       <path fill="var(--desk-board)" d="M14 99 307 94 330 105 35 113Z" />

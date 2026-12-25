@@ -18,8 +18,10 @@ const middle = values => {
 };
 const round = value => Math.round(value * 1000) / 1000;
 
-export function judge(liveRuns, branchRuns) {
-  const live = round(middle(liveRuns)), branch = round(middle(branchRuns)), limit = round(live * 1.1);
+// Pointer moves land unevenly between frames, so live against itself already differs by 11% on that one line (standards/realtime-3d.md).
+export function judge(liveRuns, branchRuns, phase, measure) {
+  const allowed = phase === 'sweep' && measure === 'cpu' ? 1.15 : 1.1;
+  const live = round(middle(liveRuns)), branch = round(middle(branchRuns)), limit = round(live * allowed);
   return { live, branch, limit, pass: branch <= limit };
 }
 
@@ -90,7 +92,7 @@ async function main(setups) {
     for (const phase of PHASES) for (const measure of MEASURES) {
       const [liveRuns, branchRuns] = [runs.live, runs.branch].map(side => side.map(r => r[phase][measure]));
       if ([...liveRuns, ...branchRuns].includes(null)) { console.log(`GATE ${viewport} ${phase} ${measure}: NOT MEASURED, the graphics chip gave no timings`); continue; }
-      const { live, branch, limit, pass } = judge(liveRuns, branchRuns);
+      const { live, branch, limit, pass } = judge(liveRuns, branchRuns, phase, measure);
       if (!pass) failed += 1;
       console.log(`GATE ${viewport} ${phase} ${measure}: ${pass ? 'PASS' : 'FAIL'}  live ${live}  branch ${branch}  limit ${limit}`);
     }

@@ -2,10 +2,13 @@ import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
 import DesktopAppContent from './DesktopAppContent';
 import { useDesktopWorkspace } from '../../context/DesktopWorkspaceContext';
 import { useModal } from '../../context/ModalContext';
-import { useRetroOS } from '../../context/RetroOSContext';
+import { useRetroOS, WALLPAPERS } from '../../context/RetroOSContext';
 import { useAsk } from '../common/AskOverlay';
 import RetroIcon from './RetroIcon';
 import useMinuteClock, { formatClock } from './useMinuteClock';
+
+// The big icons on the desktop, in reading order; Start lists every app.
+const LAUNCHER_APPS = ['projects', 'resume', 'about', 'contact', 'experience', 'recognition', 'after-hours', 'terminal'];
 
 function TaskbarClock() {
   const now = useMinuteClock();
@@ -155,8 +158,8 @@ export default function DesktopWorkspace({ presentation = 'expanded', toggleThem
   };
   return (
     <section className={'desktop-workspace desktop-workspace-' + presentation} aria-label="Kurt Fariñas portfolio desktop" data-testid="desktop-workspace" data-wallpaper={retro.wallpaper} data-crt={retro.crtEffects || undefined} onKeyDown={closeMenu}>
-      {/* Ordered-dither texture over the wallpaper colour, like a 256-colour desktop. */}
-      <svg className="retro-wallpaper-dither" width="100%" height="100%" aria-hidden="true"><defs><pattern id={'dither-' + patternId} width="4" height="4" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="var(--retro-dither-light)" /><rect x="2" y="2" width="1" height="1" fill="var(--retro-dither-light)" /><rect x="2" width="1" height="1" fill="var(--retro-dither-dark)" /><rect y="2" width="1" height="1" fill="var(--retro-dither-dark)" /></pattern></defs><rect width="100%" height="100%" fill={'url(#dither-' + patternId + ')'} /></svg>
+      {/* Ordered-dither texture over a plain wallpaper colour, like a 256-colour desktop. The deep sea picture has its own. */}
+      {retro.wallpaper > 0 && <svg className="retro-wallpaper-dither" width="100%" height="100%" aria-hidden="true"><defs><pattern id={'dither-' + patternId} width="4" height="4" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="var(--retro-dither-light)" /><rect x="2" y="2" width="1" height="1" fill="var(--retro-dither-light)" /><rect x="2" width="1" height="1" fill="var(--retro-dither-dark)" /><rect y="2" width="1" height="1" fill="var(--retro-dither-dark)" /></pattern></defs><rect width="100%" height="100%" fill={'url(#dither-' + patternId + ')'} /></svg>}
       <div className="retro-desktop-content" inert={!retro.monitorOn ? true : undefined}>
         <header className="desktop-menubar">
           <button type="button" className="desktop-brand" onClick={() => chooseApp('about')} aria-label="Home: Open About app"><span className="desktop-brand-mark">KF</span><span>Kurt-OS</span></button>
@@ -170,13 +173,13 @@ export default function DesktopWorkspace({ presentation = 'expanded', toggleThem
           </div>
         </header>
         {sceneFailed && <p className="desktop-fallback-note" role="status">The 3D desk is unavailable here. The portfolio desktop is ready.</p>}
-        <div id="desktop-launcher" className={'desktop-launcher' + (appsOpen ? ' is-open' : '')} hidden={appsOpen} aria-label="Applications">{apps.map(app => <DesktopIcon key={app.id} app={app} openApplication={chooseApp} />)}</div>
+        <div id="desktop-launcher" className={'desktop-launcher' + (appsOpen ? ' is-open' : '')} hidden={appsOpen} aria-label="Applications">{LAUNCHER_APPS.map(id => <DesktopIcon key={id} app={appById.get(id)} openApplication={chooseApp} />)}</div>
         <div className="desktop-window-area" ref={areaRef} aria-label="Open application windows" onPointerDown={() => setAppsOpen(false)}>
           {visibleWindows.map(item => {
             const app = appById.get(item.appId);
             return app ? <DesktopWindow key={app.id} appId={app.id} app={app} item={item} active={activeAppId === app.id} areaRef={areaRef} /> : null;
           })}
-          {visibleWindows.length === 0 && <div className="desktop-empty-state"><h1>Choose an app to open</h1><p>Use Start or the desktop shortcuts.</p></div>}
+          {visibleWindows.length === 0 && <h1 className="desktop-empty-heading">Choose an app to open</h1>}
         </div>
         {appsOpen && <nav id="retro-start-menu" className="retro-start-menu" aria-label="Start menu" ref={menuRef}>
           <div className="retro-start-banner">KURT-OS</div><div className="retro-start-items">
@@ -187,7 +190,7 @@ export default function DesktopWorkspace({ presentation = 'expanded', toggleThem
             <button type="button" onClick={retro.toggleSound} aria-pressed={retro.soundEnabled}>Sound: {retro.soundEnabled ? 'On' : 'Off'}</button>
             <button type="button" onClick={retro.toggleCrt} aria-pressed={retro.crtEffects}>CRT effects: {retro.crtEffects ? 'On' : 'Off'}</button>
             <button type="button" onClick={retro.toggleLamp} aria-pressed={retro.warmLamp}>Desk lamp: {retro.warmLamp ? 'On' : 'Off'}</button>
-            <button type="button" onClick={retro.cycleWallpaper}>Wallpaper: {['Teal','Blue','Plum'][retro.wallpaper]}</button>
+            <button type="button" onClick={retro.cycleWallpaper}>Wallpaper: {WALLPAPERS[retro.wallpaper]}</button>
             <button type="button" onClick={() => { retro.togglePower(); setAppsOpen(false); }}>Turn monitor off</button>
             <button type="button" onClick={() => { setAppsOpen(false); retro.replayBoot(); }}>Replay boot</button>
             {retro.soundError && <p role="status">{retro.soundError}</p>}

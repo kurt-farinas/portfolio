@@ -2,6 +2,12 @@
 
 Project-wide decisions that outlast a single feature, newest first. Labels: **Locked** (Kurt decided), **Delegated** (an agent decided at Kurt's request), **Assumption** (an agent filled it in; Kurt has not confirmed), **Open**.
 
+## 2026-12-25 — A new desktop on the room's screen (card #502)
+
+- **Locked — the deep sea with a whale.** It is the default wallpaper of the Creative desktop. It must not be a sunset, because the window already shows one. Picked by Kurt over night space and 90s shapes (Dec 22).
+- **Locked — eight icons, nothing open.** The large-screen desktop shows eight big icons and no window; the other apps are in Start. Phones still start on About. Approved by Kurt with the plan.
+- **Delegated — windows open beside the icons.** They do not cover them, so the main apps stay one click away. Decided by the builder.
+
 ## 2026-12-25 — The game corner leaves the room (card #533)
 
 - **Locked — no game corner.** The game items at the back left are removed. Decided by Kurt ("remove the game thingy on the left behind").

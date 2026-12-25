@@ -86,7 +86,8 @@ try {
   await expect(page.locator('.room-picture')).toBeVisible();
   await page.getByRole('button',{name:'Open desktop',exact:true}).first().click();
   await expect(page.locator('.desktop-fallback-note')).toBeVisible();
-  await expect(page.locator('.desktop-window.is-active')).toHaveAttribute('data-app-id','about');
+  await expect(page.locator('.desktop-window')).toHaveCount(0);
+  await expect(page.locator('#desktop-launcher .desktop-icon:visible')).toHaveCount(8);
   await failed.close();
   const lost = await browser.newContext({viewport:{width:1440,height:900}});
   await lost.addInitScript(()=>sessionStorage.setItem('kurt-os-boot-seen','true'));
