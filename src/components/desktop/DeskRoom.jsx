@@ -99,18 +99,6 @@ function Rug({ colors }) {
   </group>;
 }
 
-const NOTES = [[-0.45, 0.12, -0.08], [0.12, 0.18, 0.06], [0.5, -0.12, -0.04], [-0.1, -0.2, 0.1]];
-export function CorkBoard({ colors, onOpen }) {
-  return <MergeStatic deps={[colors]}><group position={[4.4, 2.75, -4.9]} userData={{ label: 'Projects' }} onClick={event => { event.stopPropagation(); onOpen(); }}>
-    <mesh><boxGeometry args={[1.7, 1.0, 0.06]} /><meshStandardMaterial color={colors.frame} roughness={0.7} /></mesh>
-    <mesh position={[0, 0, 0.035]}><planeGeometry args={[1.56, 0.86]} /><SurfaceMaterial kind="cork" color={colors.cork} /></mesh>
-    {NOTES.map(([x, y, turn], index) => <group key={index} position={[x, y, 0.04]} rotation={[0, 0, turn]}>
-      <mesh><planeGeometry args={[0.36, 0.3]} /><meshStandardMaterial color={index % 2 ? colors.noteYellow : colors.paper} roughness={0.9} /></mesh>
-      <mesh position={[0, 0.11, 0.02]}><sphereGeometry args={[0.025, 10, 8]} /><meshStandardMaterial color={colors.pin} /></mesh>
-    </group>)}
-  </group></MergeStatic>;
-}
-
 function Steam({ colors, animate }) {
   const puffs = useRef([]);
   useFrame(({ clock }) => {

@@ -64,15 +64,14 @@ try {
         await page.mouse.move(...rim); await expect(page.locator('.desk-tooltip')).toHaveText('Gear & Collections');
         await page.mouse.click(...rim); await expect(page.locator('.desktop-window.is-active')).toHaveAttribute('data-app-id', 'gear');
         await page.getByRole('button', { name: 'Back to desk', exact: true }).press('Enter');
-        for (const [label, reference, app] of [
-          ['Contact', [3.05, 1.3, -1.15], 'contact'],
-          ['Print résumé', [4.1, 0.99, -2.5], 'resume']
-        ]) {
-          const location = point(width, height, ...reference);
-          await page.mouse.move(...location); await expect(page.locator('.desk-tooltip')).toHaveText(label);
-          await page.mouse.click(...location); await expect(page.locator('.desktop-window.is-active')).toHaveAttribute('data-app-id', app);
-          await page.getByRole('button', { name: 'Back to desk', exact: true }).press('Enter');
-        }
+        const printer = point(width, height, 4.1, 0.99, -2.5);
+        await page.mouse.move(...printer); await expect(page.locator('.desk-tooltip')).toHaveText('Print résumé');
+        await page.mouse.click(...printer); await expect(page.locator('.desktop-window.is-active')).toHaveAttribute('data-app-id', 'resume');
+        await page.getByRole('button', { name: 'Back to desk', exact: true }).press('Enter');
+        const microphone = point(width, height, 3.05, 1.3, -1.15);
+        await page.mouse.move(...microphone); await expect(page.locator('.desk-tooltip')).toHaveText('FIFINE K678');
+        await page.mouse.click(...microphone); await expect(page.locator('#screenshotModalImg')).toHaveAttribute('src', /fifine-k678/);
+        await page.keyboard.press('Escape'); await page.getByRole('button', { name: 'Back', exact: true }).click();
         expect(errors).toEqual([]); await context.close();
         console.log(`${width} ${theme} ${hour}:30: four photos/links, focus, unchanged room pose and tray shortcut passed.`);
       }

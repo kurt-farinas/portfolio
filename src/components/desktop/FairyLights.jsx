@@ -5,17 +5,18 @@ import { snapshotsDeckData } from '../../data/projectData';
 import optimized from '../../data/optimizedImageManifest.json';
 import fitTexture from './fitTexture';
 
-// A string of warm fairy lights in two swags across the back wall, with After Hours photos pegged on as polaroids.
-// Pinned high at both ends and the middle; sags clear of the monitor, certificate, and window.
+// One long string of warm fairy lights across the back wall, over the framed work, with After Hours photos pegged on as polaroids.
+// It sags clear of the frames, the monitor and the window.
 const WALL_Z = -4.88;
-const CURVE = new CatmullRomCurve3([[-2.6, 5.65], [-1.5, 5.12], [-0.4, 5.6], [0.7, 5.06], [1.8, 5.6]].map(([x, y]) => new Vector3(x, y, WALL_Z)));
-const BULB_COUNT = 14;
+const CURVE = new CatmullRomCurve3([[-10.4, 7], [-8.7, 6.45], [-7, 6.95], [-5.2, 6.3], [-3.2, 6.55], [-1.7, 5.95], [-0.2, 6.3], [1.3, 5.9], [3, 6.75]].map(([x, y]) => new Vector3(x, y, WALL_Z)));
+const BULB_COUNT = 44;
 const BULBS = Array.from({ length: BULB_COUNT }, (_, i) => CURVE.getPointAt((i + 0.5) / BULB_COUNT));
-// Gym and gaming café snapshots (10-11) alternate with a neon street (16) and a castle (35) along the string.
-const PHOTOS = [9, 15, 10, 34, 11].map(index => snapshotsDeckData[index]).filter(Boolean);
-const PHOTO_AT = [0.13, 0.31, 0.5, 0.69, 0.87];
+// The gym, a neon street, the gaming café, a castle and a lake.
+const PHOTOS = [9, 15, 10, 34, 36].map(index => snapshotsDeckData[index]).filter(Boolean);
+const PHOTO_AT = [0.565, 0.645, 0.73, 0.81, 0.89];
 const TILT = [0.07, -0.05, 0.04, -0.08, 0.05];
-const GLOW_LIGHTS = [-1.5, 0.1, 1.3];
+// The glow of the bulbs on the wall, as x, y, strength: three over the photos and three along the framed work.
+const GLOW_LIGHTS = [[-1.5, 5.1, 5], [0.1, 5.1, 5], [1.3, 5.1, 5], [-8.4, 5.9, 7.5], [-5.2, 5.9, 7.5], [-2, 5.9, 7.5]];
 
 // All bulbs are one instanced draw. Each bulb's glow (emissive colour x intensity) is its instance colour, applied
 // to the emissive term only, so the result matches the former one-material-per-bulb look.
@@ -52,15 +53,7 @@ function Polaroid({ photo, texture, index, colors, animate, onOpen }) {
 
 export default function FairyLights({ colors, animate, lit, onOpenPhoto }) {
   const sources = useLoader(TextureLoader, PHOTOS.map(photo => optimized[photo.src] || photo.src));
-  const textures = useMemo(() => sources.map(source => {
-    const texture = fitTexture(source);
-    // Crop each photo to a square, centred.
-    const aspect = source.image.width / source.image.height;
-    if (aspect > 1) { texture.repeat.set(1 / aspect, 1); texture.offset.set((1 - 1 / aspect) / 2, 0); }
-    else { texture.repeat.set(1, aspect); texture.offset.set(0, (1 - aspect) / 2); }
-    texture.needsUpdate = true;
-    return texture;
-  }), [sources]);
+  const textures = useMemo(() => sources.map(source => fitTexture(source, 512, 1)), [sources]);
   useEffect(() => () => textures.forEach(texture => texture.dispose()), [textures]);
   const wire = useMemo(() => CURVE, []);
   const bulbs = useRef(null);
@@ -88,7 +81,7 @@ export default function FairyLights({ colors, animate, lit, onOpenPhoto }) {
     <mesh><tubeGeometry args={[wire, 120, 0.008, 6, false]} /><meshStandardMaterial color={colors.fairyWire} roughness={0.6} /></mesh>
     <instancedMesh ref={bulbs} args={[undefined, material, BULB_COUNT]}><sphereGeometry args={[0.045, 12, 10]} /><meshDepthMaterial attach="customDepthMaterial" /></instancedMesh>
     {/* Hidden while off so those frames skip their lighting math; SceneReady precompiles shaders for both states. */}
-    {GLOW_LIGHTS.map(x => <pointLight key={x} position={[x, 5.1, WALL_Z + 0.95]} color={colors.bulbLight} intensity={5} distance={6.5} decay={2} visible={lit} userData={{ optionalLight: true }} />)}
+    {GLOW_LIGHTS.map(([x, y, strength]) => <pointLight key={x} position={[x, y, WALL_Z + 0.95]} color={colors.bulbLight} intensity={strength} distance={6.5} decay={2} visible={lit} userData={{ optionalLight: true }} />)}
     {PHOTOS.map((photo, index) => <Polaroid key={photo.id} photo={photo} texture={textures[index]} index={index} colors={colors} animate={animate} onOpen={onOpenPhoto} />)}
   </group>;
 }

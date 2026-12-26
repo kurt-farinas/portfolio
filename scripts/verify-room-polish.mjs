@@ -97,9 +97,13 @@ try {
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(base); await ready(page);
   // Test actual mesh hit targets.
-  await page.mouse.move(...seatPoint(1440, 900, THINGS.projectsNote)); await page.waitForTimeout(1000);
-  await expect(page.locator('.desk-tooltip')).toContainText('Projects');
-  await page.mouse.click(...seatPoint(1440, 900, THINGS.projectsNote));
+  await page.mouse.move(...seatPoint(1440, 900, THINGS.contactNote)); await page.waitForTimeout(1000);
+  await expect(page.locator('.desk-tooltip')).toContainText('Contact');
+  await page.mouse.click(...seatPoint(1440, 900, THINGS.contactNote));
+  await expect(page.locator('[data-app-id="contact"]')).toBeVisible();
+  await page.waitForTimeout(1500);
+  await page.getByRole('button', { name: 'Close Contact window', exact: true }).click();
+  await page.getByRole('button', { name: 'Open Projects', exact: true }).click();
   await expect(page.locator('[data-app-id="projects"]')).toHaveClass(/is-maximized/);
   await page.waitForTimeout(1500);
   await page.getByRole('button', { name: 'Back to desk', exact: true }).press('Enter');
@@ -125,7 +129,7 @@ try {
   const frame = await page.locator('.desk-projection-frame').boundingBox();
   expect(frame.x).toBeGreaterThanOrEqual(0); expect(frame.y).toBeGreaterThanOrEqual(0);
   expect(frame.x + frame.width).toBeLessThanOrEqual(1440); expect(frame.y + frame.height).toBeLessThanOrEqual(900);
-  // Projects is open since the note above; reopen it after About, so About sits before it in keyboard order.
+  // Projects is open since the start; reopen it after About, so About sits before it in keyboard order.
   await page.getByRole('button', { name: 'Close Projects window', exact: true }).click();
   await page.getByRole('button', { name: 'Open About', exact: true }).click();
   await page.getByRole('button', { name: 'Open Projects', exact: true }).click();

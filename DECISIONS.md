@@ -2,6 +2,13 @@
 
 Project-wide decisions that outlast a single feature, newest first. Labels: **Locked** (Kurt decided), **Delegated** (an agent decided at Kurt's request), **Assumption** (an agent filled it in; Kurt has not confirmed), **Open**.
 
+## 2026-12-26 — A full wall of real work (card #502)
+
+- **Locked — the full wall.** One long string of bulbs, frames with Kurt's real projects and certificates, and a slim name bar. Kurt's pick, look C (Dec 22, "look C, but remove redundancy"), and his go to build it next instead of the stop buttons (inbox Q263 A).
+- **Locked — room repeats out.** The Projects note, cork board, two desk photos, hidden résumé sheet and the empty certificate leave the room, and the microphone no longer opens Contact (repeats 1 to 5 and 15 to 17).
+- **Delegated — which five hang there.** Verve, Better San Jose, General Merchandise, the AI Fluency badge and the OJT certificate, placed so the chair sees every one at 1100 to 2560 wide windows. Decided by the planner.
+- **Assumption — what a frame opens.** A project opens its story, a certificate its large picture; the microphone opens its Gear photo.
+
 ## 2026-12-26 — The desk starts with its picture and rests when nobody touches it (card #502)
 
 - **Locked — picture first.** The room picture shows at once, and the live 3D room takes its place when it is ready (Kurt, inbox Q267 A).
