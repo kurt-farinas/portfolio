@@ -2,6 +2,10 @@
 
 Project-wide decisions that outlast a single feature, newest first. Labels: **Locked** (Kurt decided), **Delegated** (an agent decided at Kurt's request), **Assumption** (an agent filled it in; Kurt has not confirmed), **Open**.
 
+## 2026-12-26 — No stop buttons in the room (card #502)
+
+- **Locked — no stop buttons.** The seven named buttons that would move the view (Room, Desk, Screen and so on) are not built. Kurt: is it really needed, the user can just click the monitor (inbox Q263 A). This changes his Dec 25 pick (Q177 A), which added them after the sit-down view.
+
 ## 2026-12-26 — Sitting at the desk (card #502)
 
 - **Locked — sit down.** In the 3D room the visitor sits in the chair at eye height: drag to turn the head, click a thing to lean toward it, and Back, Escape or an empty spot to sit back. The screen opens on a click, not when the mouse passes over it. Picked by Kurt over today's floating camera, named stops and a walk in (Dec 25, inbox Q177 A), "with B's seven buttons added after".
