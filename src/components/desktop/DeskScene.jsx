@@ -421,20 +421,28 @@ function DeskCamera({ rig, view, leaned, ready, reducedMotion }) {
 }
 
 // Requests ~30 frames a second only while ambient motion is active; otherwise the demand-rendered scene sleeps.
+// After 10 s without a pointer move, press, wheel or key it stops asking; everything keeps its place and goes on from there at the next one.
 // Driven by requestAnimationFrame so frames land on display refreshes (a timer drifts against vsync and judders).
+const REST_MS = 10000;
 function AmbientDriver({ active }) {
   const invalidate = useThree(state => state.invalidate);
   useEffect(() => {
     if (!active) return undefined;
-    let id = 0, last = 0;
+    let id = 0, last = 0, touched = performance.now();
     const tick = now => {
+      if (now - touched > REST_MS) { id = 0; return; }
       // 2 ms slack: on a 60 Hz display every second refresh qualifies instead of alternating 2 and 3.
       if (now - last >= 31) { last = now; invalidate(); }
       id = requestAnimationFrame(tick);
     };
-    id = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(id);
+    const wake = () => { touched = performance.now(); id ||= requestAnimationFrame(tick); };
+    const inputs = ['pointermove', 'pointerdown', 'wheel', 'keydown'], options = { capture: true, passive: true };
+    wake();
+    inputs.forEach(type => window.addEventListener(type, wake, options));
+    return () => { cancelAnimationFrame(id); inputs.forEach(type => window.removeEventListener(type, wake, options)); };
   }, [active, invalidate]);
+  // Mounted before everything that moves, so it takes the time asleep off the room clock before they read it: no jump on waking.
+  useFrame(({ clock }, delta) => { if (delta > 0.5) clock.elapsedTime -= delta; });
   return null;
 }
 
@@ -463,6 +471,7 @@ function AdaptiveQuality({ active, onLevel }) {
   const level = useRef(0);
   useFrame((_, delta) => {
     if (!active || level.current >= QUALITY_STEPS) { samples.current.length = 0; return; }
+    if (delta > 5) return; // the room rested; not a slow frame
     samples.current.push(delta);
     if (samples.current.length < 20) return;
     const median = samples.current.sort((a, b) => a - b)[10];

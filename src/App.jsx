@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import React, { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { BrowserRouter } from 'react-router-dom';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
 import { ModalProvider, useModal } from './context/ModalContext';
@@ -40,10 +40,11 @@ class SceneErrorBoundary extends React.Component {
 
 const LOADER_BLOCKS = 12;
 // A Win98-style "copying files" dialog; blocks fill by stage and the next one blinks while it works.
-function DeskLoading({ stage, onUse2D }) {
+// Small and in the corner while the room picture is behind it.
+function DeskLoading({ stage, corner, onUse2D }) {
   const lit = stage === 'module' ? 4 : 9;
   return (
-    <div className="desk-loading" data-loading-stage={stage}>
+    <div className={'desk-loading' + (corner ? ' desk-loading-corner' : '')} data-loading-stage={stage}>
       <div className="desk-loading-dialog">
         <p className="desk-loading-title"><span className="desk-loading-mark" aria-hidden="true">KF</span>Kurt-OS Setup</p>
         <div className="desk-loading-body">
@@ -59,18 +60,40 @@ function DeskLoading({ stage, onUse2D }) {
   );
 }
 
+const PICTURE_WAIT_MS = 1000;
+const SWAP_MS = 250; // matches .room-picture.is-leaving in desktop.css
 // This session persists between room/monitor views, and resets when the canvas remounts.
+// Stages: module, assets, ready (the picture fades over the live room), live.
 function RoomScene({ onUse2D, ...props }) {
+  const { view, theme, reducedMotion } = props;
+  const { roomReady } = useRetroOS();
   const [stage, setStage] = useState('module');
+  // Starting the scene freezes the page, so the picture is painted first; a late or missing picture does not hold the room up.
+  const [started, setStarted] = useState(false);
+  const start = useCallback(() => setStarted(true), []);
+  const startAfterPaint = useCallback(() => requestAnimationFrame(() => requestAnimationFrame(start)), [start]);
+  useEffect(() => {
+    const timer = setTimeout(start, view === 'desk' ? PICTURE_WAIT_MS : 0);
+    return () => clearTimeout(timer);
+  }, [view, start]);
+  useLayoutEffect(() => {
+    if (stage !== 'ready') return undefined;
+    roomReady.current = true;
+    if (reducedMotion || view !== 'desk') { setStage('live'); return undefined; }
+    const timer = setTimeout(() => setStage('live'), SWAP_MS);
+    return () => clearTimeout(timer);
+  }, [stage, reducedMotion, view, roomReady]);
+  useEffect(() => () => { roomReady.current = false; }, [roomReady]);
   const onLoading = useCallback(() => setStage('assets'), []);
   const onReady = useCallback(() => setStage('ready'), []);
   return <>
     <Suspense fallback={null}>
       <SceneErrorBoundary onFailure={props.onSceneFailure}>
-        <LazyDeskScene {...props} onLoading={onLoading} onReady={onReady} />
+        {started && <LazyDeskScene {...props} onLoading={onLoading} onReady={onReady} />}
       </SceneErrorBoundary>
     </Suspense>
-    {stage !== 'ready' && <DeskLoading stage={stage} onUse2D={onUse2D} />}
+    {stage !== 'live' && view === 'desk' && <RoomPicture theme={theme} leaving={stage === 'ready'} onLoad={startAfterPaint} onError={start} />}
+    {(stage === 'module' || stage === 'assets') && <DeskLoading stage={stage} corner={view === 'desk'} onUse2D={onUse2D} />}
   </>;
 }
 

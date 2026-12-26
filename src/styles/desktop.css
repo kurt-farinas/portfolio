@@ -600,6 +600,10 @@
 
 /* Still room for PCs without usable WebGL: the picture covers the viewport and hotspots scale with it. */
 .room-picture { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: var(--paper); }
+.room-picture.is-leaving { pointer-events: none; animation: room-picture-leave 250ms linear both; }
+@keyframes room-picture-leave { to { opacity: 0; } }
+/* Over the canvas and its projected desktop, under the loading panel. */
+.desk-scene-stage > .room-picture { z-index: 4; }
 .room-picture-frame { position: absolute; left: 50%; top: 50%; width: max(100vw, 160dvh); aspect-ratio: 16 / 10; transform: translate(-50%, -50%); }
 .room-picture-frame img { display: block; width: 100%; height: 100%; }
 .room-picture-spot { position: absolute; min-width: 44px; min-height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; }

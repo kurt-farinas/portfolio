@@ -102,7 +102,10 @@ await phase('load', async () => {
 const sameWork = async room => {
   if (room.canvas !== width || await page.locator('.desk-welcome-lighter').count()) throw new Error(`The room stepped down (canvas ${room.canvas}px).`);
 };
+// The room rests 10 s after the last input, so the parked pointer moves onto the same spot now and then.
+const awake = setInterval(() => page.mouse.move(0.6 * width, 0.06 * height).catch(() => {}), 3000);
 await sameWork(await phase('idle', () => roomFrames(FRAMES), idleExtra));
+clearInterval(awake);
 if (await page.locator('.desk-tooltip').count()) throw new Error('The parked pointer rests on an object; park it on the bare wall.');
 // From the shelf down past the plant, across below the monitor glass, up past the bottles to the window, and back the same way: 40 points
 // that never cross the monitor glass, from the chair (2026-12-26) and from the older, further view alike, wherever the camera has turned.

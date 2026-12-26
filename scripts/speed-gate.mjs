@@ -37,7 +37,7 @@ async function pcLoad() {
 }
 const game = () => process.platform === 'win32' && execFileSync('tasklist', { encoding: 'utf8' }).match(/VALORANT-Win64|LeagueClient|cs2\.exe|RobloxPlayer/i)?.[0];
 
-async function calm() {
+export async function calm() {
   const until = Date.now() + CALM_LIMIT_MS;
   for (;;) {
     const load = await pcLoad();
