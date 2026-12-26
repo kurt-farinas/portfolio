@@ -15,8 +15,8 @@ const BULBS = Array.from({ length: BULB_COUNT }, (_, i) => CURVE.getPointAt((i +
 const PHOTOS = [9, 15, 10, 34, 36].map(index => snapshotsDeckData[index]).filter(Boolean);
 const PHOTO_AT = [0.565, 0.645, 0.73, 0.81, 0.89];
 const TILT = [0.07, -0.05, 0.04, -0.08, 0.05];
-// The glow of the bulbs on the wall, as x, y, strength: three over the photos and two along the framed work.
-const GLOW_LIGHTS = [[-1.5, 5.1, 5], [0.1, 5.1, 5], [1.3, 5.1, 5], [-7.7, 5.9, 9.5], [-4, 5.9, 9.5]];
+// The glow of the bulbs on the wall, as x, y, strength. Three light the whole string: each one more costs every pixel of the room (standards/realtime-3d.md).
+const GLOW_LIGHTS = [[-7.2, 5.9, 11], [-3.2, 5.6, 11], [0.4, 5.1, 12]];
 
 // All bulbs are one instanced draw. Each bulb's glow (emissive colour x intensity) is its instance colour, applied
 // to the emissive term only, so the result matches the former one-material-per-bulb look.

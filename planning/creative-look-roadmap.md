@@ -266,7 +266,7 @@ Tasks:
 
 ### Built (part 3, 2026-12-26)
 
-- Two wall lights instead of three (9.5 at x -7.7 and -4): with three, one idle frame cost the graphics chip 9.314 ms against a limit of 9.147. The look is nearly the same.
+- No new lights: the three bulb lights the room had are now spread along the whole string (11 at x -7.2, 11 at -3.2, 12 at 0.4). Two or three extra ones cost the graphics chip too much per idle frame (9.7 and 9.3 ms against limits of 9.18 and 9.15); this costs 8.71, and the wall looks nearly the same.
 - The AI Fluency frame is 1.34 by 0.98, the badge's own shape, so nothing is cut off or stretched; the plan said 1.04.
 - A named thing now lights up in every case: with reduced motion the highlight could stay undrawn (an older fault, seen while looking at the frames).
 - The hidden résumé sheet lay behind the keyboard's back keys, so no check from the chair can see whether it is gone; it is gone from the code.
