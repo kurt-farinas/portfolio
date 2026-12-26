@@ -147,8 +147,8 @@ The back wall shows Kurt's real work (DECISIONS.md, 2026-12-26). `wallWork.js` l
 
 - A click leans toward the frame, then a project opens its case study (`openProjectModal`) and a certificate its large picture, with its Verify link where it has one. Closing leaves the visitor leaned in. The name shown is the project's or certificate's.
 - A picture is never stretched: `fitTexture` shows the middle part in the frame's shape. One that cannot load leaves paper in its frame, which still opens; the room does not stop.
-- Every frame is whole in view from the chair at 1100, 1366, 1440 and 2560 wide windows, and nothing clickable lies under the name bar.
-- Three of the six bulb lights light this wall. They are `optionalLight`s, off with the lamp.
+- Every frame is whole in view from the chair in 1100x768, 1366x768, 1440x900 and 2560x1440 windows, and nothing clickable lies under the name bar.
+- Two of the five bulb lights light this wall (a third cost too much speed). They are `optionalLight`s, off with the lamp.
 - The slim name bar is one row, 62px high, 20px from the left and bottom edges and 578px wide; "Use the lighter view" sits on a line above it. The hint stays bottom right.
 - Gone as repeats, do not bring back: the Projects note, the cork board, the two photos on the desk, the hidden résumé sheet, the empty certificate, and the line about the job in the bar (it stays in About and on the Professional side).
 

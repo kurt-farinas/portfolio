@@ -68,7 +68,7 @@ async function fromTheChair(width, height) {
 async function clicks(motion) {
   const { page, name, back, at, done } = await open({ motion });
   const rect = () => page.locator('.desk-projection-frame').evaluate(el => el.getBoundingClientRect().x);
-  const settle = async () => { let before = null; await expect.poll(async () => { const now = await rect(), same = now === before; before = now; return same; }, { intervals: [150], timeout: 8000 }).toBe(true); };
+  const settle = async () => { let before = null, still = 0; await expect.poll(async () => { const now = await rect(); still = now === before ? still + 1 : 0; before = now; return still; }, { intervals: [150], timeout: 15000 }).toBeGreaterThan(2); };
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Kurt Fariñas');
   for (const [thing, [label, , { story, picture, link }]] of [...Object.entries(FRAMES), ['microphone', ['FIFINE K678', , { picture: 'fifine-k678' }]]]) {
     await page.mouse.move(720, 450); await settle();
@@ -95,20 +95,22 @@ async function clicks(motion) {
   const earned = () => page.evaluate(() => sessionStorage.getItem('kurt-os-achievements') || '');
   expect(await earned()).not.toContain('explorer');
   await page.mouse.click(...at(THINGS.photo)); await expect(page.locator('#screenshotModal')).toBeVisible(); await page.keyboard.press('Escape'); await back.click(); await settle();
+  await page.mouse.move(...at(THINGS.glass)); await expect(name).toHaveCount(1);
   await page.mouse.click(...at(THINGS.glass)); await expect.poll(earned, 'Desk explorer can still be reached').toContain('explorer');
   await done();
   return `Frames and microphone (${motion}): each leans, opens its own story or picture, and closing leaves the visitor there.`;
 }
 
-// Where the Projects note, cork board, old certificate, desk photos and résumé sheet were.
+// Where the Projects note, cork board, desk photos and old certificate were: each spot shows a name in the build before.
+// The résumé sheet lay hidden behind the keyboard's back keys, so no pointer can tell whether it is there.
 async function gone() {
   const { page, name, at, done } = await open();
-  for (const place of [[2.74, 2.94, -0.68], [4.4, 2.75, -4.9], [4.9, 2.4, -4.9], [-3.9, 0.83, 0.4], [-3.3, 0.85, 0.36], [0.92, 0.84, 0.4]]) {
+  for (const place of [[2.74, 2.94, -0.68], [4.4, 2.75, -4.9], [4.9, 2.4, -4.9], [-3.9, 0.83, 0.4], [-3.3, 0.85, 0.36], [2.45, 4.6, -4.9]]) {
     await page.mouse.move(...at(place)); await page.waitForTimeout(150);
     await expect(name, `nothing to click at ${place}`).toHaveCount(0);
   }
   await done();
-  return 'The note, cork board, photos and résumé sheet are gone.';
+  return 'The note, cork board, desk photos and old certificate are gone.';
 }
 
 // With reduced motion nothing else draws the room, so the highlight itself must ask for a frame.
@@ -156,7 +158,7 @@ async function switches(theme) {
   return `${theme}: theme, monitor and lamp build no new shader (${before} at the start).`;
 }
 
-const only = { highlight }[process.argv[2]];
+const only = { highlight, gone }[process.argv[2]];
 try {
   if (only) console.log(await only());
   const [first, second] = [[() => clicks('no-preference'), () => fromTheChair(1100, 768), () => fromTheChair(1366, 768), gone], [() => clicks('reduce'), highlight, missingPicture, () => switches('dark'), () => switches('light'), () => fromTheChair(1440, 900), () => fromTheChair(2560, 1440)]];

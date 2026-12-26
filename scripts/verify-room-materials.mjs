@@ -61,7 +61,7 @@ const room = async blocked => {
   await page.waitForTimeout(500);
   const down = await page.screenshot({ path: `${output}${blocked ? 'pictures-blocked' : 'pictures-loaded'}-down.png` });
   // Desk, wall and rug keep a lit colour of their own, with and without the pictures.
-  for (const [name, shot, left, top] of [['desk', png, 500, 840], ['wall', png, 430, 215], ['rug', down, 700, 585]]) {
+  for (const [name, shot, left, top] of [['desk', png, 650, 840], ['wall', png, 640, 245], ['rug', down, 700, 585]]) {
     const [red, green, blue] = await colourAt(shot, left, top);
     assert.ok(red > 60 && red > blue, `${name} is lit and warm (${[red, green, blue].map(Math.round)})`);
   }
@@ -89,7 +89,7 @@ const [loaded, plain] = await Promise.all([
   without('a phone', '/', { viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true }),
   without('the Professional side', '/professional')
 ]);
-for (const [name, view, box] of [['desk', 'png', { left: 500, top: 830, width: 60, height: 40 }], ['rug', 'down', { left: 680, top: 570, width: 80, height: 50 }]]) {
+for (const [name, view, box] of [['desk', 'png', { left: 650, top: 830, width: 60, height: 40 }], ['rug', 'down', { left: 680, top: 570, width: 80, height: 50 }]]) {
   const [withPicture, bare] = [await unevenness(loaded[view], box), await unevenness(plain[view], box)];
   assert.ok(withPicture > bare * 1.5, `the ${name} shows its picture (${withPicture.toFixed(1)} against ${bare.toFixed(1)} plain)`);
   console.log(`${name}: unevenness ${withPicture.toFixed(1)} with its picture, ${bare.toFixed(1)} plain`);
