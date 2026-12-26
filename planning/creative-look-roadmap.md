@@ -261,8 +261,8 @@ Tasks:
 - [x] Point the checks for removed objects at what replaced them: `verify-room-polish.mjs` (Projects note), `verify-fragrance-tray.mjs` (microphone), `tests/roomPicture.test.jsx` ("Open Projects" click area, now a project frame). `THINGS` in `scripts/seat-view.mjs` gets the frames, the moved photos and certificate. Loosen nothing else.
 - [x] **Tests first:** a project frame opens that project's story and a certificate its picture, and closing leaves you leaned in; the bar has one `h1` with the name; the removed objects are gone from the room and the room picture; every frame is whole in the window from the chair at 1100, 1366, 1440 and 2560 widths and the bar covers no click target there.
 - [x] Guides: `AGENTS.md`, `DESIGN.md`, `DECISIONS.md` (no stop buttons; the wall). Fix the old line in `AGENTS.md`, Retro extras: the boot hands off to the move from behind the chair into it, not a pull-back from the monitor.
-- [ ] **Speed.** Three lights and 5 pictures are new, so run the gate early at 1440 once the wall stands, before the rest. The pointer path must still park on bare wall in both builds: the frames now hang there, so set and show the path before the first number. Then the whole gate once on the final code, on a quiet PC. A line that misses is measured once more; missing twice is a FAIL. Cut in this order: wall lights from three to two, then to one, then 512px pictures. Also: 0 new shaders on lamp, monitor and theme changes, and the loading time of the room before and after.
-- [ ] Checks: as 2b.
+- [x] **Speed.** Three lights and 5 pictures are new, so run the gate early at 1440 once the wall stands, before the rest. The pointer path must still park on bare wall in both builds: the frames now hang there, so set and show the path before the first number. Then the whole gate once on the final code, on a quiet PC. A line that misses is measured once more; missing twice is a FAIL. Cut in this order: wall lights from three to two, then to one, then 512px pictures. Also: 0 new shaders on lamp, monitor and theme changes, and the loading time of the room before and after.
+- [x] Checks: as 2b.
 
 ### Built (part 3, 2026-12-26)
 

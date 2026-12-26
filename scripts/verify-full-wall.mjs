@@ -145,8 +145,8 @@ async function switches(theme) {
   const before = await page.evaluate(() => window.__shaders);
   await page.getByRole('button', { name: /^Switch to/ }).click(); await page.waitForTimeout(500);
   await page.getByRole('button', { name: /^Switch to/ }).click(); await page.waitForTimeout(500);
-  await page.mouse.click(...at(THINGS.power)); await expect(back).toBeVisible(); await page.waitForTimeout(500); await back.click();
-  await page.mouse.click(...at(THINGS.power)); await expect(back).toBeVisible(); await page.waitForTimeout(500); await back.click();
+  await page.mouse.click(...at(THINGS.power)); await expect(back).toBeVisible(); await page.waitForTimeout(500); await back.click(); await expect(back).toHaveCount(0); await page.waitForTimeout(300);
+  await page.mouse.click(...at(THINGS.power)); await expect(back).toBeVisible(); await page.waitForTimeout(500); await back.click(); await expect(back).toHaveCount(0); await page.waitForTimeout(300);
   await page.getByRole('main').getByRole('button', { name: 'Open desktop', exact: true }).press('Enter');
   await page.getByRole('button', { name: 'Open application list', exact: true }).click();
   await page.getByRole('button', { name: /Desk lamp/ }).click();
