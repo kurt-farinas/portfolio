@@ -41,7 +41,8 @@ async function open({ motion = 'no-preference', splash = false, width = 1440, he
   return {
     page, errors, asked, release,
     log: () => page.evaluate(() => window.__log),
-    ready: () => expect(page.locator('.desk-loading')).toHaveCount(0, { timeout: 60000 }),
+    // The canvas comes with the loading panel, so a page that has not started yet does not count as ready.
+    ready: () => page.waitForFunction(() => document.querySelector('.desk-canvas canvas') && !document.querySelector('.desk-loading'), null, { timeout: 60000 }),
     asks: name => asked.some(url => url.includes(name)),
     done: async () => { release(); expect(errors).toEqual([]); await context.close(); }
   };
@@ -74,8 +75,8 @@ const cases = {
     await page.locator('.desk-loading').waitFor(); await page.waitForTimeout(400);
     expect(asks('DeskScene-'), 'the 3D file waits for the picture').toBe(false);
     release(); await ready();
-    const scene = await page.evaluate(() => performance.getEntriesByType('resource').find(e => e.name.includes('DeskScene-') && e.name.endsWith('.js')).startTime);
-    expect((await log()).painted, 'the picture was painted first').toBeLessThan(scene);
+    const scene = await page.evaluate(() => performance.getEntriesByType('resource').find(e => e.name.includes('DeskScene-') && e.name.endsWith('.js')).responseEnd);
+    expect((await log()).painted, 'the picture was painted before the 3D file could run').toBeLessThan(scene);
     await done();
   },
   async 'picture late or missing'() {
@@ -112,6 +113,19 @@ const cases = {
     const first = await width(); await page.waitForTimeout(600);
     expect(Math.abs(await width() - first), 'the view stays in the chair').toBeLessThan(1);
     expect((await log()).bootText, 'no start-up text').toBe(false);
+    await done();
+  },
+  async 'Creative picked during the fade'() {
+    // A click made while the page is frozen arrives when the loading panel goes.
+    const { page, ready, log, done } = await open({ splash: true, before: ({ page }) => page.addInitScript(() => {
+      let loading = false;
+      new MutationObserver(() => {
+        if (document.querySelector('.desk-loading')) loading = true;
+        else if (loading) { loading = false; [...document.querySelectorAll('.retro-boot-choice')].find(b => b.textContent.startsWith('Creative')).click(); }
+      }).observe(document, { childList: true, subtree: true });
+    }) });
+    await ready(); await expect(page.locator('.retro-boot')).toBeHidden(); await page.waitForTimeout(500);
+    expect((await log()).bootText, 'no opening move under the fading picture').toBe(false);
     await done();
   },
   async 'monitor stays put at the swap'() {
@@ -210,6 +224,7 @@ const cases = {
 };
 
 const wanted = process.argv.slice(2), names = Object.keys(cases).filter(name => !wanted.length || wanted.includes(name));
+if (!names.length) throw new Error('No case has that name: ' + wanted.join(', '));
 const slow = names.filter(name => ['rest', 'cat while resting'].includes(name));
 let failed = 0;
 const run = async name => {

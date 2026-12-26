@@ -77,8 +77,9 @@ function RoomScene({ onUse2D, ...props }) {
     return () => clearTimeout(timer);
   }, [view, start]);
   useLayoutEffect(() => {
+    // Only once the picture is gone: a click made while the page was frozen arrives during the fade, and is one made before the room was ready.
+    roomReady.current = stage === 'live';
     if (stage !== 'ready') return undefined;
-    roomReady.current = true;
     if (reducedMotion || view !== 'desk') { setStage('live'); return undefined; }
     const timer = setTimeout(() => setStage('live'), SWAP_MS);
     return () => clearTimeout(timer);

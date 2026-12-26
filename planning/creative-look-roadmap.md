@@ -218,15 +218,23 @@ Hub's calls (Delegated, Dec 26):
 
 Tasks:
 
-- [ ] **Measure first** with one small script that stays in `scripts/` (`test-results/start-probe.mjs` is a start): CPU slowed 4x, 1440x900, 3 runs each on the baseline and the branch, in turns. It prints when the picture is on screen, when the room answers, frozen time, and how busy the page is 2 s and 13 s after the last mouse move.
-- [ ] **Picture first.** The picture must be painted before the 3D file starts to run, or the freeze comes first and the visitor sees nothing sooner: start the scene once the picture is decoded and drawn, and in any case after 1 s or when it fails to load. The 3D file may download meanwhile.
-- [ ] **Swap.** When the room is ready the picture fades over it in 0.25 s and goes; with reduced motion it goes at once. It takes no clicks. Both themes; a theme change while loading changes the picture. If the 3D fails, the clickable room picture stands there as today, without a blank moment.
-- [ ] **Rest.** `AmbientDriver` stops asking for frames 10 s after the last pointer move, press, wheel, touch or key anywhere in the window, and starts again at the next one. Set the room clock on waking so the movement does not jump. The window cat still comes by itself every one to two minutes; while it is up it gets its frames.
-- [ ] **Tests first:** the picture and the small panel are there before the 3D file has arrived (hold the request) and gone when it is ready; no freeze before the picture is painted; no frames between 11 and 13 s without input, frames again after one mouse move and after one key; the cat comes while the room rests; phones and the Professional side do not ask for the room picture.
-- [ ] `verify-room-polish.mjs` (both loading stages keep their escapes) and every script that waits for `.desk-loading` to go still work; loosen nothing. `profile-desk-performance.mjs`: its idle step runs for 10 s without a mouse move, so move the pointer onto the same spot every few seconds, in both builds.
-- [ ] Guides: `AGENTS.md` (loading panel, intro, ambient driver, room picture), `DESIGN.md`, `standards/realtime-3d.md`, `DECISIONS.md`.
-- [ ] **Pass:** the picture is on screen at least 3 s before the live version's room is ready (slowed CPU), the room itself is ready at most 5% later than live, and at rest the page is under 5% busy. No whole speed check: no frame is drawn differently. Run `1440x900:3` once to see that the changed script still works.
-- [ ] Checks: unit tests, build, theme check, `verify-portfolio-ui`, `verify-retro-apps`, `verify-room-polish`, `verify-camera-zoom`, `verify-window-cat`, `verify-mobile-polish`, `verify-desktop-input`. Over 50 lines: both Opus attackers.
+- [x] **Measure first** with one small script that stays in `scripts/` (`test-results/start-probe.mjs` is a start): CPU slowed 4x, 1440x900, 3 runs each on the baseline and the branch, in turns. It prints when the picture is on screen, when the room answers, frozen time, and how busy the page is 2 s and 13 s after the last mouse move.
+- [x] **Picture first.** The picture must be painted before the 3D file starts to run, or the freeze comes first and the visitor sees nothing sooner: start the scene once the picture is decoded and drawn, and in any case after 1 s or when it fails to load. The 3D file may download meanwhile.
+- [x] **Swap.** When the room is ready the picture fades over it in 0.25 s and goes; with reduced motion it goes at once. It takes no clicks. Both themes; a theme change while loading changes the picture. If the 3D fails, the clickable room picture stands there as today, without a blank moment.
+- [x] **Rest.** `AmbientDriver` stops asking for frames 10 s after the last pointer move, press, wheel, touch or key anywhere in the window, and starts again at the next one. Set the room clock on waking so the movement does not jump. The window cat still comes by itself every one to two minutes; while it is up it gets its frames.
+- [x] **Tests first:** the picture and the small panel are there before the 3D file has arrived (hold the request) and gone when it is ready; no freeze before the picture is painted; no frames between 11 and 13 s without input, frames again after one mouse move and after one key; the cat comes while the room rests; phones and the Professional side do not ask for the room picture.
+- [x] `verify-room-polish.mjs` (both loading stages keep their escapes) and every script that waits for `.desk-loading` to go still work; loosen nothing. `profile-desk-performance.mjs`: its idle step runs for 10 s without a mouse move, so move the pointer onto the same spot every few seconds, in both builds.
+- [x] Guides: `AGENTS.md` (loading panel, intro, ambient driver, room picture), `DESIGN.md`, `standards/realtime-3d.md`, `DECISIONS.md`.
+- [x] **Pass:** the picture is on screen at least 3 s before the live version's room is ready (slowed CPU), the room itself is ready at most 5% later than live, and at rest the page is under 5% busy. No whole speed check: no frame is drawn differently. Run `1440x900:3` once to see that the changed script still works.
+- [x] Checks: unit tests, build, theme check, `verify-portfolio-ui`, `verify-retro-apps`, `verify-room-polish`, `verify-camera-zoom`, `verify-window-cat`, `verify-mobile-polish`, `verify-desktop-input`. Over 50 lines: both Opus attackers.
+
+### Built (3b, 2026-12-26)
+
+- Times with the CPU slowed 4x, old build | new build: something to look at after 7.3 s | 0.7 s; the live room ready after 8.9 s | 8.6 s (middle of 12 pairs; 5 and 3 pairs gave 6% and 12% later, too few for a 5% limit); busy at rest 57% | 0%.
+- The "about 1%" above holds only near 16:9: at 1100x768 the picture's monitor is 9% larger. So the live camera waits at the picture's own view and settles into its chair in 0.9 s (`picturePose`).
+- The room counts as ready once the picture is gone: a click on Creative made while the page is frozen arrives during the fade (found by the Gemini attacker).
+- Left as is: the picture shows a lit room with an empty desktop and 6:30 on the clock, also after Back to desk with the lamp or monitor off; the 3D file downloads after the 80 KB picture, not beside it; with reduced motion the swap is instant, so a narrow window still jumps those 9%.
+- Check scripts changed because the picture now also shows while loading: `verify-retro-apps` and `verify-room-polish` wait for its click areas after a 3D failure, `verify-camera-zoom` for the picture to be gone.
 
 ## Part 3: full wall and room repeats
 

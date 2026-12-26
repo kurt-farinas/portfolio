@@ -376,11 +376,12 @@ function DeskCamera({ rig, view, leaned, ready, reducedMotion }) {
       return;
     }
     const resized = prior?.aspect !== aspect;
-    // The live room takes over exactly where its picture was, then settles into this window's own chair.
-    if (ready && !prior?.ready && view === 'desk' && !resized) { rig.go(seatPose(aspect), 'seat', { from: picturePose(aspect), ms: 900, lift: 0 }); return; }
     const ms = time => ready && !resized ? time : 0;
     if (view === 'screen') { if (resized || prior.view !== view) rig.go(screenPose(aspect), 'screen', { ms: ms(1000) }); }
     else if (leaned) { if (resized) rig.lean(null, { ms: 0 }); }
+    // Until it is ready the room waits exactly where its picture is, so the swap does not jump; then it settles into this window's own chair.
+    else if (!ready) rig.go(picturePose(aspect), 'seat', { ms: 0 });
+    else if (!prior?.ready && !resized) rig.go(seatPose(aspect), 'seat', { ms: 900, lift: 0 });
     else if (resized || prior.view !== view || prior.leaned) rig.go(seatPose(aspect), 'seat', { ms: ms(900) });
   }, [rig, view, leaned, ready, aspect, introKey, claimIntro]);
   // Any click, scroll or key press during the intro skips straight to the chair.

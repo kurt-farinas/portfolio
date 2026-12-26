@@ -30,7 +30,7 @@ async function open(theme, reducedMotion, intro = false) {
   const page = await context.newPage(), errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(base);
-  await expect(page.locator('.desk-loading')).toHaveCount(0, { timeout: 60000 });
+  await expect(page.locator('.desk-loading, .room-picture')).toHaveCount(0, { timeout: 60000 }); // live, and its picture gone
   const rect = () => page.locator('.desk-projection-frame').evaluate(el => { const r = el.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2, r.width]; });
   const settled = async () => {
     let previous = '', still = 0;

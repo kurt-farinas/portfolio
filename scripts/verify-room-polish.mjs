@@ -85,7 +85,7 @@ try {
     const context = await contextFor(); const page = await context.newPage();
     await page.route('**/images/outside/10.jpg*', route => route.abort());
     await page.goto(base, { waitUntil: 'domcontentloaded' });
-    await expect(page.locator('.desktop-workspace')).toBeVisible({ timeout: 30000 });
+    await expect(page.locator('.room-picture-spot').first()).toBeVisible({ timeout: 30000 }); // the clickable room picture
     await expect(page.locator('.desk-canvas')).toHaveCount(0);
     await context.close();
   }
