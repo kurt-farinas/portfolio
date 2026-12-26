@@ -9,6 +9,7 @@
 - **Real 1990s desk objects (your pick, Dec 25, Q235 A):** an old tube monitor, a lettered 101-key keyboard, a corded two-button mouse, and your own four perfumes and FIFINE mic as they look in your photos. No new lights. Its own speed check and go-live question. Pictures: [the options page](https://claude.ai/artifact/4f6a8hsbJ9B9oG51x8tpCy).
 - **Part 2b, sit down (your camera pick, Dec 25):** you sit in the chair, drag to look around, click a thing to lean closer; the screen opens on a click, not when the mouse passes over it.
 - **Part 2c, stop buttons:** dropped (you, Dec 26): a click on the monitor does it.
+- **Part 3a, quiet keyboard and mouse:** they stop opening Projects and open nothing (your words, Dec 26). Small, with its own go-live question, before the wall.
 - **Part 3, full wall:** one long string of bulbs, frames with your real projects and certificates, slim name bar. Room repeats go (1 to 5, 15 to 17). The slim bar drops the line about your job and OJT rating; both stay in About and on the Professional side.
 - **Part 4, fewer words:** repeats 6 to 14 go. This is the part people on phones will notice; before it, only the small desk drawing on phones changes a little.
 - **Always sunset (your Dec 22 change):** the room no longer follows the clock. Everyone sees the sunset window and the warm lights, at any hour. Light mode keeps its cream wall and gets the same sunset. You see both before part 1 goes live.
@@ -50,7 +51,7 @@
 - Delegated (hub, Dec 25): the objects' reflections come from one small picture of the room, made once by a script and shipped like the material pictures, on these objects only. The page's live cube camera and PMREM are out (a render of the whole room at load, and the Real materials rule of no environment map for the room).
 - Locked (Kurt, Dec 25, "aight looks good" in answer to it): with Sit down, a click on a thing that opens an app (notes, keyboard, mouse, microphone, certificate, tray rim, the printed page) glides to the screen with that app open, as today, because that is where the app shows. A thing that opens a picture (photos on the string, bottles) leans toward it and then opens the picture. The window, the duck, the lamp and the monitor power button lean toward the thing and then do what they do today.
 - Locked: no stop buttons; part 2c is dropped (Kurt, Dec 26, Q263 A: is it really needed, the user can just click the monitor). It replaces "with B's seven buttons added after" of Q177 A. Part 3 needs no Wall button.
-- Open (asked Dec 26): the keyboard and mouse are now 1990s ones, not Kurt's own, so repeat 15 (they open their Gear photos) fits only the microphone. Keep the keyboard and mouse opening Projects, or drop them as click targets?
+- Locked: the desk keyboard and mouse open nothing at all and show no name (Kurt, Dec 26, Q264; his words: "also having the projects in the keyboard and mouse is bad, dont put projects to those two"). This replaces their part of repeat 15 and of the click rule above. Only the microphone opens its Gear photo.
 - Delegated (hub): the materials are small pictures made once by a script from the mock's formulas, and the soft shade is one set of dark, see-through pictures. Rejected: working it out live as the mock does (too heavy) and painted light per lamp and theme (three sets, 1 to 2 MB, and it cannot follow the lamp switch).
 - Assumption: lamp and bulbs are on at every hour, as in the pictures. The Start menu "Desk lamp" setting starts On, and Off turns both off.
 - Assumption: light mode keeps its cream wall and gets the warm lights. The test pictures showed dark mode only.
@@ -188,6 +189,16 @@ Tasks:
 
 Kurt, Dec 26, Q263 A. Nothing was built.
 
+## Part 3a: quiet keyboard and mouse
+
+Live today (checked Dec 26, main at bc88a68): both show the name "Projects" and a click goes to the screen with Projects open (`RetroComputer.jsx`, `DeskScene.jsx` lines 189 and 190). Small: about 5 lines, no new code. The planner makes it itself.
+
+- [ ] Branch `feature/quiet-keyboard` from `b1daf3b`, the deploy log of 2b, which `feature/full-wall` also starts from. After it is live, merge main into `feature/full-wall`.
+- [ ] Test first: the pointer on the keyboard or the mouse shows no name and no hand, and a click from the chair opens nothing. Then remove the label, the click and the `onOpenProjects` prop from both. A click on them counts as an empty spot: leaned in it goes back to the chair, at the screen it leaves the screen.
+- [ ] A key the visitor types still goes down on the desk keyboard.
+- [ ] The two lists in `AGENTS.md` that name the keyboard and mouse as things that open an app, and `DESIGN.md` if it says so. `DECISIONS.md` has the entry already.
+- [ ] Checks: unit tests, build, theme check, `verify-camera-zoom`, `verify-room-polish`. Under 50 lines: no attack. No speed check: nothing is drawn differently. The room pictures stay (their click areas never had the keyboard or mouse).
+
 ## Part 3: full wall and room repeats
 
 Reference: [the full wall preview](https://claude.ai/artifact/TQvX2QE5nqxFqoRzgfCVBj), made in the real room from the chair. Its numbers are in `test-results/wall/build.mjs` and the bar's style in `test-results/wall/shoot.mjs` (ignored by git: take the numbers, never import or commit them). Kurt picked the look on Dec 22; positions moved a little so the chair sees every frame at 1100 to 2560 widths.
@@ -205,7 +216,7 @@ Tasks:
 - [ ] **String.** The long curve of the preview: 44 bulbs in one instanced mesh, 5 different photos (index 11 becomes 36, the lake), wall lights 7.5 at x -8.4, -5.2 and -2. Without them the left wall is darker than the picture.
 - [ ] **Frames** as above. Textures through `fitTexture`; look at the leaned view: the text of a project picture must be sharp enough to recognise, so use 1024px there if 512px is not. `SoftShade` entries for the five frames; the cork board's and the old certificate's entries go. A frame whose picture fails to load must not stop the room.
 - [ ] **Remove** the Projects note, cork board, two desk photos and the hidden résumé sheet, with their code, click areas, material kind and unused tokens (check each with a search; the coaster also uses cork). The desk plant and the Contact note stay.
-- [ ] **Clicks.** The microphone opens its own Gear photo (`fifine-k678`) by leaning, like a perfume. The keyboard and mouse: see Decisions.
+- [ ] **Clicks.** The microphone opens its own Gear photo (`fifine-k678`) by leaning, like a perfume. The keyboard and mouse open nothing (Locked, part 3a).
 - [ ] **Slim name bar:** name, role, Professional view, Projects, Résumé PDF. The name becomes the page's `h1`; the line about the job and OJT leaves the bar and stays in About and on the Professional side. The focus-only Open desktop button stays.
 - [ ] "Desk explorer" must stay reachable: at least 5 different kinds of object still open something.
 - [ ] Mirror the changes in `MobileWorkbench.jsx` (frames, long string, no board or note). Phones download nothing new.
@@ -243,4 +254,4 @@ Tasks:
 - Old links such as `/projects#gym` and `/#my-computer` still land in the right place (part 4).
 - A narrow 1100px window: the slim bar and the hint do not overlap (part 3).
 
-Next step: Kurt says what the keyboard and mouse open, then builder-502h starts part 3.
+Next step: planner-502g makes part 3a and asks Kurt to merge it; builder-502h starts part 3.

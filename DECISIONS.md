@@ -2,6 +2,10 @@
 
 Project-wide decisions that outlast a single feature, newest first. Labels: **Locked** (Kurt decided), **Delegated** (an agent decided at Kurt's request), **Assumption** (an agent filled it in; Kurt has not confirmed), **Open**.
 
+## 2026-12-26 — The desk keyboard and mouse open nothing (card #502)
+
+- **Locked — they are only there to look at.** The keyboard and mouse in the room open nothing and show no name; above all, not Projects. Kurt: "also having the projects in the keyboard and mouse is bad, dont put projects to those two", then "nothing at all" (inbox Q264).
+
 ## 2026-12-26 — No stop buttons in the room (card #502)
 
 - **Locked — no stop buttons.** The seven named buttons that would move the view (Room, Desk, Screen and so on) are not built. Kurt: is it really needed, the user can just click the monitor (inbox Q263 A). This changes his Dec 25 pick (Q177 A), which added them after the sit-down view.
