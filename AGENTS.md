@@ -145,7 +145,7 @@ Run node scripts/verify-camera-zoom.mjs against the production preview for all o
 
 - Order: RoomScene (App.jsx) shows the room picture, waits until it is painted, and only then asks for the 3D code, because starting that code freezes the page. After 1 s, or when the picture fails, it starts anyway.
 - The picture has no click areas while loading: a click made while the page is frozen lands on whatever is on top afterwards.
-- Swap: when the room is ready the picture fades over it in 0.25 s and takes no clicks (at once with reduced motion). It follows the theme. If the 3D fails, the clickable room picture stands there without a blank moment.
+- Swap: when the room is ready the picture fades over it in 0.25 s and takes no clicks (at once with reduced motion). The live camera starts at `picturePose`, exactly the view of the picture in this window, and settles into its own chair in 0.9 s, so the monitor does not jump on windows that are not 16:10. The picture follows the theme. If the 3D fails, the clickable room picture stands there without a blank moment.
 - `roomReady` in RetroOSContext says whether the live room is on screen. The opening move and the monitor's start-up text play only if it was when the visitor picked Creative.
 - Rest: AmbientDriver stops asking for frames 10 s after the last pointer move, press, wheel or key in the window, and goes on at the next one. The room clock skips the time asleep, so nothing jumps. Keep `animate` on while it rests: things that move snap to a rest look when it turns off. The window cat asks for its own frames and still comes by itself.
 - Phones and the Professional side never ask for the room picture.

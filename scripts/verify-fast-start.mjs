@@ -114,6 +114,30 @@ const cases = {
     expect((await log()).bootText, 'no start-up text').toBe(false);
     await done();
   },
+  async 'monitor stays put at the swap'() {
+    // The picture is 1440x900 and fills the window, so its monitor is the live 1440x900 one times 768/900 or 1920/1440.
+    const widths = async (width, height) => {
+      const { page, ready, done } = await open({ width, height, before: ({ page }) => page.addInitScript(() => {
+        const seen = window.__widths = []; let loading = false;
+        const look = () => {
+          if (document.querySelector('.desk-loading')) loading = true;
+          else if (loading) seen.push(document.querySelector('.desk-projection-frame').getBoundingClientRect().width);
+          if (seen.length < 3) requestAnimationFrame(look);
+        };
+        requestAnimationFrame(look);
+      }) });
+      await ready(); await page.waitForTimeout(1500);
+      const first = await page.evaluate(() => window.__widths[0]);
+      const last = await page.locator('.desk-projection-frame').evaluate(el => el.getBoundingClientRect().width);
+      await done(); return [first, last];
+    };
+    const [, live] = await widths(1440, 900);
+    for (const [width, height, scale, seat] of [[1100, 768, 768 / 900, 0.905], [1920, 1080, 1920 / 1440, 0.99]]) {
+      const [first, last] = await widths(width, height), shown = live * scale;
+      expect(Math.abs(first / shown - 1), `${width}: the live room starts where the picture was`).toBeLessThan(0.005);
+      expect(Math.abs(last / shown - seat), `${width}: and ends in its own chair`).toBeLessThan(0.01);
+    }
+  },
   async 'reduced motion'() {
     const { page, ready, log, done } = await open({ motion: 'reduce', before: ({ hold }) => hold(SCENE) });
     await painted(page);

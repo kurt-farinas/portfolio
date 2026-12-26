@@ -9,6 +9,13 @@ const SEAT = { eye: [0.35, 3.45, 6.3], at: [0.1, 2.62, -0.9], lens: 47 };
 const SIGHT = new Vector3(...SEAT.eye).sub(new Vector3(...SEAT.at)).normalize();
 const rollBack = (eye, aspect) => new Vector3(...eye).addScaledVector(SIGHT, Math.max(0, 13.09 / aspect - 6.23)).toArray();
 export const seatPose = aspect => ({ ...SEAT, eye: rollBack(SEAT.eye, aspect) });
+// What the room picture shows (RoomPicture.jsx): the chair of its own 1440x900 window, filling this one with the edges cut off.
+const PICTURE_ASPECT = 1.6;
+export const picturePose = aspect => {
+  const pose = seatPose(PICTURE_ASPECT);
+  if (aspect <= PICTURE_ASPECT) return pose;
+  return { ...pose, lens: Math.atan(Math.tan(pose.lens * Math.PI / 360) * PICTURE_ASPECT / aspect) * 360 / Math.PI };
+};
 // Behind the chair, on the way down into it.
 export const introPose = aspect => ({ eye: rollBack([1.6, 5.2, 9.6], aspect), at: [0, 2.3, -0.9], lens: 47 });
 export const INTRO_MS = 1700;

@@ -5,7 +5,7 @@ import { domToCanvas } from 'modern-screenshot';
 import { Box3, CanvasTexture, Color, SRGBColorSpace, Vector3, TextureLoader } from 'three';
 import DesktopWorkspace from './DesktopWorkspace';
 import { POST_LINES } from './BootScreen';
-import { createDeskCamera, INTRO_MS, introPose, screenPose, seatPose, WINDOW_POSE } from './deskCamera';
+import { createDeskCamera, INTRO_MS, introPose, picturePose, screenPose, seatPose, WINDOW_POSE } from './deskCamera';
 import { computeDesktopScenePointer } from './desktopCameraInput';
 import { DesktopWorkspaceContext } from '../../context/DesktopWorkspaceContext';
 import { ModalContext, useModal } from '../../context/ModalContext';
@@ -365,7 +365,7 @@ function DeskCamera({ rig, view, leaned, ready, reducedMotion }) {
   useLayoutEffect(() => { rig.calm = reducedMotion; }, [rig, reducedMotion]);
   useLayoutEffect(() => {
     const prior = previous.current;
-    previous.current = { view, leaned, aspect };
+    previous.current = { view, leaned, aspect, ready };
     rig.aspect = aspect;
     wasMoving.current = true; // also after an instant move, name what is under the mouse now
     // A request to read an app takes precedence over an unfinished boot introduction.
@@ -376,6 +376,8 @@ function DeskCamera({ rig, view, leaned, ready, reducedMotion }) {
       return;
     }
     const resized = prior?.aspect !== aspect;
+    // The live room takes over exactly where its picture was, then settles into this window's own chair.
+    if (ready && !prior?.ready && view === 'desk' && !resized) { rig.go(seatPose(aspect), 'seat', { from: picturePose(aspect), ms: 900, lift: 0 }); return; }
     const ms = time => ready && !resized ? time : 0;
     if (view === 'screen') { if (resized || prior.view !== view) rig.go(screenPose(aspect), 'screen', { ms: ms(1000) }); }
     else if (leaned) { if (resized) rig.lean(null, { ms: 0 }); }
