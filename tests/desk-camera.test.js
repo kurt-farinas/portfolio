@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { Box3, PerspectiveCamera, Vector3 } from 'three';
-import { createDeskCamera, dragLook, headTurn, leanPose, seatPose, stillZone } from '../src/components/desktop/deskCamera';
+import { createDeskCamera, dragLook, headTurn, leanPose, picturePose, seatPose, stillZone } from '../src/components/desktop/deskCamera';
 
 const distance = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 const pose = (eye, at = [0, 0, -10], lens = 40) => ({ eye, at, lens });
@@ -38,6 +38,16 @@ describe('the chair', () => {
     // Worked out from the bottle's place with a separate projection: 1.92 at 1440x900, 2.87 at 1100x768.
     expect(back(1440 / 900)).toBeCloseTo(1.92, 1);
     expect(back(1100 / 768)).toBeCloseTo(2.87, 1);
+  });
+});
+
+describe('the room picture', () => {
+  it('is the 1440x900 chair, cut off at the sides in a narrow window and at the top and bottom in a wide one', () => {
+    expect(picturePose(1.6)).toEqual(seatPose(1.6));
+    expect(picturePose(1100 / 768)).toEqual(seatPose(1.6));
+    // 16:9 shows 0.9 of its height: tan(23.5 deg) = 0.43481, times 0.9 = 0.39133, which is 21.372 deg, so 42.744 for the lens.
+    expect(picturePose(16 / 9).lens).toBeCloseTo(42.744, 2);
+    expect(picturePose(16 / 9).eye).toEqual(seatPose(1.6).eye);
   });
 });
 

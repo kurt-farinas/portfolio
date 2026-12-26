@@ -2,6 +2,7 @@ import React from 'react';
 import PortfolioImage from '../common/PortfolioImage';
 
 // The desk overview as still pictures, for PCs without usable WebGL (hardware acceleration off, blocked GPU, or a 3D crash).
+// Without onOpenApp it is only looked at: it stands in for the 3D room until that is ready, then fades (`leaving`).
 // Pictures come from scripts/capture-room-pictures.mjs at the 1440x900 overview pose.
 // shortcut: hotspot boxes are hand-measured % of that capture; re-measure if the overview camera pose changes.
 export const ROOM_HOTSPOTS = [
@@ -16,11 +17,11 @@ export const ROOM_HOTSPOTS = [
   { id: 'printer', label: 'Open Résumé', app: 'resume', left: 74.4, top: 63.7, width: 4.6, height: 4.8 }
 ];
 
-export default function RoomPicture({ theme, onOpenApp, onOpenDesktop }) {
-  return <div className="room-picture">
+export default function RoomPicture({ theme, onOpenApp, onOpenDesktop, onLoad, onError, leaving }) {
+  return <div className={'room-picture' + (leaving ? ' is-leaving' : '')}>
     <div className="room-picture-frame">
-      <PortfolioImage src={`/images/room/${theme === 'light' ? 'light' : 'dark'}.png`} alt="Kurt's desk: a beige computer, sticky notes, photos and a fragrance tray" loading="eager" width={1440} height={900} />
-      {ROOM_HOTSPOTS.map(spot => <button key={spot.id} type="button" className="room-picture-spot" aria-label={spot.label} title={spot.label}
+      <PortfolioImage src={`/images/room/${theme === 'light' ? 'light' : 'dark'}.png`} alt="Kurt's desk: a beige computer, sticky notes, photos and a fragrance tray" loading="eager" decoding="sync" onLoad={onLoad} onError={onError} width={1440} height={900} />
+      {onOpenApp && ROOM_HOTSPOTS.map(spot => <button key={spot.id} type="button" className="room-picture-spot" aria-label={spot.label} title={spot.label}
         style={{ left: spot.left + '%', top: spot.top + '%', width: spot.width + '%', height: spot.height + '%' }}
         onClick={() => (spot.app === 'desktop' ? onOpenDesktop() : onOpenApp(spot.app))} />)}
     </div>

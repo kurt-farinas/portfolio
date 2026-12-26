@@ -1,4 +1,4 @@
-import React, { act } from 'react';
+import React, { act, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -7,9 +7,10 @@ import { ModalProvider } from '../src/context/ModalContext';
 import { DesktopWorkspaceContext } from '../src/context/DesktopWorkspaceContext';
 import { RetroOSProvider, SCREEN_BOOT_MS, useRetroOS } from '../src/context/RetroOSContext';
 
-function Probe() {
+function Probe({ roomReady = true }) {
   const retro = useRetroOS();
-  return <><output>{String(retro.screenBooting)}</output><button onClick={() => retro.finishBoot('3d')}>Finish</button></>;
+  useEffect(() => { retro.roomReady.current = roomReady; });
+  return <><output>{String(retro.screenBooting)}</output><i>{retro.introKey}</i><button onClick={() => retro.finishBoot('3d')}>Finish</button></>;
 }
 
 describe('3D monitor power-on during the room intro', () => {
@@ -24,10 +25,10 @@ describe('3D monitor power-on during the room intro', () => {
     await act(async () => root.unmount()); host.remove();
     vi.useRealTimers(); vi.unstubAllGlobals(); localStorage.clear(); sessionStorage.clear();
   });
-  const mount = reducedMotion => act(async () => root.render(
+  const mount = (reducedMotion, roomReady) => act(async () => root.render(
     <MemoryRouter><ThemeProvider><ModalProvider>
       <DesktopWorkspaceContext.Provider value={{ canUse3D: true, reducedMotion, focusMonitor: vi.fn(), expandDesktop: vi.fn(), showDesk: vi.fn() }}>
-        <RetroOSProvider><Probe /></RetroOSProvider>
+        <RetroOSProvider><Probe roomReady={roomReady} /></RetroOSProvider>
       </DesktopWorkspaceContext.Provider>
     </ModalProvider></ThemeProvider></MemoryRouter>
   ));
@@ -36,8 +37,16 @@ describe('3D monitor power-on during the room intro', () => {
     await mount(false);
     await act(async () => host.querySelector('button').click());
     expect(host.querySelector('output').textContent).toBe('true');
+    expect(host.querySelector('i').textContent).toBe('1');
     await act(async () => { vi.advanceTimersByTime(SCREEN_BOOT_MS); });
     expect(host.querySelector('output').textContent).toBe('false');
+  });
+
+  it('skips the opening move and the power-on when the room is still loading', async () => {
+    await mount(false, false);
+    await act(async () => host.querySelector('button').click());
+    expect(host.querySelector('output').textContent).toBe('false');
+    expect(host.querySelector('i').textContent).toBe('0');
   });
 
   it('skips the power-on with reduced motion', async () => {

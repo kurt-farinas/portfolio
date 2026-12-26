@@ -1,3 +1,12 @@
+## 2026-12-26 16:20 — 72ca164 — The desk keyboard and mouse open nothing (PR #17, look C part 3a)
+- By: Claude Code (planner-502g), requested by Kurt Fariñas (yes via inbox Q274 A)
+- Card: #502
+- Code: bc88a68 → 72ca164 (merge of PR #17, feature/quiet-keyboard; reviewed at 64ccd58)
+- Migrations: none
+- Backup: none (static site; roll back by redeploying bc88a68 in Vercel)
+- Data changes: none
+- Verified: read-only checks on https://kurt-farinas-portfolio.vercel.app, before and after: /, /professional and /projects (1440×900) and /#about on a 390×844 phone return 200 with no console or page errors. After: new build index-Dan6QJKt.js; 27 spots on the keyboard and mouse show no name and no hand, and a click opens nothing; the Contact note still goes to the screen and a hanging photo shows its name; Hawas Ice opens its photo; a click on the monitor opens the screen and Back to desk returns. Not checked on live: light mode, a real phone, the picture for computers without 3D.
+
 ## 2026-12-26 05:52 — bc88a68 — Sit down at the desk (PR #16, look C part 2b)
 - By: Claude Code (planner-502e, builder-502g), under Kurt Fariñas's standing night yes (inbox Q66 A), passed on by the inbox while he slept
 - Card: #502
