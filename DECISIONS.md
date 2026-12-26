@@ -2,6 +2,19 @@
 
 Project-wide decisions that outlast a single feature, newest first. Labels: **Locked** (Kurt decided), **Delegated** (an agent decided at Kurt's request), **Assumption** (an agent filled it in; Kurt has not confirmed), **Open**.
 
+## 2026-12-26 — The desk starts with its picture and rests when nobody touches it (card #502)
+
+- **Locked — picture first.** The room picture shows at once, and the live 3D room takes its place when it is ready (Kurt, inbox Q267 A).
+- **Locked — the room rests.** The small movements (plant, bulbs, hanging photos, steam) stop after about 10 seconds without mouse, touch or keys and go on at the next one (same answer).
+
+## 2026-12-26 — The desk keyboard and mouse open nothing (card #502)
+
+- **Locked — they are only there to look at.** The keyboard and mouse in the room open nothing and show no name; above all, not Projects. Kurt: "also having the projects in the keyboard and mouse is bad, dont put projects to those two", then "nothing at all" (inbox Q264).
+
+## 2026-12-26 — No stop buttons in the room (card #502)
+
+- **Locked — no stop buttons.** The seven named buttons that would move the view (Room, Desk, Screen and so on) are not built. Kurt: is it really needed, the user can just click the monitor (inbox Q263 A). This changes his Dec 25 pick (Q177 A), which added them after the sit-down view.
+
 ## 2026-12-26 — Sitting at the desk (card #502)
 
 - **Locked — sit down.** In the 3D room the visitor sits in the chair at eye height: drag to turn the head, click a thing to lean toward it, and Back, Escape or an empty spot to sit back. The screen opens on a click, not when the mouse passes over it. Picked by Kurt over today's floating camera, named stops and a walk in (Dec 25, inbox Q177 A), "with B's seven buttons added after".

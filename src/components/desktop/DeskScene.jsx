@@ -172,8 +172,9 @@ function DeskObjects({ rig, view, leaned, onLean, animate, onOpenDesktop, onBack
   const { handlers, tooltip } = useDeskHover(view === 'desk', leaned ? null : colors.accent, rig);
   // Every desk mesh casts and receives shadows; set once here instead of on each mesh.
   useEffect(() => { root.current?.traverse(node => { if (node.isMesh && !node.material?.transparent) { node.castShadow = true; node.receiveShadow = true; } }); });
+  // Stopping here means only the nearest thing gets a click, like the name shown: not the résumé sheet behind the keyboard.
   return (
-    <group ref={root} {...handlers} onClick={() => { if (view === 'screen') leaveScreen(); else if (leaned) onLean(false); }}>
+    <group ref={root} {...handlers} onClick={event => { event.stopPropagation(); if (view === 'screen') leaveScreen(); else if (leaned) onLean(false); }}>
       {tooltip}
       <MergeStatic deps={[colors]}>
       <RoundedBox args={[12, 0.28, 6.8]} radius={0.045} smoothness={2} position={[0, 0.64, 0]}><SurfaceMaterial kind="desk" color={colors.board} /></RoundedBox>
@@ -186,8 +187,8 @@ function DeskObjects({ rig, view, leaned, onLean, animate, onOpenDesktop, onBack
       <RoundedBox args={[0.95, 0.015, 0.95]} radius={0.01} smoothness={2} position={[2.14, 0.787, 1.23]}><meshStandardMaterial color={colors.objectDark} roughness={0.95} /></RoundedBox>
       </MergeStatic>
       <RetroMonitor colors={colors} onOpenDesktop={() => act(() => { noteDeskOpen('desktop'); onOpenDesktop(); })} onOpenApp={openFromDesk} onPower={(event, toggle) => (view === 'screen' ? toggle() : leanThen(event, toggle))} />
-      <RetroKeyboard colors={colors} onOpenProjects={() => openFromDesk('projects')} />
-      <RetroMouse colors={colors} onOpenProjects={() => openFromDesk('projects')} />
+      <RetroKeyboard colors={colors} />
+      <RetroMouse colors={colors} />
       <DeskLamp colors={colors} /><CoffeeMug colors={colors} /><DeskClock colors={colors} /><RubberDuck colors={colors} onPress={leanThen} />
       <DeskPrinter colors={colors} onPress={act} onPrinted={() => { unlock('paper-trail'); openApp('resume'); }} />
       {decor && <FragranceTray colors={colors} onOpenCollection={() => openFromDesk('gear')} onOpenPhoto={openFragrance} />}

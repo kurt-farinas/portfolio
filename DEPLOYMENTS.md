@@ -1,3 +1,12 @@
+## 2026-12-26 05:52 — bc88a68 — Sit down at the desk (PR #16, look C part 2b)
+- By: Claude Code (planner-502e, builder-502g), under Kurt Fariñas's standing night yes (inbox Q66 A), passed on by the inbox while he slept
+- Card: #502
+- Code: 8741082 → bc88a68 (merge of PR #16, feature/sit-down; reviewed at 2ac3acf)
+- Migrations: none
+- Backup: none (static site; roll back by redeploying 8741082 in Vercel)
+- Data changes: none
+- Verified: read-only checks on https://kurt-farinas-portfolio.vercel.app, before and after: /, /professional and /projects (1440×900) return 200 with no console or page errors. After: new build index-BEXUttDa.js, the same file as the tested build; the room opens from the chair; resting the mouse on the monitor does not open it, a click does; Hawas Ice shows its name, leans closer and opens its photo; Back and Back to desk return to the chair; /#about on a 390×844 phone opens About. During the switch /projects once served the old page, whose files were already gone (404 on its script and style); within a minute all 8 routes served the new build, and 24 of 24 repeated requests to three of them did. Speed check on the final code: 8 of 8 lines. Not checked on live: light mode, a real phone, the picture for computers without 3D.
+
 ## 2026-12-26 01:07 — 8741082 — Real 1990s desk objects (PR #15, look C)
 - By: Claude Code (planner-502d, builder-502f), requested by Kurt Fariñas (yes via inbox Q249)
 - Card: #502

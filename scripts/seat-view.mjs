@@ -17,5 +17,6 @@ export function seatPoint(width, height, [x, y, z], turn = [0, 0]) {
 export const THINGS = {
   glass: [0, 2.54, -0.86], wall: [-1.5, 6.3, -5], projectsNote: [2.74, 2.94, -0.68], contactNote: [-2.64, 1.64, -0.68],
   photo: [-1.24, 4.8, -4.84], otherPhoto: [0.38, 4.75, -4.84], window: [4.6, 4.3, -4.85], duck: [1.7, 4.24, -1.1],
-  hawas: [3.87, 1.14, 0.26], power: [1.99, 1.05, -0.69]
+  hawas: [3.87, 1.14, 0.26], power: [1.99, 1.05, -0.69],
+  keyboard: [0, 0.96, 1.28], backKeys: [0.92, 0.98, 0.8], mouse: [2.14, 0.9, 1.25]
 };
