@@ -10,6 +10,7 @@
 - **Part 2b, sit down (your camera pick, Dec 25):** you sit in the chair, drag to look around, click a thing to lean closer; the screen opens on a click, not when the mouse passes over it.
 - **Part 2c, stop buttons:** dropped (you, Dec 26): a click on the monitor does it.
 - **Part 3a, quiet keyboard and mouse:** they stop opening Projects and open nothing (your words, Dec 26). Small, with its own go-live question, before the wall.
+- **Part 3b, faster start (your words, Dec 26, Q267 A):** the room picture shows at once and the live 3D takes its place when ready; the small movements (plant, bulbs, steam) stop after 10 seconds without mouse, touch or keys. Small, with its own go-live question, also before the wall.
 - **Part 3, full wall:** one long string of bulbs, frames with your real projects and certificates, slim name bar. Room repeats go (1 to 5, 15 to 17). The slim bar drops the line about your job and OJT rating; both stay in About and on the Professional side.
 - **Part 4, fewer words:** repeats 6 to 14 go. This is the part people on phones will notice; before it, only the small desk drawing on phones changes a little.
 - **Always sunset (your Dec 22 change):** the room no longer follows the clock. Everyone sees the sunset window and the warm lights, at any hour. Light mode keeps its cream wall and gets the same sunset. You see both before part 1 goes live.
@@ -21,8 +22,8 @@
 
 ## Handoff
 
-- Hub: planner-502f, from planner-502e. Your end-of-turn report reaches it.
-- Builder: Claude Opus 5.6 at effort medium (Kurt, Dec 22 and 24). The next builder is `builder-502h`, for part 3. Not Gemini, because the risk is 3D speed, which needs measuring and not only a good look.
+- Hub: planner-502g, from planner-502f. Your end-of-turn report reaches it.
+- Builder: Claude Opus 5.6 at effort medium (Kurt, Dec 22 and 24). The next builder is `builder-502i`, for part 3b, then `builder-502h`, for part 3. Not Gemini, because the risk is 3D speed, which needs measuring and not only a good look.
 - Card: #502
 - Kurt's words: "so if my new updated workflow is here, then i wanna try it." / "it's like my portfolio but theirs looks better" / "look C, but remove redundancy" / "but how about the contents and the environment redundancy?" / then yes to 1 to 5 and 6 to 17, and yes to this plan "but change the wallpaper" / then "make the environment just sunset i like the vibe. and make a wallapper that matches it". For Real materials he picked A: "Real materials only (wood grain, plaster wall, real-looking plant, soft shade)".
 - Report: end your turn after each part with the phase report (at most 400 characters).
@@ -31,7 +32,7 @@
 
 ## Status, goal, scope
 
-- Status: approved by Kurt, Dec 22 (Q948 A). Part 1 (PR #10) and Real materials (PR #11) are live since Dec 25, and so is card #533 (game corner out, books and radio on the shelf, PRs #12 and #13). Part 2a (PR #14) is live since Dec 25 and the real 1990s desk objects (PR #15) and part 2b (PR #16) since Dec 26. Part 2c is dropped (Dec 26). Next: parts 3 and 4.
+- Status: approved by Kurt, Dec 22 (Q948 A). Part 1 (PR #10) and Real materials (PR #11) are live since Dec 25, and so is card #533 (game corner out, books and radio on the shelf, PRs #12 and #13). Part 2a (PR #14) is live since Dec 25 and the real 1990s desk objects (PR #15) and part 2b (PR #16) since Dec 26. Part 2c is dropped (Dec 26). Next: parts 3a, 3b, 3 and 4.
 - Goal: the Creative room matches [look C cleaned](https://claude.ai/artifact/AQfD4XC182sidAXEtWLuuU) (top picture), at no real cost in speed.
 - Reference values: `C:\Users\Kurtong\.claude-pmpc\briefs\502-look-mock-clean.patch`. It is a picture test. Take numbers from it; never apply or commit it (`mockLook.js`, `?look=`, inline styles).
 
@@ -51,6 +52,8 @@
 - Delegated (hub, Dec 25): the objects' reflections come from one small picture of the room, made once by a script and shipped like the material pictures, on these objects only. The page's live cube camera and PMREM are out (a render of the whole room at load, and the Real materials rule of no environment map for the room).
 - Locked (Kurt, Dec 25, "aight looks good" in answer to it): with Sit down, a click on a thing that opens an app (notes, keyboard, mouse, microphone, certificate, tray rim, the printed page) glides to the screen with that app open, as today, because that is where the app shows. A thing that opens a picture (photos on the string, bottles) leans toward it and then opens the picture. The window, the duck, the lamp and the monitor power button lean toward the thing and then do what they do today.
 - Locked: no stop buttons; part 2c is dropped (Kurt, Dec 26, Q263 A: is it really needed, the user can just click the monitor). It replaces "with B's seven buttons added after" of Q177 A. Part 3 needs no Wall button.
+- Locked: make the desk start faster: show the room picture at once and swap to the live 3D when it is ready, and stop the idle animation after about 10 s with no mouse or touch (Kurt, Dec 26, Q267 A). His words: "dont u think the portoflio feels heavy? lol how to improve performance on the 3d desktop". The other ideas of that question are not asked for.
+- Delegated (hub, Dec 26): that is part 3b, before the full wall: it is small, he feels the slowness today, and the wall adds pictures and lights to the loading time.
 - Locked: the desk keyboard and mouse open nothing at all and show no name (Kurt, Dec 26, Q264; his words: "also having the projects in the keyboard and mouse is bad, dont put projects to those two"). This replaces their part of repeat 15 and of the click rule above. Only the microphone opens its Gear photo.
 - Delegated (hub): the materials are small pictures made once by a script from the mock's formulas, and the soft shade is one set of dark, see-through pictures. Rejected: working it out live as the mock does (too heavy) and painted light per lamp and theme (three sets, 1 to 2 MB, and it cannot follow the lamp switch).
 - Assumption: lamp and bulbs are on at every hour, as in the pictures. The Start menu "Desk lamp" setting starts On, and Off turns both off.
@@ -191,13 +194,39 @@ Kurt, Dec 26, Q263 A. Nothing was built.
 
 ## Part 3a: quiet keyboard and mouse
 
-Live today (checked Dec 26, main at bc88a68): both show the name "Projects" and a click goes to the screen with Projects open (`RetroComputer.jsx`, `DeskScene.jsx` lines 189 and 190). Small: about 5 lines, no new code. The planner makes it itself.
+Built Dec 26 by the planner on `feature/quiet-keyboard`, which starts from the full-wall branch's plan commits (documents only). No new code to maintain: labels, clicks and a prop went.
 
-- [ ] Branch `feature/quiet-keyboard` from `b1daf3b`, the deploy log of 2b, which `feature/full-wall` also starts from. After it is live, merge main into `feature/full-wall`.
-- [ ] Test first: the pointer on the keyboard or the mouse shows no name and no hand, and a click from the chair opens nothing. Then remove the label, the click and the `onOpenProjects` prop from both. A click on them counts as an empty spot: leaned in it goes back to the chair, at the screen it leaves the screen.
-- [ ] A key the visitor types still goes down on the desk keyboard.
-- [ ] The two lists in `AGENTS.md` that name the keyboard and mouse as things that open an app, and `DESIGN.md` if it says so. `DECISIONS.md` has the entry already.
-- [ ] Checks: unit tests, build, theme check, `verify-camera-zoom`, `verify-room-polish`. Under 50 lines: no attack. No speed check: nothing is drawn differently. The room pictures stay (their click areas never had the keyboard or mouse).
+- [x] Test first, in `verify-camera-zoom.mjs`: the pointer on the keyboard, on its back keys or on the mouse shows no name and no hand, and a click opens nothing. It failed on the live version with "Projects".
+- [x] Found while testing: with the handler gone, a click on the back keys went through to the résumé sheet behind them and opened Résumé. A click now counts for the nearest thing only, the same thing the name is shown for.
+- [x] A key the visitor types still goes down on the desk keyboard (untouched).
+- [x] `AGENTS.md`: the click rule. `DECISIONS.md` has the entry.
+- [x] Checks: unit tests, build, theme check, `verify-camera-zoom`, `verify-room-polish`. Under 50 lines: no attack. No speed check: nothing is drawn differently.
+
+## Part 3b: faster start
+
+Outcome: the visitor sees the room right away, also on a slow computer, and the room costs nothing while nobody touches it. Branch `feature/fast-start` from `feature/quiet-keyboard`; its pull request goes out after 3a is merged.
+
+Before (live, CPU slowed 4x, card notes of Dec 26): ready after 6.7 s, frozen for about 4.2 s, a blue "Kurt-OS Setup" screen until then, and about half of the slowed CPU used at rest.
+
+Hub's calls (Delegated, Dec 26):
+
+- **One picture, two uses.** The picture is the one `RoomPicture` already shows to computers without 3D (80 KB). It is captured from the chair, and the chair's roll-back keeps the monitor within about 1% of its live size on windows narrower than 2.1 to 1, so the swap barely moves anything.
+- **The picture is only looked at.** No click areas while loading: the browser holds a click made while the page is frozen and gives it to whatever is on top afterwards. The hourglass pointer stays, and the welcome card's buttons work as they do today.
+- **The setup box shrinks** to a small panel at the bottom right, where the hint appears later, with the same text, bar, "Use 2D desktop" and "Open résumé PDF". A visitor who already asked for the screen (the card's Projects) sees today's full panel, because the picture is not that view.
+- **The opening move** (from behind the chair) plays only when the room is ready before the visitor picks Creative. When the picture is already on screen, pulling the view back would read as a jump, so the live room just takes its place. The monitor's start-up text follows the same rule.
+- **Resting only stops asking for frames.** Nothing snaps to a rest position; on waking, the movement goes on from where it stopped.
+
+Tasks:
+
+- [ ] **Measure first** with one small script that stays in `scripts/` (`test-results/start-probe.mjs` is a start): CPU slowed 4x, 1440x900, 3 runs each on the baseline and the branch, in turns. It prints when the picture is on screen, when the room answers, frozen time, and how busy the page is 2 s and 13 s after the last mouse move.
+- [ ] **Picture first.** The picture must be painted before the 3D file starts to run, or the freeze comes first and the visitor sees nothing sooner: start the scene once the picture is decoded and drawn, and in any case after 1 s or when it fails to load. The 3D file may download meanwhile.
+- [ ] **Swap.** When the room is ready the picture fades over it in 0.25 s and goes; with reduced motion it goes at once. It takes no clicks. Both themes; a theme change while loading changes the picture. If the 3D fails, the clickable room picture stands there as today, without a blank moment.
+- [ ] **Rest.** `AmbientDriver` stops asking for frames 10 s after the last pointer move, press, wheel, touch or key anywhere in the window, and starts again at the next one. Set the room clock on waking so the movement does not jump. The window cat still comes by itself every one to two minutes; while it is up it gets its frames.
+- [ ] **Tests first:** the picture and the small panel are there before the 3D file has arrived (hold the request) and gone when it is ready; no freeze before the picture is painted; no frames between 11 and 13 s without input, frames again after one mouse move and after one key; the cat comes while the room rests; phones and the Professional side do not ask for the room picture.
+- [ ] `verify-room-polish.mjs` (both loading stages keep their escapes) and every script that waits for `.desk-loading` to go still work; loosen nothing. `profile-desk-performance.mjs`: its idle step runs for 10 s without a mouse move, so move the pointer onto the same spot every few seconds, in both builds.
+- [ ] Guides: `AGENTS.md` (loading panel, intro, ambient driver, room picture), `DESIGN.md`, `standards/realtime-3d.md`, `DECISIONS.md`.
+- [ ] **Pass:** the picture is on screen at least 3 s before the live version's room is ready (slowed CPU), the room itself is ready at most 5% later than live, and at rest the page is under 5% busy. No whole speed check: no frame is drawn differently. Run `1440x900:3` once to see that the changed script still works.
+- [ ] Checks: unit tests, build, theme check, `verify-portfolio-ui`, `verify-retro-apps`, `verify-room-polish`, `verify-camera-zoom`, `verify-window-cat`, `verify-mobile-polish`, `verify-desktop-input`. Over 50 lines: both Opus attackers.
 
 ## Part 3: full wall and room repeats
 
@@ -254,4 +283,4 @@ Tasks:
 - Old links such as `/projects#gym` and `/#my-computer` still land in the right place (part 4).
 - A narrow 1100px window: the slim bar and the hint do not overlap (part 3).
 
-Next step: planner-502g makes part 3a and asks Kurt to merge it; builder-502h starts part 3.
+Next step: Kurt's yes for part 3a; builder-502i builds part 3b; then builder-502h starts part 3 (the full wall).

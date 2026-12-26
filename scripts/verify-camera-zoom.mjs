@@ -172,6 +172,18 @@ async function calm() {
   await page.waitForTimeout(300); expect(await rect(), 'no movement after the jump').toEqual(leaned);
   await page.keyboard.press('Escape'); await expect(back).toBeVisible(); await page.keyboard.press('Escape');
   await expect(back).toHaveCount(0); await page.waitForTimeout(100); expect(await rect()).toEqual(before);
+  // The keyboard and mouse are only there to look at, also where the résumé sheet lies behind the back keys.
+  for (const thing of ['keyboard', 'backKeys', 'mouse']) {
+    const [x, y] = seatPoint(width, height, THINGS[thing]);
+    await page.mouse.move(x, y); await page.waitForTimeout(300);
+    await expect(page.locator('.desk-tooltip'), thing + ' has no name').toHaveCount(0);
+    expect(await page.evaluate(() => document.body.style.cursor), thing + ' shows no hand').not.toContain('retro-hand');
+    await page.mouse.click(x, y); await page.waitForTimeout(300);
+    await expect(page.locator('.immersive-portfolio-shell'), thing + ' opens nothing').toHaveAttribute('data-view', 'desk');
+    await expect(page.locator('.desktop-window')).toHaveCount(0); await expect(back).toHaveCount(0);
+  }
+  await page.mouse.click(...seatPoint(width, height, THINGS.photo)); await expect(dialog).toBeVisible(); await page.keyboard.press('Escape');
+  await page.mouse.click(720, 850); await expect(back, 'leaned in, a click on the desk goes back').toHaveCount(0);
   await drag(-1300, 0); await expectSeat([0.5, 0], 'dragging still looks around');
   expect(errors).toEqual([]); await context.close();
   return 'Reduced motion: every move is instant and the room sleeps.';

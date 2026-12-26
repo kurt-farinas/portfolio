@@ -62,7 +62,7 @@ function drawLetters(context, colors) {
   }
 }
 
-export function RetroKeyboard({ colors, onOpenProjects }) {
+export function RetroKeyboard({ colors }) {
   const { pressedKey } = useRetroOS();
   const invalidate = useThree(state => state.invalidate);
   const shapes = useShapes(keyboardShapes);
@@ -79,7 +79,7 @@ export function RetroKeyboard({ colors, onOpenProjects }) {
     caps.current.instanceMatrix.needsUpdate = true;
     invalidate();
   }, [pressedKey, place, invalidate]);
-  return <group position={[0, 0.802, 1.28]} userData={{ label: 'Projects' }} onClick={event => { event.stopPropagation(); onOpenProjects(); }}>
+  return <group position={[0, 0.802, 1.28]}>
     <MergeStatic deps={[colors]}>
       <mesh geometry={shapes.case}><ObjectMaterial color={colors.retroShell} grain={0.35} /></mesh>
     </MergeStatic>
@@ -89,7 +89,7 @@ export function RetroKeyboard({ colors, onOpenProjects }) {
   </group>;
 }
 
-export function RetroMouse({ colors, onOpenProjects }) {
+export function RetroMouse({ colors }) {
   const shapes = useShapes(mouseShapes);
   // The gap round the two buttons, with a light edge below it.
   const shell = useDrawing(256, 320, (context, width, height) => {
@@ -99,7 +99,7 @@ export function RetroMouse({ colors, onOpenProjects }) {
     context.beginPath(); context.moveTo(width / 2, 0); context.lineTo(width / 2, height * 0.435); context.stroke();
     context.strokeStyle = colors.retroKey; context.lineWidth = 1.5; across(0.009);
   }, [colors.retroShell, colors.retroRecess, colors.retroKey]);
-  return <group position={[2.14, 0.796, 1.25]} rotation={[0, -0.25, 0]} userData={{ label: 'Projects' }} onClick={event => { event.stopPropagation(); onOpenProjects(); }}>
+  return <group position={[2.14, 0.796, 1.25]} rotation={[0, -0.25, 0]}>
     <mesh geometry={shapes.shell}><ObjectMaterial map={shell} /></mesh>
     <mesh geometry={shapes.skirt}><ObjectMaterial color={colors.retroEdge} roughness={0.6} side={DoubleSide} /></mesh>
     <mesh geometry={shapes.cord}><ObjectMaterial color={colors.retroEdge} roughness={0.6} /></mesh>

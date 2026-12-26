@@ -2,6 +2,11 @@
 
 Project-wide decisions that outlast a single feature, newest first. Labels: **Locked** (Kurt decided), **Delegated** (an agent decided at Kurt's request), **Assumption** (an agent filled it in; Kurt has not confirmed), **Open**.
 
+## 2026-12-26 — The desk starts with its picture and rests when nobody touches it (card #502)
+
+- **Locked — picture first.** The room picture shows at once, and the live 3D room takes its place when it is ready (Kurt, inbox Q267 A).
+- **Locked — the room rests.** The small movements (plant, bulbs, hanging photos, steam) stop after about 10 seconds without mouse, touch or keys and go on at the next one (same answer).
+
 ## 2026-12-26 — The desk keyboard and mouse open nothing (card #502)
 
 - **Locked — they are only there to look at.** The keyboard and mouse in the room open nothing and show no name; above all, not Projects. Kurt: "also having the projects in the keyboard and mouse is bad, dont put projects to those two", then "nothing at all" (inbox Q264).
