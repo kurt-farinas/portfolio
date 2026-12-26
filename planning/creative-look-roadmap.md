@@ -250,19 +250,27 @@ Hub's calls for this part (Delegated, Dec 26):
 
 Tasks:
 
-- [ ] **String.** The long curve of the preview: 44 bulbs in one instanced mesh, 5 different photos (index 11 becomes 36, the lake), wall lights 7.5 at x -8.4, -5.2 and -2. Without them the left wall is darker than the picture.
-- [ ] **Frames** as above. Textures through `fitTexture`; look at the leaned view: the text of a project picture must be sharp enough to recognise, so use 1024px there if 512px is not. `SoftShade` entries for the five frames; the cork board's and the old certificate's entries go. A frame whose picture fails to load must not stop the room.
-- [ ] **Remove** the Projects note, cork board, two desk photos and the hidden résumé sheet, with their code, click areas, material kind and unused tokens (check each with a search; the coaster also uses cork). The desk plant and the Contact note stay.
-- [ ] **Clicks.** The microphone opens its own Gear photo (`fifine-k678`) by leaning, like a perfume. The keyboard and mouse open nothing (Locked, part 3a).
-- [ ] **Slim name bar:** name, role, Professional view, Projects, Résumé PDF. The name becomes the page's `h1`; the line about the job and OJT leaves the bar and stays in About and on the Professional side. The focus-only Open desktop button stays.
-- [ ] "Desk explorer" must stay reachable: at least 5 different kinds of object still open something.
-- [ ] Mirror the changes in `MobileWorkbench.jsx` (frames, long string, no board or note). Phones download nothing new.
-- [ ] Retake the 2 room pictures; `ROOM_HOTSPOTS` lose the removed things and gain the frames.
-- [ ] Point the checks for removed objects at what replaced them: `verify-room-polish.mjs` (Projects note), `verify-fragrance-tray.mjs` (microphone), `tests/roomPicture.test.jsx` ("Open Projects" click area, now a project frame). `THINGS` in `scripts/seat-view.mjs` gets the frames, the moved photos and certificate. Loosen nothing else.
-- [ ] **Tests first:** a project frame opens that project's story and a certificate its picture, and closing leaves you leaned in; the bar has one `h1` with the name; the removed objects are gone from the room and the room picture; every frame is whole in the window from the chair at 1100, 1366, 1440 and 2560 widths and the bar covers no click target there.
-- [ ] Guides: `AGENTS.md`, `DESIGN.md`, `DECISIONS.md` (no stop buttons; the wall). Fix the old line in `AGENTS.md`, Retro extras: the boot hands off to the move from behind the chair into it, not a pull-back from the monitor.
+- [x] **String.** The long curve of the preview: 44 bulbs in one instanced mesh, 5 different photos (index 11 becomes 36, the lake), wall lights 7.5 at x -8.4, -5.2 and -2. Without them the left wall is darker than the picture.
+- [x] **Frames** as above. Textures through `fitTexture`; look at the leaned view: the text of a project picture must be sharp enough to recognise, so use 1024px there if 512px is not. `SoftShade` entries for the five frames; the cork board's and the old certificate's entries go. A frame whose picture fails to load must not stop the room.
+- [x] **Remove** the Projects note, cork board, two desk photos and the hidden résumé sheet, with their code, click areas, material kind and unused tokens (check each with a search; the coaster also uses cork). The desk plant and the Contact note stay.
+- [x] **Clicks.** The microphone opens its own Gear photo (`fifine-k678`) by leaning, like a perfume. The keyboard and mouse open nothing (Locked, part 3a).
+- [x] **Slim name bar:** name, role, Professional view, Projects, Résumé PDF. The name becomes the page's `h1`; the line about the job and OJT leaves the bar and stays in About and on the Professional side. The focus-only Open desktop button stays.
+- [x] "Desk explorer" must stay reachable: at least 5 different kinds of object still open something.
+- [x] Mirror the changes in `MobileWorkbench.jsx` (frames, long string, no board or note). Phones download nothing new.
+- [x] Retake the 2 room pictures; `ROOM_HOTSPOTS` lose the removed things and gain the frames.
+- [x] Point the checks for removed objects at what replaced them: `verify-room-polish.mjs` (Projects note), `verify-fragrance-tray.mjs` (microphone), `tests/roomPicture.test.jsx` ("Open Projects" click area, now a project frame). `THINGS` in `scripts/seat-view.mjs` gets the frames, the moved photos and certificate. Loosen nothing else.
+- [x] **Tests first:** a project frame opens that project's story and a certificate its picture, and closing leaves you leaned in; the bar has one `h1` with the name; the removed objects are gone from the room and the room picture; every frame is whole in the window from the chair at 1100, 1366, 1440 and 2560 widths and the bar covers no click target there.
+- [x] Guides: `AGENTS.md`, `DESIGN.md`, `DECISIONS.md` (no stop buttons; the wall). Fix the old line in `AGENTS.md`, Retro extras: the boot hands off to the move from behind the chair into it, not a pull-back from the monitor.
 - [ ] **Speed.** Three lights and 5 pictures are new, so run the gate early at 1440 once the wall stands, before the rest. The pointer path must still park on bare wall in both builds: the frames now hang there, so set and show the path before the first number. Then the whole gate once on the final code, on a quiet PC. A line that misses is measured once more; missing twice is a FAIL. Cut in this order: wall lights from three to two, then to one, then 512px pictures. Also: 0 new shaders on lamp, monitor and theme changes, and the loading time of the room before and after.
 - [ ] Checks: as 2b.
+
+### Built (part 3, 2026-12-26)
+
+- Two wall lights instead of three (9.5 at x -7.7 and -4): with three, one idle frame cost the graphics chip 9.314 ms against a limit of 9.147. The look is nearly the same.
+- The AI Fluency frame is 1.34 by 0.98, the badge's own shape, so nothing is cut off or stretched; the plan said 1.04.
+- A named thing now lights up in every case: with reduced motion the highlight could stay undrawn (an older fault, seen while looking at the frames).
+- The hidden résumé sheet lay behind the keyboard's back keys, so no check from the chair can see whether it is gone; it is gone from the code.
+- The Verve frame shows the new screenshot of card #544.
 
 ## Part 4: fewer words (after part 3 is live)
 

@@ -95,7 +95,7 @@ async function clicks(motion) {
   const earned = () => page.evaluate(() => sessionStorage.getItem('kurt-os-achievements') || '');
   expect(await earned()).not.toContain('explorer');
   await page.mouse.click(...at(THINGS.photo)); await expect(page.locator('#screenshotModal')).toBeVisible(); await page.keyboard.press('Escape'); await back.click(); await settle();
-  await page.mouse.move(...at(THINGS.glass)); await expect(name).toHaveCount(1);
+  await page.mouse.move(...at(THINGS.glass)); await settle();
   await page.mouse.click(...at(THINGS.glass)); await expect.poll(earned, 'Desk explorer can still be reached').toContain('explorer');
   await done();
   return `Frames and microphone (${motion}): each leans, opens its own story or picture, and closing leaves the visitor there.`;

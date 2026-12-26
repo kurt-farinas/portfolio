@@ -371,6 +371,7 @@ try {
         await page.goto(base + '/', { waitUntil: 'networkidle' });
         await page.getByRole('button', { name: 'Open desktop', exact: true }).press('Enter');
         await page.locator('[data-testid="desktop-workspace"]').waitFor({ timeout: 20000 });
+        await expect(page.locator('.desk-loading')).toHaveCount(0, { timeout: 60000 }); // a room still loading is not idle yet
         await page.waitForTimeout(1800);
         // Camera damping finishes naturally; wait for actual idle rather than
         // assuming that a fixed wall-clock delay means the last frame rendered.

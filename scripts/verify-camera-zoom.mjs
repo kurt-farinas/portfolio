@@ -104,6 +104,7 @@ async function moves(theme) {
   const press = async thing => { await page.mouse.move(...at(thing)); await page.waitForTimeout(700); await page.mouse.click(...at(thing)); };
   // A double-click, or an impatient second click, still ends at the screen with the app open.
   for (const gap of [40, 300]) {
+    await page.mouse.move(720, 450); await expectSeat([0, 0], 'the still middle, so the head holds on the note');
     await press('contactNote'); await page.waitForTimeout(gap); await page.mouse.down(); await page.mouse.up();
     await settled();
     await expect(shell, `second click after ${gap} ms`).toHaveAttribute('data-view', 'screen');
