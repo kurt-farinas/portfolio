@@ -20,7 +20,7 @@ Written 2026-12-22 for card #502; every link was opened that day; the Reflection
 ## Material pictures
 
 9. Work out material patterns once, in a small picture, not for every pixel of every frame. Pictures can use mipmaps, which keep far surfaces calm and cheap; noise in a shader cannot. — Project rule.
-10. A picture takes width x height x 4 x 1.33 bytes on the graphics chip, however small its file is. Keep room pictures at 512px, and 1024px only for the desk. — [three.js manual, Textures](https://threejs.org/manual/pages/textures.html).
+10. A picture takes width x height x 4 x 1.33 bytes on the graphics chip, however small its file is. Keep room pictures at 512px, and 1024px only for the desk and the framed work people lean in to read. — [three.js manual, Textures](https://threejs.org/manual/pages/textures.html).
 11. Colour pictures are marked sRGB; bump (normal) pictures are not. — [three.js manual, Color Management](https://threejs.org/manual/pages/color-management.html).
 12. Free a picture with `dispose()` when the room closes; three.js does not do it by itself. — [three.js manual, How to dispose of objects](https://threejs.org/manual/pages/how-to-dispose-of-objects.html).
 

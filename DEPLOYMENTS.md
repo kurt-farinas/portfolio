@@ -1,3 +1,12 @@
+## 2026-12-26 22:08 — 8e1ad32 — Faster start of the 3D desk, and it rests (PR #18, look C part 3b)
+- By: Claude Code (planner-502h, builder-502i), requested by Kurt Fariñas (yes via inbox Q292 A)
+- Card: #502
+- Code: 72ca164 → 8e1ad32 (merge of PR #18, feature/fast-start; reviewed at c50926b)
+- Migrations: none
+- Backup: none (static site; roll back by redeploying 72ca164 in Vercel)
+- Data changes: none
+- Verified: read-only checks on https://kurt-farinas-portfolio.vercel.app, before and after: /, /professional and /projects (1440×900) and /#about on a 390×844 phone return 200 with no console or page errors. After: new build index-CP1tA8Wk.js on every route; the room picture shows first with the small loading panel at the bottom right, then the live room takes its place; the room draws 88 frames in 2 s after a mouse move, 0 after 10 s without one, and wakes at the next move (before: 60 at rest); phones, /professional and /projects do not ask for the room picture; Liquid Brun opens its photo; a click on the monitor opens the screen and Back to desk returns. Room ready, no slowdown, old and new in turns, 4 each: 2.6 s and 2.6 s (the very first load after the switch took 11.7 s).
+
 ## 2026-12-26 16:20 — 72ca164 — The desk keyboard and mouse open nothing (PR #17, look C part 3a)
 - By: Claude Code (planner-502g), requested by Kurt Fariñas (yes via inbox Q274 A)
 - Card: #502

@@ -62,16 +62,19 @@
   z-index: 2;
   pointer-events: none;
 }
-/* Narrow enough to stay left of the monitor and the hanging photos, which are clicked. */
+/* One slim row at the bottom left, on the empty front of the desk. */
 .desk-welcome-copy {
   position: absolute;
   left: 20px;
-  top: clamp(20px, 4vh, 48px);
-  width: min(360px, 26.5vw);
-  padding: 14px 16px;
-  border: 1px solid var(--border);
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 7px 14px;
   border-radius: var(--radius-shell);
-  background: var(--surface);
+  color: var(--ink);
+  font: 400 13px/1.35 var(--font-body);
+  white-space: nowrap;
   pointer-events: auto;
 }
 .desktop-eyebrow {
@@ -81,15 +84,11 @@
   letter-spacing: .09em;
   text-transform: uppercase;
 }
-.desk-welcome-copy h1 {
-  color: var(--ink);
-  font: 600 22px/1.15 var(--font-display);
-  letter-spacing: -.035em;
-}
-/* The proof line: what Kurt does now, in one sentence under the heading. */
-.desk-welcome-proof { max-width: 36ch; margin: 8px 0 0; color: var(--ink); font: 400 14px/1.45 var(--font-body); }
-/* On narrower 3D screens the monitor sits higher in the frame; lift the card so it stays on the wall. */
-@media (max-width: 1279px) { .desk-welcome-copy { top: 14px; } }
+.desk-welcome-copy h1 { font: 600 15px/1.35 var(--font-body); }
+.desk-welcome-copy p { letter-spacing: .02em; }
+.desk-welcome-actions > a { margin-left: 6px; }
+/* On a line of its own above the bar, so the bar still fits a narrow window. */
+.desk-welcome-lighter { position: absolute; left: -2px; bottom: calc(100% + 8px); background: var(--surface); }
 .desk-welcome-actions,
 .desk-welcome-toolbar,
 .desktop-action-row,
@@ -99,10 +98,9 @@
   flex-wrap: wrap;
   gap: 8px;
 }
-.desk-welcome-actions { margin-top: 12px; }
+.desk-welcome-actions { flex-wrap: nowrap; }
 /* Keyboard-only route to the monitor: hidden until it receives focus. */
 .desk-skip-link:not(:focus-visible) { position: absolute; width: 1px; height: 1px; min-width: 0; min-height: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.desk-welcome-resume { margin: 4px 0 -8px -10px; }
 .desk-icon-button { width: 44px; padding: 0; }
 .desk-back { position: absolute; top: 16px; left: 20px; padding-inline: 20px; pointer-events: auto; }
 .desk-welcome-toolbar {
