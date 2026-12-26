@@ -1,3 +1,12 @@
+## 2026-12-26 22:45 — 255c012 — New Verve landing page screenshot (PR #19)
+- By: Claude Code (fix-544), requested by Kurt Fariñas (yes via inbox Q296 A)
+- Card: #544
+- Code: 8e1ad32 → 255c012 (merge of PR #19, fix/verve-screenshot; reviewed at 3f38932)
+- Migrations: none
+- Backup: none (static site; roll back by redeploying 8e1ad32 in Vercel)
+- Data changes: none
+- Verified: read-only checks on https://kurt-farinas-portfolio.vercel.app, before and after: /, /professional and /projects at 1440×900 and 390×844 return 200 with no console or page errors. After: /images/projects/verve-landing.png is 111,430 bytes (was 682,803), and the card shows the WebP copy at 1440×900. The General Merchandise and DTR screenshots were not changed (they wait for their new landing pages). Not checked on live: light mode, a real phone.
+
 ## 2026-12-26 16:20 — 72ca164 — The desk keyboard and mouse open nothing (PR #17, look C part 3a)
 - By: Claude Code (planner-502g), requested by Kurt Fariñas (yes via inbox Q274 A)
 - Card: #502
