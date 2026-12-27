@@ -435,7 +435,7 @@
 /* Read by screen readers only: on large screens the icons already show what to do, and a window's title bar already names it. */
 .desktop-empty-state,
 .desktop-app-heading,
-.desktop-app-scroll :is(.studio-project-page-header, .studio-archive-header, .studio-section-heading, .studio-stack-heading) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.desktop-app-scroll :is(.studio-project-page-header, .studio-archive-header, .studio-section-heading, .studio-stack-heading) { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .desktop-about-app { min-height: 100%; }
 .desktop-about-app .studio-hero { padding-top: 24px; }

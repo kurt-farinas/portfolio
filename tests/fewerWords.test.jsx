@@ -2,7 +2,7 @@ import React, { act } from 'react';
 import fs from 'node:fs';
 import { createRoot } from 'react-dom/client';
 import { MemoryRouter } from 'react-router-dom';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AppContent } from '../src/App.jsx';
 import { ThemeProvider } from '../src/context/ThemeContext';
 import { ModalProvider } from '../src/context/ModalContext';
@@ -12,6 +12,8 @@ import { portfolioCommand } from '../src/data/portfolioFacts';
 // Card #502, part 4: every fact is told once. Counts and wordings come from the approved plan.
 describe('Fewer words', () => {
   let host, root, oldMedia, oldWidth, oldShow, oldClose;
+  // The lazy parts are loaded once up front, so a busy PC cannot run a test out of time.
+  beforeAll(() => Promise.all([import('../src/pages/ClassicPortfolio'), import('../src/components/desktop/RetroExtraApps')]), 60000);
   beforeEach(() => {
     vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
     vi.stubGlobal('CSS', { escape: value => value });
@@ -38,10 +40,7 @@ describe('Fewer words', () => {
   const mount = async (path, professional = false) => {
     if (professional) sessionStorage.setItem('kurt-os-classic', 'true');
     await act(async () => root.render(<MemoryRouter initialEntries={[path]}><ThemeProvider><ModalProvider><AppContent /></ModalProvider></ThemeProvider></MemoryRouter>));
-    for (let i = 0; i < 5; i += 1) await act(async () => {
-      await Promise.all([import('../src/pages/ClassicPortfolio'), import('../src/components/desktop/RetroExtraApps')]);
-      await new Promise(resolve => setTimeout(resolve, 0));
-    });
+    for (let i = 0; i < 5; i += 1) await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
   };
   const button = (name, scope = host) => [...scope.querySelectorAll('button')].find(item => (item.getAttribute('aria-label') || item.textContent.trim()) === name);
   const click = async element => act(async () => element.click());

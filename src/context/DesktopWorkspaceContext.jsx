@@ -30,7 +30,8 @@ const APP_RECTS = {
   about: { x: 6, y: 3, width: 72, height: 92 },
   recognition: { x: 16, y: 6, width: 72, height: 88 },
   stack: { x: 24, y: 14, width: 66, height: 64 },
-  contact: { x: 33, y: 2, width: 65, height: 94 }
+  contact: { x: 33, y: 2, width: 65, height: 94 },
+  credits: { x: 28, y: 22, width: 48, height: 36 }
 };
 
 // Matches the <title> in index.html.

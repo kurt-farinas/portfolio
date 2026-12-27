@@ -23,7 +23,7 @@
 .modal-heading-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
 .modal-title { font-size: var(--type-section); line-height: 1.25; }
 .modal-status-wrap { margin-top: 16px; }
-.modal-section-title { margin: 24px 0 12px; padding-top: 16px; border-top: 1px solid var(--border); font-weight: 700; }
+.modal-section-title { margin: 24px 0 12px; padding-top: 16px; border-top: 1px solid var(--border); font-weight: 700; line-height: inherit; }
 .screenshot-carousel { margin-top: var(--space-6); border: 1px solid var(--border); border-radius: var(--radius-frame); }
 .carousel-tabs { display: flex; flex-wrap: wrap; padding: 8px; gap: 8px; border-bottom: 1px solid var(--border); }
 .carousel-tab { padding: 8px 12px; }
@@ -42,7 +42,7 @@
 .case-study-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; }
 .case-study-item { padding: 16px 0; border: 0; border-top: 1px solid var(--border); border-radius: 0; background: transparent; }
 .case-study-result { grid-column: 1 / -1; }
-.case-study-label { display: block; margin-bottom: 8px; color: var(--muted); font-size: var(--type-label); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.case-study-label { display: block; margin-bottom: 8px; color: var(--muted); font-size: var(--type-label); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; line-height: inherit; }
 .case-study-text { margin-top: 16px; font-size: var(--type-case-body); line-height: 1.6; }
 .modal-list { padding-left: 24px; }
 .modal-contribution-list > summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; font-weight: 700; }

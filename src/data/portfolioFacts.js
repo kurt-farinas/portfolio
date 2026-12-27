@@ -1,4 +1,4 @@
-import { awardsData, featuredProjectIds, projectDetails, timelineData } from './projectData';
+import { featuredProjectIds, projectDetails, timelineData } from './projectData';
 
 export const portfolioProfile = {
   name: 'Kurt Fariñas',
@@ -25,7 +25,7 @@ export const technologyGroups = {
 };
 
 export const portfolioProjects = featuredProjectIds.map(id => projectDetails[id]);
-export { timelineData, awardsData };
+export { timelineData };
 
 export function portfolioCommand(input) {
   const command = input.trim().toLowerCase();
