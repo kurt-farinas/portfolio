@@ -22,8 +22,8 @@
 
 ## Handoff
 
-- Hub: planner-502g, from planner-502f. Your end-of-turn report reaches it.
-- Builder: Claude Opus 5.6 at effort medium (Kurt, Dec 22 and 24). The next builder is `builder-502i`, for part 3b, then `builder-502h`, for part 3. Not Gemini, because the risk is 3D speed, which needs measuring and not only a good look.
+- Hub: planner-502i, from planner-502h. Your end-of-turn report reaches it.
+- Builder: Claude Opus 5.6 at effort medium (Kurt, Dec 22 and 24). The next builder is `builder-502j`, for part 4.
 - Card: #502
 - Kurt's words: "so if my new updated workflow is here, then i wanna try it." / "it's like my portfolio but theirs looks better" / "look C, but remove redundancy" / "but how about the contents and the environment redundancy?" / then yes to 1 to 5 and 6 to 17, and yes to this plan "but change the wallpaper" / then "make the environment just sunset i like the vibe. and make a wallapper that matches it". For Real materials he picked A: "Real materials only (wood grain, plaster wall, real-looking plant, soft shade)".
 - Report: end your turn after each part with the phase report (at most 400 characters).
@@ -32,7 +32,7 @@
 
 ## Status, goal, scope
 
-- Status: approved by Kurt, Dec 22 (Q948 A). Part 1 (PR #10) and Real materials (PR #11) are live since Dec 25, and so is card #533 (game corner out, books and radio on the shelf, PRs #12 and #13). Part 2a (PR #14) is live since Dec 25 and the real 1990s desk objects (PR #15) and part 2b (PR #16) since Dec 26. Part 2c is dropped (Dec 26). Next: parts 3a, 3b, 3 and 4.
+- Status: approved by Kurt, Dec 22 (Q948 A). Part 1 (PR #10) and Real materials (PR #11) are live since Dec 25, and so is card #533 (game corner out, books and radio on the shelf, PRs #12 and #13). Part 2a (PR #14) is live since Dec 25 and the real 1990s desk objects (PR #15) and part 2b (PR #16) since Dec 26. Part 2c is dropped (Dec 26). Parts 3a (PR #17) and 3b (PR #18) are live since Dec 26 and part 3 (PR #21) since Dec 27. Next: part 4, the last one.
 - Goal: the Creative room matches [look C cleaned](https://claude.ai/artifact/AQfD4XC182sidAXEtWLuuU) (top picture), at no real cost in speed.
 - Reference values: `C:\Users\Kurtong\.claude-pmpc\briefs\502-look-mock-clean.patch`. It is a picture test. Take numbers from it; never apply or commit it (`mockLook.js`, `?look=`, inline styles).
 
@@ -299,4 +299,4 @@ Tasks:
 - Old links such as `/projects#gym` and `/#my-computer` still land in the right place (part 4).
 - A narrow 1100px window: the slim bar and the hint do not overlap (part 3).
 
-Next step: Kurt's yes for part 3a; builder-502i builds part 3b; then builder-502h starts part 3 (the full wall).
+Next step: planner-502i details part 4 against today's code and starts builder-502j on `feature/fewer-words`.

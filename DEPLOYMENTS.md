@@ -1,3 +1,12 @@
+## 2026-12-27 11:45 — dbcbf2e — Full wall of real work and a slim name bar (PR #21, look C part 3)
+- By: Claude Code (planner-502h, builder-502h), requested by Kurt Fariñas (yes via inbox Q320 A)
+- Card: #502
+- Code: 255c012 → dbcbf2e (merge of PR #21, feature/full-wall; reviewed at a9b9b04)
+- Migrations: none
+- Backup: none (static site; roll back by redeploying 255c012 in Vercel)
+- Data changes: none
+- Verified: read-only checks on https://kurt-farinas-portfolio.vercel.app, before and after: /, /professional and /projects (1440×900) and /#about on a 390×844 phone return 200 with no console or page errors. After: new build index-Be4Wy6YK.js on every route checked; the five frames (Verve, Better San Jose, General Merchandise, AI Fluency, OJT certificate) and the FIFINE microphone each show their name and open with their picture; the keyboard and mouse open nothing; a click on the monitor opens the screen and Back to desk returns. Speed check before the merge: 8 of 8 lines pass.
+
 ## 2026-12-26 22:08 — 8e1ad32 — Faster start of the 3D desk, and it rests (PR #18, look C part 3b)
 - By: Claude Code (planner-502h, builder-502i), requested by Kurt Fariñas (yes via inbox Q292 A)
 - Card: #502
