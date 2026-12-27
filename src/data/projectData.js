@@ -111,12 +111,12 @@ export const projectDetails = {
     ],
     stack: ["Laravel", "React", "Inertia.js", "Tailwind CSS", "Vite"],
     previewCallout: {
-      label: "PUBLIC LANDING",
-      note: "Public landing page for the internal General Merchandise system."
+      label: "SIGN-IN",
+      note: "Sign-in page of the internal General Merchandise system with empty fields; no store records shown."
     },
     slides: [
-      { src: "/images/projects/pmpc-gen-mdse.jpg", label: "Public landing page for PMPC General Merchandise internal point-of-sale and inventory system", tab: "Landing page" },
-      { src: "/images/projects/pmpc-gen-mdse-prototype.jpg", label: "Early local General Merchandise inventory prototype with synthetic data; this screen is not deployed as shown", tab: "Local prototype" }
+      { src: "/images/projects/pmpc-gen-mdse.jpg", label: "PMPC General Merchandise sign-in page with empty email and password fields; no store data shown", tab: "Sign-in screen" },
+      { src: "/images/projects/pmpc-gen-mdse-count.jpg", label: "General Merchandise stock count screen on a local practice copy with made-up data; no real store records shown", tab: "Stock count" }
     ]
   },
   pmpcWorkforce: {

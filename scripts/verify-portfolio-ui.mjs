@@ -243,7 +243,7 @@ try {
       ]);
       await expect(page.locator('#pmpc-pis')).toContainText('PUBLIC SITE');
       await expect(page.locator('#pmpc-workforce')).toContainText('SIGN-IN');
-      await expect(page.locator('#pmpc-gen-mdse')).toContainText('PUBLIC LANDING');
+      await expect(page.locator('#pmpc-gen-mdse')).toContainText('SIGN-IN');
       await expect(page.locator('#pmpc-workforce img')).toHaveAttribute('src', '/optimized/images/projects/pmpc-workforce.png.webp');
       await expect(page.locator('#pmpc-gen-mdse img')).toHaveAttribute('src', '/optimized/images/projects/pmpc-gen-mdse.jpg.webp');
       await expect(page.locator('#pmpc-pis').getByRole('link', { name: /Visit website/ })).toHaveCount(1);

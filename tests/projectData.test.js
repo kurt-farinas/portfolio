@@ -21,14 +21,14 @@ describe('React Project Data Integrity', () => {
     expect(projectDetails.pmpcWorkforce.previewCallout.label).toBe('SIGN-IN');
     expect(projectDetails.pmpcWorkforce.previewCallout.note).toContain('empty credential fields');
     expect(projectDetails.pmpcWorkforce.slides[0].src).toBe('/images/projects/pmpc-workforce.png');
-    expect(projectDetails.pmpcGenMdse.previewCallout.label).toBe('PUBLIC LANDING');
+    expect(projectDetails.pmpcGenMdse.previewCallout.label).toBe('SIGN-IN');
     expect(projectDetails.pmpcGenMdse.previewCallout.note).toContain('internal General Merchandise system');
     expect(projectDetails.pmpcGenMdse.slides.map(slide => slide.src)).toEqual([
       '/images/projects/pmpc-gen-mdse.jpg',
-      '/images/projects/pmpc-gen-mdse-prototype.jpg'
+      '/images/projects/pmpc-gen-mdse-count.jpg'
     ]);
-    expect(projectDetails.pmpcGenMdse.slides.map(slide => slide.tab)).toEqual(['Landing page', 'Local prototype']);
-    expect(projectDetails.pmpcGenMdse.slides[1].label).toContain('not deployed');
+    expect(projectDetails.pmpcGenMdse.slides.map(slide => slide.tab)).toEqual(['Sign-in screen', 'Stock count']);
+    expect(projectDetails.pmpcGenMdse.slides[1].label).toContain('made-up data');
   });
 
   it('verifies CS Form No. 6 (HRIS) metadata', () => {
