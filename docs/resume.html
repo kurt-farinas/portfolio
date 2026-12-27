@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<!-- Source of public/resume.pdf. After an edit: node scripts/make-resume.mjs (needs Calibri; must stay one page). -->
+<html lang="en"><head><meta charset="utf-8"><title>Kurt Vincent F. Fariñas | Junior Full-Stack Developer</title>
+<style>
+@page { size: Letter; margin: 0.4in 0.5in; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #000; font: 9.5pt/1.17 Calibri, Carlito, Arial, sans-serif; }
+header { text-align: center; } h1 { margin: 0; font-size: 17pt; line-height: 1.15; } a { color: #0563c1; }
+h2 { margin: 5pt 0 1pt; font-size: 11pt; line-height: 1.17; } h3 { margin: 1pt 0 0; font-size: inherit; } h3 span { font-weight: 400; }
+p { margin: 0; } ul { margin: 0; padding-left: 26pt; }
+</style></head><body>
+<header><h1>KURT VINCENT F. FARIÑAS</h1><p>Junior Full-Stack Developer</p>
+<p>Cubao, Quezon City | +63 975 201 8952 | <a href="mailto:kurtfarinas2022@gmail.com">kurtfarinas2022@gmail.com</a></p>
+<p><a href="https://www.linkedin.com/in/kurt-vincent-fari%C3%B1as-315ab1367">linkedin.com/in/kurt-vincent-fariñas-315ab1367</a> | <a href="https://github.com/kurt-farinas">github.com/kurt-farinas</a> | <a href="https://kurt-farinas-portfolio.vercel.app/">kurt-farinas-portfolio.vercel.app</a></p></header>
+
+<h2>Professional Summary</h2>
+<p>Junior full-stack developer (Laravel, PHP, React, Inertia.js, Tailwind CSS, MySQL) maintaining three production systems at a cooperative, with a focus on accounting controls, attendance and payroll, store inventory, and phone-friendly screens. Also frontend developer on Verve, a live social network. I plan, decide and check the work, and use Claude Code to build it. Open to remote part-time and freelance work.</p>
+
+<h2>Technical Skills</h2>
+<p><b>Frontend:</b> React, Inertia.js, Next.js, Tailwind CSS, JavaScript, TypeScript, HTML, CSS, Chart.js, responsive design</p>
+<p><b>Backend and data:</b> PHP, Laravel, Eloquent ORM, MySQL, Supabase, SQL, schema design, REST patterns, debugging</p>
+<p><b>Languages and testing:</b> Java, Vitest, Playwright</p>
+<p><b>Tools:</b> Git/GitHub, Claude Code, deploy logs and backups, responsive and browser verification</p>
+
+<h2>Professional Experience</h2>
+<h3>Junior Full-Stack Developer, People’s Multi-Purpose Cooperative <span>| Sep 16, 2026 – Present</span></h3>
+<ul>
+<li>Maintain three inherited production systems (People’s Information System, WorkForce/Daily Time Record, General Merchandise): trace issues through Git history, ship scoped fixes with backups and deploy logs, and check them in the browser.</li>
+<li><b>PIS</b> (used by staff in all 3 offices): Imported the Dec 31, 2025 opening balances (28 lines, debits equal credits) with a review that flags ambiguous, duplicate, and broken lines; cleared every stuck Petty Cash request: requests now finish their own accounting steps.</li>
+<li><b>PIS:</b> Added approval-based corrections that keep the old and new amounts on record, safe reversals, separate Petty Cash, loan, and collection balances, bank deposits, and a daily report with signature lines.</li>
+<li><b>PIS:</b> Built financial statements, cash flow, Excel files, and prints straight from the books; an overdue-loan list with the 2% penalty; a three-step member import; and a two-way Google Sheet link. Redesigned every public, member, and staff screen.</li>
+<li><b>PIS:</b> Built KaagapayAI, an assistant for staff and, on Facebook Messenger, for members; made photos and signatures private, limited sign-in tries, and brought 50 known package warnings down to 0.</li>
+<li><b>WorkForce/DTR:</b> Made payroll pay hours straight from the time records, with every open question answered before it is final: preparing payroll went from a full day to about 1 to 2 hours, checking hours and absences included.</li>
+<li><b>WorkForce/DTR:</b> Put payroll on one page shaped like the office’s Excel sheet (live since late December), with a 13th month page, Excel files, and payslips; added online overtime and leave, half-day shifts, schedules with history, and task boards.</li>
+<li><b>General Merchandise:</b> Built shared stock counting without double counts and a month-end report; a faster till that keeps selling without internet; and closing that counts the cash drawer and GCash apart. Cut a slow dashboard query from 359 to 55 milliseconds and 174 known package warnings to 0.</li>
+</ul>
+<h3>Software Developer Intern (OJT), DepEd Schools Division Office of San Jose City <span>| Feb 2026 – Mar 2026</span></h3>
+<ul>
+<li>Built all the screens of the CS Form No. 6 leave system (React, Inertia.js, Tailwind CSS), moving paper leave forms online for three roles (applicant, admin, approver), with a step-by-step form, signature upload, and a print layout of the official form.</li>
+<li>Integrated with a teammate’s Laravel backend and coordinated deployment; completed 342 OJT hours with a 98/100 rating.</li>
+</ul>
+
+<h2>Projects</h2>
+<h3>Verve, live social network (verveme.com) <span>| Nov 2026 – Present</span></h3>
+<ul><li>Frontend and UI/UX developer: front page with an opening animation and five chapters; redesigned feed, log in, and sign up; chat themes, full-screen photos, and profile cards; phone checks (Next.js, TypeScript, Tailwind CSS, Supabase, Playwright).</li></ul>
+<h3>Better San Jose (BetterLGU), live city guide, co-built with Denver Ballesteros <span>| Oct 2026 – Present</span></h3>
+<ul><li>Designed and built the pages, both languages (English and Filipino), the site-wide search, and the look of a city guide for San Jose City, Nueva Ecija (Next.js, React, TypeScript). sanjose.betternuevaecija.org</li></ul>
+<h3>Boiyet’s Fitness Gym Management System <span>| Solo-built, thesis defended Nov 2025</span></h3>
+<ul><li>Found security gaps in my first PHP version and rebuilt it on Laravel 12 with Inertia.js and React as a live demo: 28 tables; admin, trainer, and member roles; workout and meal plans; private files, checked uploads, and CSRF protection.</li></ul>
+
+<h2>Education</h2>
+<h3>Bachelor of Science in Computer Science <span>| Sep 2022 – Jul 2026</span></h3>
+<p>STI College San Jose | Presidential List (2022) | Alumni President, Batch 2026</p>
+
+<h2>Certifications and Awards</h2>
+<ul>
+<li>DepEd SIPP OJT Certificate of Completion (Feb 2026 – Mar 2026); Cisco: Introduction to Cybersecurity (Sep 2025)</li>
+<li>Oracle Academy: Java Fundamentals, Terms 1 &amp; 2 (2023); ThinkQuest Champion, Tagisan ng Talino (Mar 2025)</li>
+<li>TESDA Online Program: Fundamentals of Artificial Intelligence (Nov 2026); AI Dev PH: AI-Driven Development, all 4 courses (Oct 2026)</li>
+<li>Claude Academy (Nov 2026): AI Fluency; AI capabilities and limitations; Building effective human-agent teams (beta)</li>
+</ul>
+</body></html>

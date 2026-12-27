@@ -67,7 +67,7 @@ The Professional app and direct /professional or /classic links switch to classi
 - Keep the supplied portrait, the project screenshots that remain (the Job Hunt Ledger and Kanban pictures were deleted on purpose), After Hours photos, gear photos and image fallbacks, original image dimensions, and public asset paths.
 - PortfolioImage serves WebP copies from public/optimized/ and falls back to the original path. After adding or replacing images, run node scripts/prepare-portfolio-assets.mjs, then npm run images.
 - Use the Win98 system font stack (Tahoma) for content text and headings; window chrome, title bars, buttons, the taskbar, and the boot screen keep the pixel font (--font-pixel), keeping sizes and weights from variables.css. No rounded corners except avatars and status dots. Keep typography and color variables in src/styles/variables.css. Preserve the saved dark/light choice and dark default.
-- Keep /resume.pdf unchanged in the hero/app/modal links. The Résumé app must retain open-in-tab, download, and accessible preview actions.
+- Keep /resume.pdf unchanged in the hero/app/modal links. The PDF is printed from docs/resume.html with node scripts/make-resume.mjs (one page); keep its facts the same as projectData.js. The Résumé app must retain open-in-tab, download, and accessible preview actions.
 
 ## Accessibility and behavior
 

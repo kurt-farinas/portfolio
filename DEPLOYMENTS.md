@@ -1,3 +1,12 @@
+## 2026-12-27 19:58 — a4583da — Fewer words, and project stories brought up to date with new pictures (PR #24, last part)
+- By: Claude Code (planner-502k, builder-502j, builder-502k), requested by Kurt Fariñas (yes via inbox Q368 A)
+- Card: #502
+- Code: bcac125 → a4583da (merge of PR #24, feature/fewer-words; reviewed at e0c6a66)
+- Migrations: none
+- Backup: none (static site; roll back by redeploying bcac125 in Vercel)
+- Data changes: none
+- Verified: read-only checks on https://kurt-farinas-portfolio.vercel.app, before and after: /, /professional and /projects (1440×900) and /#about on a 390×844 phone return 200 with no console or page errors. After: new build index-DgTcT5Aa.js on every route, 28 s after the merge; the seven short project rows open their stories at 1440 and 375 wide, each with 4 to 7 contributions, no fold and every picture tab loading (20 pictures); no sideways scroll; the line about AI shows in About on both sides; /#my-computer opens Achievements; /projects#gym lands on its row; in the room the five frames and the microphone open with their pictures, the keyboard and mouse open nothing, a click on the monitor opens the screen and Back to desk returns; /resume.pdf is 200. Not checked on live: light mode, a real phone, the picture for computers without 3D.
+
 ## 2026-12-27 11:45 — dbcbf2e — Full wall of real work and a slim name bar (PR #21, look C part 3)
 - By: Claude Code (planner-502h, builder-502h), requested by Kurt Fariñas (yes via inbox Q320 A)
 - Card: #502
