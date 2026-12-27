@@ -25,7 +25,7 @@ Apps: Achievements (the session list, seven in all; its id stays my-computer so 
 
 At widths below 1100px or on coarse pointers, show one full-screen 2D app window at a time and do not import the 3D scene. Browser Back/Forward follows app navigation and route/hash entry. Save app scroll positions and gallery selections across view changes. Ctrl/Cmd+K opens the searchable application palette.
 
-Project, résumé, screenshot, and photo dialogs remain outside the projected screen, readable, and focus-contained. Escape closes the topmost dialog first and restores focus afterward. Keep action-feedback toasts, theme persistence, project screenshot carousel/lightbox, photo navigation, and product links.
+Project, résumé, screenshot, and photo dialogs remain outside the projected screen, readable, and focus-contained. Escape closes the topmost dialog first and restores focus afterward. Browser Back closes an open project story and its picture. Keep action-feedback toasts, theme persistence, project screenshot carousel/lightbox, photo navigation, and product links.
 
 ## Two sides: Professional and Creative
 
