@@ -291,21 +291,31 @@ Hub's calls for this part (Delegated, Dec 27):
 
 Tasks, tests first:
 
-- [ ] **6, Projects page** (`ProjectsPage.jsx`, `ProjectModal.jsx`): the row above; case study, contributions and technologies leave the page. The dialog already holds all of them for all 7 (checked). The page's now unused CSS and `ScrollReveals` selectors go. `/projects#gym` and the other project links still land on the right row, on both sides.
-- [ ] **7 and 10, Career** (`timelineData`): Verve and Better San Jose keep date, title and badge, without a sentence. The gym entry goes; the college entry gets "Thesis: gym system, defended Nov 2025". The OJT sentence loses "Earned a 98/100 OJT rating."; its badge and "(342 hours)" stay. An entry without a sentence leaves no empty line on the page or in the Terminal. `experience` in the Terminal now prints the badge too, else it would lose the 98/100.
-- [ ] **10, Verve's sentence**: `cardSummary` no longer starts with the role; same facts, no new claims.
-- [ ] **8, About** (`AboutSection.jsx`): the "I'm a Junior Full-Stack Developer at ..." paragraph goes on both sides; the proof line and "Previously, I led ..." stay.
-- [ ] **9, certificates**: `deped-sipp` leaves the awards (5 to 4), `aidev-fundamentals` leaves the gallery (7 to 6, four with a Verify link), and its picture files go with it. Regenerate the image lists with the project's scripts; their diff may show only that picture.
-- [ ] **11, Credits**: one sentence, what Kurt-OS is built with. The job, school, projects, awards, "fictional themes" line and résumé link go; the game covers are gone since card #533. Its Start description follows.
-- [ ] **12, Achievements** (was My Computer): the drive list goes, with its icon and CSS. A visible "n of 7 unlocked" line, the "saved only for this browser session" line and the list stay. The id `my-computer` and `/#my-computer` stay.
-- [ ] **13, headings** as above; Résumé and Contact get a hidden heading "Résumé" and "Contact" instead of the name, and the role goes. The first thing in each window keeps a normal inset: no hole where the heading was. Keep one readable `h1` or window title for screen readers.
-- [ ] **14, Professional menu and footer**: "See my creative side" and its divider go; "Switch to Creative" stays, on the phone menu too. The footer keeps the "kf." home link and "© 2026 Kurt Fariñas"; the name beside "kf." goes.
-- [ ] Guides: `AGENTS.md` and `DESIGN.md` (the detailed page layout rule, two About paragraphs, the Apps list, five entries and seven certificates, identity in Résumé and Contact, the creative-side link, the footer name, Contact's composition), a `DECISIONS.md` entry. Update pinned tests and scripts only where a wording above changed.
-- [ ] Before and after, measured the same way: height of `/projects` and `/professional` at 1440x900 and 375x812.
-- [ ] Checks: unit tests, build, theme check, `verify-portfolio-ui`, `verify-retro-apps`, `verify-about-layout`, `verify-mobile-polish`, `verify-desktop-input`, `verify-readable-monitor`, and `verify-full-wall` once, because the wall opens the same stories and certificates.
-- [ ] Attack (both Opus attackers and Gemini), then the click-through once, covering all four parts (`~/.claude/qa-pass.md`), by a fresh helper.
+- [x] **6, Projects page** (`ProjectsPage.jsx`, `ProjectModal.jsx`): the row above; case study, contributions and technologies leave the page. The dialog already holds all of them for all 7 (checked). The page's now unused CSS and `ScrollReveals` selectors go. `/projects#gym` and the other project links still land on the right row, on both sides.
+- [x] **7 and 10, Career** (`timelineData`): Verve and Better San Jose keep date, title and badge, without a sentence. The gym entry goes; the college entry gets "Thesis: gym system, defended Nov 2025". The OJT sentence loses "Earned a 98/100 OJT rating."; its badge and "(342 hours)" stay. An entry without a sentence leaves no empty line on the page or in the Terminal. `experience` in the Terminal now prints the badge too, else it would lose the 98/100.
+- [x] **10, Verve's sentence**: `cardSummary` no longer starts with the role; same facts, no new claims.
+- [x] **8, About** (`AboutSection.jsx`): the "I'm a Junior Full-Stack Developer at ..." paragraph goes on both sides; the proof line and "Previously, I led ..." stay.
+- [x] **9, certificates**: `deped-sipp` leaves the awards (5 to 4), `aidev-fundamentals` leaves the gallery (7 to 6, four with a Verify link), and its picture files go with it. Regenerate the image lists with the project's scripts; their diff may show only that picture.
+- [x] **11, Credits**: one sentence, what Kurt-OS is built with. The job, school, projects, awards, "fictional themes" line and résumé link go; the game covers are gone since card #533. Its Start description follows.
+- [x] **12, Achievements** (was My Computer): the drive list goes, with its icon and CSS. A visible "n of 7 unlocked" line, the "saved only for this browser session" line and the list stay. The id `my-computer` and `/#my-computer` stay.
+- [x] **13, headings** as above; Résumé and Contact get a hidden heading "Résumé" and "Contact" instead of the name, and the role goes. The first thing in each window keeps a normal inset: no hole where the heading was. Keep one readable `h1` or window title for screen readers.
+- [x] **14, Professional menu and footer**: "See my creative side" and its divider go; "Switch to Creative" stays, on the phone menu too. The footer keeps the "kf." home link and "© 2026 Kurt Fariñas"; the name beside "kf." goes.
+- [x] Guides: `AGENTS.md` and `DESIGN.md` (the detailed page layout rule, two About paragraphs, the Apps list, five entries and seven certificates, identity in Résumé and Contact, the creative-side link, the footer name, Contact's composition), a `DECISIONS.md` entry. Update pinned tests and scripts only where a wording above changed.
+- [x] Before and after, measured the same way: height of `/projects` and `/professional` at 1440x900 and 375x812.
+- [x] Checks: unit tests, build, theme check, `verify-portfolio-ui`, `verify-retro-apps`, `verify-about-layout`, `verify-mobile-polish`, `verify-desktop-input`, `verify-readable-monitor`, and `verify-full-wall` once, because the wall opens the same stories and certificates.
+- [x] Attack (both Opus attackers and Gemini), then the click-through once, covering all four parts (`~/.claude/qa-pass.md`), by a fresh helper.
 
 For the merge question: the Projects page gets much shorter and Google sees less text there; how many screens before and after.
+
+### Built (part 4, 2026-12-27)
+
+- All nine repeats are out as listed above; the Terminal differs only in the named wordings.
+- Heights before and after, at 1440x900 and 375x812: `/projects` 15584 to 3165 px (17 screens to 4) and 24157 to 5220 px (30 to 6); `/professional` 5834 to 4840 and 8725 to 7526 px.
+- The dialogs look the same as before, compared picture by picture on both sides; only the gym's is longer, by its new line.
+- Also changed: Credits opens in a small window, because it is one line now, and the footer on the Projects page follows that page's width.
+- `scripts/verify-fewer-words.mjs` checks the rows, links, menu and hidden window headings.
+- Attack: Opus 5.6 found two small faults (dialog title spacing, a gap where the Stack heading was), both fixed; Opus 5.5 found nothing serious; Gemini gave no report in two tries.
+- Click-through: nothing critical or high. The medium and low findings are on the card.
 
 ## Every part
 

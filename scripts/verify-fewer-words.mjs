@@ -32,10 +32,10 @@ async function professional(theme) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), label).toBe(true);
     await expect(page.getByRole('heading', { level: 1, name: 'Projects' })).toBeVisible();
     await page.screenshot({ path: `${output}/projects-${width}-${theme}.png`, fullPage: true });
-    // A project link lands on its row, under the phone's top bar.
+    // A project link lands on its row, under the phone's top bar. On a tall window the page can end first: then the row is whole in view.
     for (const id of ['gym', 'pmpc-pis']) {
       await page.goto('about:blank'); await page.goto(base + '/projects#' + id);
-      await expect.poll(async () => { const { y } = await page.locator('#' + id).boundingBox(); return y >= 0 && y < 130; }, { message: label + ' #' + id }).toBe(true);
+      await expect.poll(async () => { const { y, height: tall } = await page.locator('#' + id).boundingBox(); const end = await page.evaluate(() => scrollY + innerHeight >= document.documentElement.scrollHeight - 2); return y >= 0 && (y < 130 || (end && y + tall <= height)); }, { message: label + ' #' + id }).toBe(true);
     }
     if (width < 1100) {
       await page.getByRole('button', { name: 'Toggle navigation' }).click();
@@ -60,17 +60,19 @@ async function windows(theme) {
       // There for screen readers, but not drawn.
       await expect(scroller.getByRole('heading', { name, exact: true }).first(), label).toBeAttached();
       expect(await scroller.getByRole('heading', { name, exact: true }).first().evaluate(el => { const box = (el.closest('header, .studio-section-heading, .studio-stack-heading') || el).getBoundingClientRect(); return [box.width, box.height]; }), label).toEqual([1, 1]);
-      // No hole where it was: the first thing drawn starts 12 to 48 px under the title bar.
+      // No hole where it was: the highest thing drawn starts 12 to 48 px under the title bar (the tilted photos have more air around them).
       const top = await scroller.evaluate(el => {
-        const walker = document.createTreeWalker(el, NodeFilter.SHOW_ELEMENT); const from = el.getBoundingClientRect().top;
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_ELEMENT); const from = el.getBoundingClientRect().top; let top = Infinity;
         while (walker.nextNode()) {
           const node = walker.currentNode, box = node.getBoundingClientRect(), style = getComputedStyle(node);
+          // The hidden heading's own text is wider than its 1px box: it is not what the visitor sees.
+          if (node.closest('.desktop-app-heading, .studio-project-page-header, .studio-archive-header, .studio-section-heading, .studio-stack-heading')?.getBoundingClientRect().width <= 1) continue;
           const text = [...node.childNodes].some(child => child.nodeType === 3 && child.textContent.trim());
-          if (box.width > 1 && box.height > 1 && (text || node.matches('img, iframe, button') || parseFloat(style.borderTopWidth))) return box.top - from;
+          if (box.width > 1 && box.height > 1 && (text || node.matches('img, iframe, button') || parseFloat(style.borderTopWidth))) top = Math.min(top, box.top - from);
         }
-        return -1;
+        return top;
       });
-      expect(top, label + ' first inset').toBeGreaterThanOrEqual(12); expect(top, label + ' first inset').toBeLessThanOrEqual(48);
+      expect(top, label + ' first inset').toBeGreaterThanOrEqual(12); expect(top, label + ' first inset').toBeLessThanOrEqual(app === 'after-hours' ? 60 : 48);
     }
     await page.context().close();
   }
