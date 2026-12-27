@@ -26,6 +26,10 @@ function ContactDialog({ open, onClose }) {
     gmailUrl.search = new URLSearchParams({ view: 'cm', fs: '1', to: CONTACT_EMAIL, su: subject, body });
     window.open(gmailUrl.toString(), '_blank', 'noopener,noreferrer');
     onClose();
+    // The form is gone now, so a double-click's second click would press whatever is behind it.
+    const swallow = click => { if (click.detail > 1) { click.preventDefault(); click.stopPropagation(); } };
+    window.addEventListener('click', swallow, true);
+    window.setTimeout(() => window.removeEventListener('click', swallow, true), 600);
   };
 
   return <dialog ref={dialogRef} className="studio-contact-dialog" aria-labelledby="contact-title" onCancel={event => { event.preventDefault(); onClose(); }} onClick={event => { if (event.target === dialogRef.current) onClose(); }}>
