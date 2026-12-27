@@ -336,11 +336,11 @@ Hub's calls (Delegated): the seven stories go from about 3,590 to about 1,590 wo
 
 Tasks:
 
-- [ ] New pictures, made-up data only, with their source in `public/images/projects/README.md`.
-- [ ] The new text in `projectData.js`, Career, About, and the command palette; tests first where a wording is pinned.
-- [ ] `docs/pmpc-contribution-audit.md`: a December 27 section with what changed and why.
-- [ ] Room pictures again, because the Store's frame on the wall follows its first picture.
-- [ ] Guides, all checks of part 4, attack, and a short click-through of the seven rows and stories.
+- [x] New pictures, made-up data only, with their source in `public/images/projects/README.md`. Verve keeps its public front page: its local copy needs more free memory than the PC had.
+- [x] The new text in `projectData.js`, Career, About, and the command palette; tests first where a wording is pinned.
+- [x] `docs/pmpc-contribution-audit.md`: a December 27 section with what changed and why.
+- [x] Room pictures again, because the Store's frame on the wall follows its first picture.
+- [x] Guides, all checks of part 4, attack, and a short click-through of the seven rows and stories.
 
 ## Every part
 
