@@ -13,7 +13,7 @@ export default function TimelineSection() {
               <div className="studio-timeline-meta"><p>{item.date}</p></div>
               <div className="studio-timeline-copy">
                 <h3>{item.title}</h3>
-                <p>{item.desc}</p>
+                {item.desc && <p>{item.desc}</p>}
                 {item.badge && <span className="studio-proof font-mono">{item.badge}</span>}
               </div>
             </li>

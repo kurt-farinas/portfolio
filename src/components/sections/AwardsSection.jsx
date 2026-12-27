@@ -1,5 +1,5 @@
 /* ========================================
-   AWARDS SECTION  |  Honors & Recognition (5 Curated Entries)
+   AWARDS SECTION  |  Honors, certifications and their pictures
    ======================================== */
 
 import React from 'react';

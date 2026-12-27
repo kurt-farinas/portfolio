@@ -26,7 +26,7 @@ try {
       const about = page.locator('.desktop-about-app');
       await expect(about.locator('img.studio-profile-photo')).toBeVisible();
       await expect.poll(() => scroll.evaluate(el => el.scrollTop)).toBe(0);
-      await expect(about.locator('.studio-about-lead')).toHaveCount(2);
+      await expect(about.locator('.studio-about-lead')).toHaveCount(1);
       expect(await about.locator('h1').evaluate(el => getComputedStyle(el).fontSize)).toBe('24px');
       const positions = await about.locator('.studio-container, .retro-profile-facts').evaluateAll(elements => elements.map(el => el.getBoundingClientRect().left));
       expect(Math.max(...positions) - Math.min(...positions)).toBeLessThan(1);

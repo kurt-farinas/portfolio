@@ -25,7 +25,8 @@ try {
     for (const [selector, expected] of [['.desktop-menubar', 52], ['.desktop-window.is-active .desktop-window-titlebar', 50], ['.desktop-taskbar', 56]]) {
       expect(Math.round((await page.locator(selector).boundingBox()).height)).toBe(expected);
     }
-    expect(await active.locator('h1').evaluate(el => getComputedStyle(el).fontSize)).toBe('24px');
+    // The title bar names the window; the heading inside is for screen readers.
+    expect(await active.locator('.studio-project-page-header').boundingBox()).toMatchObject({ width: 1, height: 1 });
     const image = page.locator('#pmpc-pis img');
     await expect.poll(() => image.evaluate(el => el.complete && el.naturalWidth > 0)).toBe(true);
     expect((await image.boundingBox()).height).toBeLessThanOrEqual(160);

@@ -50,13 +50,12 @@ export const projectDetails = {
     resultSummary: "Live at verveme.com. I built the landing page with its opening animation, the Lobby feed redesign, reactions and custom emoji, nine colour looks, badges, the staff review workspace, and a phone pass.",
     id: "verve",
     title: "Verve",
-    ticketId: "Live Product · Frontend and UI/UX",
     stamp: "Live · Social Network & Game Portal",
     roleTag: "Frontend and UI/UX Developer",
     statusBadge: '<span class="status-dot-green"></span> Live Product',
     badge: "Frontend and UI/UX · Live Product",
     browserStatus: "LIVE SITE",
-    cardSummary: "Frontend and UI/UX developer on a live social network and community game portal: landing page, feed, reactions, colour looks, badges, and staff review screens.",
+    cardSummary: "My work on a live social network and community game portal: landing page, feed, reactions, colour looks, badges, and staff review screens.",
     desc: "Verve is a live social network and community game portal with profiles, a feed, friends, and a public arcade. I work on the frontend and UI/UX, since November 25, 2026 (ongoing).",
     websiteUrl: "https://verveme.com",
     caseStudy: {
@@ -217,7 +216,8 @@ export const projectDetails = {
       "Security-Driven Full-Stack Rebuild: Rearchitected on Laravel 12 with Inertia.js and React, covering 28 domain tables and 86 protected routes (92 total) with strict role-based access.",
       "Server-Side QR Attendance State Machine: 5-minute (300-second) server-side state machine that checks in, returns 'already checked in' on repeat scans within 5 minutes, and checks out with duration calculation after 5 minutes.",
       "Chart.js Analytics & Financials: Interactive revenue trend curves, expense breakdowns, net profit tracking, and member BMI/strength progress dashboards.",
-      "POS Receipts & Streamed CSV Reports: POS receipt generation alongside streamed CSV financial reports with UTF-8 BOM for Excel/Sheets compatibility."
+      "POS Receipts & Streamed CSV Reports: POS receipt generation alongside streamed CSV financial reports with UTF-8 BOM for Excel/Sheets compatibility.",
+      "First Version (PHP/MySQL): Solo-built and defended with Admin, Trainer, and Client portals, low-stock POS alerts, and QR attendance with duplicate-scan protection; my thesis groupmates tested it."
     ],
     stack: ["Laravel 12", "Inertia.js", "React", "Tailwind CSS", "MySQL", "QR"],
     slides: [
@@ -276,7 +276,6 @@ export const timelineData = [
     id: "verve-role",
     date: "NOV 2026 – PRESENT",
     title: "Frontend and UI/UX Developer | Verve",
-    desc: "Frontend and UI/UX work on a live social network and community game portal: landing page, Lobby feed, colour looks, badges, and staff review screens.",
     badge: "LIVE PRODUCT",
     isFeatured: true
   },
@@ -284,7 +283,6 @@ export const timelineData = [
     id: "better-san-jose-role",
     date: "OCT 2026 – PRESENT",
     title: "Frontend Co-Developer | Better San Jose (BetterLGU)",
-    desc: "Designed and built the frontend of a live bilingual (English/Filipino) civic portal for San Jose City, Nueva Ecija, co-built with Denver Ballesteros, and still improving it.",
     badge: "LIVE CIVIC PORTAL",
     isFeatured: true
   },
@@ -292,7 +290,7 @@ export const timelineData = [
     id: 1,
     date: "SEP 2022 – JUL 2026",
     title: "BS Computer Science | STI College San Jose",
-    desc: "Coursework included software engineering, database architecture, and object-oriented programming.",
+    desc: "Coursework included software engineering, database architecture, and object-oriented programming. Thesis: gym system, defended Nov 2025.",
     badge: "PRESIDENTIAL LIST (2022)",
     isFeatured: true
   },
@@ -300,16 +298,8 @@ export const timelineData = [
     id: 2,
     date: "FEB - MAR 2026 (342 HOURS)",
     title: "Software Developer Intern (OJT) | DepEd San Jose",
-    desc: "Led the React, Inertia.js, and Tailwind CSS frontend for three approval roles, e-signatures, and print-ready forms. Denver Ballesteros developed the Laravel backend. Earned a 98/100 OJT rating.",
+    desc: "Led the React, Inertia.js, and Tailwind CSS frontend for three approval roles, e-signatures, and print-ready forms. Denver Ballesteros developed the Laravel backend.",
     badge: "98/100 OJT RATING",
-    isFeatured: true
-  },
-  {
-    id: 3,
-    date: "NOVEMBER 2025",
-    title: "Gym Management System | Thesis Defense (Defended)",
-    desc: "Solo-built and defended a PHP/MySQL gym system with Admin, Trainer, and Client portals, low-stock POS alerts, and QR attendance with duplicate-scan protection; my thesis groupmates tested it.",
-    badge: "THESIS DEFENDED",
     isFeatured: true
   }
 ];
@@ -341,13 +331,6 @@ export const awardsData = [
     title: "Java Fundamentals | Terms 1 & 2",
     issuer: "Oracle Academy · 2023",
     category: "Technical Certification",
-    isChampion: false
-  },
-  {
-    id: "deped-sipp",
-    title: "DepEd SIPP OJT Certificate of Completion",
-    issuer: "DepEd Schools Division Office of San Jose City · Feb - Mar 2026",
-    category: "Internship Credential",
     isChampion: false
   }
 ];
@@ -396,15 +379,6 @@ export const certificatesData = [
     image: "/images/certificates/ai-dev-ph-all-four.png",
     alt: "AI Dev PH certificate of completion for completing all four AI Dev PH courses, issued to the kosaki account",
     verifyUrl: "https://course.marwieang.com/verify/MWA-UJ6C-W2SH"
-  },
-  {
-    id: "aidev-fundamentals",
-    title: "Fundamentals of AI-Driven Development",
-    issuer: "AI Dev PH (Discord community) · Building and shipping software with AI",
-    date: "Oct 16, 2026",
-    image: "/images/certificates/ai-dev-ph-fundamentals.png",
-    alt: "AI Dev PH certificate of completion for the course on building and shipping software with AI, issued to the kosaki account",
-    verifyUrl: "https://course.marwieang.com/verify/MWA-LXG3-JCY9"
   },
   {
     id: "deped-sipp-ojt",

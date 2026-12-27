@@ -252,7 +252,7 @@ try {
       await expect(page.locator('#hris')).toContainText('98/100');
       await expect(page.locator('#hris')).toContainText('342');
       await expect(page.locator('.project-quick-read')).toHaveCount(7);
-      await expect(page.locator('.studio-project-detail-highlights')).toHaveCount(0);
+      await expect(projectRows.locator('ul')).toHaveCount(0);
       expect(await projectRows.first().evaluate(el => el.firstElementChild.tagName)).toBe('FIGURE');
       await page.locator('.desktop-window.is-active .studio-project-detail img').first().scrollIntoViewIfNeeded();
       await settleImages(page);

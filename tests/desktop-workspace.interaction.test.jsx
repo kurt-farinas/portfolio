@@ -240,7 +240,7 @@ describe('portfolio desktop workspace', () => {
     expect(entries).toHaveLength(7);
     expect(entries[0].firstElementChild.tagName).toBe('FIGURE');
     expect(host.querySelectorAll('.project-quick-read')).toHaveLength(7);
-    expect(host.querySelector('.studio-project-detail-highlights')).toBeNull();
+    expect(host.querySelector('.studio-project-detail ul')).toBeNull();
     expect(host.querySelector('#hris').textContent).toContain('98/100');
     expect(host.querySelector('#hris').textContent).toContain('342');
     expect(host.querySelector('#pmpc-workforce').textContent).toContain('Deployed improvements');
@@ -326,7 +326,7 @@ describe('portfolio desktop workspace', () => {
     const scroll = () => host.querySelector('[data-app-scroll="about"]');
     expect(scroll().scrollTop).toBe(0);
     expect(scroll().querySelector('#about').className).toBe('desktop-about-app');
-    expect(scroll().querySelectorAll('.studio-about-lead')).toHaveLength(2);
+    expect(scroll().querySelectorAll('.studio-about-lead')).toHaveLength(1);
     await act(async () => {
       scroll().scrollTop = 120;
       scroll().dispatchEvent(new Event('scroll', { bubbles: true }));

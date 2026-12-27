@@ -140,7 +140,7 @@ describe('Professional and Creative sides', () => {
     expect(start.textContent).not.toContain('Classic Portfolio');
   });
 
-  it('offers Ask the duck in the Start menu and lists 7 achievements in My Computer', async () => {
+  it('offers Ask the duck in the Start menu and lists 7 achievements in Achievements', async () => {
     sessionStorage.setItem('kurt-os-boot-seen', 'true');
     await mount('/#my-computer');
     const achievements = [...host.querySelectorAll('.retro-achievement-list li')].map(item => item.textContent);
@@ -159,7 +159,6 @@ describe('Professional and Creative sides', () => {
     expect(links).not.toContain('Gear & Collections');
     expect(named(/^Ask anything$/)).toBeFalsy();
     expect(host.textContent).not.toContain('Contour play');
-    expect([...host.querySelectorAll('a, button')].some(element => /See my creative side/.test(element.textContent))).toBe(true);
     expect(named(/^Switch to Creative$/)).toBeTruthy();
     await act(async () => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', code: 'KeyK', altKey: true, bubbles: true })));
     expect(host.querySelector('.ask-overlay')).toBeNull();

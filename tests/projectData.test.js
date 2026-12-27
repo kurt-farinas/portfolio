@@ -56,8 +56,8 @@ describe('React Project Data Integrity', () => {
     expect(gym.slides[3].src).toBe('/gym-client.png');
   });
 
-  it('verifies 6 narrative career and education timeline milestones', () => {
-    expect(timelineData).toHaveLength(6);
+  it('verifies 5 career and education timeline milestones', () => {
+    expect(timelineData).toHaveLength(5);
     const titles = timelineData.map(t => t.title);
     const currentRole = timelineData.find(t => t.id === 'pmpc-role');
     expect(currentRole.title).toBe("Junior Full-Stack Developer | People's Multi-Purpose Cooperative");
@@ -65,31 +65,28 @@ describe('React Project Data Integrity', () => {
     expect(currentRole.desc).toContain('People\'s Information System, WorkForce / DTR, and General Merchandise website');
     expect(timelineData.find(t => t.title === 'BS Computer Science | STI College San Jose').date).toBe('SEP 2022 – JUL 2026');
     expect(timelineData.find(t => t.title === 'Software Developer Intern (OJT) | DepEd San Jose').desc).toContain('Denver Ballesteros developed the Laravel backend');
-    expect(timelineData.find(t => t.title === 'Software Developer Intern (OJT) | DepEd San Jose').desc).toContain('98/100 OJT rating');
-    expect(timelineData.find(t => t.title === 'Gym Management System | Thesis Defense (Defended)').desc).toContain('Solo-built and defended');
+    expect(timelineData.find(t => t.title === 'Software Developer Intern (OJT) | DepEd San Jose').badge).toBe('98/100 OJT RATING');
     expect(titles).toContain('BS Computer Science | STI College San Jose');
     expect(titles).toContain('Software Developer Intern (OJT) | DepEd San Jose');
-    expect(titles).toContain('Gym Management System | Thesis Defense (Defended)');
   });
 
-  it('verifies 5 curated honors, certifications, and leadership roles', () => {
-    expect(awardsData).toHaveLength(5);
+  it('verifies 4 curated honors, certifications, and leadership roles', () => {
+    expect(awardsData).toHaveLength(4);
     const titles = awardsData.map(a => a.title);
     expect(titles).toContain('ThinkQuest Champion | Tagisan ng Talino');
     expect(titles).toContain('Alumni President | Batch 2026 Graduates');
-    expect(titles).toContain('DepEd SIPP OJT Certificate of Completion');
     expect(titles).toContain('Introduction to Cybersecurity');
     expect(titles).toContain('Java Fundamentals | Terms 1 & 2');
   });
 
-  it('lists seven certificates with images and https verify links only where issued', () => {
-    expect(certificatesData).toHaveLength(7);
+  it('lists six certificates with images and https verify links only where issued', () => {
+    expect(certificatesData).toHaveLength(6);
     certificatesData.forEach(c => {
       expect(c.image.startsWith('/images/certificates/')).toBe(true);
       expect(c.alt.length).toBeGreaterThan(20);
       if (c.verifyUrl) expect(c.verifyUrl.startsWith('https://')).toBe(true);
     });
-    expect(certificatesData.filter(c => c.verifyUrl)).toHaveLength(5);
+    expect(certificatesData.filter(c => c.verifyUrl)).toHaveLength(4);
   });
 
   it('verifies gearCatalogData definitions and section mapping', () => {

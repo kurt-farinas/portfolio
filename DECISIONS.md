@@ -2,6 +2,11 @@
 
 Project-wide decisions that outlast a single feature, newest first. Labels: **Locked** (Kurt decided), **Delegated** (an agent decided at Kurt's request), **Assumption** (an agent filled it in; Kurt has not confirmed), **Open**.
 
+## 2026-12-27 — Every fact is told once (card #502)
+
+- **Locked — repeats 6 to 14 out.** A project's full story is only in View project; Career has one line each for Verve and Better San Jose, and the gym thesis sits under the college; the job is named once in About; the OJT certificate and the "All four courses" one stay as pictures only; Credits, My Computer's drives, the second name in each window and the second way to Creative go (Kurt, Dec 22, "but how about the contents and the environment redundancy?", then yes to 6 to 17).
+- **Delegated — how it is built.** One row per project on the Professional side, honesty captions stay, window headings stay for screen readers, Contact loses its picture with the name, My Computer becomes Achievements under Extras with its old link. Decided by the planner.
+
 ## 2026-12-26 — A full wall of real work (card #502)
 
 - **Locked — the full wall.** One long string of bulbs, frames with Kurt's real projects and certificates, and a slim name bar. Kurt's pick, look C (Dec 22, "look C, but remove redundancy"), and his go to build it next instead of the stop buttons (inbox Q263 A).
