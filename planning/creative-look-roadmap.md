@@ -317,6 +317,31 @@ For the merge question: the Projects page gets much shorter and Google sees less
 - Attack: Opus 5.6 found two small faults (dialog title spacing, a gap where the Stack heading was), both fixed; Opus 5.5 found nothing serious; Gemini gave no report in two tries.
 - Click-through: nothing critical or high. The medium and low findings are on the card.
 
+## Part 4b: the project text brought up to date, then shortened (same pull request as part 4)
+
+Kurt, Dec 27, on part 4: "how will u shorten it. also before shortening it you need to update it coz a lot changed from my projects". So PR 24 does not go live as it stands. Only the seven listed projects; no new ones.
+
+What Kurt decided (Locked, Dec 27):
+
+- New pictures of each app, run on this PC with made-up data only, next to short questions to him.
+- CS Form No. 6: he built all the screens, Denver Ballesteros the backend.
+- PIS: the December 31, 2025 opening balances were entered and approved. First in the text: fixing mistakes safely, petty cash that no longer gets stuck, reports straight from the system.
+- WorkForce: preparing payroll takes about 1 to 2 hours now, checking hours and absences included (it was a full day).
+- The Store, first in the text: counting together, the faster till that sells offline, money that adds up.
+- Verve, first in the text: the new front page and the everyday app screens. Phones and staff screens get one line each.
+- One line about AI on the site, word for word: "I plan, decide and check the work, and use Claude Code to build it."
+- The gym stays a thesis demo, and the site says only what works there.
+
+Hub's calls (Delegated): the seven stories go from about 3,590 to about 1,590 words, at most seven lines of contributions each, so the "Full contribution list" fold goes; repeated labels in a story ("Live Product", "Laravel 12 Rebuild") are told once; the first picture of a project shows the app at work, not its sign-in page. The search text in index.html and the résumé stay as they are: their own questions, after this part.
+
+Tasks:
+
+- [ ] New pictures, made-up data only, with their source in `public/images/projects/README.md`.
+- [ ] The new text in `projectData.js`, Career, About, and the command palette; tests first where a wording is pinned.
+- [ ] `docs/pmpc-contribution-audit.md`: a December 27 section with what changed and why.
+- [ ] Room pictures again, because the Store's frame on the wall follows its first picture.
+- [ ] Guides, all checks of part 4, attack, and a short click-through of the seven rows and stories.
+
 ## Every part
 
 - Fresh `attack-opus-5-6` and `attack-opus-5-5`, at most 2 fix rounds, then "Reviewed at <commit>" on the card and the go-live question.
