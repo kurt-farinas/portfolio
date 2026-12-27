@@ -18,12 +18,13 @@ await context.addInitScript(() => {
   // Times every animation-frame callback that draws the room. It lives here so the site itself carries no measuring code.
   const room = window.__room = { cpu: [], gpu: [], canvas: Infinity, extra: 0 };
   const waiting = [];
-  let gl = null, timer = null, query = null;
+  let gl = null, timer = null, query = null, inFrame = false;
   const GL = WebGL2RenderingContext.prototype;
   for (const name of ['clear', 'drawElements', 'drawArrays', 'drawElementsInstanced', 'drawArraysInstanced']) {
     const draw = GL[name];
     GL[name] = function (...args) {
-      if (!gl && this.canvas.closest?.('.desk-canvas')) {
+      // Only inside an animation frame: the room also draws while it gets ready, and a stopwatch started there would never stop.
+      if (inFrame && !gl && this.canvas.closest?.('.desk-canvas')) {
         gl = this;
         timer = gl.getExtension('EXT_disjoint_timer_query_webgl2');
         if (timer) { query = gl.createQuery(); gl.beginQuery(timer.TIME_ELAPSED_EXT, query); }
@@ -35,7 +36,9 @@ await context.addInitScript(() => {
   window.requestAnimationFrame = callback => nextFrame(now => {
     gl = null;
     const start = performance.now();
+    inFrame = true;
     callback(now);
+    inFrame = false;
     if (!gl) return;
     if (room.extra) for (const until = performance.now() + room.extra; performance.now() < until;);
     room.cpu.push(performance.now() - start);

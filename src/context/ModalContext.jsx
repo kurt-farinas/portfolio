@@ -110,6 +110,13 @@ export function ModalProvider({ children }) {
     setCommandPaletteOpen(prev => !prev);
   }, []);
 
+  // Back changes the page, so a story left open would sit on top of the wrong one.
+  useEffect(() => {
+    const closeStory = () => { closeProjectModal(); closeLightbox(); };
+    window.addEventListener('popstate', closeStory);
+    return () => window.removeEventListener('popstate', closeStory);
+  }, [closeProjectModal, closeLightbox]);
+
   const copyEmail = useCallback(() => {
     const email = 'kurtfarinas2022@gmail.com';
     navigator.clipboard.writeText(email).then(() => {

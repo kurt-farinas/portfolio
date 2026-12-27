@@ -1,3 +1,12 @@
+## 2026-12-27 20:19 — 20b4e39 — New résumé and search text that match the updated site (PR #25)
+- By: Claude Code (fix-553), requested by Kurt Fariñas (yes via inbox Q372 A)
+- Card: #553
+- Code: a4583da → 20b4e39 (merge of PR #25, feature/resume-match-site; reviewed at 4c4afe8)
+- Migrations: none
+- Backup: none (static site; roll back by redeploying a4583da in Vercel)
+- Data changes: none
+- Verified: read-only checks on https://kurt-farinas-portfolio.vercel.app, before and after, in headless Chromium at 1440×900: /, /projects, /professional and /resume.pdf return 200. After: /resume.pdf is 78,557 bytes (was 76,441), byte for byte public/resume.pdf; the page description has the new sentence "Built all the screens of DepEd's CS Form No. 6 leave system"; /#resume opens the Résumé window with its frame on /resume.pdf; no console or page errors, apart from the same aborted PDF request in the frame before and after (headless Chromium has no PDF viewer). The script name is unchanged (index-DgTcT5Aa.js; no app code changed). Not checked on live: the PDF drawn inside the window, a real phone.
+
 ## 2026-12-27 19:58 — a4583da — Fewer words, and project stories brought up to date with new pictures (PR #24, last part)
 - By: Claude Code (planner-502k, builder-502j, builder-502k), requested by Kurt Fariñas (yes via inbox Q368 A)
 - Card: #502
