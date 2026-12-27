@@ -28,7 +28,7 @@
 - Kurt's words: "so if my new updated workflow is here, then i wanna try it." / "it's like my portfolio but theirs looks better" / "look C, but remove redundancy" / "but how about the contents and the environment redundancy?" / then yes to 1 to 5 and 6 to 17, and yes to this plan "but change the wallpaper" / then "make the environment just sunset i like the vibe. and make a wallapper that matches it". For Real materials he picked A: "Real materials only (wood grain, plaster wall, real-looking plant, soft shade)".
 - Report: end your turn after each part with the phase report (at most 400 characters).
 - Ask the hub on hard calls. Never use EnterWorktree or switch folders. Whole suites and browser scripts go through `heavy.ps1 "#502 <what>" <command>`, in the background.
-- This plan is `planning/creative-look-roadmap.md` in the worktree `.claude/worktrees/creative-look`. Each part has its own branch from the updated main; part 3 is `feature/full-wall`, whose first commit is the deploy log of part 2b. Commit the plan with the part.
+- This plan is `planning/creative-look-roadmap.md` in the worktree `.claude/worktrees/creative-look`. Each part has its own branch from the updated main; part 4 is `feature/fewer-words`, whose first commit is the deploy log of part 3. Commit the plan with the part.
 
 ## Status, goal, scope
 
@@ -274,16 +274,38 @@ Tasks:
 
 ## Part 4: fewer words (after part 3 is live)
 
-- [ ] 6: Professional Projects shows picture, title, role and status, one line, links. The story stays in "View project"; first check that the dialog holds every section the page loses.
-- [ ] 7 and 10: Verve and Better San Jose get one line each. The gym moves under the college entry as "Thesis: gym system, defended Nov 2025". "98/100 OJT rating" stays as the label and 342 hours stays; the Terminal must still print both.
-- [ ] 8: the first About paragraph goes; the proof line and the DepEd and gym line stay.
-- [ ] 9: the OJT entry leaves the awards list (5 to 4) and the single AI course leaves the gallery (7 to 6).
-- [ ] 11: Credits keeps only what the site is built with and the cover sources.
-- [ ] 12: My Computer becomes Achievements. The id and `#my-computer` link stay.
-- [ ] 13: window headings that repeat the title bar stay for screen readers only; name and role leave Contact and Résumé.
-- [ ] 14: "See my creative side" and the second footer name go. "Switch to Creative" stays.
-- [ ] Replace the old "detailed page layout" rule in `AGENTS.md` and `DESIGN.md`. Update pinned tests only where the wording above changed.
-- [ ] Click-through once here, covering all four parts (`~/.claude/qa-pass.md`).
+Checked against today's code on Dec 27. What Kurt saw and approved is on [the repeats page](https://claude.ai/artifact/AQfD4XC182sidAXEtWLuuU), "Words that show twice", 6 to 14. No room change: no speed check, no new room pictures.
+
+Three things must survive: the 98/100 rating and the 342 hours, the Terminal's answers, and every section of a project's story in its dialog.
+
+Hub's calls for this part (Delegated, Dec 27):
+
+- The Professional Projects page becomes one row per project: picture left and words right from about 900px of content width, picture on top below that. Order in the page is picture, title, role, sentence, links, the same as the Kurt-OS Projects app, so both sides share one markup; Kurt-OS keeps its Decision and Result lines as they are.
+- The caption under a picture ("The public homepage is shown ...") and the CS Form No. 6 line "Live demo and source are not public" stay on the row: they are honesty notes, not repeats.
+- Small label above the title: only Verve's goes ("Live Product · Frontend and UI/UX"), because its role line says the same. The others stay: they say inherited, co-built, thesis or OJT.
+- The dialog is now the only place with the story, so its section titles become real headings (h4, and h5 for the five case study parts). It must look the same.
+- The gym's Career entry holds two facts that are nowhere else in the story: low-stock POS alerts, and that the groupmates tested it. They go into one line of the gym's contributions.
+- In the windows, the top heading is hidden to the eye in Projects, Stack, After Hours, Gear & Collections, Experience and Recognition (the last two say the title bar's name in other words). One CSS rule for the window side only: on the Professional side every heading stays. The games stay as they are (out of scope).
+- Contact loses its picture together with the name and role: a face without a name says nothing, and "To: Kurt Fariñas" is in the form. The portrait stays in About and on the Professional side.
+- Achievements moves in Start from the top of Portfolio to Extras, before Terminal, and gets a cup or star icon instead of a computer.
+
+Tasks, tests first:
+
+- [ ] **6, Projects page** (`ProjectsPage.jsx`, `ProjectModal.jsx`): the row above; case study, contributions and technologies leave the page. The dialog already holds all of them for all 7 (checked). The page's now unused CSS and `ScrollReveals` selectors go. `/projects#gym` and the other project links still land on the right row, on both sides.
+- [ ] **7 and 10, Career** (`timelineData`): Verve and Better San Jose keep date, title and badge, without a sentence. The gym entry goes; the college entry gets "Thesis: gym system, defended Nov 2025". The OJT sentence loses "Earned a 98/100 OJT rating."; its badge and "(342 hours)" stay. An entry without a sentence leaves no empty line on the page or in the Terminal. `experience` in the Terminal now prints the badge too, else it would lose the 98/100.
+- [ ] **10, Verve's sentence**: `cardSummary` no longer starts with the role; same facts, no new claims.
+- [ ] **8, About** (`AboutSection.jsx`): the "I'm a Junior Full-Stack Developer at ..." paragraph goes on both sides; the proof line and "Previously, I led ..." stay.
+- [ ] **9, certificates**: `deped-sipp` leaves the awards (5 to 4), `aidev-fundamentals` leaves the gallery (7 to 6, four with a Verify link), and its picture files go with it. Regenerate the image lists with the project's scripts; their diff may show only that picture.
+- [ ] **11, Credits**: one sentence, what Kurt-OS is built with. The job, school, projects, awards, "fictional themes" line and résumé link go; the game covers are gone since card #533. Its Start description follows.
+- [ ] **12, Achievements** (was My Computer): the drive list goes, with its icon and CSS. A visible "n of 7 unlocked" line, the "saved only for this browser session" line and the list stay. The id `my-computer` and `/#my-computer` stay.
+- [ ] **13, headings** as above; Résumé and Contact get a hidden heading "Résumé" and "Contact" instead of the name, and the role goes. The first thing in each window keeps a normal inset: no hole where the heading was. Keep one readable `h1` or window title for screen readers.
+- [ ] **14, Professional menu and footer**: "See my creative side" and its divider go; "Switch to Creative" stays, on the phone menu too. The footer keeps the "kf." home link and "© 2026 Kurt Fariñas"; the name beside "kf." goes.
+- [ ] Guides: `AGENTS.md` and `DESIGN.md` (the detailed page layout rule, two About paragraphs, the Apps list, five entries and seven certificates, identity in Résumé and Contact, the creative-side link, the footer name, Contact's composition), a `DECISIONS.md` entry. Update pinned tests and scripts only where a wording above changed.
+- [ ] Before and after, measured the same way: height of `/projects` and `/professional` at 1440x900 and 375x812.
+- [ ] Checks: unit tests, build, theme check, `verify-portfolio-ui`, `verify-retro-apps`, `verify-about-layout`, `verify-mobile-polish`, `verify-desktop-input`, `verify-readable-monitor`, and `verify-full-wall` once, because the wall opens the same stories and certificates.
+- [ ] Attack (both Opus attackers and Gemini), then the click-through once, covering all four parts (`~/.claude/qa-pass.md`), by a fresh helper.
+
+For the merge question: the Projects page gets much shorter and Google sees less text there; how many screens before and after.
 
 ## Every part
 
@@ -299,4 +321,4 @@ Tasks:
 - Old links such as `/projects#gym` and `/#my-computer` still land in the right place (part 4).
 - A narrow 1100px window: the slim bar and the hint do not overlap (part 3).
 
-Next step: planner-502i details part 4 against today's code and starts builder-502j on `feature/fewer-words`.
+Next step: builder-502j builds part 4 on `feature/fewer-words`; planner-502i is the hub.
