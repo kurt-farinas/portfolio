@@ -2,7 +2,7 @@ import React, { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame, useLoader } from '@react-three/fiber';
 import { CatmullRomCurve3, Color, MeshStandardMaterial, Object3D, Vector3, TextureLoader } from 'three';
 import { snapshotsDeckData } from '../../data/projectData';
-import optimized from '../../data/optimizedImageManifest.json';
+import { STRING_PHOTOS } from '../../data/stringPhotos';
 import fitTexture from './fitTexture';
 
 // One long string of warm fairy lights across the back wall, over the framed work, with After Hours photos pegged on as polaroids.
@@ -12,7 +12,7 @@ const CURVE = new CatmullRomCurve3([[-10.4, 7], [-8.7, 6.45], [-7, 6.95], [-5.2,
 const BULB_COUNT = 44;
 const BULBS = Array.from({ length: BULB_COUNT }, (_, i) => CURVE.getPointAt((i + 0.5) / BULB_COUNT));
 // The gym, a neon street, the gaming café, a castle and a lake.
-const PHOTOS = [9, 15, 10, 34, 36].map(index => snapshotsDeckData[index]).filter(Boolean);
+const PHOTOS = STRING_PHOTOS.map(index => snapshotsDeckData[index]).filter(Boolean);
 const PHOTO_AT = [0.565, 0.645, 0.73, 0.81, 0.89];
 const TILT = [0.07, -0.05, 0.04, -0.08, 0.05];
 // The glow of the bulbs on the wall, as x, y, strength. Three light the whole string: each one more costs every pixel of the room (standards/realtime-3d.md).
@@ -52,7 +52,7 @@ function Polaroid({ photo, texture, index, colors, animate, onOpen }) {
 }
 
 export default function FairyLights({ colors, animate, lit, onOpenPhoto }) {
-  const sources = useLoader(TextureLoader, PHOTOS.map(photo => optimized[photo.src] || photo.src));
+  const sources = useLoader(TextureLoader, PHOTOS.map(photo => '/optimized/string' + photo.src + '.webp'));
   const textures = useMemo(() => sources.map(source => fitTexture(source, 512, 1)), [sources]);
   useEffect(() => () => textures.forEach(texture => texture.dispose()), [textures]);
   const wire = useMemo(() => CURVE, []);

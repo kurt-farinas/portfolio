@@ -72,13 +72,35 @@ describe('leaning toward a thing', () => {
 });
 
 describe('aiming at a thing near the edge', () => {
+  it('slows to a stop under a name and gets going again gently', () => {
+    const rig = createDeskCamera(() => {}), camera = new PerspectiveCamera();
+    rig.go(pose([0, 0, 0]), 'seat', { ms: 0 });
+    rig.point(1, 0); run(rig, camera, 0.1);
+    const steps = count => Array.from({ length: count }, () => { const from = camera.rotation.y; rig.frame(0.01, camera); return Math.abs(camera.rotation.y - from); });
+    const [moving] = steps(1);
+    rig.named = {};
+    const stopping = steps(40);
+    expect(stopping[0]).toBeGreaterThan(moving * 0.9);
+    expect(stopping[15]).toBeGreaterThan(0);
+    expect(stopping[15]).toBeLessThan(moving * 0.6);
+    expect(stopping[39]).toBe(0);
+    expect(rig.frame(0.01, camera)).toBe(false); // the room can sleep
+    rig.named = null;
+    const starting = steps(15);
+    expect(starting[0]).toBeLessThan(moving * 0.05);
+    expect(starting[14]).toBeGreaterThan(starting[0] * 5);
+  });
+
   it('holds the view still while a thing is named, and turns on over bare wall', () => {
     const rig = createDeskCamera(() => {}), camera = new PerspectiveCamera(), facing = () => new Vector3(0, 0, -1).applyQuaternion(camera.quaternion).toArray();
     rig.go(pose([0, 0, 0]), 'seat', { ms: 0 });
     rig.point(1, 0); run(rig, camera, 0.1);
     const before = facing();
     rig.named = {}; run(rig, camera, 1);
-    expect(facing()).toEqual(before.map(n => expect.closeTo(n, 9)));
+    const held = facing();
+    expect(Math.abs(held[0] - before[0])).toBeLessThan(0.05); // it eases out, so it moves on a little
+    run(rig, camera, 1);
+    expect(facing()).toEqual(held.map(n => expect.closeTo(n, 9)));
     // A drag still turns the head: a quarter of the window is 0.2 rad.
     rig.press(500, 100); rig.drag(140, 100, 1440, 900); run(rig, camera, 3);
     expect(facing()[0]).toBeCloseTo(0.3616, 3); // sin(0.17 + 0.2)

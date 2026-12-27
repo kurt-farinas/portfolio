@@ -562,7 +562,8 @@ export default function DeskScene({ view, leaned, onLean, theme, reducedMotion, 
     <Canvas
       className="desk-canvas"
       dpr={[0.75, 1.25]}
-      frameloop="demand"
+      // No frame before SceneReady has the shaders: drawing early waits on each one and freezes the page for seconds.
+      frameloop={ready ? 'demand' : 'never'}
       events={sceneEvents}
       shadows
       gl={{ antialias: (window.devicePixelRatio || 1) < 1.5, alpha: false, powerPreference: 'high-performance' }}
