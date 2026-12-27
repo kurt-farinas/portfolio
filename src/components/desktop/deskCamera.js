@@ -23,7 +23,7 @@ export const WINDOW_POSE = { eye: [4.75, 5.05, 0.2], at: [4.6, 5, -4.9], lens: 3
 // In radians: how far a drag turns the head, and how far a pointer resting near the edge does.
 const TURN = { seat: { drag: [0.5, 0.4], edge: [0.17, 0.09] }, lean: { drag: [0.12, 0.06], edge: [0.03, 0.02] }, screen: { drag: [0, 0], edge: [0, 0] } };
 const TURN_SECONDS = 0.18;
-const HOLD_SECONDS = 0.2; // how long the head takes to come to rest under a name, and to get going again
+const STOP_SECONDS = 0.07, START_SECONDS = 0.2; // how the head glides to rest under a name, and gets going again
 const DRAG_PIXELS = 6;
 const LEAN_LENS = 38;
 
@@ -56,7 +56,8 @@ const turn = new Quaternion();
 // `wake` asks for a frame. frame() draws the pose on the camera and says whether it is still moving, so the room can sleep.
 export function createDeskCamera(wake) {
   let pose = null, move = null, press = null, moved = false, awake = false;
-  let drag = { x: 0, y: 0 }, pointer = { x: 0, y: 0 }, grip = 0;
+  let drag = { x: 0, y: 0 }, pointer = { x: 0, y: 0 };
+  let speed = { x: 0, y: 0 }, free = 1; // of the head: radians a second, and how much of the pull it has back
   // `aim` follows the pointer and the drag; `look` is what is drawn. They differ only during a move, which blends the turn in.
   let aim = { x: 0, y: 0 }, look = aim;
   const want = place => headTurn(place, camera.calm ? { x: 0, y: 0 } : pointer, drag);
@@ -101,13 +102,14 @@ export function createDeskCamera(wake) {
       const seconds = Math.min(delta, awake ? 0.2 : 0.05); // the first frame after a sleep reports the whole sleep
       // While a thing is named under the pointer the head eases to a stop, so the thing does not slide away from it.
       const goal = want(camera.place), holding = Boolean(camera.named) && !press && !move;
-      grip = camera.calm || press || move ? Number(holding) : clamp(grip + (holding ? seconds : -seconds) / HOLD_SECONDS, 0, 1);
-      const free = 1 - grip * grip * (3 - 2 * grip); // the share of its speed the head has left
-      const step = (camera.calm ? 1 : 1 - Math.exp(-seconds / TURN_SECONDS)) * free;
-      aim = { x: aim.x + (goal.x - aim.x) * step, y: aim.y + (goal.y - aim.y) * step };
-      const away = Math.abs(goal.x - aim.x) + Math.abs(goal.y - aim.y) > 4e-4;
-      if (!away) aim = goal;
-      const turning = away && free > 0;
+      free = holding ? 0 : camera.calm || press || move ? 1 : Math.min(1, free + seconds / START_SECONDS);
+      // Under a name the head only glides on from the speed it had, so a still view stays still.
+      const keep = camera.calm ? 0 : Math.exp(-seconds / STOP_SECONDS);
+      const pull = (camera.calm ? 1 : (1 - Math.exp(-seconds / TURN_SECONDS)) * free * free * (3 - 2 * free)) / Math.max(seconds, 1e-6);
+      speed = holding ? { x: speed.x * keep, y: speed.y * keep } : { x: (goal.x - aim.x) * pull, y: (goal.y - aim.y) * pull };
+      aim = { x: aim.x + speed.x * seconds, y: aim.y + speed.y * seconds };
+      const turning = holding ? Math.abs(speed.x) + Math.abs(speed.y) > 4e-3 : Math.abs(goal.x - aim.x) + Math.abs(goal.y - aim.y) > 4e-4;
+      if (!turning) { speed = { x: 0, y: 0 }; if (!holding) aim = goal; }
       look = aim;
       if (move) {
         move.time += seconds;

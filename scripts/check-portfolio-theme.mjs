@@ -22,7 +22,7 @@ if (app.includes('HeroMotionProvider')) failures.push('Dither lifecycle remains 
 if (!app.includes("lazy(() => import('./components/desktop/DeskScene'))")) failures.push('3D scene is not dynamically imported');
 if (app.includes("import DeskScene from './components/desktop/DeskScene'")) failures.push('3D scene is in the initial bundle');
 const scene = await fs.readFile(path.join(root, 'src/components/desktop/DeskScene.jsx'), 'utf8');
-if (!scene.includes('frameloop="demand"')) failures.push('3D scene does not sleep between interactions');
+if (!scene.includes("frameloop={ready ? 'demand' : 'never'}")) failures.push('3D scene does not sleep between interactions');
 if (!/<Html\b[^>]*\btransform(?:\s|=|>)/.test(scene)) failures.push('Monitor does not project the React desktop');
 const workspace = await fs.readFile(path.join(root, 'src/context/DesktopWorkspaceContext.jsx'), 'utf8');
 if (!workspace.includes('window.innerWidth >= 1100') || !workspace.includes("'(pointer: fine)'")) failures.push('3D eligibility does not exclude small/coarse-pointer screens');

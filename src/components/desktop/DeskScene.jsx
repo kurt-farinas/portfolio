@@ -456,6 +456,7 @@ function SceneReady({ onReady }) {
   const gl = useThree(state => state.gl);
   const scene = useThree(state => state.scene);
   const camera = useThree(state => state.camera);
+  const advance = useThree(state => state.advance);
   useEffect(() => {
     let cancelled = false;
     scene.traverse(node => [node.material].flat().forEach(material => {
@@ -475,10 +476,15 @@ function SceneReady({ onReady }) {
     };
     compile().catch(() => {}).finally(() => {
       optional.forEach(([light, visible]) => { light.visible = visible; });
-      if (!cancelled) onReady();
+      if (cancelled) return;
+      // One whole frame, unseen: the camera takes its place and everything in view is drawn for the first time,
+      // so nothing is left to freeze the page while the picture fades.
+      gl.shadowMap.needsUpdate = true;
+      advance(0);
+      onReady();
     });
     return () => { cancelled = true; };
-  }, [gl, scene, camera, onReady]);
+  }, [gl, scene, camera, advance, onReady]);
   return null;
 }
 

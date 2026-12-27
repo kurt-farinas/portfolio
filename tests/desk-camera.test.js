@@ -80,15 +80,23 @@ describe('aiming at a thing near the edge', () => {
     const [moving] = steps(1);
     rig.named = {};
     const stopping = steps(40);
-    expect(stopping[0]).toBeGreaterThan(moving * 0.9);
-    expect(stopping[15]).toBeGreaterThan(0);
-    expect(stopping[15]).toBeLessThan(moving * 0.6);
+    expect(stopping[0]).toBeGreaterThan(moving * 0.75);
+    expect(stopping[7]).toBeGreaterThan(0);
+    expect(stopping[7]).toBeLessThan(moving * 0.5);
     expect(stopping[39]).toBe(0);
     expect(rig.frame(0.01, camera)).toBe(false); // the room can sleep
     rig.named = null;
     const starting = steps(15);
     expect(starting[0]).toBeLessThan(moving * 0.05);
     expect(starting[14]).toBeGreaterThan(starting[0] * 5);
+  });
+
+  it('a still view does not start to move when the pointer lands straight on a thing', () => {
+    const rig = createDeskCamera(() => {}), camera = new PerspectiveCamera();
+    rig.go(pose([0, 0, 0]), 'seat', { ms: 0 }); run(rig, camera, 1);
+    rig.named = {}; rig.point(1, 0);
+    expect(run(rig, camera, 1)).toBe(false);
+    expect(camera.rotation.y).toBeCloseTo(0, 9);
   });
 
   it('holds the view still while a thing is named, and turns on over bare wall', () => {
