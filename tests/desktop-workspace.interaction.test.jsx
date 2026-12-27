@@ -244,7 +244,7 @@ describe('portfolio desktop workspace', () => {
     expect(host.querySelector('#hris').textContent).toContain('98/100');
     expect(host.querySelector('#hris').textContent).toContain('342');
     expect(host.querySelector('#pmpc-workforce').textContent).toContain('Deployed improvements');
-    expect(host.querySelector('#pmpc-workforce').textContent).toContain('HR account-setup');
+    expect(host.querySelector('#pmpc-workforce').textContent).toContain('about 1 to 2 hours');
     expect(host.querySelectorAll('.studio-project-detail-actions button')).toHaveLength(7);
     expect(host.querySelector('.portfolio-engineering-details summary').textContent).toBe('How this portfolio works');
   });

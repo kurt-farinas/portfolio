@@ -6,255 +6,251 @@ export const featuredProjectIds = ['verve', 'pmpcPis', 'pmpcWorkforce', 'pmpcGen
 
 export const projectDetails = {
   pmpcPis: {
-    decisionSummary: "Extend financial workflows with traceable corrections, review controls, and clearer staff interfaces.",
-    resultSummary: "Deployed accounting safeguards, batch review, opening balances, simpler member import, overdue-loan penalties, CDA-style statements, a duplicate-member merge tool, KaagapayAI for staff and members, and a redesign of every screen.",
+    decisionSummary: "Add checks around the live system instead of rewriting it.",
+    resultSummary: "Staff in three offices fix mistakes with approval, finish petty cash without stuck requests, and print reports from the system.",
     id: "pmpc-pis",
     title: "PMPC People's Information System",
     ticketId: "PMPC · Inherited System",
     roleTag: "Maintenance & Improvements",
     browserStatus: "DEPLOYED IMPROVEMENTS",
     badge: "Inherited System · Contributor",
-    cardSummary: "Improve cooperative operations with audited accounting workflows, document controls, reporting, and responsive portals.",
+    cardSummary: "Safer corrections, petty cash that no longer gets stuck, and reports straight from a cooperative's accounting system.",
     websiteUrl: "https://peoplesmpcoop.com/",
-    desc: "Contributions: since September 16, 2026 (ongoing). My work improves financial operations, review safeguards, loans, member import, the staff and member assistant, and public, member, and staff interfaces.",
+    desc: "Contributions: since September 16, 2026 (ongoing). An inherited system: this covers my work, not the whole application.",
     caseStudy: {
-      problem: "An inherited, live accounting system used by staff in all three offices. Saved financial records could be changed with little proof of why, the December 31, 2025 opening balances were not in the system, and Petty Cash requests could get stuck between accounting steps.",
-      decision: "Add controls around changes instead of rewriting the system: approval-based corrections that keep the original and proposed values, and supporting evidence required only when a saved record changes, so daily entry stays fast. Existing ledger history, roles, and logins stay intact.",
-      implementation: "Laravel, React, and Inertia.js. Corrections, reversals, and account-title requests write atomic audit history; no month is locked, but after the month-end window a change to a past month needs a recorded reason; the opening-balance import builds a review that flags ambiguous, duplicate, and broken lines before anything posts; member photos and signatures moved to private storage.",
-      tradeoffs: "Historical ledger reconciliation is not claimed as part of this work. Several releases (batch actions, email sign-in, Excel Petty Cash entry, the staff-screen redesign) are logged as deployed without a signed-in live check, and KaagapayAI was not verified in a real staff chat on the live site. The system is inherited, so this covers my contributions, not the whole application.",
-      result: "Imported the December 31, 2025 opening balances (28 lines, debits equal credits) and cleared 26 stuck Petty Cash requests by making requests finish their accounting steps automatically. Corrections, past-month reasons, overdue-loan penalties, and batch review are deployed for staff in all three offices."
+      problem: "Staff in three offices work in this accounting system. Saved records could change with little proof, petty cash requests got stuck, and the opening balances were missing.",
+      decision: "Add checks around changes instead of rewriting a live system: a correction to a posted record needs approval, and the old and new amounts stay on record.",
+      implementation: "Corrections, reversals and account changes go through review. Petty cash requests finish their accounting steps by themselves. Statements, cash flow and prints come straight from the books.",
+      tradeoffs: "Some newer pages, such as cash flow and year close, are live but not yet checked with a real sign-in. I do not claim to have reconciled the old books.",
+      result: "The December 31, 2025 opening balances are in (28 lines, debits equal credits), and every stuck petty cash request was cleared."
     },
     highlights: [
-      "Petty Cash and daily reporting: introduced separately tracked fund, loan, and collection balances, opening entries, bank deposits and reconciliation, and branded A4 disbursement reports with role-based signatories; refined allocation routing and date-aware balance checks. Later fixes added one-approval account fixes, cancelling stuck requests, and automatic completion of accounting steps.",
-      "Accounting corrections: implemented pending Debit/Credit edits, posted-amount review, account-title change requests, and reversal/rebooking safeguards. Original/proposed values, reasons, reviewer decisions, and atomic audit history protect journal and General Ledger consistency.",
-      "Review and traceability: added member-accounting tracking and manual matching, audited moves for eligible unjournaled Petty Cash entries, approval-based archive/restore, selected-batch journal approval, batch edit/move/archive and approve/decline actions, and search and paging on the Archive, Petty Cash, and Journal queues.",
-      "Statements and opening balances: imported the December 31, 2025 opening balances from the financial-statement workbook, flagging ambiguous, duplicate, and broken lines; added statement review and print improvements, provisional labels for incomplete periods, and a General Ledger rewrite with balances by account type and a year-to-date default.",
-      "Request and document workflows: delivered the Petty Cash requests table, submission-day filters, pagination, and review dialogs; added same-category supporting-document reuse, private previews, Remove/Undo controls, and immutable evidence for saved financial changes.",
-      "Past-month controls and access: no month is locked; after the month-end window, a change to a past month needs a recorded reason, with audited corrections. Refined role and office authorization while preserving existing approval and administration boundaries. A Branch of Service list in Settings, an offices page for members without one, and before/after values on financial edit requests.",
-      "Member operations and security: replaced the import with a simple three-step, staff-confirmed flow with profile suggestions; added member archive/restore, email sign-in, audited temporary passwords, private profile/signature delivery, and removal of a leftover profile page that let a member delete their own record.",
-      "Staff and member assistant: KaagapayAI handles staff lookups, actions, and Petty Cash entry from Excel, and request cards for loan payments, time deposits, bank, e-wallet, journal, petty cash, reports, and treasurer reconciliation, on the Anthropic API since November 11, with a staff cost cap. Since December 9 it also answers members on Facebook Messenger. Not verified with a real staff chat on the live site.",
-      "Redesign and portals: redesigned every public, member, and staff screen on November 23 (the staff pages were not walked live), then fixed looks, phone layouts, and accessibility in five audit batches. Added a news page with a Home page editor, a visitor counter, personal notification history, and a public privacy notice page; a code audit removed 12 unused packages and 12 dead endpoints.",
-      "Loans and collections: overdue loans by member group with an Overdue list, collection of the 2% loan penalty alongside payments, a live side-by-side loan-form preview, a PMPC promissory note and data privacy consent on every loan, printed forms on PMPC masters, and a Record payment page.",
-      "Statements and member records: financial statements that count every account, a Statement of Operation grouped the CDA way, a duplicate-member merge tool with undo files, possible-double-entry warnings, a Petty Cash Replenish Fund, and 6% yearly Savings Deposit interest paid semi-annually. A two-way Google Sheet link syncs share capital and savings with the cooperative's sheets, with conflicts reviewed by staff.",
-      "Reliability and release scope: these groups have deployment records, but several releases (batch actions, email sign-in, Excel Petty Cash entry, the staff-screen redesign) are logged without a signed-in live check. Historical ledger reconciliation and the scan-reading import are not claimed; the scan-reading path was removed."
+      "Corrections: approval first, old and new amounts on record, safe reversals.",
+      "Petty cash: separate fund, loan and collection balances, bank deposits, and a daily report with signature lines.",
+      "Reports: financial statements, cash flow, Excel files and prints from the books.",
+      "Loans and members: overdue list with the 2% penalty, printed loan papers, three-step member import, and a two-way Google Sheet link.",
+      "KaagapayAI: an assistant for staff, and for members on Facebook Messenger.",
+      "Design: every public, member and staff screen redesigned.",
+      "Safety: limits on sign-in tries, private photos and signatures, and 50 known package warnings down to 0."
     ],
     stack: ["Laravel", "React", "Inertia.js", "Tailwind CSS", "MySQL"],
     previewCallout: {
-      label: "PUBLIC SITE",
-      note: "The public homepage is shown; internal workflow work is documented in the case study."
+      label: "PRACTICE COPY",
+      note: "Made-up data; no real records are shown."
     },
-    slides: [{ src: "/images/projects/pmpc-pis-landing.webp", label: "People's MPC public landing page with membership, loan calculator, and member login navigation", tab: "Landing page" }]
+    slides: [
+      { src: "/images/projects/pmpc-pis-petty-cash.jpg", label: "A Petty Cash journal waiting for review, with equal debits and credits; made-up data", tab: "Petty Cash" },
+      { src: "/images/projects/pmpc-pis-member.jpg", label: "A member's profile with savings and share capital; made-up data", tab: "Member profile" },
+      { src: "/images/projects/pmpc-pis-landing.webp", label: "The cooperative's public front page", tab: "Public page" }
+    ]
   },
   verve: {
-    decisionSummary: "Design the frontend features of a new social network and community game portal: the landing page, the Lobby feed, colour looks, badges, and staff review screens.",
-    resultSummary: "Live at verveme.com. I built the landing page with its opening animation, the Lobby feed redesign, reactions and custom emoji, nine colour looks, badges, the staff review workspace, and a phone pass.",
+    decisionSummary: "Rework the front page and the everyday screens as one set.",
+    resultSummary: "Live at verveme.com, with my front page and app screens.",
     id: "verve",
     title: "Verve",
-    stamp: "Live · Social Network & Game Portal",
+    stamp: "Live · Social Network",
     roleTag: "Frontend and UI/UX Developer",
-    statusBadge: '<span class="status-dot-green"></span> Live Product',
-    badge: "Frontend and UI/UX · Live Product",
+    badge: "Frontend and UI/UX",
     browserStatus: "LIVE SITE",
-    cardSummary: "My work on a live social network and community game portal: landing page, feed, reactions, colour looks, badges, and staff review screens.",
-    desc: "Verve is a live social network and community game portal with profiles, a feed, friends, and a public arcade. I work on the frontend and UI/UX, since November 25, 2026 (ongoing).",
+    cardSummary: "The front page, feed, chats and profiles of a live social network, checked on phone sizes.",
+    desc: "My work since November 25, 2026 (ongoing).",
     websiteUrl: "https://verveme.com",
     caseStudy: {
-      problem: "A new social network and game portal needed a public face and everyday screens that feel like one product: a first page for visitors, a feed, friends and profile pages, and review screens for the staff who check what is published.",
-      decision: "Build my frontend and UI/UX features as one set: a landing page with an opening animation, a redesigned Lobby feed, a set of colour looks, and a phone audit.",
-      implementation: "Built with Next.js 16, TypeScript, Tailwind CSS v4, and shadcn/Radix components on Supabase, deployed on Vercel. I built the landing page and its opening animation, the Lobby feed with suggestion swipe rows, an \"Up top\" reaction and custom emoji, nine dark and colour looks with Graphite as the default, Verified and Campus Pioneer badges, the staff review and verification workspace, search suggestions, the friends page, and the profile and post look. A phone audit set a 12 px text floor and a floating tab bar. I also wrote Playwright end-to-end tests.",
-      tradeoffs: "This entry covers my frontend and UI/UX work only. The screenshot shows the public landing page; the signed-in screens are not shown, because they hold member content.",
-      result: "A live product at verveme.com with my landing page, feed, colour looks, badges, and staff review screens in use, and Playwright end-to-end tests."
+      problem: "A new social network needed a front page that shows what it is, and everyday screens that feel like one product.",
+      decision: "Rework the front page and the app screens as one set, and check them on phone sizes.",
+      implementation: "The front page opens with an animation from the logo and tells the story in five chapters. In the app I redesigned the feed, log in and sign up, and added chat themes, photos that grow to full screen, and profile cards.",
+      tradeoffs: "It is a team product: this covers my screens only. The picture shows the public front page, not signed in.",
+      result: "My front page and app screens are live at verveme.com."
     },
     highlights: [
-      "Landing page: the public first page with an opening animation.",
-      "Lobby feed: a redesigned feed with suggestion swipe rows, an \"Up top\" reaction, and custom emoji.",
-      "Colour looks: nine dark and colour looks, with Graphite as the default.",
-      "Badges and staff screens: Verified and Campus Pioneer badges, and a staff workspace for the review queue and verification.",
-      "Phones: a phone audit with a 12 px text floor and a floating tab bar.",
-      "Search, friends, and profiles: search suggestions, the friends page, and the profile and post look.",
-      "Tests: Playwright end-to-end tests."
+      "Front page: opening animation, new first screen and five chapters.",
+      "App: feed, chat themes, full-screen photos, profile cards, log in and sign up.",
+      "Small touches: a drawn sticker set, an \"Up top\" high five, and undo after deleting a post.",
+      "Phones: checked at iPhone and Android sizes, with readable text and a floating tab bar.",
+      "Staff: redesigned screens for reviewing posts and members.",
+      "Tests: Playwright browser tests."
     ],
-    stack: ["Next.js 16", "TypeScript", "Tailwind CSS v4", "shadcn/Radix", "Supabase", "Vercel", "Playwright"],
+    stack: ["Next.js 16", "TypeScript", "Tailwind CSS v4", "Radix", "Supabase", "Vercel", "Playwright"],
     previewCallout: {
       label: "PUBLIC LANDING",
       note: "The public landing page, shown logged out; signed-in screens are not shown."
     },
     slides: [
-      { src: "/images/projects/verve-landing.png", label: "Verve public landing page, logged out", tab: "Landing page" }
+      { src: "/images/projects/verve-landing.png", label: "Verve front page, not signed in", tab: "Front page" }
     ]
   },
   pmpcGenMdse: {
-    decisionSummary: "Improve mobile retail workflows and build shared stock counting and monthly inventory reports with explicit data-completeness checks.",
-    resultSummary: "Deployed mobile improvements, shared stock counting, monthly inventory reports, and the November 19 overhaul of stock correctness, audited finance reversals, shift-bound sales, and offline-sale settlement.",
+    decisionSummary: "Let cashiers claim products before counting, and keep every correction on record.",
+    resultSummary: "The store counts stock together, can sell when the internet is down, and counts the drawer and GCash apart at closing.",
     id: "pmpc-gen-mdse",
     title: "PMPC General Merchandise",
     ticketId: "PMPC · Inherited Website",
     roleTag: "Maintenance & Development",
     browserStatus: "DEPLOYED IMPROVEMENTS",
     badge: "Inherited Website · Management",
-    cardSummary: "Improve mobile retail workflows and build shared stock counting, monthly inventory reports, and audited stock and finance controls.",
-    desc: "Contributions: since September 16, 2026 (ongoing). Mobile improvements, shared stock counting, monthly inventory reports, and the November 19 stock-correctness and audit overhaul are deployed.",
+    cardSummary: "Shared stock counting, a faster till that also sells offline, and closing totals that add up, for a cooperative's store.",
+    desc: "Contributions: since September 16, 2026 (ongoing). An inherited system: this covers my work, not the whole application.",
     caseStudy: {
-      problem: "Cashiers at the cooperative's General Merchandise store had no shared way to count stock and close a month: counts could overlap between cashiers, there was no ending-inventory report, and the inherited system was hard to use on phones.",
-      decision: "Let cashiers claim products before counting so counts never overlap, value ending inventory as count quantity × saved cost, and leave missing counts visibly incomplete instead of guessing them.",
-      implementation: "Shared stock counting (6 migrations) with product claims, count checks, stock revisions, and draft counts; a per-branch ending-inventory report with a movement journal and month-end balance report, using the September 30 count as the opening balance; a responsive mobile refresh checked at 320, 390, 768, and 1024 pixels; and a November 19 overhaul (4 migrations) that stops damaged or expired stock from being sold, restores the original stock batches when a sale is voided, audits reversals of expenses and supplier payments, binds each sale to its cashier, shift, and time, and holds offline sales for a manager to settle.",
-      tradeoffs: "Inventory value is an estimate from saved costs, not replacement profit logic. The live cashier attendance punch, the scanner, and the printer are untested, and the checks after the overhaul were page and total checks, not a live sale.",
-      result: "Shared stock counting, monthly ending-inventory reports, the mobile refresh, and the audit overhaul are deployed, so the store can close a month from shared counts with audited stock and finance reversals."
+      problem: "Cashiers had no shared way to count stock, so counts could overlap and there was no month-end report. The system was also hard to use on phones.",
+      decision: "Let cashiers claim products before they count. Keep selling without internet and send the sales later. Record every correction instead of erasing it.",
+      implementation: "Month-end stock value is the counted quantity times the saved cost, and a missing count stays marked as missing. Each sale belongs to one cashier, shift and time. A cancelled sale puts the stock back where it came from.",
+      tradeoffs: "Stock value is an estimate from saved costs. Offline selling, the receipt printer and the scanner are not yet checked on the store's own devices.",
+      result: "The store uses it for its daily sales, and can close a month from shared counts."
     },
     highlights: [
-      "Deployed mobile interfaces: improved sidebar navigation, shell spacing, dashboards, product cards/forms, and profit/inventory report layouts, with larger touch targets, readable inputs, and preserved POS-specific cart behavior.",
-      "Deployed shared stock counting: cashiers claim products so counts do not overlap, with count checks, stock revisions, and quarantine fields, plus a restricted, repeat-safe attendance link to WorkForce. No live punch has been exercised through it.",
-      "Deployed monthly inventory reports: a per-branch ending-inventory report with saved-cost estimates (count quantity × saved cost), sales and variance totals, an inventory movement journal, a month-end balance report, a September 30 count as opening balance, count roll-back, and draft counts cashiers can record. Missing counts remain visibly incomplete.",
-      "Deployed stock correctness and audit safeguards (November 19): damaged or expired stock is not sellable, voids restore the original batch layers, expense and supplier-payment reversals are audited, each sale is bound to its cashier, shift, and time, and offline sales are held and settled by a manager.",
-      "Deployed store operations: count sessions with a scan-first count screen, receiving a whole delivery at once, cashier stock Adjust and Edit delivery, an Owner staff-changes review page and Daily Audit report, stock write-offs, Store GCash with its own balance and Owner reconciliation, recurring bills, and a product price history visible to all staff.",
-      "Release scope: the mobile release was verified at 320, 390, 768, and 1024 pixels without live transactions. Later releases carry backup and asset-checksum records; the live cashier attendance punch, scanner, and printer are untested."
+      "Stock: counting together without double counts, and a month-end report with every stock movement.",
+      "Till: type a quantity, press Enter to add and pay, and keep selling without internet.",
+      "Closing: cash drawer and GCash counted apart, with a daily audit report for the owner.",
+      "Corrections: cancelled sales, reversed payments and price changes stay on record.",
+      "Phones: menus, product pages and reports that fit small screens.",
+      "Speed and safety: a slow dashboard query from 359 to 55 milliseconds, and 174 known package warnings down to 0."
     ],
     stack: ["Laravel", "React", "Inertia.js", "Tailwind CSS", "Vite"],
     previewCallout: {
-      label: "SIGN-IN",
-      note: "Sign-in page of the internal General Merchandise system with empty fields; no store records shown."
+      label: "PRACTICE COPY",
+      note: "Made-up data; no real records are shown."
     },
     slides: [
-      { src: "/images/projects/pmpc-gen-mdse.jpg", label: "PMPC General Merchandise sign-in page with empty email and password fields; no store data shown", tab: "Sign-in screen" },
-      { src: "/images/projects/pmpc-gen-mdse-count.jpg", label: "General Merchandise stock count screen on a local practice copy with made-up data; no real store records shown", tab: "Stock count" }
+      { src: "/images/projects/pmpc-gen-mdse-till.jpg", label: "The till with four products in the cart and the change to give; made-up data", tab: "Till" },
+      { src: "/images/projects/pmpc-gen-mdse-count.jpg", label: "Counting stock down the list; made-up data", tab: "Stock count" },
+      { src: "/images/projects/pmpc-gen-mdse-audit.jpg", label: "The owner's Daily Audit: sales, costs and stock value of one day; made-up data", tab: "Daily Audit" },
+      { src: "/images/projects/pmpc-gen-mdse.jpg", label: "Sign-in page with empty fields", tab: "Sign-in" }
     ]
   },
   pmpcWorkforce: {
-    decisionSummary: "Extend attendance and payroll workflows while preserving employee ownership, HR review, and saved financial history.",
-    resultSummary: "Deployed attendance, schedule, task board, four-step payroll wizard, leave filing, one payroll per month, 13th-month page and Excel, the \"Calm\" redesign, and HR account-setup improvements.",
+    decisionSummary: "Make payroll one page that looks like the Excel sheet the office already knows.",
+    resultSummary: "Preparing payroll went from a full day to about 1 to 2 hours, checking hours and absences included.",
     id: "pmpc-workforce",
     title: "PMPC WorkForce / DTR",
     ticketId: "PMPC · Inherited System",
     roleTag: "Maintenance & Improvements",
     browserStatus: "DEPLOYED IMPROVEMENTS",
     badge: "Inherited System · Contributor",
-    cardSummary: "Improve attendance corrections, personal schedules, leave, payroll review, 13th-month pay, management exports, and HR-verified account setup.",
-    desc: "Contributions: since September 16, 2026 (ongoing). All contribution groups below are deployed.",
+    cardSummary: "Attendance, leave, overtime and payroll for a cooperative's staff. Preparing payroll went from a full day to about 1 to 2 hours.",
+    desc: "Contributions: since September 16, 2026 (ongoing). An inherited system: this covers my work, not the whole application.",
     caseStudy: {
-      problem: "In the inherited attendance and payroll system, payroll was prepared one employee at a time through a three-step review, deduction rules had been inferred from spreadsheets that disagreed between offices, and an attendance (DTR) mismatch blocked the save.",
-      decision: "Pay hours straight from the DTR in a four-step payroll wizard with one batch per month and cutoff, flag DTR mismatches with notes instead of blocking the save, and have staff confirm each office's deductions instead of inferring them from old workbooks.",
-      implementation: "Server-side calculation with peso-cent rounding and saved calculation snapshots, so reopening a cutoff never changes its figures; 13th-month drafts recalculated on the server; monthly Excel exports in management's October layout; schedules moved into effective-dated history and checked against a copy of the live data.",
-      tradeoffs: "Pay formulas and the management workbook layout had to stay the same, so the wizard changes the workflow, not the rules. Payroll compliance is not independently certified, and the Dues page, Payroll day button, and Step 3 screen are logged without an on-screen live check.",
-      result: "Cut payroll preparation and verification from a full day to about half a day; a finalized run covered 12 employees. Moving 5 schedule rows into effective-dated history was checked against 3,757 live values for 17 employees."
+      problem: "Payroll was prepared one employee at a time, the offices' deduction sheets disagreed, and a wrong time record blocked the save.",
+      decision: "Pay hours straight from the time records, on one page shaped like the office's Excel sheet. Anything missing shows in yellow and must be answered before the payroll is final.",
+      implementation: "The server computes every amount, and a finished payroll keeps its figures. A day corrected after it was paid is asked about in the next payroll.",
+      tradeoffs: "The newest pages went live in late December and most are not yet checked with a real sign-in. The pay rules follow the office's accountant; no outside body has certified them.",
+      result: "A full day of payroll work became about 1 to 2 hours, checking hours and absences included."
     },
     highlights: [
-      "Attendance and self-service: improved employee/admin dashboards, mobile punch controls, four-punch timelines, attendance filters, correction requests, profile/notification interfaces, and responsive navigation. Added two-punch shifts for 12-hour staff, afternoon half days, a double-tap guard, and correcting a day from Attendance records. Strengthened employee ownership and reviewer permissions and reduced unnecessary clock-driven page rendering.",
-      "Task board: built employee and admin task boards with private and office-wide tasks, multi-assign, assignment notifications, repeating tasks run by a daily generator, date spans, Today and Doing views, and a Dues page for recurring bills.",
-      "Confirmed live fixes: repaired individual and bulk payslip PDFs and applied an effective-dated employee shift correction while preserving recorded punches, hours, saved payroll figures, and draft status.",
-      "Deployed schedules and attendance: added personal workdays and shifts with effective-dated schedule history (migrated and checked against a copy of the live data), full Sunday–Saturday attendance weeks with subtotals, upcoming-day labels, elapsed-workday absence detection, rest-day handling, holiday calendars including marking a holiday from the dashboard, and an always-present workday setting with auto-fill.",
-      "Deployed final DTR review: added a configured reviewer's full-month correction workflow for recorded, missing, and absent days, with required reasons, before/after history, recalculated status/hours, and pending-request protection.",
-      "Deployed payroll preparation: replaced the input table with a four-step payroll wizard that pays hours from the DTR, one batch per month and cutoff, with office assignment, DTR mismatch flags, rate-change checks, peso-cent rounding, saved calculation snapshots, type-over on any number, DOLE holiday-work pay, and server-side 13th-month draft recalculation. Pre-hire payroll days and Export all DTRs were added.",
-      "Deployed management exports: implemented monthly Excel workbooks in the October layout with office/cutoff sections, deduction details, typed totals and adjustment columns, sign-offs, a Prepared by signature, and layout/capacity safeguards; corrected workbook formatting and voucher balance.",
-      "Calm redesign and feedback: the \"Calm\" look launched November 18 with punch steps on Home and Today, mini punch dots, live hours from the punch, and Rest day and Holiday labels, then reached every page with busy-guards, confirm-before-destroy, errors that focus the field, and download feedback; a top bar and page skeleton replace the full-screen loader.",
-      "Leave and cutoffs: leave filing, approval, pay, and a points page with 7 vacation and 7 sick days a year; a filed leave prints as CS Form No. 6; a fill-up day, an attendance cutoff filter, cutoffs finalized only in order, cutoff ends that skip marked holidays, and payday before the cutoff ends.",
-      "One payroll per month: a month can be paid as one payroll with full monthly amounts and a correct export table, and holidays apply to chosen offices and people.",
-      "13th-month pay: a month-by-month 13th-month page, a printout and an Excel download in the management workbook's layout with signature names, and an editable sheet.",
-      "Deployed HR and payslip controls: implemented employee identity confirmation, HR approval/return and office transfers, pre-setup payroll-office assignment, required private signature uploads, and finalized-only employee payslip access while retaining existing credentials, attendance links, and historical payroll.",
-      "Reliability and release scope: improved request validation, atomic payroll persistence, loading/navigation behavior, and keyboard/form accessibility. Schedules, task board, final DTR review, the payroll wizard, leave, one-payroll months, the 13th-month page and Excel, the redesign, Excel exports, and HR account setup are deployed. The Dues page, Payroll day button, and Step 3 screen are logged without an on-screen live check. Payroll compliance is not independently certified."
+      "Payroll: one page like the Excel, missing items in yellow, a 13th month page, Excel files and payslips.",
+      "Attendance: punches on a phone, two-punch and half-day shifts, and corrections with the reason on record.",
+      "Overtime and leave: filed and approved online, then read by payroll.",
+      "Schedules: own shifts and rest days for each employee, with past schedules kept.",
+      "Tasks: boards for staff and admin, with repeating tasks.",
+      "Design: new first screens and one menu for everyone.",
+      "Safety: a limit on sign-in tries, and 90 known package warnings down to 0."
     ],
     stack: ["Laravel", "React", "Inertia.js", "Tailwind CSS"],
     previewCallout: {
-      label: "SIGN-IN",
-      note: "WorkForce access screen with empty credential fields; no employee or payroll records shown."
+      label: "PRACTICE COPY",
+      note: "Made-up data; no real records are shown."
     },
-    slides: [{ src: "/images/projects/pmpc-workforce.png", label: "PMPC WorkForce sign-in screen with empty employee ID and password fields; no employee or payroll data shown", tab: "Sign-in screen" }]
+    slides: [
+      { src: "/images/projects/pmpc-workforce-payroll.jpg", label: "The payroll page, shaped like the office Excel, with missing items in yellow; made-up data", tab: "Payroll" },
+      { src: "/images/projects/pmpc-workforce-staff.jpg", label: "Staff Home with today's punches, this cutoff and the last payslip; made-up data", tab: "Staff Home" },
+      { src: "/images/projects/pmpc-workforce-admin.jpg", label: "Admin Home with a to-do list and who is in today; made-up data", tab: "Admin Home" },
+      { src: "/images/projects/pmpc-workforce.png", label: "Sign-in page with empty fields", tab: "Sign-in" }
+    ]
   },
   hris: {
-    decisionSummary: "Build the React approval and print interfaces on Denver Ballesteros’s Laravel backend.",
-    resultSummary: "Delivered the three-role leave workflow; earned a 98/100 OJT rating across 342 logged hours. Frontend ownership only.",
+    decisionSummary: "Keep every screen simple, because most of the people filing are 30 and above.",
+    resultSummary: "Delivered to the division office. My internship was rated 98/100 over 342 hours.",
     id: "hris",
     title: "CS Form No. 6 Digitalization System",
     ticketId: "DepEd OJT Project",
     stamp: "98/100 OJT Rating (342 Hrs)",
     roleTag: "Frontend Ownership",
-    statusBadge: '<span class="status-dot-amber"></span> Delivered to Division Office',
+    statusBadge: "<span class=\"status-dot-amber\"></span> Delivered to Division Office",
     badge: "DepEd OJT · Frontend Owner",
-    desc: "DepEd San Jose's leave applications (CS Form No. 6) ran on paper, and most of the people filing them are 30 years old and above, so the screens had to stay simple. I owned 100% of frontend development for a web system that digitized the full Applicant → Admin → Approver workflow, replacing manual CS Form No. 6 routing with print-ready PDF output and signature uploads tied directly to the approval chain.",
-    cardSummary: "Frontend owner for a three-role DepEd leave workflow built for staff mostly aged 30 and above. Built simple approval screens and print-ready forms.",
+    desc: "I built all the screens; Denver Ballesteros built the backend.",
+    cardSummary: "DepEd leave forms, moved from paper to the web. I built all the screens; Denver Ballesteros built the backend.",
     caseStudy: {
-      problem: "DepEd San Jose's leave approval process ran entirely on paper: CS Form No. 6 documents were printed, hand-signed, and physically routed between offices. Most users are 30 years old and above, so the interface had to stay clean, easy to read, and not overwhelming.",
-      decision: "Implemented the React + Inertia.js frontend for a 3-role workflow (Applicant → Admin → Approver) on Denver Ballesteros's Laravel backend, replacing physical routing with digital state transitions and e-signature stamping.",
-      implementation: "Owned 100% of frontend development: form validation, multi-step approval UI, role-gated views, and a print-optimized PDF engine using browser-native print stylesheets with verified e-signature image stamping.",
-      tradeoffs: "Used browser-native print CSS for PDF generation instead of a server-side library (wkhtmltopdf/DomPDF) for simpler deployment. Output depends on client browser rendering, which is acceptable for internal division office use.",
-      result: "System delivered and deployed to DepEd San Jose Division Office. Earned 98/100 OJT performance rating across 342 logged internship hours. Backend developed by Denver Ballesteros."
+      problem: "Leave forms (CS Form No. 6) were printed, signed by hand and carried between offices. Most of the people filing are 30 and above, so the screens had to stay simple.",
+      decision: "Three steps online: the applicant files, the admin checks, the approver signs.",
+      implementation: "I built every screen in React and Inertia.js: the form, the admin and approval pages, the signature upload, and a print layout of the official form.",
+      tradeoffs: "The browser does the printing, so the paper can look a little different from one browser to another.",
+      result: "Delivered to the DepEd San Jose Division Office. My internship was rated 98/100 over 342 hours."
     },
     highlights: [
-      "Earned a 98/100 Performance Rating across 342 logged OJT internship hours at DepEd San Jose Division Office.",
-      "Implemented the frontend for a 3-role workflow: Applicant application submission → Admin verification → Approver digital sign-off.",
-      "Print-Optimized PDF Engine: Formatted official CS Form No. 6 documents via browser-native print stylesheets with verified e-signature image stamping.",
-      "Owned 100% of frontend development using React, Inertia.js, and Tailwind CSS."
+      "Applicants: a step-by-step leave form that checks the answers.",
+      "Admins and approvers: their own pages to check, approve or return a leave.",
+      "Print: the official form, with the signature in place.",
+      "Backend: built by Denver Ballesteros in Laravel."
     ],
     stack: ["React", "Inertia.js", "Tailwind CSS", "Laravel", "MySQL"],
     slides: [
-      { src: 'hris-admin.png', label: 'Admin Dashboard', tab: 'Admin' },
-      { src: 'hris-approver.png', label: 'Approver Interface', tab: 'Approver' },
-      { src: 'hris-applicant.png', label: 'Applicant Form', tab: 'Applicant' }
+      { src: "/images/projects/hris-form.jpg", label: "The leave form, step 2 of 3: choosing the type of leave; made-up data", tab: "Leave form" },
+      { src: "/images/projects/hris-approver.jpg", label: "The admin's step: filling in the leave credits, with the later steps still locked; made-up data", tab: "Admin step" },
+      { src: "/images/projects/hris-print.jpg", label: "The official form, ready to print, with the signature in place; made-up data", tab: "Printed form" }
     ]
   },
   gym: {
-    decisionSummary: "Rebuild the tightly coupled PHP platform on Laravel rather than patching its security issues individually.",
-    resultSummary: "Solo-built and defended the gym platform (my thesis groupmates tested it); the Laravel rebuild adds role-based access, QR attendance, POS, and analytics.",
+    decisionSummary: "Rebuild it on Laravel instead of patching the first version.",
+    resultSummary: "Defended in November 2025. The rebuild is online as a demo, with public code.",
     id: "gym",
     title: "Boiyet's Fitness Gym Management System",
-    ticketId: "Thesis Project & Client Platform",
+    ticketId: "Thesis Project",
     stamp: "Laravel 12 Rebuild",
     roleTag: "Solo Full-Stack Developer",
-    statusBadge: '<span class="status-dot-green"></span> Live Demo Rebuild',
-    badge: "Solo Full-Stack · Laravel 12 Rebuild",
-    cardSummary: "Solo rebuilt a gym management thesis platform on Laravel 12 with role-based access, QR attendance, POS, and analytics.",
-    desc: "A member management and revenue platform I built solo for my thesis; my thesis groupmates tested it. I found security gaps in the first version and rebuilt it: the PHP build had public file storage and missing upload validation. Rearchitected on Laravel 12 with Inertia.js and React, covering 28 domain tables and 86 protected routes (92 total) with role-based access.\n\nBeyond core gym operations, the platform includes a relational workout plan builder (exercises, sets, reps, difficulty tiers), structured nutrition and meal planning with macro tracking, and client-facing progress logging for body metrics and completed workouts, giving trainers and clients a full coaching loop, not just administrative tooling.",
+    statusBadge: "<span class=\"status-dot-green\"></span> Live Demo",
+    badge: "Solo Full-Stack",
+    cardSummary: "My thesis: a gym system for admins, trainers and members. I built it alone, then rebuilt it on Laravel 12 for better security.",
+    desc: "My thesis, built alone. The rebuild is a demo with made-up data.",
     caseStudy: {
-      problem: "The first PHP version of my thesis had security gaps I found later: publicly accessible file storage, missing upload validation, no CSRF protection, and raw SQL queries vulnerable to injection.",
-      decision: "Full rebuild on Laravel 12 with Inertia.js and React rather than patching. The original architecture made incremental fixes impractical because routing, auth, and data access were tightly coupled with no separation of concerns.",
-      implementation: "Designed 28 normalized domain tables from scratch. Implemented 86 protected routes across 92 total with RBAC gates (Admin, Trainer, Client). Built contactless QR attendance with a 5-minute (300-second) server-side attendance state machine (checks in, returns 'already checked in' on repeat scans within 5 minutes, checks out and calculates duration after 5 minutes), POS with receipt generation, Chart.js analytics dashboards, and streamed CSV report exports with UTF-8 BOM for Excel/Sheets compatibility.",
-      tradeoffs: "A full rebuild took longer than patching would have. Justified because the original had no middleware, and adding security retroactively would have required rewriting most controllers anyway.",
-      result: "All original thesis features preserved with proper security (CSRF, validated uploads, private storage, parameterized queries). Public repository available for code inspection."
+      problem: "The first PHP version had security gaps: public file storage, unchecked uploads, no CSRF protection and raw SQL.",
+      decision: "Rebuild it on Laravel 12, because sign-in, pages and data were too tangled to fix one by one.",
+      implementation: "28 tables and three roles: admin, trainer and member. Trainers make workout and meal plans; members log workouts, meals and body measurements.",
+      tradeoffs: "It is a thesis demo with made-up data, not in use at a gym.",
+      result: "Defended in November 2025. The rebuild is online as a demo, and its code is public."
     },
     demoUrl: "https://gym-management-systemv2.vercel.app/",
     codeUrl: "https://github.com/kurt-farinas/gym-management-systemv2",
     highlights: [
-      "Security-Driven Full-Stack Rebuild: Rearchitected on Laravel 12 with Inertia.js and React, covering 28 domain tables and 86 protected routes (92 total) with strict role-based access.",
-      "Server-Side QR Attendance State Machine: 5-minute (300-second) server-side state machine that checks in, returns 'already checked in' on repeat scans within 5 minutes, and checks out with duration calculation after 5 minutes.",
-      "Chart.js Analytics & Financials: Interactive revenue trend curves, expense breakdowns, net profit tracking, and member BMI/strength progress dashboards.",
-      "POS Receipts & Streamed CSV Reports: POS receipt generation alongside streamed CSV financial reports with UTF-8 BOM for Excel/Sheets compatibility.",
-      "First Version (PHP/MySQL): Solo-built and defended with Admin, Trainer, and Client portals, low-stock POS alerts, and QR attendance with duplicate-scan protection; my thesis groupmates tested it."
+      "First version (PHP): built alone and defended, with QR attendance, receipts and low-stock POS alerts; my thesis groupmates tested it.",
+      "Rebuild: private files, checked uploads, CSRF protection and safe database queries.",
+      "Trainers: client list, notes, workout plans and meal plans.",
+      "Members: workout, meal and body logs, booking requests and chat.",
+      "Admins: users, equipment, and totals for income and repairs."
     ],
-    stack: ["Laravel 12", "Inertia.js", "React", "Tailwind CSS", "MySQL", "QR"],
+    stack: ["Laravel 12", "Inertia.js", "React", "Tailwind CSS", "MySQL"],
     slides: [
-      { src: '/boiyets-landing.png', label: "Boiyet's Gym Landing Page", tab: 'Landing' },
-      { src: '/gym-admin.png', label: 'Admin Dashboard · Financials & User Access', tab: 'Admin' },
-      { src: '/gym-trainer.png', label: 'Trainer Portal · Schedules & Client Tracking', tab: 'Trainer' },
-      { src: '/gym-client.png', label: 'Client Portal · QR Attendance & Profile', tab: 'Client' }
+      { src: "/boiyets-landing.png", label: "Front page of the Laravel version", tab: "Front page" },
+      { src: "/images/projects/gym-equipment.jpg", label: "Admin: the equipment list with one machine under repair; made-up data", tab: "Admin" },
+      { src: "/images/projects/gym-trainer-plan.jpg", label: "Trainer: making a workout plan for a member; made-up data", tab: "Trainer" },
+      { src: "/images/projects/gym-member-plans.jpg", label: "Member: workout and meal plans from the trainer; made-up data", tab: "Member" }
     ]
   },
   betterSanJose: {
-    decisionSummary: "Rebuild the frontend of a civic portal so residents can find services, scholarships, and business tax information in English and Filipino.",
-    resultSummary: "Live site for San Jose City, Nueva Ecija, co-built with Denver Ballesteros. I designed and built the frontend.",
+    decisionSummary: "Build the pages around what residents come to do.",
+    resultSummary: "Live, with a service finder, a search in both languages, and real city offices and hotlines.",
     id: "better-san-jose",
     title: "Better San Jose (BetterLGU)",
     ticketId: "Civic Portal · Co-built",
     stamp: "Live · Independent Civic Site",
     roleTag: "Frontend Co-Developer",
-    statusBadge: '<span class="status-dot-green"></span> Live Civic Portal',
     badge: "Co-built · Frontend Lead",
     browserStatus: "LIVE SITE",
-    cardSummary: "Co-built a live bilingual civic portal for San Jose City, Nueva Ecija. I designed and built the frontend; Denver Ballesteros built the weather, business-tax, and scholarship features.",
-    desc: "Better San Jose (BetterLGU) is an independent civic portal for San Jose City, Nueva Ecija, with English and Filipino pages for city services, business taxes, scholarships, officials, and live weather. It is not the official city website, and says so on every page. I co-built it with Denver Ballesteros: he built the live weather-station proxy, the business tax pages and estimator, and the scholarship lookup; I designed and built the frontend since October 29, 2026, and I'm still improving it.",
+    cardSummary: "A live city guide in English and Filipino for San Jose City, Nueva Ecija, co-built with Denver Ballesteros.",
+    desc: "Co-built with Denver Ballesteros since October 29, 2026, and I'm still improving it.",
     websiteUrl: "https://sanjose.betternuevaecija.org/",
     codeUrl: "https://github.com/denver6000/bettersanjosecity-ne",
     caseStudy: {
-      problem: "Residents of San Jose City had services, tax schedules, and city contacts spread across separate pages, with no English and Filipino version in one place, and the portal needed a frontend of its own.",
-      decision: "Design the frontend around what residents come to do, with an \"I need to\" finder and site-wide search, with a design system of its own.",
-      implementation: "Built with Next.js, React, and TypeScript and exported as a static site. I designed the home page and hero, wrote the design tokens, header, footer, and component styles, added English and Filipino translations across the pages, built an accent-insensitive bilingual search, added real city officials, offices, and hotlines from the city's website, and worked on accessibility and performance.",
-      tradeoffs: "The site is static and deliberately not an official city site. Live weather comes from a small PHP proxy that Denver built, and it falls back to a forecast when the station is offline.",
-      result: "A live site at sanjose.betternuevaecija.org with a public repository. The deploy log records the releases, and the footer credits Denver Ballesteros and me."
+      problem: "City services, taxes and contacts were spread across separate pages, with no English and Filipino version in one place.",
+      decision: "Start from what residents need: an \"I need to\" finder and one search for the whole site.",
+      implementation: "I designed and built the pages, both languages, the search and the look. Denver built the live weather, the business tax pages and the scholarship lookup.",
+      tradeoffs: "It is an independent site, not the official city website, and says so on every page.",
+      result: "Live since 2026 with public code. I started on October 29, 2026, and I'm still improving it."
     },
     highlights: [
-      "Frontend Design: home page, illustrated hero, an \"I need to\" service finder, and a shared header and footer, with its own design tokens and stylesheets.",
-      "Bilingual Site: English and Filipino translations across the home, inner, business tax, scholarship, and error pages, plus an accent-insensitive search that works in both languages.",
-      "Real City Information: officials, offices, and hotlines taken from the city's website and shown on contact and office pages.",
-      "Accessibility and Performance: visible focus, 44px phone targets, heading order and accessible names, self-hosted fonts, a trimmed icon set, and a responsive hero image.",
-      "Co-built Scope: Denver Ballesteros built the weather-station proxy, the business tax pages and estimator, the scholarship lookup, and the Hostinger deploy; this is not the official city website."
+      "Design: home page, header, footer and a look of its own.",
+      "Two languages: English and Filipino pages, and a search that works in both.",
+      "City information: officials, offices and hotlines from the city's website.",
+      "Easy to use: works by keyboard, with large phone buttons and fast pages."
     ],
     stack: ["Next.js", "React", "TypeScript", "PHP", "Hostinger"],
     slides: [
@@ -268,7 +264,7 @@ export const timelineData = [
     id: "pmpc-role",
     date: "SEP 16, 2026 – PRESENT",
     title: "Junior Full-Stack Developer | People's Multi-Purpose Cooperative",
-    desc: "Work on the People's Information System, WorkForce / DTR, and General Merchandise website. Project entries describe my contributions and separate deployed from local work.",
+    desc: "Work on the People's Information System, WorkForce / DTR, and the General Merchandise store system.",
     badge: "CURRENT ROLE",
     isFeatured: true
   },
@@ -298,7 +294,7 @@ export const timelineData = [
     id: 2,
     date: "FEB - MAR 2026 (342 HOURS)",
     title: "Software Developer Intern (OJT) | DepEd San Jose",
-    desc: "Led the React, Inertia.js, and Tailwind CSS frontend for three approval roles, e-signatures, and print-ready forms. Denver Ballesteros developed the Laravel backend.",
+    desc: "Built all the screens of the leave form system in React and Inertia.js, for three approval roles. Denver Ballesteros built the Laravel backend.",
     badge: "98/100 OJT RATING",
     isFeatured: true
   }

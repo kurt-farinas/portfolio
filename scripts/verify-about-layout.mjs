@@ -88,7 +88,7 @@ try {
         await expect(page.locator('html')).toHaveAttribute('data-mode', 'classic');
         await expect(page.locator('.desktop-about-app')).toHaveCount(0);
         await expect(page.locator('.studio-about-lead')).toHaveCount(1);
-        await expect(page.locator('.studio-about-lead')).toContainText('Previously, I led frontend development');
+        await expect(page.locator('.studio-about-lead')).toContainText('Previously, I built all the screens');
       }
       await context.close();
     }

@@ -4,10 +4,8 @@ Updated October 13, 2026. Each entry records its public, synthetic, or local scr
 
 - `pmpc-pis-landing.webp`: Public https://peoplesmpcoop.com/ landing page captured on October 13, 2026 at 1425×990 from the top of the page, with the first carousel slide selected. The live date/time label is omitted so it does not become stale. No sign-in or private records were involved. This current public landing page replaces the previous screenshot in the card and case study.
 
-- `pmpc-pis.png`: `C:/xampp/htdocs/peoples-information-system/output/admin-editorial-qa/finance-desktop.png`. Local Finance workspace with synthetic records, documented in that QA directory's verification notes. Not a screenshot of real cooperative finances.
 - `pmpc-gen-mdse.jpg`: Screenshot of the public https://genmdse.peoplesmpcoop.com/ landing page captured on October 13, 2026 at 1440×900. The page identifies itself as the internal General Merchandise system and includes the public branch-sales graphic as displayed. No sign-in or application actions were used.
 - `pmpc-workforce.png`: User-provided WorkForce sign-in screenshot captured October 13, 2026. The employee ID and password fields are empty; no employee or payroll records are shown.
-- `pmpc-workforce-dashboard.png`: Retained employee dashboard preview rendered from WorkForce `resources/js/Pages/Employee/Dashboard.jsx` and its EmployeeLayout/UI components using compiled application CSS. Captured at 1440px on October 12 in an isolated loopback preview. Identity is synthetic (Demo Employee, DEMO-001); attendance, tasks, notifications and payroll are empty. No database, credentials, production session or financial records were used. This image is retained but is no longer the selected portfolio screenshot.
 
 Card previews use a 16:10 frame with `contain`; dialogs and lightboxes retain each original image's dimensions and full image.
 
@@ -22,3 +20,14 @@ Card previews use a 16:10 frame with `contain`; dialogs and lightboxes retain ea
 - Refreshed December 27, 2026 after the new sign-in pages went live (card #549), 1440×900, headless Chrome, not signed in, fields empty: `pmpc-gen-mdse.jpg` (https://genmdse.peoplesmpcoop.com/login) and `pmpc-workforce.png` (https://peoplescoopdtr.online/login). They replace the November 16 captures.
 
 - `pmpc-gen-mdse-count.jpg`: The Store's stock count screen, captured December 27, 2026 at 1440×900 from a local practice copy of the live code (store commit e23fc39), filled only by the store's own made-up seed data (`tests/e2e/practice.mjs`, guide `.claude/skills/verify-store`). No live site, member or staff record. It replaces `pmpc-gen-mdse-prototype.jpg`, the October prototype.
+
+## Practice copies, December 27, 2026 (card #502)
+
+All 1440×900, headless Chrome, light look. Every person, amount and record is made up; no live site, normal local database or export was used. The checkouts and their databases were deleted afterwards. Goods in the Store carry ordinary brand names.
+
+- `pmpc-pis-petty-cash.jpg`, `pmpc-pis-member.jpg`: PIS practice copy at commit 5fc97c47d (`tests/e2e/practice.mjs`). The petty cash entries were typed in the copy for the picture.
+- `pmpc-workforce-payroll.jpg`, `pmpc-workforce-staff.jpg`, `pmpc-workforce-admin.jpg`: WorkForce practice copy at commit adf8b7c4 (`tests/e2e/practice.mjs`). The December punches were added to the copy for the picture.
+- `pmpc-gen-mdse-till.jpg`, `pmpc-gen-mdse-audit.jpg`: Store practice copy at commit e23fc39 (`tests/e2e/practice.mjs`), after five made-up sales. The sale in the cart was not finished.
+- `gym-equipment.jpg`, `gym-trainer-plan.jpg`, `gym-member-plans.jpg`: an exported copy of the gym rebuild at commit 7c4c41b with its own seeder, in a new SQLite file. The app has only a dark look. They replace three pictures of the first thesis version.
+- `hris-form.jpg`, `hris-approver.jpg`, `hris-print.jpg`: an exported copy of the CS Form No. 6 system at commit d7c3368 with its three demo accounts, in a new SQLite file. The signatures are drawn curves, not real ones. They replace `hris-admin.png`, `hris-approver.png` and `hris-applicant.png`.
+- `better-san-jose.png`: compared with the live page on December 27, 2026 and kept; only the drawing follows the season.

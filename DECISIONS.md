@@ -2,6 +2,16 @@
 
 Project-wide decisions that outlast a single feature, newest first. Labels: **Locked** (Kurt decided), **Delegated** (an agent decided at Kurt's request), **Assumption** (an agent filled it in; Kurt has not confirmed), **Open**.
 
+## 2026-12-27 — What the project stories say (card #502, part 4b)
+
+- **Locked — up to date first, then short.** Kurt: "how will u shorten it. also before shortening it you need to update it coz a lot changed from my projects". Only the seven listed projects.
+- **Locked — who built what.** CS Form No. 6: Kurt built all the screens, Denver Ballesteros the backend. The PIS opening balances of December 31, 2025 were entered and approved.
+- **Locked — payroll time.** Preparing payroll takes about 1 to 2 hours, checking hours and absences included; it was a full day. Kurt's own number, not measured by the system.
+- **Locked — the line about AI, word for word:** "I plan, decide and check the work, and use Claude Code to build it."
+- **Locked — the gym stays a thesis demo,** and the site says only what works there.
+- **Locked — pictures of the apps are made on this PC with made-up data only.**
+- **Delegated — the shape.** At most seven contributions and 150 words of case study a story, no "Full contribution list" fold, and the first picture shows the app at work, not its sign-in page. Decided by the planner. The search text in index.html and the résumé wait for their own questions.
+
 ## 2026-12-27 — Every fact is told once (card #502)
 
 - **Locked — repeats 6 to 14 out.** A project's full story is only in View project; Career has one line each for Verve and Better San Jose, and the gym thesis sits under the college; the job is named once in About; the OJT certificate and the "All four courses" one stay as pictures only; Credits, My Computer's drives, the second name in each window and the second way to Creative go (Kurt, Dec 22, "but how about the contents and the environment redundancy?", then yes to 6 to 17).

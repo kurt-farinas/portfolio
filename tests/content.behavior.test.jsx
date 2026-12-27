@@ -34,20 +34,16 @@ describe('Proof line and PMPC case studies', () => {
     expect(host.textContent).toContain(portfolioProfile.proof);
   });
 
-  it.each(['pmpcPis', 'pmpcWorkforce', 'pmpcGenMdse'])('the %s dialog folds its feature list under a closed toggle', async id => {
+  it.each(['pmpcPis', 'pmpcWorkforce', 'pmpcGenMdse'])('the %s dialog simply shows its contributions', async id => {
     await act(async () => root.render(<ThemeProvider><ModalProvider><OpenProject id={id} /><ProjectModal /></ModalProvider></ThemeProvider>));
-    const details = host.querySelector('details.modal-contribution-list');
-    expect(details, 'contribution toggle').toBeTruthy();
-    expect(details.open).toBe(false);
-    expect(details.querySelector('summary').textContent).toBe('Full contribution list');
-    expect(details.querySelectorAll('li').length).toBeGreaterThan(3);
+    expect(host.querySelector('details')).toBeNull();
+    expect(host.querySelectorAll('.modal-list li').length).toBeGreaterThan(3);
     expect(host.textContent).toContain('Contributions: since September 16, 2026 (ongoing)');
     expect(host.querySelector('.case-study-result')).toBeTruthy();
   });
 
-  it('keeps short contribution lists open for projects Kurt built', async () => {
+  it('shows contributions for projects Kurt built, also without a fold', async () => {
     await act(async () => root.render(<ThemeProvider><ModalProvider><OpenProject id="gym" /><ProjectModal /></ModalProvider></ThemeProvider>));
-    expect(host.querySelector('details.modal-contribution-list')).toBeNull();
     expect(host.querySelectorAll('.modal-list li').length).toBeGreaterThan(0);
   });
 });

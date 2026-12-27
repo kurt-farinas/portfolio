@@ -27,7 +27,8 @@
 .studio-project-title { padding: 8px 0 0; font: 600 var(--type-card-title)/1.35 var(--font-display); }
 .studio-about { padding-top: 8px; }
 .studio-about-layout { display: block; }
-.studio-about-lead { color: var(--muted); }
+.studio-about-lead, .studio-about-ai { color: var(--muted); }
+.studio-about-ai { margin-top: 12px; }
 .studio-about-proof { margin-bottom: 12px; color: var(--ink); font-weight: 600; }
 .studio-timeline { list-style: none; }
 .studio-timeline-item { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 24px; padding-block: 28px; border-top: 1px solid var(--border); }

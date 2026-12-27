@@ -25,9 +25,6 @@ export default function ProjectModal() {
   if (!project) return null;
 
   const slides = project.slides || [];
-  // Inherited PMPC systems lead with the case study; their long feature list folds under a toggle.
-  const inherited = project.badge?.startsWith('Inherited');
-  const contributions = <ul className="modal-list">{project.highlights?.map((hl, idx) => <li key={idx}>{hl}</li>)}</ul>;
   const currentSlide = slides[activeSlideIndex] || { src: '', label: '' };
 
   const prevSlide = () => {
@@ -170,7 +167,7 @@ export default function ProjectModal() {
           </div>}
 
         {/* Inherited systems keep their contribution period and scope above the case study. */}
-        {project.desc && (!project.caseStudy || inherited) && <p className="case-study-text">{project.desc}</p>}
+        {project.desc && <p className="case-study-text">{project.desc}</p>}
 
         {/* Engineering Case Study: Problem → Decision → Implementation → Trade-offs → Result */}
         {project.caseStudy && (
@@ -202,9 +199,7 @@ export default function ProjectModal() {
         )}
 
         <h4 className="modal-section-title">Contributions</h4>
-        {inherited
-          ? <details className="modal-contribution-list"><summary>Full contribution list</summary>{contributions}</details>
-          : contributions}
+        <ul className="modal-list">{project.highlights?.map((hl, idx) => <li key={idx}>{hl}</li>)}</ul>
 
         <h4 className="modal-section-title">Technologies</h4>
         <div className="stack-row">

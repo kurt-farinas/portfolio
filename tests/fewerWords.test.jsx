@@ -62,7 +62,7 @@ describe('Fewer words', () => {
     expect(host.querySelector('#hris').textContent).toContain('Live demo and source are not public');
     expect(host.querySelector('#verve').textContent).toContain('Frontend and UI/UX Developer · Live site');
     expect(host.querySelector('#verve').textContent).not.toContain('Live Product');
-    expect(host.querySelector('#gym').textContent).toContain('Thesis Project & Client Platform');
+    expect(host.querySelector('#gym').textContent).toContain('Thesis Project');
   });
 
   it('6: each of the seven dialogs holds the whole story under real headings', async () => {
@@ -73,6 +73,7 @@ describe('Fewer words', () => {
       const dialog = host.querySelector('#projectModal');
       const texts = [...dialog.querySelectorAll('.case-study-item p')].map(item => item.textContent);
       const { problem, decision, implementation, tradeoffs, result } = project.caseStudy;
+      expect(dialog.textContent, key).toContain(project.desc);
       expect(texts, key).toEqual([problem, decision, implementation, tradeoffs, result]);
       expect([...dialog.querySelectorAll('.modal-list li')].map(item => item.textContent)).toEqual(project.highlights);
       expect([...dialog.querySelectorAll('.stack-row span')].map(item => item.textContent)).toEqual(project.stack);
@@ -118,13 +119,13 @@ describe('Fewer words', () => {
 
   it('10: the sentence for Verve does not start with the role again', () => {
     expect(projectDetails.verve.cardSummary).not.toMatch(/frontend and ui\/ux/i);
-    for (const fact of ['live social network and community game portal', 'landing page', 'feed', 'reactions', 'colour looks', 'badges', 'staff review screens']) expect(projectDetails.verve.cardSummary).toContain(fact);
+    for (const fact of ['live social network', 'front page', 'feed', 'chats', 'profiles']) expect(projectDetails.verve.cardSummary).toContain(fact);
   });
 
-  it.each([['Professional', '/', true], ['Creative', '/#about', false]])('8: About on the %s side says once where Kurt works', async (side, path, professional) => {
+  it.each([['Professional', '/', true], ['Creative', '/#about', false]])('8: About on the %s side says once where Kurt works, and how he uses AI', async (side, path, professional) => {
     await mount(path, professional);
     const about = host.querySelector('.studio-about').textContent;
-    expect(about).toBe("Now building member, attendance and payroll systems at People's Multi-Purpose Cooperative · OJT rated 98/100.Previously, I led frontend development for DepEd San Jose City's CS Form No. 6 Digitalization System and solo-built and defended Boiyet's Fitness gym management platform.");
+    expect(about).toBe("Now building member, attendance and payroll systems at People's Multi-Purpose Cooperative · OJT rated 98/100.Previously, I built all the screens of DepEd San Jose City's CS Form No. 6 system, and built and defended Boiyet's Fitness gym system alone.I plan, decide and check the work, and use Claude Code to build it.");
   });
 
   it('9: four awards and six certificates, four with a Verify link', async () => {

@@ -24,7 +24,7 @@ The workstation uses simple reusable Three.js geometry with a demand-rendered Re
 
 ## Content and routes
 
-- Kurt-OS About is a compact profile: portrait/name/role and wrapping résumé action, a 24px statement, the proof line and one biography paragraph, and paired Education/Current role rows. A single 24px inset (12px mobile) aligns all content with 16px gaps. Container queries stack actions and facts below 480px of app content width. Classic keeps the original editorial presentation. `#about` belongs to the app root; route entry starts at the profile while app/view changes preserve scroll. Validate using `scripts/verify-about-layout.mjs`.
+- Kurt-OS About is a compact profile: portrait/name/role and wrapping résumé action, a 24px statement, the proof line, one biography paragraph and one line about AI, and paired Education/Current role rows. A single 24px inset (12px mobile) aligns all content with 16px gaps. Container queries stack actions and facts below 480px of app content width. Classic keeps the original editorial presentation. `#about` belongs to the app root; route entry starts at the profile while app/view changes preserve scroll. Validate using `scripts/verify-about-layout.mjs`.
 
 The single source of portfolio facts remains src/data/projectData.js with current React section components and public assets. Keep all seven projects in this order: Verve, PMPC PIS, WorkForce/DTR, General Merchandise, Better San Jose (BetterLGU), Gym Management System, CS Form No. 6 (Job Hunt Ledger and Kanban were removed on purpose, DECISIONS.md 2026-12-17). Preserve ownership wording, release caveats, project screenshots, website/code links, the OJT 98/100 rating and 342 hours, and current job and education dates. Ongoing work shows only a start date.
 
@@ -105,7 +105,7 @@ Section headers keep their titles without generic category labels or explanatory
 
 ## PMPC contribution coverage
 
-The PIS, WorkForce/DTR, and General Merchandise cards remain compact Decision/Result summaries. Their existing case-study dialogs group the contributions since September 16, 2026 (ongoing, no end date) without introducing a changelog interface. PIS includes accounting work and the later deployed loan, assistant, statement, and redesign work. WorkForce and General Merchandise describe confirmed releases (the General Merchandise audit overhaul deployed on November 19); the caveats that are still true stay visible (no live check of the Dues page, Payroll day button, and Step 3; no live test of the cashier punch, scanner, and printer). Keep inherited ownership, original project order, screenshots, links, and classic layout. See docs/pmpc-contribution-audit.md for evidence and limits.
+The PIS, WorkForce/DTR, and General Merchandise cards remain compact Decision/Result summaries. Their existing case-study dialogs group the contributions since September 16, 2026 (ongoing, no end date) without introducing a changelog interface. Every story is short: at most seven contributions, shown without a fold, and one line under the heading that says whose work it is. The first picture shows the app at work with made-up data (PRACTICE COPY). Caveats that are still true stay visible under Trade-offs (newest pages not yet checked with a real sign-in; offline selling, printer and scanner not yet checked on the store's own devices). Keep inherited ownership, original project order, screenshots, links, and classic layout. See docs/pmpc-contribution-audit.md for evidence and limits.
 
 ## Recruiter-facing polish
 

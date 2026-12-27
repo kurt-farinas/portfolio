@@ -3,30 +3,6 @@
     "width": 1440,
     "height": 900
   },
-  "/gym-admin.png": {
-    "width": 1920,
-    "height": 1080
-  },
-  "/gym-client.png": {
-    "width": 1919,
-    "height": 1075
-  },
-  "/gym-trainer.png": {
-    "width": 1919,
-    "height": 1078
-  },
-  "/hris-admin.png": {
-    "width": 1919,
-    "height": 1079
-  },
-  "/hris-applicant.png": {
-    "width": 1909,
-    "height": 912
-  },
-  "/hris-approver.png": {
-    "width": 1919,
-    "height": 1079
-  },
   "/images/certificates/ai-dev-ph-all-four.png": {
     "width": 1458,
     "height": 1016
@@ -271,7 +247,39 @@
     "width": 1440,
     "height": 900
   },
+  "/images/projects/gym-equipment.jpg": {
+    "width": 1440,
+    "height": 900
+  },
+  "/images/projects/gym-member-plans.jpg": {
+    "width": 1440,
+    "height": 900
+  },
+  "/images/projects/gym-trainer-plan.jpg": {
+    "width": 1440,
+    "height": 900
+  },
+  "/images/projects/hris-approver.jpg": {
+    "width": 1440,
+    "height": 900
+  },
+  "/images/projects/hris-form.jpg": {
+    "width": 1440,
+    "height": 900
+  },
+  "/images/projects/hris-print.jpg": {
+    "width": 1440,
+    "height": 900
+  },
+  "/images/projects/pmpc-gen-mdse-audit.jpg": {
+    "width": 1440,
+    "height": 900
+  },
   "/images/projects/pmpc-gen-mdse-count.jpg": {
+    "width": 1440,
+    "height": 900
+  },
+  "/images/projects/pmpc-gen-mdse-till.jpg": {
     "width": 1440,
     "height": 900
   },
@@ -283,13 +291,25 @@
     "width": 1425,
     "height": 958
   },
-  "/images/projects/pmpc-pis.png": {
+  "/images/projects/pmpc-pis-member.jpg": {
     "width": 1440,
-    "height": 1000
+    "height": 900
   },
-  "/images/projects/pmpc-workforce-dashboard.png": {
+  "/images/projects/pmpc-pis-petty-cash.jpg": {
     "width": 1440,
-    "height": 1000
+    "height": 900
+  },
+  "/images/projects/pmpc-workforce-admin.jpg": {
+    "width": 1440,
+    "height": 900
+  },
+  "/images/projects/pmpc-workforce-payroll.jpg": {
+    "width": 1440,
+    "height": 900
+  },
+  "/images/projects/pmpc-workforce-staff.jpg": {
+    "width": 1440,
+    "height": 900
   },
   "/images/projects/pmpc-workforce.png": {
     "width": 1440,
@@ -318,30 +338,6 @@
   "/optimized/boiyets-landing.png.webp": {
     "width": 1440,
     "height": 900
-  },
-  "/optimized/gym-admin.png.webp": {
-    "width": 1920,
-    "height": 1080
-  },
-  "/optimized/gym-client.png.webp": {
-    "width": 1919,
-    "height": 1075
-  },
-  "/optimized/gym-trainer.png.webp": {
-    "width": 1919,
-    "height": 1078
-  },
-  "/optimized/hris-admin.png.webp": {
-    "width": 1919,
-    "height": 1079
-  },
-  "/optimized/hris-applicant.png.webp": {
-    "width": 1909,
-    "height": 912
-  },
-  "/optimized/hris-approver.png.webp": {
-    "width": 1919,
-    "height": 1079
   },
   "/optimized/images/certificates/ai-dev-ph-all-four.png.webp": {
     "width": 1458,
@@ -455,7 +451,39 @@
     "width": 1440,
     "height": 900
   },
+  "/optimized/images/projects/gym-equipment.jpg.webp": {
+    "width": 1440,
+    "height": 900
+  },
+  "/optimized/images/projects/gym-member-plans.jpg.webp": {
+    "width": 1440,
+    "height": 900
+  },
+  "/optimized/images/projects/gym-trainer-plan.jpg.webp": {
+    "width": 1440,
+    "height": 900
+  },
+  "/optimized/images/projects/hris-approver.jpg.webp": {
+    "width": 1440,
+    "height": 900
+  },
+  "/optimized/images/projects/hris-form.jpg.webp": {
+    "width": 1440,
+    "height": 900
+  },
+  "/optimized/images/projects/hris-print.jpg.webp": {
+    "width": 1440,
+    "height": 900
+  },
+  "/optimized/images/projects/pmpc-gen-mdse-audit.jpg.webp": {
+    "width": 1440,
+    "height": 900
+  },
   "/optimized/images/projects/pmpc-gen-mdse-count.jpg.webp": {
+    "width": 1440,
+    "height": 900
+  },
+  "/optimized/images/projects/pmpc-gen-mdse-till.jpg.webp": {
     "width": 1440,
     "height": 900
   },
@@ -463,13 +491,25 @@
     "width": 1440,
     "height": 900
   },
-  "/optimized/images/projects/pmpc-pis.png.webp": {
+  "/optimized/images/projects/pmpc-pis-member.jpg.webp": {
     "width": 1440,
-    "height": 1000
+    "height": 900
   },
-  "/optimized/images/projects/pmpc-workforce-dashboard.png.webp": {
+  "/optimized/images/projects/pmpc-pis-petty-cash.jpg.webp": {
     "width": 1440,
-    "height": 1000
+    "height": 900
+  },
+  "/optimized/images/projects/pmpc-workforce-admin.jpg.webp": {
+    "width": 1440,
+    "height": 900
+  },
+  "/optimized/images/projects/pmpc-workforce-payroll.jpg.webp": {
+    "width": 1440,
+    "height": 900
+  },
+  "/optimized/images/projects/pmpc-workforce-staff.jpg.webp": {
+    "width": 1440,
+    "height": 900
   },
   "/optimized/images/projects/pmpc-workforce.png.webp": {
     "width": 1440,
