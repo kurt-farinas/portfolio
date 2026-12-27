@@ -1,3 +1,12 @@
+## 2026-12-27 11:50 — bcac125 — New Store and DTR pictures (PR #22)
+- By: Claude Code (fix-549), requested by Kurt Fariñas (yes via inbox Q324 A)
+- Card: #549
+- Code: dbcbf2e → bcac125 (merge of PR #22, fix/login-pictures-549; reviewed at fad3cd6, same files as the tested 46e26b7)
+- Migrations: none
+- Backup: none (static site; roll back by redeploying dbcbf2e in Vercel)
+- Data changes: none
+- Verified: read-only checks on https://kurt-farinas-portfolio.vercel.app, before and after: /, /professional and /projects (1440×900), /projects and /#about on a 390×844 phone return 200 with no console or page errors. After: the five new picture files (Store and DTR sign-in, stock count, both room pictures) are byte for byte the ones in the commit, and the Store story shows the Sign-in screen and Stock count tabs. Not checked on live: the Store frame in the live 3D room (checked on the same build before the merge), a real phone.
+
 ## 2026-12-26 22:08 — 8e1ad32 — Faster start of the 3D desk, and it rests (PR #18, look C part 3b)
 - By: Claude Code (planner-502h, builder-502i), requested by Kurt Fariñas (yes via inbox Q292 A)
 - Card: #502
