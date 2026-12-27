@@ -19,10 +19,10 @@ describe('the framed projects and certificates on the back wall', () => {
 
   it('hangs three projects and two certificates, each under its own name', () => {
     expect(WALL_FRAMES.map(frame => frame.label)).toEqual(['Verve', 'Better San Jose (BetterLGU)', 'AI Fluency: Framework and foundations', 'PMPC General Merchandise', 'DepEd SIPP OJT Certificate of Completion']);
-    expect(WALL_FRAMES.map(frame => frame.picture)).toEqual(['/images/projects/verve-landing.png', '/images/projects/better-san-jose.png', '/images/certificates/claude-academy-ai-fluency.png', '/images/projects/pmpc-gen-mdse.jpg', '/images/certificates/deped-sipp-ojt.jpg']);
+    expect(WALL_FRAMES.map(frame => frame.picture)).toEqual(['/images/projects/verve-landing.png', '/images/projects/better-san-jose.png', '/images/certificates/claude-academy-ai-fluency.png', '/images/projects/pmpc-gen-mdse-till.jpg', '/images/certificates/deped-sipp-ojt.jpg']);
   });
 
-  it.each([['Verve', /verveme\.com/], ['Better San Jose (BetterLGU)', /Denver Ballesteros/], ['PMPC General Merchandise', /Shared stock counting/]])('in the room picture, %s opens its own story', async (title, text) => {
+  it.each([['Verve', /verveme\.com/], ['Better San Jose (BetterLGU)', /Denver Ballesteros/], ['PMPC General Merchandise', /counting together without double counts/]])('in the room picture, %s opens its own story', async (title, text) => {
     await press('Open case study: ' + title);
     const dialog = host.querySelector('[role="dialog"][aria-modal="true"]');
     expect(dialog.textContent).toContain(title);

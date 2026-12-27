@@ -17,18 +17,7 @@ describe('React Project Data Integrity', () => {
   });
 
   it('keeps PMPC screenshot captions factual and distinct', () => {
-    expect(projectDetails.pmpcPis.previewCallout.label).toBe('PUBLIC SITE');
-    expect(projectDetails.pmpcWorkforce.previewCallout.label).toBe('SIGN-IN');
-    expect(projectDetails.pmpcWorkforce.previewCallout.note).toContain('empty credential fields');
-    expect(projectDetails.pmpcWorkforce.slides[0].src).toBe('/images/projects/pmpc-workforce.png');
-    expect(projectDetails.pmpcGenMdse.previewCallout.label).toBe('SIGN-IN');
-    expect(projectDetails.pmpcGenMdse.previewCallout.note).toContain('internal General Merchandise system');
-    expect(projectDetails.pmpcGenMdse.slides.map(slide => slide.src)).toEqual([
-      '/images/projects/pmpc-gen-mdse.jpg',
-      '/images/projects/pmpc-gen-mdse-count.jpg'
-    ]);
-    expect(projectDetails.pmpcGenMdse.slides.map(slide => slide.tab)).toEqual(['Sign-in screen', 'Stock count']);
-    expect(projectDetails.pmpcGenMdse.slides[1].label).toContain('made-up data');
+    for (const id of ['pmpcPis', 'pmpcWorkforce', 'pmpcGenMdse']) expect(projectDetails[id].previewCallout).toEqual({ label: 'PRACTICE COPY', note: 'Made-up data; no real records are shown.' });
   });
 
   it('verifies CS Form No. 6 (HRIS) metadata', () => {
@@ -38,7 +27,6 @@ describe('React Project Data Integrity', () => {
     expect(hris.highlights.length).toBeGreaterThanOrEqual(3);
     expect(hris.stack).toContain('React');
     expect(hris.stack).toContain('Inertia.js');
-    expect(hris.slides).toHaveLength(3);
   });
 
   it('verifies Boiyet Gym project Laravel 12 Rebuild details', () => {
@@ -48,48 +36,40 @@ describe('React Project Data Integrity', () => {
     expect(gym.stack).toContain('Laravel 12');
     expect(gym.stack).toContain('Inertia.js');
     expect(gym.stack).toContain('React');
-    expect(gym.badge).toContain('Laravel 12 Rebuild');
-    expect(gym.slides).toHaveLength(4);
-    expect(gym.slides[0].src).toBe('/boiyets-landing.png');
-    expect(gym.slides[1].src).toBe('/gym-admin.png');
-    expect(gym.slides[2].src).toBe('/gym-trainer.png');
-    expect(gym.slides[3].src).toBe('/gym-client.png');
+    expect(gym.badge).toBe('Solo Full-Stack');
   });
 
-  it('verifies 6 narrative career and education timeline milestones', () => {
-    expect(timelineData).toHaveLength(6);
+  it('verifies 5 career and education timeline milestones', () => {
+    expect(timelineData).toHaveLength(5);
     const titles = timelineData.map(t => t.title);
     const currentRole = timelineData.find(t => t.id === 'pmpc-role');
     expect(currentRole.title).toBe("Junior Full-Stack Developer | People's Multi-Purpose Cooperative");
     expect(currentRole.date).toBe('SEP 16, 2026 – PRESENT');
-    expect(currentRole.desc).toContain('People\'s Information System, WorkForce / DTR, and General Merchandise website');
+    expect(currentRole.desc).toBe("Work on the People's Information System, WorkForce / DTR, and the General Merchandise store system.");
     expect(timelineData.find(t => t.title === 'BS Computer Science | STI College San Jose').date).toBe('SEP 2022 – JUL 2026');
-    expect(timelineData.find(t => t.title === 'Software Developer Intern (OJT) | DepEd San Jose').desc).toContain('Denver Ballesteros developed the Laravel backend');
-    expect(timelineData.find(t => t.title === 'Software Developer Intern (OJT) | DepEd San Jose').desc).toContain('98/100 OJT rating');
-    expect(timelineData.find(t => t.title === 'Gym Management System | Thesis Defense (Defended)').desc).toContain('Solo-built and defended');
+    expect(timelineData.find(t => t.title === 'Software Developer Intern (OJT) | DepEd San Jose').desc).toContain('Denver Ballesteros built the Laravel backend');
+    expect(timelineData.find(t => t.title === 'Software Developer Intern (OJT) | DepEd San Jose').badge).toBe('98/100 OJT RATING');
     expect(titles).toContain('BS Computer Science | STI College San Jose');
     expect(titles).toContain('Software Developer Intern (OJT) | DepEd San Jose');
-    expect(titles).toContain('Gym Management System | Thesis Defense (Defended)');
   });
 
-  it('verifies 5 curated honors, certifications, and leadership roles', () => {
-    expect(awardsData).toHaveLength(5);
+  it('verifies 4 curated honors, certifications, and leadership roles', () => {
+    expect(awardsData).toHaveLength(4);
     const titles = awardsData.map(a => a.title);
     expect(titles).toContain('ThinkQuest Champion | Tagisan ng Talino');
     expect(titles).toContain('Alumni President | Batch 2026 Graduates');
-    expect(titles).toContain('DepEd SIPP OJT Certificate of Completion');
     expect(titles).toContain('Introduction to Cybersecurity');
     expect(titles).toContain('Java Fundamentals | Terms 1 & 2');
   });
 
-  it('lists seven certificates with images and https verify links only where issued', () => {
-    expect(certificatesData).toHaveLength(7);
+  it('lists six certificates with images and https verify links only where issued', () => {
+    expect(certificatesData).toHaveLength(6);
     certificatesData.forEach(c => {
       expect(c.image.startsWith('/images/certificates/')).toBe(true);
       expect(c.alt.length).toBeGreaterThan(20);
       if (c.verifyUrl) expect(c.verifyUrl.startsWith('https://')).toBe(true);
     });
-    expect(certificatesData.filter(c => c.verifyUrl)).toHaveLength(5);
+    expect(certificatesData.filter(c => c.verifyUrl)).toHaveLength(4);
   });
 
   it('verifies gearCatalogData definitions and section mapping', () => {
@@ -168,10 +148,10 @@ describe('Honest, stronger content (card #279)', () => {
     for (const field of ['problem', 'decision', 'implementation', 'tradeoffs', 'result']) expect(study?.[field]?.trim().length, id + '.' + field).toBeGreaterThan(40);
   });
   it('keeps confirmed claims: CS Form 6 frontend ownership and the solo gym thesis', () => {
-    expect(projectDetails.hris.desc).toContain('100% of frontend');
-    expect(projectDetails.hris.caseStudy.problem).toContain('30 years old and above');
-    expect(projectDetails.gym.desc).toContain('my thesis groupmates tested it');
-    expect(projectDetails.gym.desc).toContain('found security gaps in the first version and rebuilt it');
+    expect(projectDetails.hris.desc).toBe('I built all the screens; Denver Ballesteros built the backend.');
+    expect(projectDetails.hris.caseStudy.problem).toContain('30 and above');
+    expect(projectDetails.gym.desc).toBe('My thesis, built alone. The rebuild is a demo with made-up data.');
+    expect(projectDetails.gym.caseStudy.problem).toContain('security gaps');
   });
   it('has a proof line', () => {
     expect(portfolioProfile.proof).toBe("Now building member, attendance and payroll systems at People's Multi-Purpose Cooperative · OJT rated 98/100.");
@@ -238,5 +218,46 @@ describe('Verve entry (card #459)', () => {
   it('names no owner, client or person', () => {
     const text = JSON.stringify(verve) + JSON.stringify(timelineData.find(item => item.id === 'verve-role'));
     expect(text).not.toMatch(/owner|client|founder|backend|repo/i);
+  });
+});
+
+describe('Project text brought up to date and shortened (card #502, part 4b)', () => {
+  const words = text => text.trim().split(/\s+/).length;
+  it.each(featuredProjectIds)('%s has at most 7 contributions and 150 words of case study', id => {
+    expect(projectDetails[id].highlights.length).toBeLessThanOrEqual(7);
+    expect(words(Object.values(projectDetails[id].caseStudy).join(' '))).toBeLessThanOrEqual(150);
+  });
+  const files = dir => fs.readdirSync(dir, { withFileTypes: true }).flatMap(item => item.isDirectory() ? files(dir + '/' + item.name) : /\.(jsx?|css)$/.test(item.name) ? [dir + '/' + item.name] : []);
+  it.each(['four-step', 'Calm', 'game portal', 'public arcade', 'nine dark', 'half a day', '86 protected', 'Chart.js Analytics', 'recorded reason', 'not a live sale'])('no longer says "%s" anywhere in src', claim => {
+    expect(files('src').filter(file => fs.readFileSync(file, 'utf8').includes(claim))).toEqual([]);
+  });
+  // The first picture is the one on the card and in the room frame: the app at work.
+  it.each(Object.entries({
+    verve: ['verve-landing.png'],
+    pmpcPis: ['pmpc-pis-petty-cash.jpg', 'pmpc-pis-member.jpg', 'pmpc-pis-landing.webp'],
+    pmpcWorkforce: ['pmpc-workforce-payroll.jpg', 'pmpc-workforce-staff.jpg', 'pmpc-workforce-admin.jpg', 'pmpc-workforce.png'],
+    pmpcGenMdse: ['pmpc-gen-mdse-till.jpg', 'pmpc-gen-mdse-count.jpg', 'pmpc-gen-mdse-audit.jpg', 'pmpc-gen-mdse.jpg'],
+    betterSanJose: ['better-san-jose.png'],
+    gym: ['gym-trainer-plan.jpg', 'gym-member-plans.jpg', 'gym-equipment.jpg', '/boiyets-landing.png'],
+    hris: ['hris-form.jpg', 'hris-approver.jpg', 'hris-print.jpg']
+  }))('%s shows its pictures in order, and each one is there', (id, names) => {
+    expect(projectDetails[id].slides.map(slide => slide.src)).toEqual(names.map(name => name.startsWith('/') ? name : '/images/projects/' + name));
+    for (const { src, tab } of projectDetails[id].slides) {
+      expect(fs.existsSync('public' + src), src).toBe(true);
+      expect(tab.split(' ').length, tab).toBeLessThanOrEqual(2);
+    }
+  });
+  it('claims no more than the systems show', () => {
+    const { pmpcWorkforce, hris, gym, betterSanJose } = projectDetails;
+    // The one-page payroll went live after the last payroll: the 1 to 2 hours are not its doing.
+    expect(pmpcWorkforce.decisionSummary).not.toMatch(/one page|Excel/);
+    expect(pmpcWorkforce.caseStudy.decision).not.toMatch(/one page|Excel/);
+    expect(pmpcWorkforce.caseStudy.tradeoffs).toContain('has not run a real payroll yet');
+    // Finalize waits for every open question.
+    expect(JSON.stringify(pmpcWorkforce)).not.toContain('instead of blocking');
+    expect(pmpcWorkforce.caseStudy.decision).toContain('answered before the payroll is final');
+    expect(hris.highlights.join(' ')).not.toMatch(/return a leave/);
+    expect(gym.highlights.join(' ')).not.toMatch(/receipt/i);
+    expect(betterSanJose.caseStudy.implementation).toContain('Denver Ballesteros built');
   });
 });

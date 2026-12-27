@@ -34,9 +34,9 @@ describe('Profile introduction and original imagery', () => {
   });
   it('renders original screenshots with their original dimensions in any scheme', async () => {
     document.documentElement.dataset.theme = 'dark';
-    await act(async () => root.render(<PortfolioImage src="hris-admin.png" alt="Admin dashboard" />));
+    await act(async () => root.render(<PortfolioImage src="boiyets-landing.png" alt="Admin dashboard" />));
     const image = host.querySelector('img');
-    expect(image.getAttribute('src')).toBe('/optimized/hris-admin.png.webp');
+    expect(image.getAttribute('src')).toBe('/optimized/boiyets-landing.png.webp');
     expect(Number(image.getAttribute('width'))).toBeGreaterThan(0);
     expect(Number(image.getAttribute('height'))).toBeGreaterThan(0);
     expect(image.getAttribute('loading')).toBe('lazy');
@@ -45,10 +45,10 @@ describe('Profile introduction and original imagery', () => {
   });
   it('falls back to the original file when the WebP copy fails, then reports a second failure', async () => {
     const onError = vi.fn();
-    await act(async () => root.render(<PortfolioImage src="/hris-admin.png" alt="Admin dashboard" onError={onError} />));
+    await act(async () => root.render(<PortfolioImage src="/boiyets-landing.png" alt="Admin dashboard" onError={onError} />));
     const image = host.querySelector('img');
     await act(async () => image.dispatchEvent(new Event('error')));
-    expect(image.getAttribute('src')).toBe('/hris-admin.png');
+    expect(image.getAttribute('src')).toBe('/boiyets-landing.png');
     expect(onError).not.toHaveBeenCalled();
     await act(async () => image.dispatchEvent(new Event('error')));
     expect(onError).toHaveBeenCalledTimes(1);

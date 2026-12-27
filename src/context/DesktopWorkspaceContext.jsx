@@ -3,7 +3,6 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { featuredProjectIds } from '../data/projectData';
 
 export const DESKTOP_APPS = [
-  { id: 'my-computer', label: 'My Computer', glyph: 'C', description: 'Browse the portfolio as drives' },
   { id: 'classic', label: 'Professional', glyph: 'K', description: 'Projects, experience and résumé on plain pages' },
   { id: 'about', label: 'About', glyph: 'K', description: 'Profile and background' },
   { id: 'projects', label: 'Projects', glyph: '▧', description: `${featuredProjectIds.length} projects and case studies` },
@@ -17,8 +16,9 @@ export const DESKTOP_APPS = [
   { id: 'kurtordle', label: 'KurtOrdle', glyph: 'W', description: 'Five-letter portfolio mini-game' },
   { id: 'bugsweeper', label: 'Bugsweeper', glyph: 'S', description: 'Find the bugs without stepping on one' },
   { id: 'bughunter', label: 'BugHunter 3D', glyph: 'B', description: 'Fictional raycaster mini-game' },
+  { id: 'my-computer', label: 'Achievements', glyph: '★', description: 'What you have found in Kurt-OS so far' },
   { id: 'terminal', label: 'Terminal', glyph: '>', description: 'Simulated portfolio commands' },
-  { id: 'credits', label: 'Credits', glyph: 'i', description: 'Verified profile and interface credits' }
+  { id: 'credits', label: 'Credits', glyph: 'i', description: 'What Kurt-OS is built with' }
 ];
 
 // Games always open full-window so they are playable straight away.
@@ -30,7 +30,8 @@ const APP_RECTS = {
   about: { x: 6, y: 3, width: 72, height: 92 },
   recognition: { x: 16, y: 6, width: 72, height: 88 },
   stack: { x: 24, y: 14, width: 66, height: 64 },
-  contact: { x: 33, y: 2, width: 65, height: 94 }
+  contact: { x: 33, y: 2, width: 65, height: 94 },
+  credits: { x: 28, y: 22, width: 48, height: 36 }
 };
 
 // Matches the <title> in index.html.

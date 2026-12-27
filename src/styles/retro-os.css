@@ -97,10 +97,10 @@
 /* App content reads like a Win98 program: etched dividers, group boxes, sunken pictures, raised tags. Text sizes stay readable. */
 :is(.desktop-app-scroll, .modal-card) { --border: var(--retro-etch); }
 :is(.desktop-app-scroll, .modal-card) :is(h1, h2, h3, h4) { letter-spacing: 0; font-weight: 700; }
-:is(.desktop-app-scroll, .modal-card) :is(.studio-project-detail, .studio-project-case-item) { padding: 16px 20px 20px; border: 2px groove var(--retro-etch); }
+:is(.desktop-app-scroll, .modal-card) .studio-project-detail { padding: 16px 20px 20px; border: 2px groove var(--retro-etch); }
 .desktop-app-scroll .studio-project-detail-list { gap: 20px; }
 :is(.desktop-app-scroll, .modal-card) :is(.studio-project-detail-preview, .studio-project-preview, .gear-media-box, .studio-portrait-frame, .case-study-item, .deck-photo-card) { border: 2px inset var(--retro-etch); }
-:is(.desktop-app-scroll, .modal-card) :is(.studio-proof, .tech-pill, .stamp, .modal-badge, .studio-stack-item, .studio-project-detail-stack li, .studio-project-preview-label) { border: 2px outset var(--retro-etch); background: var(--retro-chrome); color: var(--retro-ink); }
+:is(.desktop-app-scroll, .modal-card) :is(.studio-proof, .tech-pill, .stamp, .modal-badge, .studio-stack-item, .studio-project-preview-label) { border: 2px outset var(--retro-etch); background: var(--retro-chrome); color: var(--retro-ink); }
 .retro-profile-facts { display: grid; gap: 16px; font-size: var(--type-body); }
 .retro-profile-facts dt { font-weight: 600; }
 .retro-profile-facts dd { margin: 0; color: var(--muted); }
@@ -152,7 +152,6 @@
 .retro-terminal-app form { display: flex; align-items: end; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
 .retro-terminal-app label { flex: 1; min-width: 140px; }
 .retro-terminal-app input { font-family: monospace; }
-.retro-credits ul { padding-left: 24px; }
 .retro-sweeper-levels { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
 .retro-extra-app .retro-sweeper-levels button[aria-pressed='true'] { border-color: var(--retro-edge) var(--retro-highlight) var(--retro-highlight) var(--retro-edge); background: var(--retro-highlight); color: var(--retro-edge); }
 .retro-extra-app .retro-sweeper-levels button:disabled { opacity: 0.55; cursor: not-allowed; }
@@ -179,15 +178,9 @@
 .retro-sweeper-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 12px; }
 .retro-sweeper-counter { min-width: 120px; padding: 8px 10px; border: 2px solid; border-color: var(--retro-edge) var(--retro-highlight) var(--retro-highlight) var(--retro-edge); background: var(--paper); color: var(--ink); font: 700 14px/1.4 monospace; }
 .retro-sweeper-best { font-size: 14px; }
-.retro-achievements-title { margin: 24px 0 4px; font-size: 20px; }
 .retro-achievement-list { display: grid; gap: 8px; padding: 0; list-style: none; }
 .retro-achievement-list li { display: flex; gap: 10px; padding: 8px 10px; border: 2px groove var(--retro-etch); }
 .retro-achievement-list li > span:first-child { font-weight: 700; }
-.retro-drive-list { display: grid; gap: 8px; padding: 0; list-style: none; }
-.retro-drive-list button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 8px 12px; text-align: left; }
-.retro-drive-list button > span { display: grid; gap: 2px; }
-.retro-drive-list button > span > span { font-weight: 400; }
-.retro-credits li { margin: 0 0 12px; }
 .retro-mail-form { display: grid; gap: 16px; width: 100%; }
 .retro-mail-form > p { margin: 0; }
 .retro-mail-to { overflow-wrap: anywhere; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
@@ -284,7 +277,6 @@
   .desktop-app-scroll { font-size: var(--type-body); line-height: 1.6; }
   .desktop-app-scroll h1 { font-size: var(--type-mobile-heading); line-height: 1.25; }
   .desktop-app-scroll .studio-container { width: min(100%, var(--content-width)); padding-inline: 12px; }
-  .desktop-app-scroll :is(.studio-project-page-header h1, .studio-archive-header h1) { font-size: var(--type-mobile-heading); }
   .desktop-app-scroll :is(.studio-hero, .studio-after-hours, .studio-project-page) { padding-top: 16px; }
   .desktop-app-scroll .studio-archive-section { padding-top: 0; }
   .desktop-app-scroll .studio-profile-row { gap: 12px; }
@@ -293,12 +285,12 @@
   .desktop-app-scroll .studio-hero-actions { margin-top: 16px; }
   .desktop-app-scroll .studio-hero { padding-bottom: 20px; }
   .desktop-app-scroll .studio-about { padding-block: 8px 20px; }
-  .desktop-app-scroll .studio-about-lead { font-size: var(--type-body); line-height: 1.6; }
+  .desktop-app-scroll .studio-about-lead, .desktop-app-scroll .studio-about-ai { font-size: var(--type-body); line-height: 1.6; }
   .desktop-app-scroll :is(.desktop-contact-app, .desktop-document-app, .retro-extra-app) { padding-inline: 12px; }
   .desktop-app-scroll .retro-profile-facts { padding-inline: 12px; }
   .desktop-app-scroll .studio-project-detail.is-compact .studio-project-detail-preview img { max-height: 160px; object-fit: cover; object-position: top center; }
-  .desktop-app-scroll .studio-project-detail.is-compact > .studio-project-detail-preview { margin-bottom: 16px; }
-  .desktop-app-scroll .studio-project-detail.is-compact .studio-project-detail-content { margin-top: 16px; gap: 16px; }
+  .desktop-app-scroll .studio-project-detail.is-compact { gap: 16px; }
+  .desktop-app-scroll .studio-project-detail.is-compact .studio-project-detail-content { gap: 16px; }
   .desktop-workspace :is(button, a, [role='button']) { touch-action: manipulation; }
   /* 2px offset keeps the full outline inside the compact mobile title bar and toolbar. */
   .desktop-workspace :is(button, a, [role='button']):focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
@@ -351,7 +343,7 @@
 .desktop-about-app .studio-hero-name { max-width: none; margin-top: 16px; font-size: var(--type-mobile-heading); line-height: 1.25; }
 .desktop-about-app .studio-hero-actions { margin-top: 16px; }
 .desktop-about-app .studio-about-copy { display: grid; gap: 16px; }
-.desktop-about-app .studio-about-lead { font-size: var(--type-body); line-height: 1.6; }
+.desktop-about-app .studio-about-lead, .desktop-about-app .studio-about-ai { font-size: var(--type-body); line-height: 1.6; }
 .desktop-about-app .retro-profile-facts { margin: 0; padding: 16px 0 0; border-top: 1px solid var(--border); }
 .desktop-about-app .retro-profile-facts > div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; }
 .desktop-about-app .mobile-workbench { margin: 0; }

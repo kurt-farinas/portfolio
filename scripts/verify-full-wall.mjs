@@ -12,7 +12,7 @@ await fs.mkdir(output, { recursive: true });
 const FRAMES = {
   verve: ['Verve', [1.05, 0.65], { story: 'verveme.com' }],
   sanJose: ['Better San Jose (BetterLGU)', [1.05, 0.65], { story: 'Denver Ballesteros' }],
-  store: ['PMPC General Merchandise', [0.95, 0.59], { story: 'shared stock counting' }],
+  store: ['PMPC General Merchandise', [0.95, 0.59], { story: 'counting together without double counts' }],
   fluency: ['AI Fluency: Framework and foundations', [0.67, 0.49], { picture: 'claude-academy-ai-fluency', link: 'https://academy.claude.com/verify/a70af94a367bb252c3d9ee389f8287c3' }],
   ojt: ['DepEd SIPP OJT Certificate of Completion', [0.54, 0.36], { picture: 'deped-sipp-ojt' }]
 };

@@ -1,0 +1,190 @@
+import React, { act } from 'react';
+import fs from 'node:fs';
+import { createRoot } from 'react-dom/client';
+import { MemoryRouter } from 'react-router-dom';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { AppContent } from '../src/App.jsx';
+import { ThemeProvider } from '../src/context/ThemeContext';
+import { ModalProvider } from '../src/context/ModalContext';
+import { awardsData, certificatesData, featuredProjectIds, projectDetails, timelineData } from '../src/data/projectData';
+import { portfolioCommand } from '../src/data/portfolioFacts';
+
+// Card #502, part 4: every fact is told once. Counts and wordings come from the approved plan.
+describe('Fewer words', () => {
+  let host, root, oldMedia, oldWidth, oldShow, oldClose;
+  // The lazy parts are loaded once up front, so a busy PC cannot run a test out of time.
+  beforeAll(() => Promise.all([import('../src/pages/ClassicPortfolio'), import('../src/components/desktop/RetroExtraApps')]), 60000);
+  beforeEach(() => {
+    vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
+    vi.stubGlobal('CSS', { escape: value => value });
+    vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} });
+    vi.stubGlobal('IntersectionObserver', class { observe() {} unobserve() {} disconnect() {} });
+    Element.prototype.scrollIntoView = vi.fn(); window.scrollTo = vi.fn();
+    oldMedia = window.matchMedia; oldWidth = window.innerWidth;
+    Object.defineProperty(window, 'innerWidth', { configurable: true, value: 375 });
+    window.matchMedia = query => ({ matches: false, media: query, addEventListener() {}, removeEventListener() {} });
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
+    oldShow = HTMLDialogElement.prototype.showModal; oldClose = HTMLDialogElement.prototype.close;
+    HTMLDialogElement.prototype.showModal = function () { this.open = true; };
+    HTMLDialogElement.prototype.close = function () { this.open = false; };
+    sessionStorage.setItem('kurt-os-boot-seen', 'true');
+    host = document.createElement('div'); document.body.append(host); root = createRoot(host);
+  });
+  afterEach(async () => {
+    await act(async () => root.unmount()); host.remove();
+    window.matchMedia = oldMedia; Object.defineProperty(window, 'innerWidth', { configurable: true, value: oldWidth });
+    HTMLDialogElement.prototype.showModal = oldShow; HTMLDialogElement.prototype.close = oldClose;
+    delete document.documentElement.dataset.mode;
+    vi.restoreAllMocks(); vi.unstubAllGlobals(); sessionStorage.clear(); localStorage.clear();
+  });
+  const mount = async (path, professional = false) => {
+    if (professional) sessionStorage.setItem('kurt-os-classic', 'true');
+    await act(async () => root.render(<MemoryRouter initialEntries={[path]}><ThemeProvider><ModalProvider><AppContent /></ModalProvider></ThemeProvider></MemoryRouter>));
+    for (let i = 0; i < 5; i += 1) await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
+  };
+  const button = (name, scope = host) => [...scope.querySelectorAll('button')].find(item => (item.getAttribute('aria-label') || item.textContent.trim()) === name);
+  const click = async element => act(async () => element.click());
+  const count = (text, part) => text.split(part).length - 1;
+
+  it('6: the Professional Projects page is seven short rows, and the story is only in View project', async () => {
+    await mount('/projects', true);
+    const rows = [...host.querySelectorAll('.studio-project-detail')];
+    expect(rows.map(row => row.id)).toEqual(['verve', 'pmpc-pis', 'pmpc-workforce', 'pmpc-gen-mdse', 'better-san-jose', 'gym', 'hris']);
+    for (const [index, row] of rows.entries()) {
+      const project = projectDetails[featuredProjectIds[index]];
+      expect(row.firstElementChild.tagName, row.id).toBe('FIGURE');
+      expect(row.querySelector('h2').textContent).toBe(project.title);
+      expect(row.textContent).toContain(project.cardSummary);
+      if (project.previewCallout) expect(row.textContent).toContain(project.previewCallout.note);
+      for (const text of [...Object.values(project.caseStudy), ...project.highlights]) expect(row.textContent).not.toContain(text);
+      expect(row.querySelectorAll('h3, h4, ul')).toHaveLength(0);
+    }
+    expect(host.querySelector('#hris').textContent).toContain('Live demo and source are not public');
+    expect(host.querySelector('#verve').textContent).toContain('Frontend and UI/UX Developer · Live site');
+    expect(host.querySelector('#verve').textContent).not.toContain('Live Product');
+    expect(host.querySelector('#gym').textContent).toContain('Thesis Project');
+  });
+
+  it('6: each of the seven dialogs holds the whole story under real headings', async () => {
+    await mount('/projects', true);
+    for (const key of featuredProjectIds) {
+      const project = projectDetails[key];
+      await click(button('View project: ' + project.title));
+      const dialog = host.querySelector('#projectModal');
+      const texts = [...dialog.querySelectorAll('.case-study-item p')].map(item => item.textContent);
+      const { problem, decision, implementation, tradeoffs, result } = project.caseStudy;
+      expect(texts, key).toEqual([problem, decision, implementation, tradeoffs, result]);
+      expect([...dialog.querySelectorAll('.modal-list li')].map(item => item.textContent)).toEqual(project.highlights);
+      expect([...dialog.querySelectorAll('.stack-row span')].map(item => item.textContent)).toEqual(project.stack);
+      const linked = project.demoUrl || project.codeUrl || project.websiteUrl;
+      expect([...dialog.querySelectorAll('h4')].map(item => item.textContent)).toEqual(['Engineering Case Study', 'Contributions', 'Technologies', ...(linked ? ['Project Links & Resources'] : [])]);
+      expect([...dialog.querySelectorAll('h5')].map(item => item.textContent)).toEqual(['Problem', 'Decision', 'Implementation', 'Trade-offs', 'Result']);
+      await click(button('Close project modal'));
+    }
+  });
+
+  it('7 and 10: Career has five entries, two of them one line, and the thesis under the college', async () => {
+    expect(timelineData).toHaveLength(5);
+    await mount('/', true);
+    const items = [...host.querySelectorAll('.studio-timeline-item')];
+    expect(items).toHaveLength(5);
+    const entry = title => items.find(item => item.querySelector('h3').textContent === title);
+    for (const title of ['Frontend and UI/UX Developer | Verve', 'Frontend Co-Developer | Better San Jose (BetterLGU)']) {
+      expect(entry(title).querySelectorAll('.studio-timeline-copy > p'), title).toHaveLength(0);
+      expect(entry(title).querySelector('.studio-proof')).toBeTruthy();
+    }
+    expect(entry('BS Computer Science | STI College San Jose').textContent).toContain('Thesis: gym system, defended Nov 2025');
+    const ojt = entry('Software Developer Intern (OJT) | DepEd San Jose').textContent;
+    expect(count(ojt, '98/100')).toBe(1);
+    expect(ojt).toContain('98/100 OJT RATING');
+    expect(ojt).toContain('342 HOURS');
+    expect(host.textContent).not.toContain('Thesis Defense (Defended)');
+  });
+
+  it('7: the two facts only the gym entry held are in the gym story, on one line', () => {
+    const line = projectDetails.gym.highlights.filter(item => /low-stock POS alerts/.test(item));
+    expect(line).toHaveLength(1);
+    expect(line[0]).toContain('my thesis groupmates tested it');
+  });
+
+  it('7: the Terminal prints the badge and no empty line', () => {
+    const { lines } = portfolioCommand('experience');
+    expect(lines.every(line => typeof line === 'string' && line.trim())).toBe(true);
+    // Five titles, three sentences, five badges.
+    expect(lines).toHaveLength(13);
+    expect(lines).toContain('98/100 OJT RATING');
+    expect(lines).toContain('FEB - MAR 2026 (342 HOURS) | Software Developer Intern (OJT) | DepEd San Jose');
+  });
+
+  it('10: the sentence for Verve does not start with the role again', () => {
+    expect(projectDetails.verve.cardSummary).not.toMatch(/frontend and ui\/ux/i);
+    for (const fact of ['live social network', 'front page', 'feed', 'chats', 'profiles']) expect(projectDetails.verve.cardSummary).toContain(fact);
+  });
+
+  it.each([['Professional', '/', true], ['Creative', '/#about', false]])('8: About on the %s side says once where Kurt works, and how he uses AI', async (side, path, professional) => {
+    await mount(path, professional);
+    const about = host.querySelector('.studio-about').textContent;
+    expect(about).toBe("Now building member, attendance and payroll systems at People's Multi-Purpose Cooperative · OJT rated 98/100.Previously, I built all the screens of DepEd San Jose City's CS Form No. 6 system, and built and defended Boiyet's Fitness gym system alone.I plan, decide and check the work, and use Claude Code to build it.");
+  });
+
+  it('9: four awards and six certificates, four with a Verify link', async () => {
+    expect(awardsData.map(item => item.id)).toEqual(['thinkquest-champ', 'alumni-president', 'cisco-cyber', 'java-oracle']);
+    expect(certificatesData).toHaveLength(6);
+    await mount('/', true);
+    expect(host.querySelectorAll('.studio-award')).toHaveLength(4);
+    expect(host.querySelectorAll('.studio-cert')).toHaveLength(6);
+    expect(host.querySelectorAll('.studio-cert-verify')).toHaveLength(4);
+    const gallery = host.querySelector('.studio-cert-grid').textContent;
+    expect(gallery).toContain('DepEd SIPP OJT Certificate of Completion');
+    expect(gallery).toContain('All four courses');
+    expect(gallery).not.toContain('Building and shipping software with AI');
+    for (const file of ['public/images/certificates/ai-dev-ph-fundamentals.png', 'public/optimized/images/certificates/ai-dev-ph-fundamentals.png.webp']) expect(fs.existsSync(file), file).toBe(false);
+  });
+
+  it('11: Credits says only what Kurt-OS is built with', async () => {
+    await mount('/#credits');
+    const credits = host.querySelector('[data-app-scroll="credits"]');
+    expect(credits.querySelectorAll('p')).toHaveLength(1);
+    for (const tool of ['React', 'Vite', 'Three.js', 'React Three Fiber', 'Drei']) expect(credits.querySelector('p').textContent).toContain(tool);
+    expect(credits.textContent).not.toMatch(/Cooperative|STI|PMPC|Champion|fictional|résumé/i);
+    expect(credits.querySelectorAll('a, li')).toHaveLength(0);
+  });
+
+  it('12: the old My Computer link opens Achievements, without drives', async () => {
+    await mount('/#my-computer');
+    expect(host.querySelector('#desktop-window-title-my-computer').textContent.trim()).toBe('Achievements');
+    const app = host.querySelector('[data-app-scroll="my-computer"]');
+    expect(app.textContent).toContain('0 of 7 unlocked');
+    expect(app.textContent).toContain('Saved only for this browser session.');
+    expect(app.querySelectorAll('.retro-achievement-list li')).toHaveLength(7);
+    expect(app.querySelectorAll('button')).toHaveLength(0);
+    expect(app.textContent).not.toMatch(/drive/i);
+    expect(host.textContent).not.toContain('My Computer');
+    await click(button('Open application list'));
+    const start = host.querySelector('nav[aria-label="Start menu"]');
+    const labels = [...start.querySelectorAll('.desktop-icon-label, .retro-start-items > p')].map(item => item.textContent);
+    expect(labels[labels.indexOf('Terminal') - 1]).toBe('Achievements');
+    expect(labels.indexOf('Achievements')).toBeGreaterThan(labels.indexOf('Extras'));
+    expect(labels[1]).toBe('Professional');
+  });
+
+  it.each([['resume', 'Résumé'], ['contact', 'Contact']])('13: the %s window has its own heading, not the name and role', async (id, title) => {
+    await mount('/#' + id);
+    const app = host.querySelector(`[data-app-scroll="${id}"]`);
+    expect([...app.querySelectorAll('h1')].map(item => item.textContent)).toEqual([title]);
+    expect(app.textContent).not.toContain('Junior Full-Stack Developer');
+    expect(app.querySelector('img')).toBeNull();
+    if (id === 'contact') expect(app.textContent).toContain('To: Kurt Fariñas');
+  });
+
+  it('14: the Professional side has one way to Creative and the name once in the footer', async () => {
+    await mount('/', true);
+    const ways = scope => [...scope.querySelectorAll('a, button')].filter(item => /creative/i.test(item.textContent)).map(item => item.textContent);
+    expect(ways(host)).toEqual(['Switch to Creative']);
+    await click(button('Toggle navigation'));
+    expect(ways(host.querySelector('#mobileMenu'))).toEqual(['Switch to Creative']);
+    const footer = host.querySelector('footer');
+    expect(count(footer.textContent, 'Kurt Fariñas')).toBe(1);
+    expect(footer.querySelector('a[aria-label="Kurt Fariñas Home"]').textContent).toBe('kf.');
+  });
+});

@@ -241,18 +241,18 @@ try {
       expect(await projectRows.evaluateAll(rows => rows.map(row => row.id))).toEqual([
         'verve', 'pmpc-pis', 'pmpc-workforce', 'pmpc-gen-mdse', 'better-san-jose', 'gym', 'hris'
       ]);
-      await expect(page.locator('#pmpc-pis')).toContainText('PUBLIC SITE');
-      await expect(page.locator('#pmpc-workforce')).toContainText('SIGN-IN');
-      await expect(page.locator('#pmpc-gen-mdse')).toContainText('SIGN-IN');
-      await expect(page.locator('#pmpc-workforce img')).toHaveAttribute('src', '/optimized/images/projects/pmpc-workforce.png.webp');
-      await expect(page.locator('#pmpc-gen-mdse img')).toHaveAttribute('src', '/optimized/images/projects/pmpc-gen-mdse.jpg.webp');
+      await expect(page.locator('#pmpc-pis')).toContainText('PRACTICE COPY');
+      await expect(page.locator('#pmpc-workforce')).toContainText('PRACTICE COPY');
+      await expect(page.locator('#pmpc-gen-mdse')).toContainText('PRACTICE COPY');
+      await expect(page.locator('#pmpc-workforce img')).toHaveAttribute('src', '/optimized/images/projects/pmpc-workforce-payroll.jpg.webp');
+      await expect(page.locator('#pmpc-gen-mdse img')).toHaveAttribute('src', '/optimized/images/projects/pmpc-gen-mdse-till.jpg.webp');
       await expect(page.locator('#pmpc-pis').getByRole('link', { name: /Visit website/ })).toHaveCount(1);
       await expect(page.locator('#pmpc-workforce').getByRole('link', { name: /Visit website/ })).toHaveCount(0);
       await expect(page.locator('#pmpc-gen-mdse').getByRole('link', { name: /Visit website/ })).toHaveCount(0);
       await expect(page.locator('#hris')).toContainText('98/100');
       await expect(page.locator('#hris')).toContainText('342');
       await expect(page.locator('.project-quick-read')).toHaveCount(7);
-      await expect(page.locator('.studio-project-detail-highlights')).toHaveCount(0);
+      await expect(projectRows.locator('ul')).toHaveCount(0);
       expect(await projectRows.first().evaluate(el => el.firstElementChild.tagName)).toBe('FIGURE');
       await page.locator('.desktop-window.is-active .studio-project-detail img').first().scrollIntoViewIfNeeded();
       await settleImages(page);

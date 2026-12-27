@@ -114,8 +114,6 @@ export default function Navbar() {
     {sections.map(section => section.to
       ? <Link key={section.to} to={section.to} aria-current={location.pathname === section.to ? 'page' : location.pathname === '/' && activeSection === section.id ? 'location' : undefined} onClick={() => setMobileMenuOpen(false)}><NavIcon path={section.icon} />{section.label}</Link>
       : <button type="button" key={section.id} onClick={() => handleNavClick(section.id)} aria-current={location.pathname === '/' && activeSection === section.id ? 'location' : undefined}><NavIcon path={section.icon} />{section.label}</button>)}
-    {exitClassic && <><div className="studio-nav-divider" aria-hidden="true" />
-    <button type="button" onClick={() => { setMobileMenuOpen(false); exitClassic(); }}><NavIcon path="M20 15.4A9 9 0 0 1 8.6 4 9 9 0 1 0 20 15.4Z" />See my creative side <span aria-hidden="true">→</span></button></>}
   </div>;
   const themeRow = <div className="studio-sidebar-theme"><span>{theme === 'dark' ? 'Dark' : 'Light'} appearance</span>{themeControl}</div>;
   const actions = <div className="studio-sidebar-actions">

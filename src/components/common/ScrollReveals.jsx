@@ -10,7 +10,6 @@ const revealTargets = [
   '.studio-award',
   '.studio-project-detail-header',
   '.studio-project-detail-preview',
-  '.studio-project-detail-content > section',
   '.studio-project-detail-actions',
   '.studio-archive-header',
   '.after-hours-photo-section',

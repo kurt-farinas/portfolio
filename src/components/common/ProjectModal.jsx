@@ -25,9 +25,6 @@ export default function ProjectModal() {
   if (!project) return null;
 
   const slides = project.slides || [];
-  // Inherited PMPC systems lead with the case study; their long feature list folds under a toggle.
-  const inherited = project.badge?.startsWith('Inherited');
-  const contributions = <ul className="modal-list">{project.highlights?.map((hl, idx) => <li key={idx}>{hl}</li>)}</ul>;
   const currentSlide = slides[activeSlideIndex] || { src: '', label: '' };
 
   const prevSlide = () => {
@@ -170,43 +167,41 @@ export default function ProjectModal() {
           </div>}
 
         {/* Inherited systems keep their contribution period and scope above the case study. */}
-        {project.desc && (!project.caseStudy || inherited) && <p className="case-study-text">{project.desc}</p>}
+        {project.desc && (!project.caseStudy || project.badge?.startsWith('Inherited')) && <p className="case-study-text">{project.desc}</p>}
 
         {/* Engineering Case Study: Problem → Decision → Implementation → Trade-offs → Result */}
         {project.caseStudy && (
           <>
-            <div className="modal-section-title">Engineering Case Study</div>
+            <h4 className="modal-section-title">Engineering Case Study</h4>
             <div className="case-study-grid">
               <div className="case-study-item">
-                <span className="case-study-label">Problem</span>
+                <h5 className="case-study-label">Problem</h5>
                 <p className="case-study-text">{project.caseStudy.problem}</p>
               </div>
               <div className="case-study-item">
-                <span className="case-study-label">Decision</span>
+                <h5 className="case-study-label">Decision</h5>
                 <p className="case-study-text">{project.caseStudy.decision}</p>
               </div>
               <div className="case-study-item">
-                <span className="case-study-label">Implementation</span>
+                <h5 className="case-study-label">Implementation</h5>
                 <p className="case-study-text">{project.caseStudy.implementation}</p>
               </div>
               <div className="case-study-item">
-                <span className="case-study-label">Trade-offs</span>
+                <h5 className="case-study-label">Trade-offs</h5>
                 <p className="case-study-text">{project.caseStudy.tradeoffs}</p>
               </div>
               <div className="case-study-item case-study-result">
-                <span className="case-study-label">Result</span>
+                <h5 className="case-study-label">Result</h5>
                 <p className="case-study-text">{project.caseStudy.result}</p>
               </div>
             </div>
           </>
         )}
 
-        <div className="modal-section-title">Contributions</div>
-        {inherited
-          ? <details className="modal-contribution-list"><summary>Full contribution list</summary>{contributions}</details>
-          : contributions}
+        <h4 className="modal-section-title">Contributions</h4>
+        <ul className="modal-list">{project.highlights?.map((hl, idx) => <li key={idx}>{hl}</li>)}</ul>
 
-        <div className="modal-section-title">Technologies</div>
+        <h4 className="modal-section-title">Technologies</h4>
         <div className="stack-row">
           {project.stack?.map((tech, idx) => (
             <span key={idx} className="studio-stack-item">{tech}</span>
@@ -215,7 +210,7 @@ export default function ProjectModal() {
 
         {(project.demoUrl || project.codeUrl || project.websiteUrl) && (
           <>
-            <div className="modal-section-title">Project Links &amp; Resources</div>
+            <h4 className="modal-section-title">Project Links &amp; Resources</h4>
             <div className="modal-links-row">
               {project.websiteUrl && <a href={project.websiteUrl} target="_blank" rel="noopener noreferrer" className="code-link-btn">Visit website ↗</a>}
               {project.demoUrl && (

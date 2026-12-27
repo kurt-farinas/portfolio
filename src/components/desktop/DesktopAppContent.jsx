@@ -1,5 +1,4 @@
 import React, { lazy, Suspense, useLayoutEffect, useRef } from 'react';
-import PortfolioImage from '../common/PortfolioImage';
 import Hero from '../sections/Hero';
 import AboutSection from '../sections/AboutSection';
 import TimelineSection from '../sections/TimelineSection';
@@ -17,18 +16,13 @@ const loadExtras = () => import('./RetroExtraApps');
 const extra = name => lazy(() => loadExtras().then(module => ({ default: module[name] })));
 const BugHunterApp = extra('BugHunterApp'), BugsweeperApp = extra('BugsweeperApp'), CreditsApp = extra('CreditsApp'), KurtOrdleApp = extra('KurtOrdleApp'), TerminalApp = extra('TerminalApp');
 import { ACHIEVEMENTS, useRetroOS } from '../../context/RetroOSContext';
-import RetroIcon from './RetroIcon';
 import MobileWorkbench from './MobileWorkbench';
 
-const DRIVES = [['C', 'projects'], ['D', 'experience'], ['E', 'stack'], ['F', 'recognition'], ['G', 'resume'], ['H', 'contact']];
-
-// Win98-style drive list; each drive opens an existing app with its existing label and description.
-function MyComputerApp() {
-  const { apps, openApplication } = useDesktopWorkspace();
+// The id stays 'my-computer', its first name, so old links keep working.
+function AchievementsApp() {
   const { achievements } = useRetroOS();
-  return <section className="retro-extra-app retro-my-computer"><p className="desktop-eyebrow">MY COMPUTER</p><h1>Kurt-OS drives</h1>
-    <ul className="retro-drive-list">{DRIVES.map(([letter, id]) => { const app = apps.find(item => item.id === id); return app && <li key={id}><button type="button" onClick={() => openApplication(id)}><RetroIcon id="drive" /><span><strong>{app.label} ({letter}:)</strong><span>{app.description}</span></span></button></li>; })}</ul>
-    <h2 className="retro-achievements-title">Achievements ({achievements.length}/{ACHIEVEMENTS.length})</h2>
+  return <section className="retro-extra-app"><h1 className="desktop-app-heading">Achievements</h1>
+    <p><strong>{achievements.length} of {ACHIEVEMENTS.length} unlocked</strong></p>
     <p>Saved only for this browser session.</p>
     <ul className="retro-achievement-list">{ACHIEVEMENTS.map(item => { const done = achievements.includes(item.id); return <li key={item.id}><span aria-hidden="true">{done ? '✓' : '○'}</span><span><strong>{item.label}</strong> ({done ? 'unlocked' : 'locked'})<br />{item.hint}</span></li>; })}</ul>
   </section>;
@@ -53,8 +47,7 @@ function ResumeApp() {
   return (
     <section className="desktop-document-app">
       <div className="desktop-app-intro">
-        <h1>Kurt Fariñas</h1>
-        <p>{portfolioProfile.role}</p>
+        <h1 className="desktop-app-heading">Résumé</h1>
         <div className="desktop-action-row">
           <button type="button" className="studio-action" onClick={openResumeModal}>Open accessible résumé preview</button>
           <a className="studio-action studio-action-outline" href="/resume.pdf" target="_blank" rel="noopener noreferrer">Open PDF in new tab</a>
@@ -71,10 +64,7 @@ function ContactApp() {
   const { copyEmail } = useModal();
   return (
     <section className="desktop-contact-app">
-      <div className="desktop-contact-profile">
-        <PortfolioImage src="/images/kurt-farinas-profile.png" alt="Kurt Fariñas" loading="eager" />
-        <div><h1>Kurt Fariñas</h1><p>{portfolioProfile.role}</p></div>
-      </div>
+      <h1 className="desktop-app-heading">Contact</h1>
       <PortfolioContactForm />
       <button type="button" className="studio-action studio-action-outline desktop-copy-email" onClick={copyEmail}>Copy email address</button>
       <div className="desktop-social-links">
@@ -101,7 +91,7 @@ function AppBody({ appId }) {
     case 'bughunter': return <Suspense fallback={null}><BugHunterApp /></Suspense>;
     case 'terminal': return <Suspense fallback={null}><TerminalApp /></Suspense>;
     case 'credits': return <Suspense fallback={null}><CreditsApp /></Suspense>;
-    case 'my-computer': return <MyComputerApp />;
+    case 'my-computer': return <AchievementsApp />;
     default: return <AboutApp />;
   }
 }

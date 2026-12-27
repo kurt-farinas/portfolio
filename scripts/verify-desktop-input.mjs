@@ -32,8 +32,8 @@ try {
     await scroller.hover();await page.mouse.wheel(0,450);
     await expect.poll(()=>scroller.evaluate(element=>element.scrollTop)).toBeGreaterThan(0);
     await page.waitForTimeout(400);expect(await pose(),'scroll must not move camera').toBe(initial);
-    await scroller.getByRole('heading',{name:'Projects',exact:true,level:1}).click({clickCount:3});
-    expect(await page.evaluate(()=>getSelection()?.toString()),'native text selection must remain usable').toContain('Projects');
+    await scroller.getByRole('heading',{name:"PMPC People's Information System",exact:true,level:2}).click({clickCount:3});
+    expect(await page.evaluate(()=>getSelection()?.toString()),'native text selection must remain usable').toContain('PMPC');
     expect(await pose(),'text selection must not move camera').toBe(initial);
     await expect(page.locator('.desktop-window.is-active')).toHaveClass(/is-maximized/);
     await page.getByRole('button',{name:'Restore Projects window',exact:true}).click();

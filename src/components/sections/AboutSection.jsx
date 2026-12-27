@@ -13,10 +13,8 @@ export default function AboutSection({ compact = false }) {
         <div className="studio-about-layout">
           <div className="studio-about-copy">
             <p className="studio-about-proof">{portfolioProfile.proof}</p>
-            <p className="studio-about-lead">
-              I&apos;m a Junior Full-Stack Developer at People&apos;s Multi-Purpose Cooperative, working on the People&apos;s Information System, WorkForce / DTR, and General Merchandise website.{!compact && " Previously, I led frontend development for DepEd San Jose City's CS Form No. 6 Digitalization System and solo-built and defended Boiyet's Fitness gym management platform."}
-            </p>
-            {compact && <p className="studio-about-lead">Previously, I led frontend development for DepEd San Jose City&apos;s CS Form No. 6 Digitalization System and solo-built and defended Boiyet&apos;s Fitness gym management platform.</p>}
+            <p className="studio-about-lead">Previously, I built all the screens of DepEd San Jose City&apos;s CS Form No. 6 system, and built and defended Boiyet&apos;s Fitness gym system alone.</p>
+            <p className="studio-about-ai">I plan, decide and check the work, and use Claude Code to build it.</p>
           </div>
 
         </div>

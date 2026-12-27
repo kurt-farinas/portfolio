@@ -99,7 +99,7 @@ export default function CommandPalette() {
       id: 'open-hris',
       group: 'Project Deep Dive',
       title: 'Open CS Form No. 6 Digitalization System',
-      subtitle: 'DepEd OJT · 98/100 Rating · 3-Tier RBAC & PDF Engine',
+      subtitle: 'DepEd OJT · 98/100 Rating · Leave forms online',
       icon: 'layers',
       shortcut: '1',
       handler: () => openProjectModal('hris')
@@ -108,7 +108,7 @@ export default function CommandPalette() {
       id: 'open-gym',
       group: 'Project Deep Dive',
       title: "Open Boiyet's Fitness Gym Management System",
-      subtitle: 'Solo Rebuild · Laravel 12 & Inertia.js',
+      subtitle: 'Thesis · Solo · Laravel 12 Rebuild',
       icon: 'layers',
       shortcut: '2',
       handler: () => openProjectModal('gym')

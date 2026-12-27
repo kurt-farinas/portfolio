@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useDesktopWorkspace } from '../../context/DesktopWorkspaceContext';
 import { useRetroOS } from '../../context/RetroOSContext';
 import { useModal } from '../../context/ModalContext';
-import { portfolioCommand, portfolioProfile, portfolioProjects, awardsData } from '../../data/portfolioFacts';
+import { portfolioCommand } from '../../data/portfolioFacts';
 import { WORD_BANK, scoreGuess, SWEEPER_LEVELS, newSweeper, revealCell, toggleFlag, chordCell } from '../../utils/retroGames';
 import { newHunterGame, stepHunter, fireHunter } from '../../utils/bugHunter';
 import { buildHunterPalette, drawHunter } from './bugHunterRender';
@@ -205,16 +205,7 @@ export function TerminalApp() {
 }
 
 export function CreditsApp() {
-  const p = portfolioProfile;
-  return <section className="retro-extra-app retro-credits"><p className="desktop-eyebrow">CREDITS.TXT</p><h1>Kurt-OS</h1><p>A playful portfolio interface built with React, Vite, Three.js, React Three Fiber, and Drei.</p>
-    <p><strong>{p.name}</strong><br />{p.role} at {p.employer} since {p.roleStarted}.</p>
-    <p>{p.education}<br />{p.educationDates}</p>
-    <p>The retro desk, terminal, and mini-game arena are fictional visual themes. Gear & Collections shows the actual supplied equipment and photographs.</p>
-    <p>{portfolioProjects.find(project => project.id === 'hris').caseStudy.decision}</p>
-    <p>Project contribution and release details:</p><ul>{portfolioProjects.filter(project => project.id.startsWith('pmpc-')).map(project => <li key={project.id}>{project.title}: {project.cardSummary}</li>)}</ul>
-    <ul>{awardsData.map(award => <li key={award.id}>{award.title} · {award.issuer}</li>)}</ul>
-    <a href={p.resume} target="_blank" rel="noopener noreferrer">Open actual résumé PDF</a>
-  </section>;
+  return <section className="retro-extra-app"><h1 className="desktop-app-heading">Credits</h1><p>Kurt-OS is built with React, Vite, Three.js, React Three Fiber, and Drei.</p></section>;
 }
 
 function sweeperCellName(cell, row, col) {

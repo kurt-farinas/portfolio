@@ -4,14 +4,6 @@ import PortfolioImage from '../components/common/PortfolioImage';
 import { useModal } from '../context/ModalContext';
 import { featuredProjectIds, projectDetails } from '../data/projectData';
 
-const caseStudySections = [
-  ['problem', 'Problem'],
-  ['decision', 'Decision'],
-  ['implementation', 'Implementation'],
-  ['tradeoffs', 'Trade-offs'],
-  ['result', 'Result']
-];
-
 // Release labels are stored in caps for the browser-bar badge; the card reads them as one sentence-case line.
 const sentenceCase = text => text.charAt(0) + text.slice(1).toLowerCase();
 
@@ -43,9 +35,9 @@ export function ProjectsContent({ compact = false }) {
 
             return (
               <article className={"studio-project-detail" + (compact ? " is-compact" : "")} id={project.id} key={project.id}>
-                {compact && <ProjectPreview project={project} eager={index === 0} onOpen={() => openProjectModal(projectKey)} />}
+                <ProjectPreview project={project} eager={index === 0} onOpen={() => openProjectModal(projectKey)} />
                 <header className="studio-project-detail-header">
-                  <p className="studio-project-detail-kicker">{project.ticketId}</p>
+                  {project.ticketId && <p className="studio-project-detail-kicker">{project.ticketId}</p>}
                   <h2>{project.title}</h2>
                   <p className="studio-project-detail-role">
                     {project.roleTag}
@@ -54,43 +46,11 @@ export function ProjectsContent({ compact = false }) {
                   {!compact && <p className="studio-project-detail-summary">{project.cardSummary}</p>}
                 </header>
 
-                {!compact && <ProjectPreview project={project} eager={index === 0} onOpen={() => openProjectModal(projectKey)} />}
-
                 <div className="studio-project-detail-content">
                   {compact && <dl className="project-quick-read">
                     <div><dt>Decision</dt><dd>{project.decisionSummary}</dd></div>
                     <div><dt>Result</dt><dd>{project.resultSummary}</dd></div>
                   </dl>}
-                  {!compact && <>
-                  {project.caseStudy ? (
-                    <section aria-label={project.title + ' case study'}>
-                      <h3>Case study</h3>
-                      <div className="studio-project-case-grid">
-                        {caseStudySections.map(([key, label]) => (
-                          <div className="studio-project-case-item" key={key}>
-                            <h4>{label}</h4>
-                            <p>{project.caseStudy[key]}</p>
-                          </div>
-                        ))}
-                      </div>
-                    </section>
-                  ) : <p className="studio-project-detail-description">{project.desc}</p>}
-
-                  <section aria-label={project.title + ' contributions'}>
-                    <h3>Key contributions</h3>
-                    <ul className="studio-project-detail-highlights">
-                      {project.highlights?.map(highlight => <li key={highlight}>{highlight}</li>)}
-                    </ul>
-                  </section>
-
-                  <section aria-label={project.title + ' technologies'}>
-                    <h3>Technologies</h3>
-                    <ul className="studio-project-detail-stack">
-                      {project.stack?.map(technology => <li key={technology}>{technology}</li>)}
-                    </ul>
-                  </section>
-
-                  </>}
                   <div className="studio-project-detail-actions">
                     <button type="button" className="studio-action" aria-label={'View project: ' + project.title} onClick={() => openProjectModal(projectKey)}>
                       View project

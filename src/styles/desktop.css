@@ -432,8 +432,10 @@
 .desktop-taskbar-home:hover { border-color: var(--border); background: var(--surface-soft); }
 .desktop-taskbar-home { border-color: var(--border); font-weight: 600; }
 .desktop-taskbar-clock { padding: 0 5px; color: var(--muted); font-size: 12px; white-space: nowrap; }
-/* Large screens: read by screen readers only, because the icons already show what to do. */
-.desktop-empty-state { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Read by screen readers only: on large screens the icons already show what to do, and a window's title bar already names it. */
+.desktop-empty-state,
+.desktop-app-heading,
+.desktop-app-scroll :is(.studio-project-page-header, .studio-archive-header, .studio-section-heading, .studio-stack-heading) { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .desktop-about-app { min-height: 100%; }
 .desktop-about-app .studio-hero { padding-top: 24px; }
@@ -448,14 +450,6 @@
   padding: clamp(20px, 4vw, 44px);
 }
 .desktop-app-intro { padding-bottom: 22px; border-bottom: 1px solid var(--border); }
-.desktop-app-intro h1,
-.desktop-contact-profile h1 {
-  color: var(--ink);
-  font: 600 clamp(24px, 2.5vw, 34px)/1.15 var(--font-display);
-  letter-spacing: -.03em;
-}
-.desktop-app-intro > p:not(.desktop-eyebrow) { margin-top: 4px; color: var(--muted); }
-.desktop-action-row { margin-top: 16px; }
 .desktop-resume-preview {
   height: min(65vh, 720px);
   min-height: 400px;
@@ -468,9 +462,6 @@
 .desktop-resume-preview iframe { display: block; width: 100%; height: 100%; border: 0; background: white; }
 .desktop-resume-help { margin-top: 10px; color: var(--muted); font-size: 13px; }
 .desktop-contact-app { display: grid; justify-items: start; gap: 18px; }
-.desktop-contact-profile { display: flex; align-items: center; gap: 14px; }
-.desktop-contact-profile img { width: 72px; height: 72px; border: 1px solid var(--border); border-radius: 50%; object-fit: cover; }
-.desktop-contact-profile p { color: var(--muted); font-size: 14px; }
 .desktop-copy-email { justify-self: start; }
 .desktop-social-links { margin-top: 4px; }
 .desktop-app-scroll .studio-container { width: min(100% - 40px, var(--content-width)); }
@@ -478,8 +469,6 @@
 .desktop-app-scroll .studio-project-detail { scroll-margin-top: 12px; }
 .desktop-app-scroll :is(.studio-project-page, .studio-after-hours, .studio-hero) { padding-top: 24px; }
 .desktop-app-scroll .studio-archive-section { padding-top: 18px; }
-.desktop-app-scroll .studio-archive-header h1,
-.desktop-app-scroll .studio-project-page-header h1 { font: 600 clamp(26px, 3vw, 34px)/1.15 var(--font-display); }
 
 @media (max-width: 1099px), (pointer: coarse) {
   .desktop-launcher { display: none; }
@@ -546,7 +535,6 @@
   .desktop-action-row > * { width: 100%; }
   .desktop-resume-preview { min-height: 300px; height: 58vh; }
   .desktop-contact-app { padding: 20px; }
-  .desktop-contact-profile img { width: 60px; height: 60px; }
   .desktop-app-scroll .studio-container { width: 100%; padding-inline: 12px; }
   .desktop-app-scroll :is(.studio-project-page, .studio-after-hours, .studio-hero) { padding-top: 16px; }
   .desktop-app-scroll .studio-project-detail-list > .studio-project-detail { padding: 12px 12px 16px; }
@@ -555,8 +543,7 @@
 }
 
 /* Compact project evidence keeps the complete narrative in the existing dialog. */
-.desktop-app-scroll .studio-project-detail.is-compact > .studio-project-detail-preview { margin-top: 0; margin-bottom: 20px; }
-.desktop-app-scroll .studio-project-detail.is-compact .studio-project-detail-content { margin-top: 20px; gap: 20px; }
+.desktop-app-scroll .studio-project-detail.is-compact .studio-project-detail-content { gap: 20px; }
 .project-quick-read { display: grid; gap: 16px; }
 .project-quick-read dt { margin-bottom: 4px; font-weight: 700; }
 .project-quick-read dd { margin: 0; color: var(--muted); line-height: 1.6; }
@@ -581,8 +568,6 @@
 
 .portfolio-engineering-details > summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
-.desktop-app-scroll .compact-projects .studio-project-page-header { margin-bottom: 24px; }
-.desktop-app-scroll .compact-projects .studio-project-page-header h1 { margin-top: 0; }
 /* Wide desktop windows give screenshots room to fill their frames; mobile keeps its own container. */
 @media (min-width: 1100px) and (pointer: fine) {
   .desktop-app-scroll .compact-projects .studio-container { width: min(100% - 40px, var(--content-width-wide)); }
