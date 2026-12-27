@@ -253,6 +253,9 @@ describe('Project text brought up to date and shortened (card #502, part 4b)', (
     expect(pmpcWorkforce.decisionSummary).not.toMatch(/one page|Excel/);
     expect(pmpcWorkforce.caseStudy.decision).not.toMatch(/one page|Excel/);
     expect(pmpcWorkforce.caseStudy.tradeoffs).toContain('has not run a real payroll yet');
+    // Finalize waits for every open question.
+    expect(JSON.stringify(pmpcWorkforce)).not.toContain('instead of blocking');
+    expect(pmpcWorkforce.caseStudy.decision).toContain('answered before the payroll is final');
     expect(hris.highlights.join(' ')).not.toMatch(/return a leave/);
     expect(gym.highlights.join(' ')).not.toMatch(/receipt/i);
     expect(betterSanJose.caseStudy.implementation).toContain('Denver Ballesteros built');

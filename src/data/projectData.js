@@ -113,13 +113,13 @@ export const projectDetails = {
     },
     slides: [
       { src: "/images/projects/pmpc-gen-mdse-till.jpg", label: "The till with a cart of four products (three in view) and the change to give; made-up data", tab: "Till" },
-      { src: "/images/projects/pmpc-gen-mdse-count.jpg", label: "Checking a finished stock count: what is short and what is extra; made-up data", tab: "Stock count" },
+      { src: "/images/projects/pmpc-gen-mdse-count.jpg", label: "Reviewing a stock count before closing it; made-up data", tab: "Stock count" },
       { src: "/images/projects/pmpc-gen-mdse-audit.jpg", label: "The owner's Daily Audit: sales, costs and stock value of one day; made-up data", tab: "Daily Audit" },
       { src: "/images/projects/pmpc-gen-mdse.jpg", label: "Sign-in page with empty fields", tab: "Sign-in" }
     ]
   },
   pmpcWorkforce: {
-    decisionSummary: "Pay hours straight from the time records, and let a wrong record raise a question instead of blocking the payroll.",
+    decisionSummary: "Pay hours straight from the time records, and ask about anything missing or wrong. Every question is answered before the payroll is final.",
     resultSummary: "Preparing payroll went from a full day to about 1 to 2 hours, checking hours and absences included.",
     id: "pmpc-workforce",
     title: "PMPC WorkForce / DTR",
@@ -131,7 +131,7 @@ export const projectDetails = {
     desc: "Contributions: since September 16, 2026 (ongoing). An inherited system: this covers my work, not the whole application.",
     caseStudy: {
       problem: "Payroll was prepared one employee at a time, the offices' deduction sheets disagreed, and a wrong time record blocked the save.",
-      decision: "Pay hours straight from the time records, and let a wrong record raise a question instead of blocking the payroll.",
+      decision: "Pay hours straight from the time records, and ask about anything missing or wrong. Every question is answered before the payroll is final.",
       implementation: "The server computes every amount, and a finished payroll keeps its figures. The newest version is one page shaped like the office's Excel sheet, with missing items in yellow. A day corrected after it was paid is asked about in the next payroll.",
       tradeoffs: "The one-page payroll went live in late December and has not run a real payroll yet; most other new pages are not yet checked with a real sign-in. The pay rules follow the office's accountant; no outside body has certified them.",
       result: "A full day of payroll work became about 1 to 2 hours, checking hours and absences included."
