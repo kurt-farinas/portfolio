@@ -124,7 +124,13 @@ describe('Professional and Creative sides', () => {
     setScreen(1440, true);
     await mount('/');
     expect(named(/^Professional view$/)).toBeTruthy();
-    expect(host.querySelector('.desk-welcome').textContent).toContain("OJT rated 98/100");
+    // The slim bar: the name is the page's one main heading, and the line about the job stays in About.
+    expect([...host.querySelectorAll('h1')].filter(heading => !heading.closest('dialog')).map(heading => heading.textContent)).toEqual(['Kurt Fariñas']);
+    const bar = host.querySelector('.desk-welcome-copy');
+    expect(bar.textContent).toContain('Junior Full-Stack Developer');
+    expect(bar.textContent).not.toMatch(/OJT|closer look/);
+    expect([...bar.querySelectorAll('button, a')].map(item => item.textContent.replace('↗', '').trim())).toEqual(['Open desktop', 'Professional view', 'Projects', 'Résumé PDF']);
+    expect(bar.querySelector('a').getAttribute('href')).toBe('/resume.pdf');
     await act(async () => root.unmount()); root = createRoot(host);
     setScreen(375, false);
     await mount('/#about');

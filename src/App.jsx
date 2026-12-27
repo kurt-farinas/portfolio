@@ -120,7 +120,7 @@ function ImmersivePortfolio() {
   const presentation = view === 'workspace' ? 'workspace' : 'expanded';
   // Leaned toward a thing in the 3D room; Back, Escape or an empty spot returns to the chair.
   const [leaned, setLeaned] = useState(false);
-  const backByKey = useRef(false); // the Back button goes away with the focus in it: hand the focus to the welcome card
+  const backByKey = useRef(false); // the Back button goes away with the focus in it: hand the focus to the name bar
   const canGoBack = leaned && renderScene && view === 'desk';
   useEffect(() => {
     if (!canGoBack) { setLeaned(false); return undefined; }
@@ -161,17 +161,15 @@ function ImmersivePortfolio() {
           {view === 'desk' && (
             <main className="desk-welcome">
               {canGoBack ? <button type="button" className="desktop-toolbar-button desk-back" onClick={event => { backByKey.current = event.detail === 0; setLeaned(false); }}>Back</button> : <div className="desk-welcome-copy">
-                <p className="desktop-eyebrow">KURT FARIÑAS<br />JUNIOR FULL-STACK DEVELOPER</p>
-                <h1>A closer look at how I work.</h1>
-                <p className="desk-welcome-proof">{portfolioProfile.proof}</p>
+                <div><h1>{portfolioProfile.name}</h1><p>{portfolioProfile.role}</p></div>
                 <div className="desk-welcome-actions">
                   {/* Keyboard route to the monitor; visible only on focus. */}
                   <button type="button" className="studio-action desk-skip-link" ref={node => { if (node && backByKey.current) { backByKey.current = false; node.focus(); } }} onClick={renderPicture ? expandDesktop : focusMonitor}>Open desktop</button>
                   <button type="button" className="studio-action" onClick={() => openApplication('classic')}>Professional view</button>
                   <button type="button" className="studio-action studio-action-outline" onClick={() => openApplication('projects')}>Projects</button>
+                  <a className="desk-text-action" href="/resume.pdf" target="_blank" rel="noopener noreferrer">Résumé PDF <span aria-hidden="true">↗</span></a>
                 </div>
                 {roomStruggling && renderScene && <button type="button" className="desk-text-action desk-welcome-lighter" onClick={switchToLighterRoom}>Room running slowly? Use the lighter view</button>}
-                <a className="desk-text-action desk-welcome-resume" href="/resume.pdf" target="_blank" rel="noopener noreferrer">Résumé PDF <span aria-hidden="true">↗</span></a>
               </div>}
               <div className="desk-welcome-toolbar">
                 <button type="button" className="desktop-toolbar-button desk-icon-button" onClick={toggleCommandPalette} aria-label="Search portfolio apps (Ctrl K)" title="Search  Ctrl K">

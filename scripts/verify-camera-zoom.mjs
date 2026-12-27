@@ -97,18 +97,19 @@ async function moves(theme) {
   await settled();
   await page.getByRole('button', { name: 'Back to desk', exact: true }).press('Enter');
   await expectSeat([0, 0], 'the head is straight again after the screen');
-  const note = at('projectsNote');
+  const note = at('contactNote');
   await page.mouse.move(...note); await page.mouse.down(); await page.mouse.move(note[0] + 60, note[1], { steps: 4 }); await page.mouse.move(note[0], note[1], { steps: 4 }); await page.mouse.up();
   await page.waitForTimeout(300);
   await expect(shell).toHaveAttribute('data-view', 'desk');
   const press = async thing => { await page.mouse.move(...at(thing)); await page.waitForTimeout(700); await page.mouse.click(...at(thing)); };
   // A double-click, or an impatient second click, still ends at the screen with the app open.
   for (const gap of [40, 300]) {
-    await press('projectsNote'); await page.waitForTimeout(gap); await page.mouse.down(); await page.mouse.up();
+    await page.mouse.move(720, 450); await expectSeat([0, 0], 'the still middle, so the head holds on the note');
+    await press('contactNote'); await page.waitForTimeout(gap); await page.mouse.down(); await page.mouse.up();
     await settled();
     await expect(shell, `second click after ${gap} ms`).toHaveAttribute('data-view', 'screen');
     await expect(page.locator('.desktop-window')).toHaveCount(1);
-    await page.getByRole('button', { name: 'Close Projects window', exact: true }).click();
+    await page.getByRole('button', { name: 'Close Contact window', exact: true }).click();
     await page.getByRole('button', { name: 'Back to desk', exact: true }).press('Enter');
     await page.mouse.move(720, 450); await expectSeat([0, 0], 'back after a double-click');
   }
@@ -172,7 +173,7 @@ async function calm() {
   await page.waitForTimeout(300); expect(await rect(), 'no movement after the jump').toEqual(leaned);
   await page.keyboard.press('Escape'); await expect(back).toBeVisible(); await page.keyboard.press('Escape');
   await expect(back).toHaveCount(0); await page.waitForTimeout(100); expect(await rect()).toEqual(before);
-  // The keyboard and mouse are only there to look at, also where the résumé sheet lies behind the back keys.
+  // The keyboard and mouse are only there to look at.
   for (const thing of ['keyboard', 'backKeys', 'mouse']) {
     const [x, y] = seatPoint(width, height, THINGS[thing]);
     await page.mouse.move(x, y); await page.waitForTimeout(300);

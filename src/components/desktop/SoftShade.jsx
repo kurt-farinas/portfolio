@@ -3,6 +3,7 @@ import { useLoader } from '@react-three/fiber';
 import { BufferGeometry, Float32BufferAttribute } from 'three';
 import { OptionalTextureLoader } from './roomMaterials';
 import { SHADE_FILE } from './roomSurfaces';
+import { FRAME_WOOD, WALL_FRAMES } from './wallWork';
 
 // Where things touch. at = centre in the room, size = the dark core, soft = how far the edge fades out, dark = strength.
 // turn follows the object's own rotation; wall shades stand upright behind an object instead of lying under it.
@@ -25,8 +26,7 @@ const SHADES = [
   { at: [0, -1.49, -4.8], size: [40, 0.1], soft: 0.8, dark: 0.45 }, // floor along the wall
   { at: [0, -1.4, -4.934], size: [40, 0.1], soft: 0.6, dark: 0.35, wall: true }, // wall along the floor
   { at: [-6, 1.5, -4.995], size: [4.5, 0.15], soft: 0.55, dark: 0.55, wall: true }, // shelf
-  { at: [4.4, 2.72, -4.995], size: [1.7, 1], soft: 0.2, dark: 0.42, wall: true }, // cork board
-  { at: [2.45, 4.72, -4.995], size: [1.05, 0.8], soft: 0.18, dark: 0.42, wall: true }, // certificate
+  ...WALL_FRAMES.map(({ at: [x, y], size }) => ({ at: [x, y - 0.03, -4.995], size: size.map(length => length + FRAME_WOOD * 2), soft: 0.18, dark: 0.42, wall: true })), // framed work
   { at: [5.2, 4.72, -4.995], size: [3.7, 2.5], soft: 0.35, dark: 0.45, wall: true } // window and curtains
 ];
 

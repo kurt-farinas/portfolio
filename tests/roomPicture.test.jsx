@@ -3,6 +3,8 @@ import { createRoot } from 'react-dom/client';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DesktopWorkspaceProvider, useDesktopWorkspace } from '../src/context/DesktopWorkspaceContext';
+import { ModalProvider } from '../src/context/ModalContext';
+import ProjectModal from '../src/components/common/ProjectModal';
 import RoomPicture, { ROOM_HOTSPOTS } from '../src/components/desktop/RoomPicture';
 
 describe('room picture for PCs without WebGL', () => {
@@ -54,7 +56,7 @@ describe('room picture for PCs without WebGL', () => {
       for (const hour of [10, 22]) {
         vi.setSystemTime(new Date(2026, 9, 15, hour, 30));
         for (const theme of ['dark', 'light']) {
-          await act(async () => root.render(<RoomPicture key={hour + theme} theme={theme} onOpenApp={vi.fn()} onOpenDesktop={vi.fn()} />));
+          await act(async () => root.render(<ModalProvider><RoomPicture key={hour + theme} theme={theme} onOpenApp={vi.fn()} onOpenDesktop={vi.fn()} /></ModalProvider>));
           // PortfolioImage asks for the WebP copy of the same picture when there is one.
           expect(host.querySelector('.room-picture img').getAttribute('src').replace(/^\/optimized(.*)\.webp$/, '$1')).toBe(`/images/room/${theme}.png`);
         }
@@ -64,10 +66,12 @@ describe('room picture for PCs without WebGL', () => {
 
   it('room picture hotspots open apps and the desktop', async () => {
     const onOpenApp = vi.fn(), onOpenDesktop = vi.fn();
-    await act(async () => root.render(<RoomPicture theme="dark" onOpenApp={onOpenApp} onOpenDesktop={onOpenDesktop} />));
+    await act(async () => root.render(<ModalProvider><RoomPicture theme="dark" onOpenApp={onOpenApp} onOpenDesktop={onOpenDesktop} /><ProjectModal /></ModalProvider>));
     expect(host.querySelectorAll('.room-picture-spot')).toHaveLength(ROOM_HOTSPOTS.length);
-    await act(async () => host.querySelector('[aria-label="Open Projects"]').click());
-    expect(onOpenApp).toHaveBeenCalledWith('projects');
+    await act(async () => host.querySelector('[aria-label="Open Contact"]').click());
+    expect(onOpenApp).toHaveBeenCalledWith('contact');
+    await act(async () => host.querySelector('[aria-label="Open case study: Verve"]').click());
+    expect(host.querySelector('[role="dialog"]').textContent).toContain('Verve');
     await act(async () => host.querySelector('[aria-label="Open desktop"]').click());
     expect(onOpenDesktop).toHaveBeenCalledTimes(1);
   });

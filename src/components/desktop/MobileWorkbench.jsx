@@ -20,9 +20,18 @@ export default function MobileWorkbench() {
       <path stroke="var(--desk-retro-shell)" strokeWidth="3" d="M293 12v48m-23-24h46" />
       <path fill="var(--desk-retro-shell)" d="M266 61h54v3h-54zM303 55h8l-1 7h-6z" />
       <path fill="var(--desk-plant)" d="M307 56q-12-12-5-13 7 1 5 13 0-16 7-14 4 5-7 14z" />
-      <path stroke="var(--desk-fairy-wire)" fill="none" d="M22 15q50 24 100 0" />
-      <path fill="var(--desk-paper)" d="m39 25 20 3-3 24-20-3zm38 1 20-3 3 24-20 3z" />
-      <path fill="var(--desk-rug)" d="m39 44 8-8 9 12zm42-4 8-9 8 13z" />
+      {/* One long string of bulbs over the framed projects and certificates. */}
+      <path stroke="var(--desk-fairy-wire)" fill="none" d="M0 7q18 7 34 1t34 2 34-2 34 2 34-2 34 2 36-2 28-3" />
+      <path stroke="var(--desk-fairy-bulb)" strokeWidth="2.6" strokeLinecap="round" strokeDasharray="0 9" fill="none" d="M0 7q18 7 34 1t34 2 34-2 34 2 34-2 34 2 36-2 28-3" />
+      <path fill="var(--desk-coffee)" d="M11 14h34v21H11zm41 0h34v21H52zM15 37h20v15H15zm29 0h32v16H44zM245 17h16v12h-16z" />
+      <path fill="var(--desk-hawas-top)" d="M13 16h30v17H13z" />
+      <path fill="var(--desk-paper)" d="M54 16h30v17H54zm-38 6h11v2H16zm0 4h8v2h-8zm16-5h9v8h-9zm215-2h12v8h-12z" />
+      <path fill="var(--desk-plant)" d="M69 18h15v13H72z" />
+      <path fill="var(--desk-accent)" d="M56 21h10v2H56zm0 4h7v2h-7zM17 39h16v11H17z" />
+      <circle cx="25" cy="44.5" r="4" fill="var(--desk-paper)" />
+      <path fill="var(--desk-object-dark)" d="M46 39h28v12H46z" />
+      <path fill="var(--desk-paper)" d="M48 42h9v2h-9zm13 0h4v2h-4zm6-1h5v2h-5zm0 4h5v2h-5z" />
+      <path stroke="var(--desk-curtain-rod)" d="M249 21h8m-6 3h4" />
       {/* Wall shelf with its vine. */}
       <path fill="var(--desk-board)" d="M8 69h101v4H8z" />
       {/* Lying books, a small globe, a 1990s radio and more books. */}
@@ -89,7 +98,6 @@ export default function MobileWorkbench() {
       <rect x="316" y="84" width="8" height="13" rx="2" fill="var(--desk-fragrance-silver)" />
       <path fill="var(--desk-fragrance-red)" d="M317 86h6v10h-6z" />
       <path fill="var(--desk-fragrance-silver)" d="M318 79h4v6h-4z" />
-      <path fill="var(--desk-note-yellow)" d="m232 62 19 2-2 21-19-2z" />
     </svg>
     <nav className="mobile-workbench-shortcuts" aria-label="Workstation shortcuts">
       <button type="button" onClick={() => openApplication('projects')}><RetroIcon id="projects" /><span>Projects</span></button>

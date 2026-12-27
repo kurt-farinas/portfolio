@@ -24,7 +24,7 @@
   --desk-fragrance-stone: #d4d4ce; --desk-fragrance-brown: #8a4329; --desk-fragrance-gold: #dcbf8a; --desk-fragrance-red: #d81c0c; --desk-fragrance-red-deep: #3a0804; --desk-fragrance-silver: #d9dcde; --desk-fragrance-wine: #76291a; --desk-fragrance-ink: #6e4d14;
   --desk-hardware-black: #151619; --desk-hardware-edge: #303237;
   --desk-display-glass: #11151b; --desk-purple-led: #8e47e6; --desk-key-legend: #aaa1ba;
-  --desk-object-dark: #1a1b1a; --desk-screen: #151617; --desk-key: #202125; --desk-accent: #ad7852; --desk-paper: #f0e9df;
+  --desk-object-dark: #1a1b1a; --desk-key: #202125; --desk-accent: #ad7852; --desk-paper: #f0e9df;
   --ask-backdrop: #050608e0; --ask-loader: #80bf96; --desk-duck: #f2c230; --desk-duck-beak: #e0782a;
   --grain-opacity: 0.04; color-scheme: dark;
   --font-body: Tahoma, 'Segoe UI', Verdana, sans-serif; --font-display: var(--font-body);
@@ -51,7 +51,7 @@
   --paper: #111113; --ink: #eeeef0; --surface: #19191c; --surface-soft: #212124;
   --muted: #a5a5ac; --border: #343439; --accent: #75c696; --backdrop: #000000bd;
   --desk-world: #1b1714; --desk-wall: #5b645c; --desk-board: #8a5a3a; --desk-frame: #343b36;
-  --desk-object-dark: #1a1b1a; --desk-screen: #151617; --desk-key: #202125; --desk-accent: #ad7852; --desk-paper: #f0e9df;
+  --desk-object-dark: #1a1b1a; --desk-key: #202125; --desk-accent: #ad7852; --desk-paper: #f0e9df;
   --grain-opacity: 0.04; color-scheme: dark;
 }
 :root[data-theme='light'] {
@@ -66,6 +66,6 @@
   --desk-world: #cfc8b8; --desk-wall: #e2d9c6; --desk-board: #906547; --desk-frame: #514737;
   --desk-wainscot: #bfb299; --desk-trim: #8c7d69; --desk-floor: #9c7a5a; --desk-floor-alternate: #a5815f;
   --desk-curtain: #5d8781; --desk-rug: #9a4a44; --desk-rug-edge: #e3d3ae; --desk-book-a: #4f7f78;
-  --desk-object-dark: #302d29; --desk-screen: #f4f1e9; --desk-key: #202125; --desk-accent: #9f6949; --desk-paper: #f0e9df;
+  --desk-object-dark: #302d29; --desk-key: #202125; --desk-accent: #9f6949; --desk-paper: #f0e9df;
   --grain-opacity: 0.03; color-scheme: light;
 }

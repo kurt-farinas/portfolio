@@ -3,7 +3,7 @@
    ======================================== */
 
 import React from 'react';
-import { awardsData, certificatesData } from '../../data/projectData';
+import { awardsData, certificatePreview, certificatesData } from '../../data/projectData';
 import { useModal } from '../../context/ModalContext';
 import PortfolioImage from '../common/PortfolioImage';
 import SectionHeading from '../common/SectionHeading';
@@ -59,7 +59,7 @@ export default function AwardsSection() {
                 type="button"
                 className="studio-cert-open"
                 aria-label={'Open certificate: ' + cert.title + ', ' + cert.date}
-                onClick={() => openLightbox(cert.image, cert.title + ' | ' + cert.issuer + ' | ' + cert.date, cert.verifyUrl || null, cert.verifyUrl ? 'VERIFY CERTIFICATE' : null)}
+                onClick={() => openLightbox(...certificatePreview(cert))}
               >
                 <PortfolioImage src={cert.image} alt={cert.alt} />
               </button>

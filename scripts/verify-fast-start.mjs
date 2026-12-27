@@ -14,10 +14,10 @@ async function open({ motion = 'no-preference', splash = false, width = 1440, he
     const log = window.__log = { drawn: 0, bulbs: null, jump: 0, painted: null, leaving: null, bootText: false };
     const GL = WebGL2RenderingContext.prototype, { clear, bufferSubData } = GL;
     GL.clear = function (...args) { log.drawn += 1; return clear.apply(this, args); };
-    // The colours of the 14 bulbs, sent to the graphics chip in every moving frame: how far one jumps between two frames.
+    // The colours of the 44 bulbs, sent to the graphics chip in every moving frame: how far one jumps between two frames.
     GL.bufferSubData = function (...args) {
       const data = args[2];
-      if (data?.length === 42) {
+      if (data?.length === 132) {
         if (log.bulbs) log.jump = Math.max(log.jump, ...data.map((value, i) => Math.abs(value - log.bulbs[i])));
         log.bulbs = Array.from(data);
       }

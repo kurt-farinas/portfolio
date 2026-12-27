@@ -416,6 +416,9 @@ export const certificatesData = [
   }
 ];
 
+// What the picture dialog needs for a certificate: picture, caption, link and link text.
+export const certificatePreview = cert => [cert.image, cert.title + ' | ' + cert.issuer + ' | ' + cert.date, cert.verifyUrl || null, cert.verifyUrl ? 'VERIFY CERTIFICATE' : null];
+
 export const gearCatalogData = [
   {
     id: "mchose-ace60",

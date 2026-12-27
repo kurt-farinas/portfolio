@@ -42,7 +42,6 @@ export function RetroMonitor({ colors, onOpenDesktop, onOpenApp, onPower }) {
     <mesh geometry={shapes.power} userData={{ label: 'Monitor power' }} onClick={event => { event.stopPropagation(); onPower(event, togglePower); }}><ObjectMaterial color={colors.retroEdge} /></mesh>
     <mesh position={[1.73, MONITOR_CHIN_Y, MONITOR_FRONT_Z + 0.004]}><sphereGeometry args={[0.018, 14, 10]} /><meshStandardMaterial color={monitorOn ? colors.led : colors.retroRecess} emissive={monitorOn ? colors.led : colors.retroRecess} emissiveIntensity={monitorOn ? 1 : 0} /></mesh>
     <mesh geometry={shapes.glass} raycast={() => null}><ObjectMaterial color="black" roughness={0.1} shine={0.38} transparent blending={AdditiveBlending} depthWrite={false} onBeforeCompile={reflectOnly} /></mesh>
-    <StickyNote label="Projects" color={colors.noteYellow} position={[2.74, 2.94, MONITOR_FRONT_Z + 0.015]} rotation={[0, 0, -0.09]} colors={colors} onClick={() => onOpenApp('projects')} />
     <StickyNote label="Contact" color={colors.noteGreen} position={[-2.64, 1.64, MONITOR_FRONT_Z + 0.015]} rotation={[0, 0, 0.1]} colors={colors} onClick={() => onOpenApp('contact')} />
   </group></MergeStatic>;
 }

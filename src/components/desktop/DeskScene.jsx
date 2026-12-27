@@ -1,8 +1,8 @@
 import React, { Suspense, startTransition, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Canvas, events, invalidate, useFrame, useThree, useLoader } from '@react-three/fiber';
+import { Canvas, events, invalidate, useFrame, useThree } from '@react-three/fiber';
 import { Html, PerspectiveCamera, RoundedBox, useContextBridge, useCursor } from '@react-three/drei';
 import { domToCanvas } from 'modern-screenshot';
-import { Box3, CanvasTexture, Color, SRGBColorSpace, Vector3, TextureLoader } from 'three';
+import { Box3, CanvasTexture, Color, SRGBColorSpace, Vector3 } from 'three';
 import DesktopWorkspace from './DesktopWorkspace';
 import { POST_LINES } from './BootScreen';
 import { createDeskCamera, INTRO_MS, introPose, picturePose, screenPose, seatPose, WINDOW_POSE } from './deskCamera';
@@ -10,7 +10,7 @@ import { computeDesktopScenePointer } from './desktopCameraInput';
 import { DesktopWorkspaceContext } from '../../context/DesktopWorkspaceContext';
 import { ModalContext, useModal } from '../../context/ModalContext';
 import { RetroOSContext, useRetroOS } from '../../context/RetroOSContext';
-import DeskRoom, { CorkBoard } from './DeskRoom';
+import DeskRoom from './DeskRoom';
 import { WindowLandscape } from './RoomSurroundings';
 import FairyLights from './FairyLights';
 import RoomLights from './RoomLights';
@@ -18,8 +18,8 @@ import WindowCat from './WindowCat';
 import MergeStatic from './MergeStatic';
 import SoftShade from './SoftShade';
 import { RoomSurfacesProvider, SurfaceMaterial } from './roomMaterials';
-import fitTexture from './fitTexture';
-import optimized from '../../data/optimizedImageManifest.json';
+import WallFrames from './WallFrames';
+import { openGearPhoto } from './wallWork';
 import FragranceTray from './FragranceTray';
 import DeskMicrophone from './DeskMicrophone';
 import RubberDuck from './RubberDuck';
@@ -35,27 +35,6 @@ const desktopSceneEvents = rig => store => {
   const manager = events(store);
   return { ...manager, compute: (event, state, previous) => computeDesktopScenePointer(event, state, previous, manager.compute, rig) };
 };
-
-const PRINT_ASPECT = 0.66 / 0.82;
-function PhotoPrint({ src, onClick, paper }) {
-  const source = useLoader(TextureLoader, optimized[src] || src);
-  // A downscaled copy before cropping: useLoader shares one cached texture per URL with the wall polaroids.
-  const texture = useMemo(() => {
-    const value = fitTexture(source);
-    const aspect = source.image.width / source.image.height;
-    if (aspect > PRINT_ASPECT) { value.repeat.set(PRINT_ASPECT / aspect, 1); value.offset.set((1 - PRINT_ASPECT / aspect) / 2, 0); }
-    else { value.repeat.set(1, aspect / PRINT_ASPECT); value.offset.set(0, (1 - aspect / PRINT_ASPECT) / 2); }
-    value.needsUpdate = true;
-    return value;
-  }, [source]);
-  useEffect(() => () => texture.dispose(), [texture]);
-  return (
-    <group onClick={event => { event.stopPropagation(); onClick(); }}>
-      <mesh position={[0, 0, -0.008]}><boxGeometry args={[0.74, 0.9, 0.025]} /><meshStandardMaterial color={paper} roughness={0.9} /></mesh>
-      <mesh position={[0, 0, 0.01]}><planeGeometry args={[0.66, 0.82]} /><meshBasicMaterial map={texture} toneMapped={false} /></mesh>
-    </group>
-  );
-}
 
 function labelledAncestor(object) {
   for (let node = object; node; node = node.parent) if (node.userData?.label) return node;
@@ -80,7 +59,8 @@ function useDeskHover(enabled, accent, rig) {
       saved.push([material, material.emissive.clone(), material.emissiveIntensity]);
       material.emissive.copy(tint); material.emissiveIntensity = 0.4;
     });
-    return () => saved.forEach(([material, emissive, intensity]) => { material.emissive.copy(emissive); material.emissiveIntensity = intensity; });
+    invalidate();
+    return () => { saved.forEach(([material, emissive, intensity]) => { material.emissive.copy(emissive); material.emissiveIntensity = intensity; }); invalidate(); };
   }, [hovered, accent]);
   // The wall and floor share this root group, so 'over' fires only once; track the nearest hit on every move instead.
   const handlers = {
@@ -160,19 +140,15 @@ function DeskObjects({ rig, view, leaned, onLean, animate, onOpenDesktop, onBack
     event.stopPropagation();
     act(() => { rig.lean(new Box3().setFromObject(event.eventObject), { then: action }); onLean(true); });
   };
-  const { openLightbox } = useModal();
-  const openPhoto = (photo, event) => leanThen(event, () => { noteDeskOpen('after-hours'); openLightbox(photo.src, photo.caption); });
-  const openFragrance = (item, event) => leanThen(event, () => {
-    noteDeskOpen('gear');
-    const photo = item.images[0];
-    openLightbox(photo.src, photo.caption, item.url, 'View product');
-  });
-  const photoClick = () => openFromDesk('after-hours');
+  const dialogs = useModal();
+  const openPhoto = (photo, event) => leanThen(event, () => { noteDeskOpen('after-hours'); dialogs.openLightbox(photo.src, photo.caption); });
+  const openGear = (item, event) => leanThen(event, () => { noteDeskOpen('gear'); openGearPhoto(item, dialogs); });
+  const openFrame = (frame, event) => leanThen(event, () => { noteDeskOpen(frame.app); frame.open(dialogs); });
   const root = useRef(null);
   const { handlers, tooltip } = useDeskHover(view === 'desk', leaned ? null : colors.accent, rig);
   // Every desk mesh casts and receives shadows; set once here instead of on each mesh.
   useEffect(() => { root.current?.traverse(node => { if (node.isMesh && !node.material?.transparent) { node.castShadow = true; node.receiveShadow = true; } }); });
-  // Stopping here means only the nearest thing gets a click, like the name shown: not the résumé sheet behind the keyboard.
+  // Stopping here means only the nearest thing gets a click, like the name shown.
   return (
     <group ref={root} {...handlers} onClick={event => { event.stopPropagation(); if (view === 'screen') leaveScreen(); else if (leaned) onLean(false); }}>
       {tooltip}
@@ -191,43 +167,17 @@ function DeskObjects({ rig, view, leaned, onLean, animate, onOpenDesktop, onBack
       <RetroMouse colors={colors} />
       <DeskLamp colors={colors} /><CoffeeMug colors={colors} /><DeskClock colors={colors} /><RubberDuck colors={colors} onPress={leanThen} />
       <DeskPrinter colors={colors} onPress={act} onPrinted={() => { unlock('paper-trail'); openApp('resume'); }} />
-      {decor && <FragranceTray colors={colors} onOpenCollection={() => openFromDesk('gear')} onOpenPhoto={openFragrance} />}
-      <DeskMicrophone colors={colors} onOpen={() => openFromDesk('contact')} />
-      <MergeStatic deps={[colors]}>
-      <group position={[-3.9, 0.81, 0.4]} rotation={[-Math.PI / 2, 0, 0]} userData={{ label: 'After Hours' }} onClick={event => { event.stopPropagation(); photoClick(); }}>
-        <mesh position={[0.02, 0, -0.025]}><boxGeometry args={[0.82, 1.02, 0.04]} /><meshStandardMaterial color={colors.frame} /></mesh>
-        <PhotoPrint src="/images/outside/10.jpg" onClick={photoClick} paper={colors.paper} />
-      </group>
-      <group position={[-3.3, 0.83, 0.36]} rotation={[-Math.PI / 2, 0, 0.16]} userData={{ label: 'After Hours' }} onClick={event => { event.stopPropagation(); photoClick(); }}>
-        <mesh position={[0, 0, -0.02]}><boxGeometry args={[0.8, 1, 0.04]} /><meshStandardMaterial color={colors.frame} /></mesh>
-        <PhotoPrint src="/images/outside/11.jpg" onClick={photoClick} paper={colors.paper} />
-      </group>
-      <group position={[0.92, 0.82, 0.55]} rotation={[-Math.PI / 2, 0, -0.12]} userData={{ label: 'Résumé' }} onClick={event => { event.stopPropagation(); openFromDesk('resume'); }}>
-        <mesh position={[0, 0, -0.025]}><boxGeometry args={[0.74, 1.02, 0.04]} /><meshStandardMaterial color={colors.frame} /></mesh>
-        <mesh position={[0, 0, 0.002]}><planeGeometry args={[0.67, 0.93]} /><meshStandardMaterial color={colors.screen} roughness={0.92} /></mesh>
-        <mesh position={[0, 0.28, 0.008]}><boxGeometry args={[0.38, 0.025, 0.01]} /><meshStandardMaterial color={colors.accent} /></mesh>
-        <mesh position={[0, 0.16, 0.008]}><boxGeometry args={[0.48, 0.014, 0.01]} /><meshStandardMaterial color={colors.frame} /></mesh>
-        <mesh position={[0, 0.08, 0.008]}><boxGeometry args={[0.48, 0.014, 0.01]} /><meshStandardMaterial color={colors.frame} /></mesh>
-        <mesh position={[0, 0, 0.008]}><boxGeometry args={[0.45, 0.014, 0.01]} /><meshStandardMaterial color={colors.frame} /></mesh>
-      </group>
-      </MergeStatic>
+      {decor && <FragranceTray colors={colors} onOpenCollection={() => openFromDesk('gear')} onOpenPhoto={openGear} />}
+      <DeskMicrophone colors={colors} onOpen={openGear} />
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.52, 0]} receiveShadow><planeGeometry args={[80, 80]} /><meshStandardMaterial color={colors.world} roughness={0.92} /></mesh>
       <SoftShade colors={colors} />
       {/* Room decor mounts one frame after the desk so building the scene never blocks the page in one long task. */}
       {decor && <>
         <DeskWindow colors={colors} animate={animate} onCat={spooked} rig={rig} leanThen={leanThen} />
         <DeskRoom colors={colors} animate={animate} />
-        <CorkBoard colors={colors} onOpen={() => openFromDesk('projects')} />
+        <WallFrames colors={colors} onOpen={openFrame} />
         <FairyLights colors={colors} animate={animate} lit={warmLamp} onOpenPhoto={openPhoto} />
       </>}
-      <MergeStatic deps={[colors]}><group position={[2.45, 4.75, -4.94]} userData={{ label: 'Recognition' }} onClick={event => { event.stopPropagation(); openFromDesk('recognition'); }}>
-        <mesh><boxGeometry args={[1.05, 0.8, 0.06]} /><meshStandardMaterial color={colors.frame} roughness={0.6} /></mesh>
-        <mesh position={[0, 0, 0.035]}><planeGeometry args={[0.9, 0.65]} /><meshStandardMaterial color={colors.paper} roughness={0.9} /></mesh>
-        <mesh position={[0, 0.18, 0.04]}><boxGeometry args={[0.5, 0.05, 0.005]} /><meshStandardMaterial color={colors.accent} /></mesh>
-        <mesh position={[0, 0.04, 0.04]}><boxGeometry args={[0.62, 0.018, 0.005]} /><meshStandardMaterial color={colors.frame} /></mesh>
-        <mesh position={[0, -0.04, 0.04]}><boxGeometry args={[0.5, 0.018, 0.005]} /><meshStandardMaterial color={colors.frame} /></mesh>
-        <mesh position={[0.26, -0.19, 0.04]}><circleGeometry args={[0.07, 24]} /><meshStandardMaterial color={colors.accent} /></mesh>
-      </group></MergeStatic>
     </group>
   );
 }
@@ -548,7 +498,6 @@ function readPalette() {
     fragranceStone: readColor('--desk-fragrance-stone'), fragranceBrown: readColor('--desk-fragrance-brown'), fragranceGold: readColor('--desk-fragrance-gold'),
     fragranceRed: readColor('--desk-fragrance-red'), fragranceSilver: readColor('--desk-fragrance-silver'),
     fragranceRedDeep: readColor('--desk-fragrance-red-deep'), fragranceWine: readColor('--desk-fragrance-wine'), fragranceInk: readColor('--desk-fragrance-ink'),
-    screen: readColor('--desk-screen', '#151617'),
     key: readColor('--desk-key', '#202125'),
     accent: readColor('--desk-accent', '#ad7852'),
     paper: readColor('--desk-paper', '#f0e9df'),

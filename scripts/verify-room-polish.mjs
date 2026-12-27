@@ -96,15 +96,25 @@ try {
   const page = await context.newPage(); const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(base); await ready(page);
+  const atRest = async () => {
+    await page.mouse.move(720, 450);
+    let before = null, still = 0;
+    await expect.poll(async () => { const now = await page.locator('.desk-projection-frame').evaluate(el => el.getBoundingClientRect().x); still = now === before ? still + 1 : 0; before = now; return still; }, { intervals: [200], timeout: 15000 }).toBeGreaterThan(4);
+  };
   // Test actual mesh hit targets.
-  await page.mouse.move(...seatPoint(1440, 900, THINGS.projectsNote)); await page.waitForTimeout(1000);
-  await expect(page.locator('.desk-tooltip')).toContainText('Projects');
-  await page.mouse.click(...seatPoint(1440, 900, THINGS.projectsNote));
+  await atRest(); // from the still middle, once the room has settled into the chair
+  await page.mouse.move(...seatPoint(1440, 900, THINGS.contactNote)); await page.waitForTimeout(1000);
+  await expect(page.locator('.desk-tooltip')).toContainText('Contact');
+  await page.mouse.click(...seatPoint(1440, 900, THINGS.contactNote));
+  await expect(page.locator('[data-app-id="contact"]')).toBeVisible();
+  await page.waitForTimeout(1500);
+  await page.getByRole('button', { name: 'Close Contact window', exact: true }).click();
+  await page.getByRole('button', { name: 'Open Projects', exact: true }).click();
   await expect(page.locator('[data-app-id="projects"]')).toHaveClass(/is-maximized/);
   await page.waitForTimeout(1500);
   await page.getByRole('button', { name: 'Back to desk', exact: true }).press('Enter');
   await expect(page.locator('.immersive-portfolio-shell')).toHaveAttribute('data-view', 'desk');
-  await page.mouse.move(720, 450); await page.waitForTimeout(1500);
+  await atRest();
   await page.mouse.move(...seatPoint(1440, 900, THINGS.photo)); await page.waitForTimeout(1000);
   await expect(page.locator('.desk-tooltip')).toContainText('Photo:');
   await page.mouse.click(...seatPoint(1440, 900, THINGS.photo));
@@ -125,7 +135,7 @@ try {
   const frame = await page.locator('.desk-projection-frame').boundingBox();
   expect(frame.x).toBeGreaterThanOrEqual(0); expect(frame.y).toBeGreaterThanOrEqual(0);
   expect(frame.x + frame.width).toBeLessThanOrEqual(1440); expect(frame.y + frame.height).toBeLessThanOrEqual(900);
-  // Projects is open since the note above; reopen it after About, so About sits before it in keyboard order.
+  // Projects is open since the start; reopen it after About, so About sits before it in keyboard order.
   await page.getByRole('button', { name: 'Close Projects window', exact: true }).click();
   await page.getByRole('button', { name: 'Open About', exact: true }).click();
   await page.getByRole('button', { name: 'Open Projects', exact: true }).click();
