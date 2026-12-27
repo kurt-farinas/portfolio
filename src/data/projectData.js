@@ -112,14 +112,14 @@ export const projectDetails = {
       note: "Made-up data; no real records are shown."
     },
     slides: [
-      { src: "/images/projects/pmpc-gen-mdse-till.jpg", label: "The till with four products in the cart and the change to give; made-up data", tab: "Till" },
-      { src: "/images/projects/pmpc-gen-mdse-count.jpg", label: "Counting stock down the list; made-up data", tab: "Stock count" },
+      { src: "/images/projects/pmpc-gen-mdse-till.jpg", label: "The till with a cart of four products (three in view) and the change to give; made-up data", tab: "Till" },
+      { src: "/images/projects/pmpc-gen-mdse-count.jpg", label: "Checking a finished stock count: what is short and what is extra; made-up data", tab: "Stock count" },
       { src: "/images/projects/pmpc-gen-mdse-audit.jpg", label: "The owner's Daily Audit: sales, costs and stock value of one day; made-up data", tab: "Daily Audit" },
       { src: "/images/projects/pmpc-gen-mdse.jpg", label: "Sign-in page with empty fields", tab: "Sign-in" }
     ]
   },
   pmpcWorkforce: {
-    decisionSummary: "Make payroll one page that looks like the Excel sheet the office already knows.",
+    decisionSummary: "Pay hours straight from the time records, and let a wrong record raise a question instead of blocking the payroll.",
     resultSummary: "Preparing payroll went from a full day to about 1 to 2 hours, checking hours and absences included.",
     id: "pmpc-workforce",
     title: "PMPC WorkForce / DTR",
@@ -131,9 +131,9 @@ export const projectDetails = {
     desc: "Contributions: since September 16, 2026 (ongoing). An inherited system: this covers my work, not the whole application.",
     caseStudy: {
       problem: "Payroll was prepared one employee at a time, the offices' deduction sheets disagreed, and a wrong time record blocked the save.",
-      decision: "Pay hours straight from the time records, on one page shaped like the office's Excel sheet. Anything missing shows in yellow and must be answered before the payroll is final.",
-      implementation: "The server computes every amount, and a finished payroll keeps its figures. A day corrected after it was paid is asked about in the next payroll.",
-      tradeoffs: "The newest pages went live in late December and most are not yet checked with a real sign-in. The pay rules follow the office's accountant; no outside body has certified them.",
+      decision: "Pay hours straight from the time records, and let a wrong record raise a question instead of blocking the payroll.",
+      implementation: "The server computes every amount, and a finished payroll keeps its figures. The newest version is one page shaped like the office's Excel sheet, with missing items in yellow. A day corrected after it was paid is asked about in the next payroll.",
+      tradeoffs: "The one-page payroll went live in late December and has not run a real payroll yet; most other new pages are not yet checked with a real sign-in. The pay rules follow the office's accountant; no outside body has certified them.",
       result: "A full day of payroll work became about 1 to 2 hours, checking hours and absences included."
     },
     highlights: [
@@ -178,7 +178,7 @@ export const projectDetails = {
     },
     highlights: [
       "Applicants: a step-by-step leave form that checks the answers.",
-      "Admins and approvers: their own pages to check, approve or return a leave.",
+      "Admins and approvers: their own pages to check, approve or disapprove a leave.",
       "Print: the official form, with the signature in place.",
       "Backend: built by Denver Ballesteros in Laravel."
     ],
@@ -211,7 +211,7 @@ export const projectDetails = {
     demoUrl: "https://gym-management-systemv2.vercel.app/",
     codeUrl: "https://github.com/kurt-farinas/gym-management-systemv2",
     highlights: [
-      "First version (PHP): built alone and defended, with QR attendance, receipts and low-stock POS alerts; my thesis groupmates tested it.",
+      "First version (PHP): built alone and defended, with QR attendance and low-stock POS alerts; my thesis groupmates tested it.",
       "Rebuild: private files, checked uploads, CSRF protection and safe database queries.",
       "Trainers: client list, notes, workout plans and meal plans.",
       "Members: workout, meal and body logs, booking requests and chat.",
@@ -219,10 +219,10 @@ export const projectDetails = {
     ],
     stack: ["Laravel 12", "Inertia.js", "React", "Tailwind CSS", "MySQL"],
     slides: [
-      { src: "/boiyets-landing.png", label: "Front page of the Laravel version", tab: "Front page" },
-      { src: "/images/projects/gym-equipment.jpg", label: "Admin: the equipment list with one machine under repair; made-up data", tab: "Admin" },
       { src: "/images/projects/gym-trainer-plan.jpg", label: "Trainer: making a workout plan for a member; made-up data", tab: "Trainer" },
-      { src: "/images/projects/gym-member-plans.jpg", label: "Member: workout and meal plans from the trainer; made-up data", tab: "Member" }
+      { src: "/images/projects/gym-member-plans.jpg", label: "Member: workout and meal plans from the trainer; made-up data", tab: "Member" },
+      { src: "/images/projects/gym-equipment.jpg", label: "Admin: the equipment list with one machine under repair; made-up data", tab: "Admin" },
+      { src: "/boiyets-landing.png", label: "Front page of the Laravel version", tab: "Front page" }
     ]
   },
   betterSanJose: {
@@ -242,7 +242,7 @@ export const projectDetails = {
     caseStudy: {
       problem: "City services, taxes and contacts were spread across separate pages, with no English and Filipino version in one place.",
       decision: "Start from what residents need: an \"I need to\" finder and one search for the whole site.",
-      implementation: "I designed and built the pages, both languages, the search and the look. Denver built the live weather, the business tax pages and the scholarship lookup.",
+      implementation: "I designed and built the pages, both languages, the search and the look. Denver Ballesteros built the live weather, the business tax pages and the scholarship lookup.",
       tradeoffs: "It is an independent site, not the official city website, and says so on every page.",
       result: "Live since 2026 with public code. I started on October 29, 2026, and I'm still improving it."
     },

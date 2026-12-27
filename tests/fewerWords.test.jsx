@@ -73,7 +73,6 @@ describe('Fewer words', () => {
       const dialog = host.querySelector('#projectModal');
       const texts = [...dialog.querySelectorAll('.case-study-item p')].map(item => item.textContent);
       const { problem, decision, implementation, tradeoffs, result } = project.caseStudy;
-      expect(dialog.textContent, key).toContain(project.desc);
       expect(texts, key).toEqual([problem, decision, implementation, tradeoffs, result]);
       expect([...dialog.querySelectorAll('.modal-list li')].map(item => item.textContent)).toEqual(project.highlights);
       expect([...dialog.querySelectorAll('.stack-row span')].map(item => item.textContent)).toEqual(project.stack);

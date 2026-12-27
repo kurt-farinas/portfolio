@@ -44,6 +44,7 @@ describe('Proof line and PMPC case studies', () => {
 
   it('shows contributions for projects Kurt built, also without a fold', async () => {
     await act(async () => root.render(<ThemeProvider><ModalProvider><OpenProject id="gym" /><ProjectModal /></ModalProvider></ThemeProvider>));
+    expect(host.querySelector('details')).toBeNull();
     expect(host.querySelectorAll('.modal-list li').length).toBeGreaterThan(0);
   });
 });

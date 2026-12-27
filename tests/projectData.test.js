@@ -228,7 +228,7 @@ describe('Project text brought up to date and shortened (card #502, part 4b)', (
     expect(words(Object.values(projectDetails[id].caseStudy).join(' '))).toBeLessThanOrEqual(150);
   });
   const files = dir => fs.readdirSync(dir, { withFileTypes: true }).flatMap(item => item.isDirectory() ? files(dir + '/' + item.name) : /\.(jsx?|css)$/.test(item.name) ? [dir + '/' + item.name] : []);
-  it.each(['four-step', 'Calm', 'game portal', 'public arcade', 'nine dark', 'half a day', '86 protected', 'Chart.js Analytics', 'recorded reason', 'never a live sale'])('no longer says "%s" anywhere on the site', claim => {
+  it.each(['four-step', 'Calm', 'game portal', 'public arcade', 'nine dark', 'half a day', '86 protected', 'Chart.js Analytics', 'recorded reason', 'not a live sale'])('no longer says "%s" anywhere in src', claim => {
     expect(files('src').filter(file => fs.readFileSync(file, 'utf8').includes(claim))).toEqual([]);
   });
   // The first picture is the one on the card and in the room frame: the app at work.
@@ -238,7 +238,7 @@ describe('Project text brought up to date and shortened (card #502, part 4b)', (
     pmpcWorkforce: ['pmpc-workforce-payroll.jpg', 'pmpc-workforce-staff.jpg', 'pmpc-workforce-admin.jpg', 'pmpc-workforce.png'],
     pmpcGenMdse: ['pmpc-gen-mdse-till.jpg', 'pmpc-gen-mdse-count.jpg', 'pmpc-gen-mdse-audit.jpg', 'pmpc-gen-mdse.jpg'],
     betterSanJose: ['better-san-jose.png'],
-    gym: ['/boiyets-landing.png', 'gym-equipment.jpg', 'gym-trainer-plan.jpg', 'gym-member-plans.jpg'],
+    gym: ['gym-trainer-plan.jpg', 'gym-member-plans.jpg', 'gym-equipment.jpg', '/boiyets-landing.png'],
     hris: ['hris-form.jpg', 'hris-approver.jpg', 'hris-print.jpg']
   }))('%s shows its pictures in order, and each one is there', (id, names) => {
     expect(projectDetails[id].slides.map(slide => slide.src)).toEqual(names.map(name => name.startsWith('/') ? name : '/images/projects/' + name));
@@ -246,5 +246,15 @@ describe('Project text brought up to date and shortened (card #502, part 4b)', (
       expect(fs.existsSync('public' + src), src).toBe(true);
       expect(tab.split(' ').length, tab).toBeLessThanOrEqual(2);
     }
+  });
+  it('claims no more than the systems show', () => {
+    const { pmpcWorkforce, hris, gym, betterSanJose } = projectDetails;
+    // The one-page payroll went live after the last payroll: the 1 to 2 hours are not its doing.
+    expect(pmpcWorkforce.decisionSummary).not.toMatch(/one page|Excel/);
+    expect(pmpcWorkforce.caseStudy.decision).not.toMatch(/one page|Excel/);
+    expect(pmpcWorkforce.caseStudy.tradeoffs).toContain('has not run a real payroll yet');
+    expect(hris.highlights.join(' ')).not.toMatch(/return a leave/);
+    expect(gym.highlights.join(' ')).not.toMatch(/receipt/i);
+    expect(betterSanJose.caseStudy.implementation).toContain('Denver Ballesteros built');
   });
 });

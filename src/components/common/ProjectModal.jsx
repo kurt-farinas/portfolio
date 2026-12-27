@@ -167,7 +167,7 @@ export default function ProjectModal() {
           </div>}
 
         {/* Inherited systems keep their contribution period and scope above the case study. */}
-        {project.desc && <p className="case-study-text">{project.desc}</p>}
+        {project.desc && (!project.caseStudy || project.badge?.startsWith('Inherited')) && <p className="case-study-text">{project.desc}</p>}
 
         {/* Engineering Case Study: Problem → Decision → Implementation → Trade-offs → Result */}
         {project.caseStudy && (

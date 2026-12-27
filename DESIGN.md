@@ -105,7 +105,7 @@ Section headers keep their titles without generic category labels or explanatory
 
 ## PMPC contribution coverage
 
-The PIS, WorkForce/DTR, and General Merchandise cards remain compact Decision/Result summaries. Their existing case-study dialogs group the contributions since September 16, 2026 (ongoing, no end date) without introducing a changelog interface. Every story is short: at most seven contributions, shown without a fold, and one line under the heading that says whose work it is. The first picture shows the app at work with made-up data (PRACTICE COPY). Caveats that are still true stay visible under Trade-offs (newest pages not yet checked with a real sign-in; offline selling, printer and scanner not yet checked on the store's own devices). Keep inherited ownership, original project order, screenshots, links, and classic layout. See docs/pmpc-contribution-audit.md for evidence and limits.
+The PIS, WorkForce/DTR, and General Merchandise cards remain compact Decision/Result summaries. Their existing case-study dialogs group the contributions since September 16, 2026 (ongoing, no end date) without introducing a changelog interface. Every story is short: at most seven contributions, shown without a fold; the three inherited systems say under their pictures that the story covers Kurt's work only. The first picture shows the app at work with made-up data (PRACTICE COPY). Caveats that are still true stay visible under Trade-offs (newest pages not yet checked with a real sign-in; offline selling, printer and scanner not yet checked on the store's own devices). Keep inherited ownership, original project order, screenshots, links, and classic layout. See docs/pmpc-contribution-audit.md for evidence and limits.
 
 ## Recruiter-facing polish
 
