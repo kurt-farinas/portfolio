@@ -16,6 +16,7 @@ import FairyLights from './FairyLights';
 import RoomLights from './RoomLights';
 import WindowCat from './WindowCat';
 import MergeStatic from './MergeStatic';
+import SceneReady from './SceneReady';
 import SoftShade from './SoftShade';
 import { RoomSurfacesProvider, SurfaceMaterial } from './roomMaterials';
 import WallFrames from './WallFrames';
@@ -447,45 +448,6 @@ function usePageVisible() {
     return () => document.removeEventListener('visibilitychange', update);
   }, []);
   return visible;
-}
-
-// Mounts only after every suspended desk asset (e.g. the photo texture) has loaded. Shaders are compiled and
-// textures uploaded behind the loading panel, so the first frames and first camera turns do not stall on them.
-// Shaders are compiled with the optional lamp/fairy lights both on and off, so switching them later reuses programs.
-function SceneReady({ onReady }) {
-  const gl = useThree(state => state.gl);
-  const scene = useThree(state => state.scene);
-  const camera = useThree(state => state.camera);
-  const advance = useThree(state => state.advance);
-  useEffect(() => {
-    let cancelled = false;
-    scene.traverse(node => [node.material].flat().forEach(material => {
-      if (material) Object.values(material).forEach(value => { if (value?.isTexture) gl.initTexture(value); });
-    }));
-    const optional = [];
-    scene.traverse(node => { if (node.userData.optionalLight) optional.push([node, node.visible]); });
-    const compile = async () => {
-      for (const on of [true, false]) {
-        optional.forEach(([light]) => { light.visible = on; });
-        await gl.compileAsync(scene, camera);
-        if (cancelled) return;
-        // compileAsync skips the shadow passes' own shaders, so draw each state once with its shadows.
-        gl.shadowMap.needsUpdate = true;
-        gl.render(scene, camera);
-      }
-    };
-    compile().catch(() => {}).finally(() => {
-      optional.forEach(([light, visible]) => { light.visible = visible; });
-      if (cancelled) return;
-      // One whole frame, unseen: the camera takes its place and everything in view is drawn for the first time,
-      // so nothing is left to freeze the page while the picture fades.
-      gl.shadowMap.needsUpdate = true;
-      advance(0);
-      onReady();
-    });
-    return () => { cancelled = true; };
-  }, [gl, scene, camera, advance, onReady]);
-  return null;
 }
 
 function readPalette() {

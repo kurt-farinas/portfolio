@@ -1,3 +1,12 @@
+## 2026-12-28 02:49 — fa329cf — Faster desk start, smooth hover stop, and three small faults (PR #26)
+- By: Claude Code (fix-553), requested by Kurt Fariñas (yes via inbox Q389 A)
+- Card: #553, #554
+- Code: 20b4e39 → fa329cf (merge of PR #26, fix/story-small-faults; reviewed at 3953366)
+- Migrations: none
+- Backup: none (static site; roll back by redeploying 20b4e39 in Vercel)
+- Data changes: none
+- Verified: read-only checks on https://kurt-farinas-portfolio.vercel.app, before and after, headless Chromium at 1440×900: /, /projects, /professional and /resume.pdf return 200. After: new build index-Q5JTIj1t.js; the 3D room comes alive with no console or page errors; a small hanging photo (/optimized/string/…/16.jpg.webp) is served; on the Professional side the story boxes have 16px padding (was 0) and browser Back closes the story (before it stayed open). The aborted PDF request in the Résumé frame is the same before and after. Not checked on live: the double-click on Continue in Gmail (the form is never submitted on live; checked on the built site), a real phone.
+
 ## 2026-12-27 20:19 — 20b4e39 — New résumé and search text that match the updated site (PR #25)
 - By: Claude Code (fix-553), requested by Kurt Fariñas (yes via inbox Q372 A)
 - Card: #553
