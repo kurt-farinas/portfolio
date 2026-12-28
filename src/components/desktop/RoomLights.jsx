@@ -11,7 +11,7 @@ function Spot({ to, ...props }) {
 
 // All room-wide lights. The lamp pool and the light through the window cast the shadows. A theme or monitor change
 // alters only strength and colour, never the number of lights, so nothing recompiles; only the lamp switch hides lights,
-// and SceneReady prepares both of those states.
+// and the room prepares both of those states.
 export default function RoomLights({ theme, colors, lampOn, monitorOn }) {
   // The cream walls of the light theme need more base light to stay cream.
   const lift = theme === 'light' ? 2.6 : 1;

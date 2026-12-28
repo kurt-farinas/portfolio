@@ -14,6 +14,11 @@ describe('Vercel hosting', () => {
     expect(headersFor('/assets/(.*)')['Cache-Control']).toBe('public, max-age=31536000, immutable');
   });
 
+  it('lets the browser keep pictures a day and fonts a week, not longer: their names do not change with them', () => {
+    expect(headersFor('/(optimized|images|textures|cursors)/(.*)')['Cache-Control']).toBe('public, max-age=86400');
+    expect(headersFor('/fonts/(.*)')['Cache-Control']).toBe('public, max-age=604800');
+  });
+
   it('sends the security headers on every path', () => {
     expect(headersFor('/(.*)')).toEqual({
       'X-Content-Type-Options': 'nosniff',
