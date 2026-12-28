@@ -1,8 +1,18 @@
-import { describe, expect, it, vi } from 'vitest';
+import React, { act } from 'react';
+import { createRoot } from 'react-dom/client';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { BoxGeometry, Group, Mesh, MeshBasicMaterial, PointLight, Raycaster, Scene, SphereGeometry, Vector3 } from 'three';
 
+const state = {};
+vi.mock('@react-three/fiber', () => ({ useThree: select => select(state) }));
+
 const plainRaycast = Mesh.prototype.raycast;
-const { indexedRaycast, warmRoom } = await import('../src/components/desktop/warmRoom');
+const { indexedRaycast } = await import('../src/components/desktop/warmRoom');
+const { default: SceneReady } = await import('../src/components/desktop/SceneReady');
+
+globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+beforeEach(() => { vi.useFakeTimers(); });
+afterEach(() => { vi.runAllTimers(); vi.useRealTimers(); });
 
 const hits = (raycast, geometry) => {
   const mesh = new Mesh(geometry, new MeshBasicMaterial());
@@ -14,48 +24,78 @@ const hits = (raycast, geometry) => {
 };
 
 describe('hit-test index', () => {
-  it('finds the same triangles at the same distance as testing them all, and leaves their order alone', () => {
+  it('is what every mesh uses', () => {
+    expect(Mesh.prototype.raycast).toBe(indexedRaycast);
+  });
+
+  // A theme or lamp change merges new geometries, so the first hit test of one must neither miss nor build its tree on the spot.
+  it('hits a new mesh straight away, indexes it a moment later, and finds the same triangles either way', () => {
     for (const geometry of [new SphereGeometry(1, 24, 16), new BoxGeometry(1, 1, 1).toNonIndexed()]) {
       const order = geometry.index && [...geometry.index.array];
       const expected = hits(plainRaycast, geometry);
       expect(expected.length).toBeGreaterThan(0);
       expect(hits(indexedRaycast, geometry)).toEqual(expected);
-      expect(geometry.boundsTree).toBeDefined();
+      expect(geometry.boundsTree).toBeFalsy();
+      vi.runAllTimers();
+      expect(geometry.boundsTree).toBeTruthy();
+      expect(hits(indexedRaycast, geometry)).toEqual(expected);
       expect(geometry.index && [...geometry.index.array]).toEqual(order);
     }
   });
-
-  it('is what every mesh uses, so meshes merged after a theme or lamp change are indexed too', () => {
-    expect(Mesh.prototype.raycast).toBe(indexedRaycast);
-  });
 });
 
-describe('warming the room after it is shown', () => {
-  it('compiles with the lamp the other way, puts it back at once, readies the new programs and indexes the meshes', () => {
-    vi.useFakeTimers();
+describe('preparing the room', () => {
+  const prepare = beside => {
     const scene = new Scene(), lamp = new PointLight(), group = new Group();
+    lamp.userData.optionalLight = true;
     const mesh = new Mesh(new BoxGeometry(1, 1, 1), new MeshBasicMaterial());
     group.add(mesh);
     scene.add(lamp, group);
     const made = { isReady: () => true, getUniforms: vi.fn(), getAttributes: vi.fn() };
-    const seen = [];
-    const gl = { info: { programs: [] }, compile: () => { seen.push(lamp.visible); gl.info.programs.push(made); } };
-    warmRoom(gl, scene, null, [lamp]);
-    expect(seen).toEqual([]);
-    vi.runAllTimers();
-    expect(seen).toEqual([false]);
+    const log = [];
+    const note = name => log.push(name + ' ' + (lamp.visible ? 'on' : 'off'));
+    const gl = {
+      info: { programs: [] }, shadowMap: {}, extensions: { has: name => beside && name === 'KHR_parallel_shader_compile' },
+      initTexture: () => {}, render: () => note('render'),
+      compileAsync: () => { note('compileAsync'); return Promise.resolve(); },
+      compile: () => { note('compile'); gl.info.programs.push(made); }
+    };
+    Object.assign(state, { gl, scene, camera: {}, advance: () => note('frame') });
+    return { log, lamp, mesh, made, onReady: () => note('ready') };
+  };
+  const mount = async onReady => {
+    const root = createRoot(document.createElement('div'));
+    await act(async () => { root.render(React.createElement(SceneReady, { onReady })); });
+    return () => act(() => root.unmount());
+  };
+
+  it('shows the room with only its own lamp state, then prepares the other, the new programs and the hit-test trees', async () => {
+    const { log, lamp, mesh, made, onReady } = prepare(true);
+    const unmount = await mount(onReady);
+    expect(log).toEqual(['compileAsync on', 'frame on', 'ready on']);
+    vi.advanceTimersByTime(1000);
+    expect(log.slice(3)).toEqual(['compile off']);
     expect(lamp.visible).toBe(true);
     expect(made.getUniforms).toHaveBeenCalled();
-    expect(mesh.geometry.boundsTree).toBeDefined();
-    vi.useRealTimers();
+    vi.runAllTimers();
+    expect(mesh.geometry.boundsTree).toBeTruthy();
+    unmount();
   });
 
-  it('does nothing once stopped', () => {
-    vi.useFakeTimers();
-    const compile = vi.fn();
-    warmRoom({ info: { programs: [] }, compile }, new Scene(), null, [])();
+  it('prepares both lamp states before showing the room where the browser cannot compile beside the page', async () => {
+    const { log, lamp, onReady } = prepare(false);
+    const unmount = await mount(onReady);
+    expect(log).toEqual(['compileAsync on', 'render off', 'frame on', 'ready on']);
     vi.runAllTimers();
-    expect(compile).not.toHaveBeenCalled();
-    vi.useRealTimers();
+    expect(log).toHaveLength(4);
+    expect(lamp.visible).toBe(true);
+    unmount();
+  });
+
+  it('does nothing more once the room is gone', async () => {
+    const { log, onReady } = prepare(true);
+    (await mount(onReady))();
+    vi.runAllTimers();
+    expect(log).not.toContain('compile off');
   });
 });

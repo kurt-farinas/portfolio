@@ -11,7 +11,7 @@ Written 2026-12-22 for card #502; every link was opened that day; the Reflection
 ## No stalls
 
 4. Changing the number or types of lights, or whether shadows are used, builds new shader programs and can freeze the picture, most of all on Windows. Change strength (down to 0) and colour instead. — [three.js manual, How to update things](https://threejs.org/manual/pages/how-to-update-things.html).
-5. If a light must be hidden to save work, prepare the state being shown behind the loading panel with `compileAsync` and the other one right after, in the background. — [three.js docs, WebGLRenderer `compileAsync`](https://threejs.org/docs/pages/WebGLRenderer.html).
+5. If a light must be hidden to save work, prepare the state being shown behind the loading panel with `compileAsync` and, where the browser compiles beside the page (`KHR_parallel_shader_compile`), the other one right after (project rule, card #556). — [three.js docs, WebGLRenderer `compileAsync`](https://threejs.org/docs/pages/WebGLRenderer.html).
 6. Draw frames only when something changes. — [three.js manual, Rendering on demand](https://threejs.org/manual/pages/rendering-on-demand.html).
 
 7. Starting a 3D room freezes the page, so paint something first: a picture of the room, and the 3D code only after the browser has drawn it. — Project rule, 2026-12-26.

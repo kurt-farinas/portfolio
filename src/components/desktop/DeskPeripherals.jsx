@@ -48,7 +48,7 @@ export function DeskLamp({ colors }) {
           {/* Faces the camera: yaw undoes the lamp's turn, pitch tips it onto the upper dome. */}
           <group position={[0,-0.12,0]} rotation={[-0.5,0.53,0.05,'YXZ']}><group position={[0,0,0.315]}><ProfileStamp colors={colors} /></group></group>
           <mesh position={[0,-0.06,0]}><sphereGeometry args={[0.09,16,10]} /><meshStandardMaterial color={colors.retroKey} emissive={colors.paper} emissiveIntensity={warmLamp?1.2:0} /></mesh>
-          {/* Hidden rather than unmounted while off; SceneReady precompiles shaders for both states, so toggling never stutters. */}
+          {/* Hidden rather than unmounted while off; SceneReady and warmRoom prepare shaders for both states, so toggling never stutters. */}
           <pointLight position={[0,-0.3,0]} color={colors.paper} intensity={14} distance={8} decay={2} visible={warmLamp} userData={{ optionalLight: true }} />
         </group>
       </group>
