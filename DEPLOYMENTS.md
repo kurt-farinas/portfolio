@@ -1,3 +1,12 @@
+## 2026-12-28 14:19 — 9c35996 — Faster pointer and room start, pictures and fonts kept by the browser (PR #27)
+- By: Claude Code (fix-556b), requested by Kurt Fariñas (yes via inbox Q395 A)
+- Card: #556
+- Code: fa329cf → 9c35996 (merge of PR #27, fix/speed-556; reviewed at f4494de)
+- Migrations: none
+- Backup: none (static site; roll back by redeploying fa329cf in Vercel)
+- Data changes: none
+- Verified: read-only checks on https://kurt-farinas-portfolio.vercel.app, before and after, headless Chromium at 1440×900: the 3D room comes alive, 19 names on a coarse hover sweep both times, no console or page errors; /, /projects, /gear and /professional return 200, an unknown path 404. After: pictures send max-age=86400 and fonts max-age=604800 (before: max-age=0). Not checked on live: clicks and lamp or theme changes (checked on the built site), speed, a real phone or Firefox.
+
 ## 2026-12-28 02:49 — fa329cf — Faster desk start, smooth hover stop, and three small faults (PR #26)
 - By: Claude Code (fix-553), requested by Kurt Fariñas (yes via inbox Q389 A)
 - Card: #553, #554
