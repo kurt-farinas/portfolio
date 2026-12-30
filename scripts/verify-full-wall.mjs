@@ -97,7 +97,7 @@ async function clicks(motion) {
   await page.mouse.move(...at(THINGS.glass)); await settle();
   await page.mouse.click(...at(THINGS.glass)); await expect.poll(earned, 'Desk explorer can still be reached').toContain('explorer');
   await done();
-  return `Frames and microphone (${motion}): each leans, opens its own story or picture, and closing leaves the visitor there.`;
+  return `Frames and microphone (${motion}): each leans, opens its own story or picture, and closing sits the visitor back.`;
 }
 
 // Where the Projects note, cork board, desk photos and old certificate were: each spot shows a name in the build before.
@@ -144,8 +144,8 @@ async function switches(theme) {
   const before = await page.evaluate(() => window.__shaders);
   await page.getByRole('button', { name: /^Switch to/ }).click(); await page.waitForTimeout(500);
   await page.getByRole('button', { name: /^Switch to/ }).click(); await page.waitForTimeout(500);
-  await page.mouse.click(...at(THINGS.power)); await expect(back).toBeVisible(); await page.waitForTimeout(500); await back.click(); await expect(back).toHaveCount(0); await page.waitForTimeout(300);
-  await page.mouse.click(...at(THINGS.power)); await expect(back).toBeVisible(); await page.waitForTimeout(500); await back.click(); await expect(back).toHaveCount(0); await page.waitForTimeout(300);
+  await page.mouse.click(...at(THINGS.power)); await expect(back).toBeVisible(); await expect(back).toHaveCount(0); await page.waitForTimeout(300);
+  await page.mouse.click(...at(THINGS.power)); await expect(back).toBeVisible(); await expect(back).toHaveCount(0); await page.waitForTimeout(300);
   await page.getByRole('main').getByRole('button', { name: 'Open desktop', exact: true }).press('Enter');
   await page.getByRole('button', { name: 'Open application list', exact: true }).click();
   await page.getByRole('button', { name: /Desk lamp/ }).click();

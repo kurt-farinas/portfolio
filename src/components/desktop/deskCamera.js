@@ -118,8 +118,10 @@ export function createDeskCamera(wake) {
       coast = holding ? coast || speed : null;
       braked = holding ? Math.min(1, braked + seconds / STOP_SECONDS) : 0;
       const keep = camera.calm ? 0 : 1 - smooth(braked);
-      const pull = (camera.calm ? 1 : (1 - Math.exp(-seconds / TURN_SECONDS)) * smooth(free)) / Math.max(seconds, 1e-6);
-      speed = holding ? { x: coast.x * keep, y: coast.y * keep } : { x: (goal.x - aim.x) * pull, y: (goal.y - aim.y) * pull };
+      const pull = (camera.calm ? 1 : 1 - Math.exp(-seconds / TURN_SECONDS)) / Math.max(seconds, 1e-6);
+      // Set free again, it goes over from the speed it still has, also when the name let go half way through the braking.
+      const share = camera.calm ? 1 : smooth(free), toward = (from, to) => from + (to - from) * share;
+      speed = holding ? { x: coast.x * keep, y: coast.y * keep } : { x: toward(speed.x, (goal.x - aim.x) * pull), y: toward(speed.y, (goal.y - aim.y) * pull) };
       aim = { x: aim.x + speed.x * seconds, y: aim.y + speed.y * seconds };
       const turning = holding ? Math.abs(speed.x) + Math.abs(speed.y) > 4e-3 : Math.abs(goal.x - aim.x) + Math.abs(goal.y - aim.y) > 4e-4;
       if (!turning) { speed = { x: 0, y: 0 }; if (!holding) aim = goal; }

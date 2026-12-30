@@ -244,8 +244,8 @@ try {
       await expect(page.locator('#pmpc-pis')).toContainText('PUBLIC PAGE');
       await expect(page.locator('#pmpc-workforce')).toContainText('PUBLIC PAGE');
       await expect(page.locator('#pmpc-gen-mdse')).toContainText('PUBLIC PAGE');
-      await expect(page.locator('#pmpc-workforce img')).toHaveAttribute('src', '/optimized/images/projects/pmpc-workforce-payroll.jpg.webp');
-      await expect(page.locator('#pmpc-gen-mdse img')).toHaveAttribute('src', '/optimized/images/projects/pmpc-gen-mdse-till.jpg.webp');
+      await expect(page.locator('#pmpc-workforce img')).toHaveAttribute('src', '/optimized/images/projects/pmpc-workforce.png.webp');
+      await expect(page.locator('#pmpc-gen-mdse img')).toHaveAttribute('src', '/optimized/images/projects/pmpc-gen-mdse.jpg.webp');
       await expect(page.locator('#pmpc-pis').getByRole('link', { name: /Visit website/ })).toHaveCount(1);
       await expect(page.locator('#pmpc-workforce').getByRole('link', { name: /Visit website/ })).toHaveCount(0);
       await expect(page.locator('#pmpc-gen-mdse').getByRole('link', { name: /Visit website/ })).toHaveCount(0);

@@ -2,6 +2,11 @@
 
 Project-wide decisions that outlast a single feature, newest first. Labels: **Locked** (Kurt decided), **Delegated** (an agent decided at Kurt's request), **Assumption** (an agent filled it in; Kurt has not confirmed), **Open**.
 
+## 2026-12-30 — Clicked things go back (card #563)
+
+- **Locked — back to default.** Kurt: "when clicking things like the cat on the window it should go back to default". After a lean the view returns to the chair by itself once the picture or dialog is closed or the cat has dropped. Back, Escape and an empty spot still work.
+- **Locked — the logo, not the face,** on the link preview and icons (Kurt: "not my face lol just my logo").
+
 ## 2026-12-27 — What the project stories say (card #502, part 4b)
 
 - **Locked — up to date first, then short.** Kurt: "how will u shorten it. also before shortening it you need to update it coz a lot changed from my projects". Only the seven listed projects.

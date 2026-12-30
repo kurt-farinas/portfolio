@@ -70,7 +70,7 @@ try {
         const microphone = point(width, height, 3.05, 1.3, -1.15);
         await page.mouse.move(...microphone); await expect(page.locator('.desk-tooltip')).toHaveText('FIFINE K678');
         await page.mouse.click(...microphone); await expect(page.locator('#screenshotModalImg')).toHaveAttribute('src', /fifine-k678/);
-        await page.keyboard.press('Escape'); await page.getByRole('button', { name: 'Back', exact: true }).click();
+        await page.keyboard.press('Escape'); await expect(page.getByRole('button', { name: 'Back', exact: true })).toHaveCount(0);
         expect(errors).toEqual([]); await context.close();
         console.log(`${width} ${theme} ${hour}:30: four photos/links, focus, unchanged room pose and tray shortcut passed.`);
       }

@@ -137,6 +137,15 @@ async function moves(theme) {
     await page.mouse.move(720, 450);
     await expectSeat([0, 0], 'back after ' + thing);
   }
+  // The window: the cat drops and the visitor sits back by itself. While it is up, Back and an empty spot still answer.
+  await press('window'); await expect(back).toBeVisible();
+  await expect(back, 'back by itself after the cat').toHaveCount(0, { timeout: 8000 });
+  await page.mouse.move(720, 450); await expectSeat([0, 0], 'back after the cat');
+  await press('window'); await back.focus(); await page.keyboard.press('Enter'); await expect(back).toHaveCount(0);
+  await expect(page.getByRole('main').getByRole('button', { name: 'Open desktop', exact: true }), 'the keyboard keeps its place').toBeFocused();
+  await page.mouse.move(720, 450); await settled();
+  await press('window'); await page.waitForTimeout(1200); await page.mouse.click(720, 850); await expect(back, 'an empty spot goes back').toHaveCount(0);
+  await page.mouse.move(720, 450); await settled();
   // Escape during a glide wins: the photo never opens.
   await press('photo'); await page.waitForTimeout(200);
   await page.keyboard.press('Escape'); await page.mouse.move(720, 450);

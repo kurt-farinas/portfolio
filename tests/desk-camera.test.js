@@ -92,6 +92,17 @@ describe('aiming at a thing near the edge', () => {
     expect(starting[14]).toBeGreaterThan(starting[0] * 5);
   });
 
+  it('does not freeze when the name goes half way through the braking', () => {
+    const rig = createDeskCamera(() => {}), camera = new PerspectiveCamera();
+    rig.go(pose([0, 0, 0]), 'seat', { ms: 0 });
+    rig.point(1, 0); run(rig, camera, 0.1);
+    const step = () => { const from = camera.rotation.y; rig.frame(0.01, camera); return Math.abs(camera.rotation.y - from); };
+    rig.named = {};
+    let last; for (let i = 0; i < 10; i += 1) last = step();
+    rig.named = null;
+    expect(step()).toBeGreaterThan(last * 0.95);
+  });
+
   it('a still view does not start to move when the pointer lands straight on a thing', () => {
     const rig = createDeskCamera(() => {}), camera = new PerspectiveCamera();
     rig.go(pose([0, 0, 0]), 'seat', { ms: 0 }); run(rig, camera, 1);
