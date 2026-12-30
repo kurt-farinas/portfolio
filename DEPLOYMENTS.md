@@ -1,3 +1,12 @@
+## 2026-12-30 17:21 — 7541ef4 — Smaller desktop icons, bigger windows (PR #29)
+- By: Claude Code (fix-563), requested by Kurt Fariñas (yes via inbox Q440 A)
+- Card: #563
+- Code: d12ccc4 → 7541ef4 (merge of PR #29, fix/small-icons; reviewed at 39ea530)
+- Migrations: none
+- Backup: none (static site; roll back by redeploying d12ccc4 in Vercel)
+- Data changes: none
+- Verified: read-only checks on https://kurt-farinas-portfolio.vercel.app, before and after, headless Chromium: /, /projects, /professional and /resume.pdf return 200; no console or page errors, also on a 390×844 phone at /#about. After: new build index-R2L1THO2.js; on the 1440×900 monitor view the icons are 53px wide on screen (were 87px) and the About window 813px (was 610px). Not checked on live: a real phone.
+
 ## 2026-12-30 16:23 — d12ccc4 — Clicked things go back, softer hover stop, logo share picture, PMPC public pages (PR #28)
 - By: Claude Code (fix-563), requested by Kurt Fariñas (yes via inbox Q437 A)
 - Card: #563
