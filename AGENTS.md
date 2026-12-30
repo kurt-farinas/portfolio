@@ -85,7 +85,7 @@ The Professional app and direct /professional or /classic links switch to classi
 - Keep interface colors in variables.css; prefer solid grayscale UI surfaces and restrained borders. Keep the warm workstation palette in theme tokens.
 - Keep interface changes scoped to this replacement. Vercel Web Analytics (cookieless page views) is the only analytics allowed (DECISIONS.md, Locked); do not add other analytics, tracking, APIs, or third-party widgets. The duck's one ipwho.is lookup is the only other third-party request.
 - Do not change canonical, Open Graph, Twitter, description, title, or JSON-LD metadata without flagging the SEO/social-preview impact.
-- Do not change hosting configuration, commit, push, create a pull request, or deploy without explicit approval.
+- Do not change hosting configuration or deploy without explicit approval. Committing on a feature branch, pushing it and opening a pull request need none.
 - Preserve unrelated user changes. Do not modify unreferenced legacy files during active feature work.
 
 ## Required validation
@@ -102,7 +102,7 @@ Update this guide and DESIGN.md when visible features change.
 - Bugsweeper offers Easy (the original 9x7 board, 10 bugs), Medium (11x9, 18) and Hard (14x10, 28); larger boards are disabled when their 44px tiles would not fit the window. The first reveal and its neighbours are always safe. It has Win98 LCD counters (bugs left, a timer that runs only while the window can take input), a smiley that reacts while pressing, raised/sunken tiles with classic number colours from variables.css, chording on a satisfied number, the exploded bug and wrong flags shown on a loss, and a session best time per level. It supports click, right-click, Flag mode for touch, arrow-key roving focus with F to flag, 44px tiles, and descriptive tile names.
 - KurtOrdle uses six five-letter attempts with correct duplicate scoring. BugHunter 3D is a fictional first-person wave shooter (logic in src/utils/bugHunter.js, drawing in bugHunterRender.js): a sleeping bug in the crosshair starts it, then waves of mites, beetles (3 hits) and flies spawn roughly ahead of the player, path around pillars through a breadth-first distance field, bite on contact and back off, while the player turns (A/D), moves (W/S), strafes (Q/E) and shoots (Space/click) with a fire cooldown and line-of-sight hits. HP, wave, score and session best sit in a HUD above the canvas; edge arrows warn of nearby off-screen bugs, M toggles a minimap, a wave heals 20 HP, and coarse pointers get 56px touch buttons. Walls, floor and sprites are solid colour steps (no gradients or image smoothing tricks); reduced motion drops the muzzle flash and sprite wiggle. A requestAnimationFrame loop runs only while the game is playing and the window can take input; it pauses when inactive, minimized, hidden, behind a modal, or in desk overview. Both games retain progress and stop rendering while idle.
 - Terminal is clearly simulated and renders escaped React text without command execution or HTML injection. Contact preserves the original Web3Forms validation, honeypot, honest success/error feedback, and draft recovery; mock submission during verification.
-- Verify all 16 apps, boot bypass, audio opt-in, focused game input, pause behavior, terminal escaping, contact feedback, and mobile 3D exclusion. Do not commit, push, or deploy this trial.
+- Verify all 16 apps, boot bypass, audio opt-in, focused game input, pause behavior, terminal escaping, contact feedback, and mobile 3D exclusion.
 
 ## Projected desktop input
 
