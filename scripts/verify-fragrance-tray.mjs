@@ -52,9 +52,8 @@ try {
           await page.keyboard.press('Tab'); await expect(close).toBeFocused();
           await page.keyboard.press('Escape'); await expect(dialog).toHaveCount(0);
           expect(await page.evaluate(() => ({ tag: document.activeElement.tagName, label: document.activeElement.getAttribute('aria-label') }))).toEqual(focus);
-          // Closing the picture leaves the visitor leaned in; Back returns to the same view from the chair.
-          expect(await pose(page)).not.toBe(initial);
-          await page.getByRole('button', { name: 'Back', exact: true }).click();
+          // Closing the picture sits the visitor back in the chair by itself.
+          await expect(page.getByRole('button', { name: 'Back', exact: true })).toHaveCount(0);
           await expect.poll(() => pose(page)).toBe(initial);
           await expect(page.locator('.immersive-portfolio-shell')).toHaveAttribute('data-view', 'desk');
           // A photo opens no app: the desktop stays empty.
@@ -71,7 +70,7 @@ try {
         const microphone = point(width, height, 3.05, 1.3, -1.15);
         await page.mouse.move(...microphone); await expect(page.locator('.desk-tooltip')).toHaveText('FIFINE K678');
         await page.mouse.click(...microphone); await expect(page.locator('#screenshotModalImg')).toHaveAttribute('src', /fifine-k678/);
-        await page.keyboard.press('Escape'); await page.getByRole('button', { name: 'Back', exact: true }).click();
+        await page.keyboard.press('Escape'); await expect(page.getByRole('button', { name: 'Back', exact: true })).toHaveCount(0);
         expect(errors).toEqual([]); await context.close();
         console.log(`${width} ${theme} ${hour}:30: four photos/links, focus, unchanged room pose and tray shortcut passed.`);
       }

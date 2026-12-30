@@ -84,21 +84,20 @@ async function clicks(motion) {
     }
     if (motion === 'reduce' && ['sanJose', 'fluency'].includes(thing)) await page.screenshot({ path: `${output}/open-${thing}.png` });
     await page.keyboard.press('Escape'); await expect(dialog).toHaveCount(0);
-    await expect(back, label + ': closing leaves the visitor leaned in').toBeVisible();
-    await expect(page.locator('.desk-welcome-copy'), 'the bar hides').toHaveCount(0);
+    await expect(back, label + ': closing sits the visitor back').toHaveCount(0);
     await expect(page.locator('.immersive-portfolio-shell')).toHaveAttribute('data-view', 'desk');
     await expect(page.locator('.desktop-window')).toHaveCount(0);
     if (motion === 'reduce') { await page.mouse.move(720, 890); await page.waitForTimeout(200); await page.screenshot({ path: `${output}/lean-${thing}.png` }); }
-    await back.click(); await expect(back).toHaveCount(0); await settle();
+    await settle();
   }
   // Projects, certificates and gear so far; a photo and the monitor make five kinds of things.
   const earned = () => page.evaluate(() => sessionStorage.getItem('kurt-os-achievements') || '');
   expect(await earned()).not.toContain('explorer');
-  await page.mouse.click(...at(THINGS.photo)); await expect(page.locator('#screenshotModal')).toBeVisible(); await page.keyboard.press('Escape'); await back.click(); await settle();
+  await page.mouse.click(...at(THINGS.photo)); await expect(page.locator('#screenshotModal')).toBeVisible(); await page.keyboard.press('Escape'); await expect(back).toHaveCount(0); await settle();
   await page.mouse.move(...at(THINGS.glass)); await settle();
   await page.mouse.click(...at(THINGS.glass)); await expect.poll(earned, 'Desk explorer can still be reached').toContain('explorer');
   await done();
-  return `Frames and microphone (${motion}): each leans, opens its own story or picture, and closing leaves the visitor there.`;
+  return `Frames and microphone (${motion}): each leans, opens its own story or picture, and closing sits the visitor back.`;
 }
 
 // Where the Projects note, cork board, desk photos and old certificate were: each spot shows a name in the build before.
@@ -142,11 +141,13 @@ async function switches(theme) {
   const { page, back, at, done } = await open({ theme });
   const shot = async name => { await page.mouse.move(1439, 899); await page.waitForTimeout(600); await page.screenshot({ path: `${output}/${name}.png` }); };
   await shot('seat-1440-' + theme);
-  const before = await page.evaluate(() => window.__shaders);
+  // The room warms the other lamp state in the background after it is up; count from when that has settled.
+  let before = 0;
+  await expect.poll(async () => { const last = before; before = await page.evaluate(() => window.__shaders); return before === last; }, { timeout: 30000, intervals: [2500] }).toBe(true);
   await page.getByRole('button', { name: /^Switch to/ }).click(); await page.waitForTimeout(500);
   await page.getByRole('button', { name: /^Switch to/ }).click(); await page.waitForTimeout(500);
-  await page.mouse.click(...at(THINGS.power)); await expect(back).toBeVisible(); await page.waitForTimeout(500); await back.click(); await expect(back).toHaveCount(0); await page.waitForTimeout(300);
-  await page.mouse.click(...at(THINGS.power)); await expect(back).toBeVisible(); await page.waitForTimeout(500); await back.click(); await expect(back).toHaveCount(0); await page.waitForTimeout(300);
+  await page.mouse.click(...at(THINGS.power)); await expect(back).toBeVisible(); await expect(back).toHaveCount(0); await page.waitForTimeout(300);
+  await page.mouse.click(...at(THINGS.power)); await expect(back).toBeVisible(); await expect(back).toHaveCount(0); await page.waitForTimeout(300);
   await page.getByRole('main').getByRole('button', { name: 'Open desktop', exact: true }).press('Enter');
   await page.getByRole('button', { name: 'Open application list', exact: true }).click();
   await page.getByRole('button', { name: /Desk lamp/ }).click();

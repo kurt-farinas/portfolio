@@ -5,7 +5,7 @@ import { domToCanvas } from 'modern-screenshot';
 import { Box3, CanvasTexture, Color, SRGBColorSpace, Vector3 } from 'three';
 import DesktopWorkspace from './DesktopWorkspace';
 import { POST_LINES } from './BootScreen';
-import { createDeskCamera, INTRO_MS, introPose, picturePose, screenPose, seatPose, WINDOW_POSE } from './deskCamera';
+import { createDeskCamera, INTRO_MS, introPose, picturePose, screenPose, seatPose, sitBackWhen, WINDOW_POSE } from './deskCamera';
 import { computeDesktopScenePointer } from './desktopCameraInput';
 import { DesktopWorkspaceContext } from '../../context/DesktopWorkspaceContext';
 import { ModalContext, useModal } from '../../context/ModalContext';
@@ -14,7 +14,7 @@ import DeskRoom from './DeskRoom';
 import { WindowLandscape } from './RoomSurroundings';
 import FairyLights from './FairyLights';
 import RoomLights from './RoomLights';
-import WindowCat from './WindowCat';
+import WindowCat, { CAT_DURATION } from './WindowCat';
 import MergeStatic from './MergeStatic';
 import SceneReady from './SceneReady';
 import SoftShade from './SoftShade';
@@ -116,7 +116,7 @@ function DeskWindow({ colors, animate, onCat, rig, leanThen }) {
     return () => window.clearTimeout(timer);
   }, [animate, surprise]);
   const shake = useCallback(offset => { if (frame.current) frame.current.position.x = 5.2 + offset; }, []);
-  return <group ref={frame} position={[5.2, 4.8, -4.93]} userData={{ label: 'Peek outside' }} onClick={event => leanThen(event, leap)}>
+  return <group ref={frame} position={[5.2, 4.8, -4.93]} userData={{ label: 'Peek outside' }} onClick={event => leanThen(event, leap, CAT_DURATION * 1000 + 200)}>
     <mesh><boxGeometry args={[3.2, 2.4, 0.12]} /><meshStandardMaterial color={colors.retroShell} roughness={0.8} /></mesh>
     <mesh position={[0, 0, 0.065]}><planeGeometry args={[2.9, 2.1]} /><meshBasicMaterial color={colors.skyDusk} toneMapped={false} /></mesh>
     <WindowLandscape colors={colors} />
@@ -136,10 +136,20 @@ function DeskObjects({ rig, view, leaned, onLean, animate, onOpenDesktop, onBack
   const act = action => (view === 'screen' ? leaveScreen() : action());
   const openApp = appId => { noteDeskOpen(appId); onOpenApp(appId); };
   const openFromDesk = appId => act(() => openApp(appId));
-  // Leans toward the clicked thing, and does what it does on arrival.
-  const leanThen = (event, action) => {
+  // Leans toward the clicked thing, does what it does on arrival, then sits back once that is over and any dialog is closed.
+  const sitting = useRef(null);
+  useEffect(() => { if (!leaned) sitting.current?.(); }, [leaned]);
+  useEffect(() => () => sitting.current?.(), []);
+  const leanThen = (event, action, hold = 800) => {
     event.stopPropagation();
-    act(() => { rig.lean(new Box3().setFromObject(event.eventObject), { then: action }); onLean(true); });
+    act(() => {
+      sitting.current?.();
+      rig.lean(new Box3().setFromObject(event.eventObject), { then: () => {
+        action();
+        sitting.current = sitBackWhen(() => onLean(false), () => rig.pressed || Boolean(document.querySelector('[aria-modal="true"]')), hold);
+      } });
+      onLean(true);
+    });
   };
   const dialogs = useModal();
   const openPhoto = (photo, event) => leanThen(event, () => { noteDeskOpen('after-hours'); dialogs.openLightbox(photo.src, photo.caption); });

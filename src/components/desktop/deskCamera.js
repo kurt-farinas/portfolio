@@ -23,7 +23,8 @@ export const WINDOW_POSE = { eye: [4.75, 5.05, 0.2], at: [4.6, 5, -4.9], lens: 3
 // In radians: how far a drag turns the head, and how far a pointer resting near the edge does.
 const TURN = { seat: { drag: [0.5, 0.4], edge: [0.17, 0.09] }, lean: { drag: [0.12, 0.06], edge: [0.03, 0.02] }, screen: { drag: [0, 0], edge: [0, 0] } };
 const TURN_SECONDS = 0.18;
-const STOP_SECONDS = 0.07, START_SECONDS = 0.2; // how the head glides to rest under a name, and gets going again
+const STOP_SECONDS = 0.4, START_SECONDS = 0.5; // how the head brakes to rest under a name, and gets going again
+const smooth = t => t * t * (3 - 2 * t); // starts and ends gently
 const DRAG_PIXELS = 6;
 const LEAN_LENS = 38;
 
@@ -50,6 +51,15 @@ export function leanPose(box, aspect) {
   return { eye: way.setLength(distance).add(center).toArray(), at: center.toArray(), lens: LEAN_LENS };
 }
 
+// Sits the visitor back once what they leaned in for is over: after `ms`, then as soon as nothing keeps them there.
+// Returns the call that cancels it.
+export function sitBackWhen(done, busy, ms) {
+  let timer;
+  const check = () => { if (busy()) timer = setTimeout(check, 200); else done(); };
+  timer = setTimeout(check, ms);
+  return () => clearTimeout(timer);
+}
+
 const UP = new Vector3(0, 1, 0);
 const turn = new Quaternion();
 
@@ -58,6 +68,7 @@ export function createDeskCamera(wake) {
   let pose = null, move = null, press = null, moved = false, awake = false;
   let drag = { x: 0, y: 0 }, pointer = { x: 0, y: 0 };
   let speed = { x: 0, y: 0 }, free = 1; // of the head: radians a second, and how much of the pull it has back
+  let coast = null, braked = 0; // the speed a name caught the head at, and how far the braking has got (0 to 1)
   // `aim` follows the pointer and the drag; `look` is what is drawn. They differ only during a move, which blends the turn in.
   let aim = { x: 0, y: 0 }, look = aim;
   const want = place => headTurn(place, camera.calm ? { x: 0, y: 0 } : pointer, drag);
@@ -103,10 +114,14 @@ export function createDeskCamera(wake) {
       // While a thing is named under the pointer the head eases to a stop, so the thing does not slide away from it.
       const goal = want(camera.place), holding = Boolean(camera.named) && !press && !move;
       free = holding ? 0 : camera.calm || press || move ? 1 : Math.min(1, free + seconds / START_SECONDS);
-      // Under a name the head only glides on from the speed it had, so a still view stays still.
-      const keep = camera.calm ? 0 : Math.exp(-seconds / STOP_SECONDS);
-      const pull = (camera.calm ? 1 : (1 - Math.exp(-seconds / TURN_SECONDS)) * free * free * (3 - 2 * free)) / Math.max(seconds, 1e-6);
-      speed = holding ? { x: speed.x * keep, y: speed.y * keep } : { x: (goal.x - aim.x) * pull, y: (goal.y - aim.y) * pull };
+      // Under a name the head only brakes from the speed it had, gently at both ends, so a still view stays still.
+      coast = holding ? coast || speed : null;
+      braked = holding ? Math.min(1, braked + seconds / STOP_SECONDS) : 0;
+      const keep = camera.calm ? 0 : 1 - smooth(braked);
+      const pull = (camera.calm ? 1 : 1 - Math.exp(-seconds / TURN_SECONDS)) / Math.max(seconds, 1e-6);
+      // Set free again, it goes over from the speed it still has, also when the name let go half way through the braking.
+      const share = camera.calm ? 1 : smooth(free), toward = (from, to) => from + (to - from) * share;
+      speed = holding ? { x: coast.x * keep, y: coast.y * keep } : { x: toward(speed.x, (goal.x - aim.x) * pull), y: toward(speed.y, (goal.y - aim.y) * pull) };
       aim = { x: aim.x + speed.x * seconds, y: aim.y + speed.y * seconds };
       const turning = holding ? Math.abs(speed.x) + Math.abs(speed.y) > 4e-3 : Math.abs(goal.x - aim.x) + Math.abs(goal.y - aim.y) > 4e-4;
       if (!turning) { speed = { x: 0, y: 0 }; if (!holding) aim = goal; }

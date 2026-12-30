@@ -145,7 +145,10 @@ function ImmersivePortfolio() {
               onUse2D={expandDesktop}
               view={view}
               leaned={leaned}
-              onLean={setLeaned}
+              onLean={value => {
+                if (!value) backByKey.current = Boolean(document.activeElement?.closest('.desk-back'));
+                setLeaned(value);
+              }}
               theme={theme}
               reducedMotion={reducedMotion}
               onOpenDesktop={focusMonitor}

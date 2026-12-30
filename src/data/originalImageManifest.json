@@ -1,4 +1,8 @@
 {
+  "/apple-touch-icon.png": {
+    "width": 180,
+    "height": 180
+  },
   "/boiyets-landing.png": {
     "width": 1440,
     "height": 900
@@ -331,9 +335,17 @@
     "width": 1200,
     "height": 630
   },
+  "/og-preview-logo.jpg": {
+    "width": 1200,
+    "height": 630
+  },
   "/og-preview.jpg": {
     "width": 2400,
     "height": 1200
+  },
+  "/optimized/apple-touch-icon.png.webp": {
+    "width": 180,
+    "height": 180
   },
   "/optimized/boiyets-landing.png.webp": {
     "width": 1440,
@@ -531,6 +543,10 @@
     "width": 1200,
     "height": 630
   },
+  "/optimized/og-preview-logo.jpg.webp": {
+    "width": 1200,
+    "height": 630
+  },
   "/optimized/og-preview.jpg.webp": {
     "width": 1920,
     "height": 960
@@ -542,6 +558,26 @@
   "/optimized/profile.jpg.webp": {
     "width": 500,
     "height": 500
+  },
+  "/optimized/string/images/outside/10.jpg.webp": {
+    "width": 512,
+    "height": 683
+  },
+  "/optimized/string/images/outside/11.jpg.webp": {
+    "width": 683,
+    "height": 512
+  },
+  "/optimized/string/images/outside/16.jpg.webp": {
+    "width": 512,
+    "height": 683
+  },
+  "/optimized/string/images/outside/35.jpg.webp": {
+    "width": 512,
+    "height": 683
+  },
+  "/optimized/string/images/outside/37.jpg.webp": {
+    "width": 512,
+    "height": 683
   },
   "/profile.jpg": {
     "width": 500,

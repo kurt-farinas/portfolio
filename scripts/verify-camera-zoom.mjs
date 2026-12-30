@@ -121,26 +121,31 @@ async function moves(theme) {
   await expectSeat([0, 0], 'aiming at a bottle'); await expect(page.locator('.desk-tooltip')).toHaveText(/Hawas/);
   await page.mouse.move(720, 450); await settled();
 
-  // Leaning: the photo opens on arrival, and closing it leaves the visitor there, with three ways back.
-  for (const [way, thing] of [['Escape', 'photo'], ['the Back button', 'hawas'], ['an empty spot', 'photo']]) {
+  // Leaning: the photo opens on arrival, and closing it sits the visitor back by itself.
+  for (const thing of ['photo', 'hawas']) {
     await press(thing);
     await expect(dialog, thing).toHaveCount(0);
     await expect(back).toBeVisible();
     await expect(page.locator('.desk-welcome-copy')).toHaveCount(0);
     expect((await back.boundingBox()).height).toBeGreaterThanOrEqual(44);
     await expect(dialog).toBeVisible();
-    await page.keyboard.press('Escape'); await expect(dialog).toHaveCount(0);
-    await expect(back, 'Escape closes the picture and stays leaned in').toBeVisible();
     await page.screenshot({ path: `${output}/${theme}-lean-${thing}.png` });
-    if (way === 'Escape') await glide(() => page.keyboard.press('Escape'));
-    else if (way === 'the Back button') { await back.focus(); await page.keyboard.press('Enter'); }
-    else await page.mouse.click(720, 60);
-    await expect(back, way).toHaveCount(0);
-    if (way === 'the Back button') await expect(page.getByRole('main').getByRole('button', { name: 'Open desktop', exact: true }), 'the keyboard keeps its place').toBeFocused();
+    await glide(() => page.keyboard.press('Escape'));
+    await expect(dialog).toHaveCount(0);
+    await expect(back, thing + ': back by itself').toHaveCount(0);
     await expect(page.locator('.desk-welcome-copy')).toBeVisible();
     await page.mouse.move(720, 450);
-    await expectSeat([0, 0], 'back with ' + way);
+    await expectSeat([0, 0], 'back after ' + thing);
   }
+  // The window: the cat drops and the visitor sits back by itself. While it is up, Back and an empty spot still answer.
+  await press('window'); await expect(back).toBeVisible();
+  await expect(back, 'back by itself after the cat').toHaveCount(0, { timeout: 8000 });
+  await page.mouse.move(720, 450); await expectSeat([0, 0], 'back after the cat');
+  await press('window'); await back.focus(); await page.keyboard.press('Enter'); await expect(back).toHaveCount(0);
+  await expect(page.getByRole('main').getByRole('button', { name: 'Open desktop', exact: true }), 'the keyboard keeps its place').toBeFocused();
+  await page.mouse.move(720, 450); await settled();
+  await press('window'); await page.waitForTimeout(1200); await page.mouse.click(720, 850); await expect(back, 'an empty spot goes back').toHaveCount(0);
+  await page.mouse.move(720, 450); await settled();
   // Escape during a glide wins: the photo never opens.
   await press('photo'); await page.waitForTimeout(200);
   await page.keyboard.press('Escape'); await page.mouse.move(720, 450);
@@ -148,11 +153,12 @@ async function moves(theme) {
   // The duck and the power button lean, then do their thing.
   await press('duck'); await expect(back).toBeVisible();
   await expect(page.getByRole('dialog', { name: 'Ask the duck' })).toBeVisible();
-  await page.keyboard.press('Escape'); await expect(back).toBeVisible(); await page.keyboard.press('Escape');
+  await page.keyboard.press('Escape'); await expect(back).toHaveCount(0);
   await page.mouse.move(720, 450); await settled();
   await press('power'); await expect(back).toBeVisible();
   await expect(page.locator('.retro-monitor-off')).toBeAttached();
-  await page.keyboard.press('Escape'); await page.mouse.move(720, 450); await expectSeat([0, 0], 'after the power button');
+  await expect(back, 'back by itself after the power button').toHaveCount(0, { timeout: 5000 });
+  await page.mouse.move(720, 450); await expectSeat([0, 0], 'after the power button');
   await fs.writeFile(`${output}/${theme}-motion.json`, JSON.stringify({ entry }));
   expect(errors).toEqual([]);
   await context.close();
@@ -171,8 +177,8 @@ async function calm() {
   await expect(dialog).toBeVisible();
   const leaned = await rect(); expect(leaned).not.toEqual(before);
   await page.waitForTimeout(300); expect(await rect(), 'no movement after the jump').toEqual(leaned);
-  await page.keyboard.press('Escape'); await expect(back).toBeVisible(); await page.keyboard.press('Escape');
-  await expect(back).toHaveCount(0); await page.waitForTimeout(100); expect(await rect()).toEqual(before);
+  await page.keyboard.press('Escape'); await expect(back).toHaveCount(0);
+  await page.waitForTimeout(100); expect(await rect()).toEqual(before);
   // The keyboard and mouse are only there to look at.
   for (const thing of ['keyboard', 'backKeys', 'mouse']) {
     const [x, y] = seatPoint(width, height, THINGS[thing]);
@@ -184,7 +190,7 @@ async function calm() {
     await expect(page.locator('.desktop-window')).toHaveCount(0); await expect(back).toHaveCount(0);
   }
   await page.mouse.click(...seatPoint(width, height, THINGS.photo)); await expect(dialog).toBeVisible(); await page.keyboard.press('Escape');
-  await page.mouse.click(720, 850); await expect(back, 'leaned in, a click on the desk goes back').toHaveCount(0);
+  await expect(back).toHaveCount(0);
   await drag(-1300, 0); await expectSeat([0.5, 0], 'dragging still looks around');
   expect(errors).toEqual([]); await context.close();
   return 'Reduced motion: every move is instant and the room sleeps.';
