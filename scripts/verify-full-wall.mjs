@@ -141,7 +141,9 @@ async function switches(theme) {
   const { page, back, at, done } = await open({ theme });
   const shot = async name => { await page.mouse.move(1439, 899); await page.waitForTimeout(600); await page.screenshot({ path: `${output}/${name}.png` }); };
   await shot('seat-1440-' + theme);
-  const before = await page.evaluate(() => window.__shaders);
+  // The room warms the other lamp state in the background after it is up; count from when that has settled.
+  let before = 0;
+  await expect.poll(async () => { const last = before; before = await page.evaluate(() => window.__shaders); return before === last; }, { timeout: 30000, intervals: [2500] }).toBe(true);
   await page.getByRole('button', { name: /^Switch to/ }).click(); await page.waitForTimeout(500);
   await page.getByRole('button', { name: /^Switch to/ }).click(); await page.waitForTimeout(500);
   await page.mouse.click(...at(THINGS.power)); await expect(back).toBeVisible(); await expect(back).toHaveCount(0); await page.waitForTimeout(300);
