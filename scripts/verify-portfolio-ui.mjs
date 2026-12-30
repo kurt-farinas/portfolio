@@ -99,10 +99,12 @@ async function scan(page, label) {
       if (!rect.width || !rect.height || element.closest('[inert]')) return null;
       element.focus({ preventScroll: true });
       const style = getComputedStyle(element);
+      // The size as drawn: inside zoomed content Chrome reports lengths before the zoom.
+      const drawn = length => Math.round(parseFloat(length) * (element.currentCSSZoom || 1) * 10) / 10;
       return {
         name: element.getAttribute('aria-label') || element.textContent.trim().slice(0, 48),
         // Mobile Kurt-OS chrome uses a 2px offset so outlines fit the compact title bar and toolbar.
-        visible: element.matches(':focus-visible') && style.outlineStyle === 'solid' && style.outlineWidth === '3px' && (style.outlineOffset === '3px' || (window.matchMedia('(max-width: 1099px), (pointer: coarse)').matches && style.outlineOffset === '2px' && Boolean(element.closest('.desktop-workspace'))))
+        visible: element.matches(':focus-visible') && style.outlineStyle === 'solid' && drawn(style.outlineWidth) === 3 && (drawn(style.outlineOffset) === 3 || (window.matchMedia('(max-width: 1099px), (pointer: coarse)').matches && drawn(style.outlineOffset) === 2 && Boolean(element.closest('.desktop-workspace'))))
       };
     });
     if (check && !check.visible) focusFailures.push(check.name);
@@ -290,7 +292,7 @@ try {
       await page.keyboard.press('Enter');
       await expect(buildNotes).toHaveAttribute('open', '');
       await expect(buildNotes).toContainText('Scene raycasts skip desktop events');
-      const focusOutline = await buildNotes.locator('summary').evaluate(el => getComputedStyle(el).outlineWidth);
+      const focusOutline = await buildNotes.locator('summary').evaluate(el => Math.round(parseFloat(getComputedStyle(el).outlineWidth) * (el.currentCSSZoom || 1)) + 'px');
       expect(focusOutline).toBe('3px');
       await scan(page, width + ' ' + scheme + ' portfolio build notes');
       scanCount += 1;

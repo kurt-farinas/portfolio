@@ -220,7 +220,7 @@ const SNAPSHOT_STYLES = ['display', 'position', 'top', 'right', 'bottom', 'left'
   'color', 'font-family', 'font-size', 'font-weight', 'font-style', 'line-height', 'letter-spacing', 'text-align', 'text-transform', 'text-decoration-line', 'text-overflow', 'white-space', 'vertical-align', 'list-style-type',
   'flex-direction', 'flex-wrap', 'flex-grow', 'flex-shrink', 'flex-basis', 'align-items', 'align-self', 'justify-content', 'column-gap', 'row-gap', 'order',
   'grid-template-columns', 'grid-template-rows', 'grid-column-start', 'grid-column-end', 'grid-row-start', 'grid-row-end', 'object-fit', 'object-position', 'image-rendering',
-  'fill', 'stroke', 'stroke-width', 'shape-rendering'];
+  'fill', 'stroke', 'stroke-width', 'shape-rendering', 'zoom'];
 const snapshotKey = node => [...document.documentElement.attributes].map(({ name, value }) => `${name}=${value}`).join(' ') + node.innerHTML;
 function useScreenSnapshot(node, active) {
   const gl = useThree(state => state.gl);

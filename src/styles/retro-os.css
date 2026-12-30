@@ -26,22 +26,22 @@
 .desktop-toolbar-button kbd { border-radius: 0; color: inherit; }
 .retro-icon { flex: 0 0 auto; shape-rendering: crispEdges; }
 /* The monitor screen is a fixed 1270x750, and Chrome won't wheel-scroll this column inside the 3D-projected page, so all icons must fit. */
-.desktop-launcher { left: 10px; width: 352px; grid-template-columns: repeat(2, 1fr); grid-auto-rows: 146px; gap: 6px 8px; }
+.desktop-launcher { left: 10px; width: 224px; grid-template-columns: repeat(2, 1fr); grid-auto-rows: 100px; gap: 6px; }
 .desktop-launcher[hidden] { display: none; }
 .desktop-icon { flex-direction: column; justify-content: center; text-align: center; gap: 5px; padding: 4px; border-radius: 0; min-height: 74px; }
 .desktop-icon:hover, .desktop-icon:focus-visible { background: var(--retro-title); border-color: var(--retro-title-ink); }
 .desktop-icon-glyph { width: 32px; height: 32px; flex-basis: 32px; border: 0; border-radius: 0; background: transparent; color: var(--retro-icon-ink); }
 .desktop-icon-label { color: var(--retro-title-ink); font-family: var(--font-pixel); font-size: 13px; }
-.desktop-launcher .desktop-icon { gap: 8px; }
-.desktop-launcher :is(.desktop-icon-glyph, .retro-icon) { width: 92px; height: 92px; flex-basis: 92px; }
-.desktop-launcher .desktop-icon-label { padding: 1px 8px; background: var(--retro-icon-label); color: var(--retro-icon-label-ink); font-size: 27px; white-space: nowrap; }
-/* Laptop windows are too short for the full-size icons. */
-@media (max-height: 759px) {
-  :is(.desktop-workspace-expanded, .desktop-workspace-workspace) .desktop-launcher { grid-auto-rows: 108px; }
-  :is(.desktop-workspace-expanded, .desktop-workspace-workspace) .desktop-launcher :is(.desktop-icon-glyph, .retro-icon) { width: 64px; height: 64px; flex-basis: 64px; }
-  :is(.desktop-workspace-expanded, .desktop-workspace-workspace) .desktop-launcher .desktop-icon-label { font-size: 20px; }
+.desktop-launcher .desktop-icon { gap: 6px; }
+.desktop-launcher :is(.desktop-icon-glyph, .retro-icon) { width: 56px; height: 56px; flex-basis: 56px; }
+.desktop-launcher .desktop-icon-label { padding: 1px 6px; background: var(--retro-icon-label); color: var(--retro-icon-label-ink); font-size: 17px; white-space: nowrap; }
+.desktop-window-area { left: 244px; }
+/* Small icons leave the room to the windows, and the reading apps are drawn larger. DeskScene's snapshot copies zoom. */
+@media (min-width: 1100px) and (pointer: fine) {
+  .desktop-app-scroll:is([data-app-scroll='about'], [data-app-scroll='projects'], [data-app-scroll='experience'], [data-app-scroll='stack'], [data-app-scroll='recognition'], [data-app-scroll='contact'], [data-app-scroll='resume'], [data-app-scroll='after-hours'], [data-app-scroll='gear']) > * { zoom: 1.15; }
+  /* Shorter, so the project's name still shows under its picture at this size. */
+  .desktop-app-scroll .studio-project-detail.is-compact .studio-project-detail-preview img { max-height: 340px; }
 }
-.desktop-window-area { left: 370px; }
 .desktop-window.is-active { border-color: var(--retro-highlight) var(--retro-edge) var(--retro-edge) var(--retro-highlight); }
 .desktop-window-titlebar { min-height: 54px; padding: 3px 3px 3px 8px; background: var(--retro-inactive-title); border: 0; color: var(--retro-title-ink); }
 .desktop-window.is-active .desktop-window-titlebar { background: var(--retro-title); }
