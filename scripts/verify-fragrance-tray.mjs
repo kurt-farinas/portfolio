@@ -52,9 +52,8 @@ try {
           await page.keyboard.press('Tab'); await expect(close).toBeFocused();
           await page.keyboard.press('Escape'); await expect(dialog).toHaveCount(0);
           expect(await page.evaluate(() => ({ tag: document.activeElement.tagName, label: document.activeElement.getAttribute('aria-label') }))).toEqual(focus);
-          // Closing the picture leaves the visitor leaned in; Back returns to the same view from the chair.
-          expect(await pose(page)).not.toBe(initial);
-          await page.getByRole('button', { name: 'Back', exact: true }).click();
+          // Closing the picture sits the visitor back in the chair by itself.
+          await expect(page.getByRole('button', { name: 'Back', exact: true })).toHaveCount(0);
           await expect.poll(() => pose(page)).toBe(initial);
           await expect(page.locator('.immersive-portfolio-shell')).toHaveAttribute('data-view', 'desk');
           // A photo opens no app: the desktop stays empty.

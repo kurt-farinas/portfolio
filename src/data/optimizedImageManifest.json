@@ -1,4 +1,5 @@
 {
+  "/apple-touch-icon.png": "/optimized/apple-touch-icon.png.webp",
   "/boiyets-landing.png": "/optimized/boiyets-landing.png.webp",
   "/images/certificates/ai-dev-ph-all-four.png": "/optimized/images/certificates/ai-dev-ph-all-four.png.webp",
   "/images/certificates/claude-academy-ai-capabilities-limitations.png": "/optimized/images/certificates/claude-academy-ai-capabilities-limitations.png.webp",
@@ -48,6 +49,7 @@
   "/images/room/dark.png": "/optimized/images/room/dark.png.webp",
   "/images/room/light.png": "/optimized/images/room/light.png.webp",
   "/og-preview-2026.jpg": "/optimized/og-preview-2026.jpg.webp",
+  "/og-preview-logo.jpg": "/optimized/og-preview-logo.jpg.webp",
   "/og-preview.jpg": "/optimized/og-preview.jpg.webp",
   "/profile.jpg": "/optimized/profile.jpg.webp",
   "/profile.jpg.png": "/optimized/profile.jpg.png.webp"

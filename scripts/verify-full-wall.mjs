@@ -84,17 +84,16 @@ async function clicks(motion) {
     }
     if (motion === 'reduce' && ['sanJose', 'fluency'].includes(thing)) await page.screenshot({ path: `${output}/open-${thing}.png` });
     await page.keyboard.press('Escape'); await expect(dialog).toHaveCount(0);
-    await expect(back, label + ': closing leaves the visitor leaned in').toBeVisible();
-    await expect(page.locator('.desk-welcome-copy'), 'the bar hides').toHaveCount(0);
+    await expect(back, label + ': closing sits the visitor back').toHaveCount(0);
     await expect(page.locator('.immersive-portfolio-shell')).toHaveAttribute('data-view', 'desk');
     await expect(page.locator('.desktop-window')).toHaveCount(0);
     if (motion === 'reduce') { await page.mouse.move(720, 890); await page.waitForTimeout(200); await page.screenshot({ path: `${output}/lean-${thing}.png` }); }
-    await back.click(); await expect(back).toHaveCount(0); await settle();
+    await settle();
   }
   // Projects, certificates and gear so far; a photo and the monitor make five kinds of things.
   const earned = () => page.evaluate(() => sessionStorage.getItem('kurt-os-achievements') || '');
   expect(await earned()).not.toContain('explorer');
-  await page.mouse.click(...at(THINGS.photo)); await expect(page.locator('#screenshotModal')).toBeVisible(); await page.keyboard.press('Escape'); await back.click(); await settle();
+  await page.mouse.click(...at(THINGS.photo)); await expect(page.locator('#screenshotModal')).toBeVisible(); await page.keyboard.press('Escape'); await expect(back).toHaveCount(0); await settle();
   await page.mouse.move(...at(THINGS.glass)); await settle();
   await page.mouse.click(...at(THINGS.glass)); await expect.poll(earned, 'Desk explorer can still be reached').toContain('explorer');
   await done();

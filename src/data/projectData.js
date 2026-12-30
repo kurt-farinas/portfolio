@@ -35,13 +35,13 @@ export const projectDetails = {
     ],
     stack: ["Laravel", "React", "Inertia.js", "Tailwind CSS", "MySQL"],
     previewCallout: {
-      label: "PRACTICE COPY",
-      note: "Made-up data; no real records are shown."
+      label: "PUBLIC PAGE",
+      note: "The public first page, shown logged out. Screens inside use made-up data."
     },
     slides: [
+      { src: "/images/projects/pmpc-pis-landing.webp", label: "The cooperative's public front page", tab: "Public page" },
       { src: "/images/projects/pmpc-pis-petty-cash.jpg", label: "A Petty Cash journal waiting for review, with equal debits and credits; made-up data", tab: "Petty Cash" },
-      { src: "/images/projects/pmpc-pis-member.jpg", label: "A member's profile with savings and share capital; made-up data", tab: "Member profile" },
-      { src: "/images/projects/pmpc-pis-landing.webp", label: "The cooperative's public front page", tab: "Public page" }
+      { src: "/images/projects/pmpc-pis-member.jpg", label: "A member's profile with savings and share capital; made-up data", tab: "Member profile" }
     ]
   },
   verve: {
@@ -108,14 +108,14 @@ export const projectDetails = {
     ],
     stack: ["Laravel", "React", "Inertia.js", "Tailwind CSS", "Vite"],
     previewCallout: {
-      label: "PRACTICE COPY",
-      note: "Made-up data; no real records are shown."
+      label: "PUBLIC PAGE",
+      note: "The public first page, shown logged out. Screens inside use made-up data."
     },
     slides: [
+      { src: "/images/projects/pmpc-gen-mdse.jpg", label: "Sign-in page with empty fields", tab: "Sign-in" },
       { src: "/images/projects/pmpc-gen-mdse-till.jpg", label: "The till with a cart of four products (three in view) and the change to give; made-up data", tab: "Till" },
       { src: "/images/projects/pmpc-gen-mdse-count.jpg", label: "Reviewing a stock count before closing it; made-up data", tab: "Stock count" },
-      { src: "/images/projects/pmpc-gen-mdse-audit.jpg", label: "The owner's Daily Audit: sales, costs and stock value of one day; made-up data", tab: "Daily Audit" },
-      { src: "/images/projects/pmpc-gen-mdse.jpg", label: "Sign-in page with empty fields", tab: "Sign-in" }
+      { src: "/images/projects/pmpc-gen-mdse-audit.jpg", label: "The owner's Daily Audit: sales, costs and stock value of one day; made-up data", tab: "Daily Audit" }
     ]
   },
   pmpcWorkforce: {
@@ -147,14 +147,14 @@ export const projectDetails = {
     ],
     stack: ["Laravel", "React", "Inertia.js", "Tailwind CSS"],
     previewCallout: {
-      label: "PRACTICE COPY",
-      note: "Made-up data; no real records are shown."
+      label: "PUBLIC PAGE",
+      note: "The public first page, shown logged out. Screens inside use made-up data."
     },
     slides: [
+      { src: "/images/projects/pmpc-workforce.png", label: "Sign-in page with empty fields", tab: "Sign-in" },
       { src: "/images/projects/pmpc-workforce-payroll.jpg", label: "The payroll page, shaped like the office Excel, with missing items in yellow; made-up data", tab: "Payroll" },
       { src: "/images/projects/pmpc-workforce-staff.jpg", label: "Staff Home with today's punches, this cutoff and the last payslip; made-up data", tab: "Staff Home" },
-      { src: "/images/projects/pmpc-workforce-admin.jpg", label: "Admin Home with a to-do list and who is in today; made-up data", tab: "Admin Home" },
-      { src: "/images/projects/pmpc-workforce.png", label: "Sign-in page with empty fields", tab: "Sign-in" }
+      { src: "/images/projects/pmpc-workforce-admin.jpg", label: "Admin Home with a to-do list and who is in today; made-up data", tab: "Admin Home" }
     ]
   },
   hris: {

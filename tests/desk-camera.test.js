@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { Box3, PerspectiveCamera, Vector3 } from 'three';
-import { createDeskCamera, dragLook, headTurn, leanPose, picturePose, seatPose, stillZone } from '../src/components/desktop/deskCamera';
+import { createDeskCamera, dragLook, headTurn, leanPose, picturePose, seatPose, sitBackWhen, stillZone } from '../src/components/desktop/deskCamera';
 
 const distance = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 const pose = (eye, at = [0, 0, -10], lens = 40) => ({ eye, at, lens });
@@ -79,11 +79,12 @@ describe('aiming at a thing near the edge', () => {
     const steps = count => Array.from({ length: count }, () => { const from = camera.rotation.y; rig.frame(0.01, camera); return Math.abs(camera.rotation.y - from); });
     const [moving] = steps(1);
     rig.named = {};
-    const stopping = steps(40);
-    expect(stopping[0]).toBeGreaterThan(moving * 0.75);
-    expect(stopping[7]).toBeGreaterThan(0);
-    expect(stopping[7]).toBeLessThan(moving * 0.5);
-    expect(stopping[39]).toBe(0);
+    const stopping = steps(50);
+    // A soft brake over 0.4 s: barely slower at first, half speed half way, then still.
+    expect(stopping[0]).toBeGreaterThan(moving * 0.95);
+    expect(stopping[7]).toBeGreaterThan(moving * 0.85);
+    expect(stopping[19] / stopping[0]).toBeCloseTo(0.5, 1);
+    expect(stopping[49]).toBe(0);
     expect(rig.frame(0.01, camera)).toBe(false); // the room can sleep
     rig.named = null;
     const starting = steps(15);
@@ -106,7 +107,7 @@ describe('aiming at a thing near the edge', () => {
     const before = facing();
     rig.named = {}; run(rig, camera, 1);
     const held = facing();
-    expect(Math.abs(held[0] - before[0])).toBeLessThan(0.05); // it eases out, so it moves on a little
+    expect(Math.abs(held[0] - before[0])).toBeLessThan(0.12); // it brakes, so it moves on a little
     run(rig, camera, 1);
     expect(facing()).toEqual(held.map(n => expect.closeTo(n, 9)));
     // A drag still turns the head: a quarter of the window is 0.2 rad.
@@ -209,5 +210,25 @@ describe('moving', () => {
     expect(camera.rotation.y).toBeCloseTo(0, 6);
     rig.release(); rig.press(5, 5);
     expect(rig.dragged()).toBe(false);
+  });
+});
+
+describe('sitting back after a click', () => {
+  it('waits for the hold, then for the picture to close, and can be cancelled', () => {
+    vi.useFakeTimers();
+    let open = true;
+    const done = vi.fn();
+    sitBackWhen(done, () => open, 800);
+    vi.advanceTimersByTime(5000);
+    expect(done).not.toHaveBeenCalled();
+    open = false;
+    vi.advanceTimersByTime(200);
+    expect(done).toHaveBeenCalledTimes(1);
+    const cancel = sitBackWhen(done, () => false, 800);
+    vi.advanceTimersByTime(799);
+    cancel();
+    vi.advanceTimersByTime(5000);
+    expect(done).toHaveBeenCalledTimes(1);
+    vi.useRealTimers();
   });
 });
