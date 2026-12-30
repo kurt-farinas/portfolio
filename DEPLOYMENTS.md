@@ -1,3 +1,12 @@
+## 2026-12-31 02:44 — e27b751 — Notes clean-up: feature details moved out of AGENTS.md, commit/push/PR need no approval (PR #31)
+- By: Claude Code (inbox), requested by Kurt Fariñas (yes via inbox Q457 A)
+- Card: #571, #572
+- Code: 7541ef4 → e27b751 (merge of PR #31, fix/571-agents-rules; reviewed at bc2393a). 7541ef4 (PR #29, card #563) has no entry of its own.
+- Migrations: none
+- Backup: none (documentation only)
+- Data changes: none
+- Verified: Vercel deployment succeeded; /, /projects, /professional and /resume.pdf return 200 on https://kurt-farinas-portfolio.vercel.app before and after. Page console not checked (no site code changed).
+
 ## 2026-12-30 16:23 — d12ccc4 — Clicked things go back, softer hover stop, logo share picture, PMPC public pages (PR #28)
 - By: Claude Code (fix-563), requested by Kurt Fariñas (yes via inbox Q437 A)
 - Card: #563
