@@ -2,6 +2,11 @@
 
 Project-wide decisions that outlast a single feature, newest first. Labels: **Locked** (Kurt decided), **Delegated** (an agent decided at Kurt's request), **Assumption** (an agent filled it in; Kurt has not confirmed), **Open**.
 
+## 2026-12-30 — Small desktop icons, bigger windows (card #563)
+
+- **Locked — the icons on the left are small and the opened windows bigger and easier to read** (Kurt: "for the apps on the left make it smaller so that the contents when opened on the right side will be bigger and easier to view"). Replaces the "big" in "eight icons, nothing open".
+- **Delegated — the reading apps are also drawn 1.15x larger,** not only given wider windows. Games and Terminal keep their size.
+
 ## 2026-12-30 — Clicked things go back (card #563)
 
 - **Locked — back to default.** Kurt: "when clicking things like the cat on the window it should go back to default". After a lean the view returns to the chair by itself once the picture or dialog is closed or the cat has dropped. Back, Escape and an empty spot still work.

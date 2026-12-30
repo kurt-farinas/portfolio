@@ -1,3 +1,12 @@
+## 2026-12-30 16:23 — d12ccc4 — Clicked things go back, softer hover stop, logo share picture, PMPC public pages (PR #28)
+- By: Claude Code (fix-563), requested by Kurt Fariñas (yes via inbox Q437 A)
+- Card: #563
+- Code: fa329cf → d12ccc4 (merge of PR #28, fix/click-back; reviewed at e16382b; also carries the already live 9c35996, PR #27)
+- Migrations: none
+- Backup: none (static site; roll back by redeploying the previous production build in Vercel)
+- Data changes: none
+- Verified: read-only checks on https://kurt-farinas-portfolio.vercel.app, before and after, headless Chromium at 1440×900: /, /projects, /professional and /resume.pdf return 200, no console or page errors. After: new build index-RYEmqXSD.js; og:image is og-preview-logo.jpg and it and apple-touch-icon.png return 200; the three PMPC rows show the public first page; in the room, clicking the window leans in and the view returns by itself. Not checked on live: a real phone, how a chat app redraws an already shared link.
+
 ## 2026-12-28 02:49 — fa329cf — Faster desk start, smooth hover stop, and three small faults (PR #26)
 - By: Claude Code (fix-553), requested by Kurt Fariñas (yes via inbox Q389 A)
 - Card: #553, #554
