@@ -70,4 +70,6 @@ Never: give the Professional side the retro look or the other way around; load t
 
 For JavaScript, CSS, routing, dependency, or configuration changes, run npm test -- --run, npm run build, and git diff --check. For visual changes, also run npm run theme:check and node scripts/verify-portfolio-ui.mjs and node scripts/verify-retro-apps.mjs against the production preview. Verify internal navigation, project links, images, all résumé paths, both schemes, keyboard operation, and 3D failure recovery.
 
+Every `node scripts/verify-*.mjs` named here, in `docs/desktop-guide.md` or in `DESIGN.md` is a whole browser run: on Kurt's PC it goes through the test queue, in the background: `powershell -NoProfile -File C:/Users/Kurtong/.claude-pmpc/bin/heavy.ps1 "#<card> <what>" node scripts/verify-<name>.mjs`.
+
 Update `docs/desktop-guide.md` (or this file, for a rule) and DESIGN.md when visible features change.
