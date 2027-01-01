@@ -195,7 +195,7 @@ export default function AskOverlay() {
     const { inputType } = event.nativeEvent;
     if (firstKeyRef.current === null && !/^insertFrom(Paste|Drop)$/.test(inputType)) firstKeyRef.current = performance.now() - openedAtRef.current;
     // Input methods and autocorrect also shorten the text; a delete says so or leaves the start of it.
-    if (inputType !== 'deleteCompositionText' && (/^delete/.test(inputType) || question.startsWith(value))) deletedRef.current += Math.max(0, [...question].length - [...value].length);
+    if (!/^(deleteCompositionText|insertReplacementText)$/.test(inputType) && (/^delete/.test(inputType) || question.startsWith(value))) deletedRef.current += Math.max(0, [...question].length - [...value].length);
     setQuestion(value);
   };
 
@@ -244,6 +244,7 @@ export default function AskOverlay() {
                 value={question}
                 onChange={onType}
                 autoComplete="off"
+                autoCorrect="off"
                 spellCheck="false"
                 enterKeyHint="send"
                 maxLength="200"

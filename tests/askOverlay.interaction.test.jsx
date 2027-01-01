@@ -188,6 +188,7 @@ describe('Ask the Duck', () => {
     ['Japanese and Chinese input', [['s', 'insertCompositionText'], ['sh', 'insertCompositionText'], ['し', 'insertCompositionText'], ['しnihao', 'insertCompositionText'], ['し你好', 'insertCompositionText']], ''],
     ['Safari swapping its draft', [['nihao', 'insertCompositionText'], ['', 'deleteCompositionText'], ['你好', 'insertFromComposition']], ''],
     ['an autocorrect to a shorter word', [['helllo', 'insertText'], ['hello', 'insertReplacementText']], ''],
+    ['an autocorrect that trims the end', [['my helloo', 'insertText'], ['my hello', 'insertReplacementText']], ''],
     ['Backspace in an Android draft', [['helo', 'insertCompositionText'], ['hel', 'insertCompositionText'], ['hello', 'insertCompositionText']], ', and deleted 1 letter on the way'],
     ['Backspace in the middle', [['hxi', 'insertText'], ['hi', 'deleteContentBackward']], ', and deleted 1 letter on the way']
   ])('counts only real deletes: %s', async (_, steps, ending) => {
