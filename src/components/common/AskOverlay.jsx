@@ -1,7 +1,8 @@
 /* ========================================
    ASK THE DUCK  |  A prank prompt (Alt+K, the desk duck, Start menu)
    The duck answers like an AI assistant, fills a "Visitor Properties" sheet
-   with what the browser already exposes, a nosy remark on each line, then
+   with what the browser already exposes, a nosy remark on each line, offers
+   to find the visitor exactly (the browser asks, only after their click), then
    admits it is a rubber debugging duck and says what every site can read.
    Google opens only from the visitor's click.
    Nothing is stored or sent anywhere except the one IP lookup.
@@ -9,13 +10,13 @@
 
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useRetroOS } from '../../context/RetroOSContext';
-import { FACT_GROUPS, describeBrowser, lookupFacts, readExtras, screenRatio } from '../../utils/visitorFacts';
+import { FACT_GROUPS, askPosition, describeBrowser, loadPlaces, lookupFacts, placeFacts, readExtras, screenRatio } from '../../utils/visitorFacts';
 import DuckPicture from './DuckPicture';
 import useDialogFocus from './useDialogFocus';
 import '../../styles/ask.css';
 
 const IP_LOOKUP_URL = 'https://ipwho.is/';
-// Worst case (slow lookup, all 17 facts): 900 + 2500 + 17 * 400 + 3 * 1100 ms, under 15 s.
+// Worst case (slow lookup, all 17 facts): 900 + 2500 + 17 * 400 ms to the offer, under 11 s; 4 * 1100 ms after the answer.
 const OPENER_DELAY = 900;
 const LOOKUP_TIMEOUT = 2500;
 const SKIP_GRACE = 500;
@@ -39,10 +40,15 @@ const REMARKS = {
   connection: 'i can work with that.',
   vpn: 'i see you.',
   place: 'not close enough.',
+  'exact-place': 'got you.',
+  'exact-distance': 'your IP address was only a guess.',
   referrer: 'thanks for coming.',
   'time-here': 'i noticed.',
   hesitation: 'take your time. i was watching.'
 };
+
+const LESSON = 'none of that needed your permission, and every site can read it. a VPN hides your IP address; privacy-focused browsers trim the rest.';
+const ALLOWED_LESSON = 'only the exact spot needed your yes. every site can read the rest: a VPN hides your IP address; privacy-focused browsers trim the rest.';
 
 const AskContext = createContext({ askOpen: false, openAsk: () => {}, closeAsk: () => {} });
 
@@ -76,7 +82,8 @@ export default function AskOverlay() {
   const { bootOpen, unlock } = useRetroOS();
   const [question, setQuestion] = useState('');
   const [asked, setAsked] = useState('');
-  const [analyzing, setAnalyzing] = useState(false);
+  // What the duck is busy with: 'analyzing', 'offer' (waiting for an answer), 'locating' or ''.
+  const [step, setStep] = useState('');
   const [lines, setLines] = useState([]);
   const [done, setDone] = useState(false);
   const sequenceRef = useRef(0);
@@ -85,6 +92,10 @@ export default function AskOverlay() {
   const skipRef = useRef(false);
   const waitersRef = useRef(new Set());
   const abortRef = useRef(null);
+  // Answers the offer. Only its own two buttons use it.
+  const answerRef = useRef(null);
+  // Lets Skip stop the wait while locating.
+  const stopLocatingRef = useRef(null);
   const inputRef = useRef(null);
   const logRef = useRef(null);
   // How the question was typed, kept in memory only until the dialog closes.
@@ -101,6 +112,8 @@ export default function AskOverlay() {
     timersRef.current.clear();
     waitersRef.current.clear();
     skipRef.current = false;
+    answerRef.current = null;
+    stopLocatingRef.current = null;
     abortRef.current?.abort();
     abortRef.current = null;
   }, []);
@@ -126,7 +139,7 @@ export default function AskOverlay() {
     cancelSequence();
     setQuestion('');
     setAsked('');
-    setAnalyzing(false);
+    setStep('');
     setLines([]);
     setDone(false);
     return undefined;
@@ -146,10 +159,18 @@ export default function AskOverlay() {
     if (asked) closeRef.current?.focus();
   }, [asked]);
 
+  // A pressed button that goes away would drop the focus out of the dialog; the log is next to the new ones.
+  useEffect(() => {
+    if (asked && !dialogRef.current?.contains(document.activeElement)) logRef.current?.focus();
+  }, [asked, step, dialogRef]);
+
   useEffect(() => {
     const log = logRef.current;
-    if (log) log.scrollTop = log.scrollHeight;
-  }, [lines, analyzing]);
+    if (!log) return;
+    // The exact spot lands in the middle of the sheet: show it first, and stay there when everything comes at once.
+    const exact = log.querySelector('.ask-line-exact');
+    log.scrollTop = exact && (skipRef.current || lines.at(-1).exact) ? exact.offsetTop - log.offsetTop - log.clientHeight / 2 : log.scrollHeight;
+  }, [lines, step]);
 
   const runSequence = async text => {
     cancelSequence();
@@ -163,7 +184,7 @@ export default function AskOverlay() {
       timersRef.current.add(timer);
       waitersRef.current.add(finish);
     });
-    const say = (line, kind, fact = {}) => setLines(current => [...current, { id: current.length, text: line, kind, group: fact.group, remark: REMARKS[fact.id] }]);
+    const say = (line, kind, fact = {}) => setLines(current => [...current, { id: current.length, text: line, kind, group: fact.group, remark: REMARKS[fact.id], exact: /^exact-/.test(fact.id) }]);
 
     const controller = new AbortController();
     abortRef.current = controller;
@@ -174,7 +195,7 @@ export default function AskOverlay() {
 
     setAsked(text);
     say('Sure! Great question. To answer that, I just need to check a few things about you…', 'assistant');
-    setAnalyzing(true);
+    setStep('analyzing');
     await wait(OPENER_DELAY);
     if (!alive()) return;
     const visitor = await lookup;
@@ -182,7 +203,7 @@ export default function AskOverlay() {
     timersRef.current.delete(timeout);
     const extras = await extrasRead;
     if (!alive()) return;
-    setAnalyzing(false);
+    setStep('');
 
     const now = new Date();
     const found = [...lookupFacts(visitor, -now.getTimezoneOffset() * 60), ...describeBrowser({
@@ -194,10 +215,34 @@ export default function AskOverlay() {
       await wait(LINE_DELAY);
       if (!alive()) return;
     }
+
+    setStep('offer');
+    say('i can narrow that down. want me to find you exactly?', 'offer');
+    const wanted = await new Promise(resolve => { answerRef.current = resolve; });
+    if (!alive()) return;
+    let allowed = false;
+    if (wanted) {
+      setStep('locating');
+      // Loads for every click, before the spot is known, so the request says nothing about where they are.
+      const places = loadPlaces();
+      const locate = async () => {
+        const { status, position } = await askPosition();
+        return { status, exact: position && await placeFacts(position, visitor, places) };
+      };
+      const { status, exact } = await Promise.race([locate(), new Promise(resolve => { stopLocatingRef.current = resolve; })]);
+      if (!alive()) return;
+      allowed = status === 'ok';
+      if (allowed) exact.forEach(fact => say(fact.text, 'fact', fact));
+      else if (status) say(status === 'denied' ? 'fair. your browser said no.' : 'your device would not say. lucky you.', 'offer');
+    } else say('suit yourself. i already know plenty.', 'offer');
+    setStep('');
+    await wait(BEAT_DELAY);
+    if (!alive()) return;
+
     for (const [line, kind] of [
       ["ok, confession: i'm not an AI. i'm a rubber duck.", 'answer'],
       ['developers explain their bugs to me, and the answer usually shows up while they talk. so say your question out loud. still stuck?', 'answer'],
-      ['none of that needed your permission, and every site can read it. a VPN hides your IP address; privacy-focused browsers trim the rest.', 'lesson']
+      [allowed ? ALLOWED_LESSON : LESSON, 'lesson']
     ]) {
       say(line, kind);
       await wait(BEAT_DELAY);
@@ -207,8 +252,12 @@ export default function AskOverlay() {
     unlock('duck');
   };
 
+  // The offer, its buttons and Skip take each other's place: the second click of a double click is not an answer.
+  const once = action => event => { if (event.detail < 2) action(); };
+
   const skip = () => {
     skipRef.current = true;
+    stopLocatingRef.current?.({});
     // A slow lookup gets half a second more; then the sheet leaves out the network lines.
     const controller = abortRef.current;
     timersRef.current.add(window.setTimeout(() => controller?.abort(), SKIP_GRACE));
@@ -244,8 +293,8 @@ export default function AskOverlay() {
 
   const facts = lines.filter(line => line.kind === 'fact');
   const opener = lines.filter(line => line.kind === 'assistant');
-  const reveal = lines.filter(line => line.kind === 'answer' || line.kind === 'lesson');
-  const face = reveal.length ? 'caught' : facts.length ? 'nosy' : 'helpful';
+  const chat = lines.filter(line => line.kind !== 'fact' && line.kind !== 'assistant');
+  const face = chat.some(line => line.kind === 'answer') ? 'caught' : facts.length ? 'nosy' : 'helpful';
   const spoken = line => <p key={line.id} className={'ask-line ask-line-' + line.kind}>{line.text}</p>;
 
   return (
@@ -284,20 +333,24 @@ export default function AskOverlay() {
             <p className="ask-hint"><span>Press Enter to ask · Esc to close</span><button type="submit" className="ask-button" disabled={!question.trim()}>Ask</button></p>
           </form>
         ) : (
-          <div className="ask-conversation" ref={logRef} role="log" aria-live="polite">
+          <div className="ask-conversation" ref={logRef} role="log" aria-live="polite" tabIndex={-1}>
             {opener.map(spoken)}
-            {analyzing && <p className="ask-status">the duck is analyzing…<span className="ask-loader" aria-hidden="true"><i /><i /><i /></span></p>}
             {facts.length > 0 && <section className="ask-sheet" aria-labelledby="ask-sheet-title">
               <h3 id="ask-sheet-title" className="ask-sheet-title">Visitor Properties</h3>
               {FACT_GROUPS.map(group => {
                 const items = facts.filter(line => line.group === group);
-                return items.length > 0 && <fieldset key={group} className="ask-sheet-group"><legend>{group}</legend>{items.map(line => <p key={line.id} className="ask-line ask-line-fact">{line.text}{line.remark && <span className="ask-remark"> — {line.remark}</span>}</p>)}</fieldset>;
+                return items.length > 0 && <fieldset key={group} className="ask-sheet-group"><legend>{group}</legend>{items.map(line => <p key={line.id} className={'ask-line ask-line-fact' + (line.exact ? ' ask-line-exact' : '')}>{line.text}{line.remark && <span className="ask-remark"> — {line.remark}</span>}</p>)}</fieldset>;
               })}
             </section>}
-            {reveal.map(spoken)}
-            {done
-              ? <button type="button" className="ask-button" onClick={searchYourself}>Search it yourself <span aria-hidden="true">↗</span></button>
-              : <button type="button" className="ask-button ask-skip" onClick={skip}>Skip to the answer</button>}
+            {chat.map(spoken)}
+            {(step === 'analyzing' || step === 'locating') && <p className="ask-status">the duck is {step === 'locating' ? 'locating you' : 'analyzing'}…<span className="ask-loader" aria-hidden="true"><i /><i /><i /></span></p>}
+            {step === 'offer' && <div className="ask-answers">
+              <button type="button" className="ask-button" onClick={once(() => answerRef.current(true))}>Find me</button>
+              <button type="button" className="ask-button" onClick={once(() => answerRef.current(false))}>No thanks</button>
+            </div>}
+            {step !== 'offer' && (done
+              ? <button type="button" className="ask-button" onClick={once(searchYourself)}>Search it yourself <span aria-hidden="true">↗</span></button>
+              : <button type="button" className="ask-button ask-skip" onClick={once(skip)}>Skip to the answer</button>)}
           </div>
         )}
         <button ref={closeRef} type="button" className="ask-button ask-close" onClick={closeAsk} aria-label="Close Ask the duck">Close</button>
