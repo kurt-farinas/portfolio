@@ -22,3 +22,5 @@
 - Next: suite, browser scripts, click-through on the fixed build, a check of the fixes, screen check, pictures, PR.
 - Attack round 2: both fixes hold; one new serious finding, a wrong GeoNames row that named downtown Cebu City "Adlaon". `make-ph-towns.mjs` now leaves out the 40 rows with rounded coordinates (two decimals or fewer): 4,523 places, 1,273 shared, instead of the plan's 4,563 and 1,285. Town-hall tests expect exact names.
 - Next: suite and build again, screen check, pictures page, PR.
+- Part 3 done: screen check, click-through, `verify-portfolio-ui` and `verify-retro-apps` pass; main merged in (both new DECISIONS entries kept); pictures page and PR next.
+- Next: merge question from the hub, then part 4 on a new branch `feature/duck-593-desk`.

@@ -16,8 +16,9 @@ describe('React Project Data Integrity', () => {
     expect(projectDetails.pmpcGenMdse).not.toHaveProperty('websiteUrl');
   });
 
-  it('keeps PMPC screenshot captions factual and distinct', () => {
-    for (const id of ['pmpcPis', 'pmpcWorkforce', 'pmpcGenMdse']) expect(projectDetails[id].previewCallout).toEqual({ label: 'PUBLIC PAGE', note: 'The public first page, shown logged out. Screens inside use made-up data.' });
+  it('puts no "public page" or "public landing" label on any featured project (card #595)', () => {
+    for (const id of featuredProjectIds) expect(projectDetails[id], id).not.toHaveProperty('previewCallout');
+    expect(JSON.stringify(featuredProjectIds.map(id => projectDetails[id].slides))).not.toMatch(/public (page|landing)/i);
   });
 
   it('verifies CS Form No. 6 (HRIS) metadata', () => {
@@ -63,7 +64,7 @@ describe('React Project Data Integrity', () => {
   });
 
   it('lists six certificates with images and https verify links only where issued', () => {
-    expect(certificatesData).toHaveLength(6);
+    expect(certificatesData).toHaveLength(7);
     certificatesData.forEach(c => {
       expect(c.image.startsWith('/images/certificates/')).toBe(true);
       expect(c.alt.length).toBeGreaterThan(20);
@@ -231,15 +232,15 @@ describe('Project text brought up to date and shortened (card #502, part 4b)', (
   it.each(['four-step', 'Calm', 'game portal', 'public arcade', 'nine dark', 'half a day', '86 protected', 'Chart.js Analytics', 'recorded reason', 'not a live sale'])('no longer says "%s" anywhere in src', claim => {
     expect(files('src').filter(file => fs.readFileSync(file, 'utf8').includes(claim))).toEqual([]);
   });
-  // The first picture is the one on the card: the public first page for the three PMPC systems.
+  // The first picture is the one on the card: the public first page for the PMPC systems, and the landing page for the gym and CS Form No. 6.
   it.each(Object.entries({
     verve: ['verve-landing.png'],
     pmpcPis: ['pmpc-pis-landing.webp', 'pmpc-pis-petty-cash.jpg', 'pmpc-pis-member.jpg'],
     pmpcWorkforce: ['pmpc-workforce.png', 'pmpc-workforce-payroll.jpg', 'pmpc-workforce-staff.jpg', 'pmpc-workforce-admin.jpg'],
     pmpcGenMdse: ['pmpc-gen-mdse.jpg', 'pmpc-gen-mdse-till.jpg', 'pmpc-gen-mdse-count.jpg', 'pmpc-gen-mdse-audit.jpg'],
     betterSanJose: ['better-san-jose.png'],
-    gym: ['gym-trainer-plan.jpg', 'gym-member-plans.jpg', 'gym-equipment.jpg', '/boiyets-landing.png'],
-    hris: ['hris-form.jpg', 'hris-approver.jpg', 'hris-print.jpg']
+    gym: ['/boiyets-landing.png', 'gym-trainer-plan.jpg', 'gym-member-plans.jpg', 'gym-equipment.jpg'],
+    hris: ['hris-landing.png', 'hris-form.jpg', 'hris-approver.jpg', 'hris-print.jpg']
   }))('%s shows its pictures in order, and each one is there', (id, names) => {
     expect(projectDetails[id].slides.map(slide => slide.src)).toEqual(names.map(name => name.startsWith('/') ? name : '/images/projects/' + name));
     for (const { src, tab } of projectDetails[id].slides) {

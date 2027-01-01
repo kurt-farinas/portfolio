@@ -31,6 +31,10 @@
     "width": 1683,
     "height": 1190
   },
+  "/images/certificates/thinkquest-champion.jpg": {
+    "width": 1982,
+    "height": 1476
+  },
   "/images/kurt-farinas-profile.png": {
     "width": 1254,
     "height": 1254
@@ -271,6 +275,10 @@
     "width": 1440,
     "height": 900
   },
+  "/images/projects/hris-landing.png": {
+    "width": 1440,
+    "height": 900
+  },
   "/images/projects/hris-print.jpg": {
     "width": 1440,
     "height": 900
@@ -480,6 +488,10 @@
     "height": 900
   },
   "/optimized/images/projects/hris-form.jpg.webp": {
+    "width": 1440,
+    "height": 900
+  },
+  "/optimized/images/projects/hris-landing.png.webp": {
     "width": 1440,
     "height": 900
   },

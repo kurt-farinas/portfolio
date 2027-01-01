@@ -34,12 +34,8 @@ export const projectDetails = {
       "Safety: limits on sign-in tries, private photos and signatures, and 50 known package warnings down to 0."
     ],
     stack: ["Laravel", "React", "Inertia.js", "Tailwind CSS", "MySQL"],
-    previewCallout: {
-      label: "PUBLIC PAGE",
-      note: "The public first page, shown logged out. Screens inside use made-up data."
-    },
     slides: [
-      { src: "/images/projects/pmpc-pis-landing.webp", label: "The cooperative's public front page", tab: "Public page" },
+      { src: "/images/projects/pmpc-pis-landing.webp", label: "The cooperative's front page", tab: "Front page" },
       { src: "/images/projects/pmpc-pis-petty-cash.jpg", label: "A Petty Cash journal waiting for review, with equal debits and credits; made-up data", tab: "Petty Cash" },
       { src: "/images/projects/pmpc-pis-member.jpg", label: "A member's profile with savings and share capital; made-up data", tab: "Member profile" }
     ]
@@ -72,10 +68,6 @@ export const projectDetails = {
       "Tests: Playwright browser tests."
     ],
     stack: ["Next.js 16", "TypeScript", "Tailwind CSS v4", "Radix", "Supabase", "Vercel", "Playwright"],
-    previewCallout: {
-      label: "PUBLIC LANDING",
-      note: "The public landing page, shown logged out; signed-in screens are not shown."
-    },
     slides: [
       { src: "/images/projects/verve-landing.png", label: "Verve front page, not signed in", tab: "Front page" }
     ]
@@ -107,10 +99,6 @@ export const projectDetails = {
       "Speed and safety: a slow dashboard query from 359 to 55 milliseconds, and 174 known package warnings down to 0."
     ],
     stack: ["Laravel", "React", "Inertia.js", "Tailwind CSS", "Vite"],
-    previewCallout: {
-      label: "PUBLIC PAGE",
-      note: "The public first page, shown logged out. Screens inside use made-up data."
-    },
     slides: [
       { src: "/images/projects/pmpc-gen-mdse.jpg", label: "Sign-in page with empty fields", tab: "Sign-in" },
       { src: "/images/projects/pmpc-gen-mdse-till.jpg", label: "The till with a cart of four products (three in view) and the change to give; made-up data", tab: "Till" },
@@ -146,10 +134,6 @@ export const projectDetails = {
       "Safety: a limit on sign-in tries, and 90 known package warnings down to 0."
     ],
     stack: ["Laravel", "React", "Inertia.js", "Tailwind CSS"],
-    previewCallout: {
-      label: "PUBLIC PAGE",
-      note: "The public first page, shown logged out. Screens inside use made-up data."
-    },
     slides: [
       { src: "/images/projects/pmpc-workforce.png", label: "Sign-in page with empty fields", tab: "Sign-in" },
       { src: "/images/projects/pmpc-workforce-payroll.jpg", label: "The payroll page, shaped like the office Excel, with missing items in yellow; made-up data", tab: "Payroll" },
@@ -184,6 +168,7 @@ export const projectDetails = {
     ],
     stack: ["React", "Inertia.js", "Tailwind CSS", "Laravel", "MySQL"],
     slides: [
+      { src: "/images/projects/hris-landing.png", label: "The portal's front page, not signed in", tab: "Front page" },
       { src: "/images/projects/hris-form.jpg", label: "The leave form, step 2 of 3: choosing the type of leave; made-up data", tab: "Leave form" },
       { src: "/images/projects/hris-approver.jpg", label: "The admin's step: filling in the leave credits, with the later steps still locked; made-up data", tab: "Admin step" },
       { src: "/images/projects/hris-print.jpg", label: "The official form, ready to print, with the signature in place; made-up data", tab: "Printed form" }
@@ -219,10 +204,10 @@ export const projectDetails = {
     ],
     stack: ["Laravel 12", "Inertia.js", "React", "Tailwind CSS", "MySQL"],
     slides: [
+      { src: "/boiyets-landing.png", label: "Front page of the Laravel version", tab: "Front page" },
       { src: "/images/projects/gym-trainer-plan.jpg", label: "Trainer: making a workout plan for a member; made-up data", tab: "Trainer" },
       { src: "/images/projects/gym-member-plans.jpg", label: "Member: workout and meal plans from the trainer; made-up data", tab: "Member" },
-      { src: "/images/projects/gym-equipment.jpg", label: "Admin: the equipment list with one machine under repair; made-up data", tab: "Admin" },
-      { src: "/boiyets-landing.png", label: "Front page of the Laravel version", tab: "Front page" }
+      { src: "/images/projects/gym-equipment.jpg", label: "Admin: the equipment list with one machine under repair; made-up data", tab: "Admin" }
     ]
   },
   betterSanJose: {
@@ -383,6 +368,14 @@ export const certificatesData = [
     date: "Apr 23, 2026",
     image: "/images/certificates/deped-sipp-ojt.jpg",
     alt: "Department of Education Schools Division of San Jose City certificate of completion for the On-The-Job Training Program under the Student Internship Program, given to Kurt Vincent F. Fariñas on April 23, 2026"
+  },
+  {
+    id: "thinkquest-champion",
+    title: "ThinkQuest Champion | Tagisan ng Talino",
+    issuer: "STI College San Jose · Certificate of Academic Excellence · Local level 2024-25",
+    date: "Mar 3, 2025",
+    image: "/images/certificates/thinkquest-champion.jpg",
+    alt: "STI College San Jose Certificate of Academic Excellence awarded to Kurt Vincent F. Fariñas, Champion, Think Quest, Tagisan ng Talino 2024-25 Local Level, given on March 3, 2025"
   }
 ];
 
