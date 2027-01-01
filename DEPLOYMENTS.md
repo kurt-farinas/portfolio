@@ -1,3 +1,12 @@
+## 2027-01-02 04:08 — f653fe4 — Ask the Duck: truer, sharper facts (PR #37, part 1 of 4)
+- By: Claude Code (planner-593c, built by builder-593), requested by Kurt Fariñas (yes via inbox Q556 A)
+- Card: #593
+- Code: 8669299 → f653fe4 (merge of PR #37, feature/duck-593; reviewed at 584a9f0)
+- Migrations: none
+- Backup: none (no database)
+- Data changes: none
+- Verified: Vercel production deployment succeeded; /, /projects, /professional and /resume.pdf return 200 before and after; one Ask the Duck run at 390 x 844 in headless Chrome before (old "Came from", "roughly at", "4g" lines) and after (new "This visit" group, no coordinates, no made-up speed), with no console or page errors either time.
+
 ## 2027-01-01 18:50 — f73794e — Professional side: bigger titles, more space and normal-word labels in the project, résumé and contact windows (PR #35, part 3 of 3)
 - By: Claude Code (planner-592b), requested by Kurt Fariñas (yes via inbox, A)
 - Card: #592
