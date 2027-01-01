@@ -1,7 +1,7 @@
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import AskOverlay, { AskProvider, describeBrowser, describeLookup, useAsk } from '../src/components/common/AskOverlay';
+import AskOverlay, { AskProvider, useAsk } from '../src/components/common/AskOverlay';
 import { ACHIEVEMENTS, RetroOSContext } from '../src/context/RetroOSContext';
 
 const lookup = { success: true, ip: '203.0.113.7', city: 'Quezon City', region: 'Metro Manila', country: 'Philippines', latitude: 14.676, longitude: 121.0437, connection: { isp: 'Example Fiber' } };
@@ -10,6 +10,14 @@ function OpenAsk() {
   const { openAsk } = useAsk();
   return <button type="button" onClick={openAsk}>Open ask</button>;
 }
+
+// A Chrome phone that gives away everything a page can read.
+const fullPhone = {
+  userAgent: 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36',
+  language: 'en-PH', maxTouchPoints: 5, hardwareConcurrency: 8, deviceMemory: 8, connection: { type: 'wifi', downlink: 10 },
+  userAgentData: { brands: [{ brand: 'Google Chrome' }], getHighEntropyValues: async () => ({ platformVersion: '14.0.0', model: 'SM-S918B' }) },
+  getBattery: async () => ({ level: 0.43, charging: false })
+};
 
 function typeQuestion(input, value) {
   const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
@@ -39,6 +47,7 @@ describe('Ask the Duck', () => {
     vi.stubGlobal('cancelAnimationFrame', clearTimeout);
     vi.stubGlobal('matchMedia', query => ({ matches: reduced && query.includes('reduced-motion'), media: query, addEventListener() {}, removeEventListener() {} }));
     vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, json: async () => lookup })));
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
     openSpy = vi.spyOn(window, 'open').mockReturnValue(null);
     vi.spyOn(HTMLElement.prototype, 'getClientRects').mockReturnValue([{ width: 100, height: 44 }]);
     host = document.createElement('div');
@@ -110,7 +119,7 @@ describe('Ask the Duck', () => {
     const sheet = host.querySelector('[aria-labelledby="ask-sheet-title"]');
     expect(host.querySelector('#ask-sheet-title').textContent).toBe('Visitor Properties');
     const legends = [...sheet.querySelectorAll('legend')].map(legend => legend.textContent);
-    expect(legends).toEqual(['System', 'Network', 'Location', 'Came from']);
+    expect(legends).toEqual(['System', 'Network', 'Location', 'This visit']);
     expect(unlock).toHaveBeenCalledWith('duck');
   });
 
@@ -121,6 +130,68 @@ describe('Ask the Duck', () => {
     await act(async () => vi.advanceTimersByTimeAsync(15000));
     expect(searchButton()).toBeTruthy();
     expect(host.textContent).not.toContain('IP address');
+  });
+
+  it('still finishes within 15 seconds with a slow lookup and all 17 facts, and sends nothing else', async () => {
+    const sendBeacon = vi.fn();
+    const xhr = vi.spyOn(XMLHttpRequest.prototype, 'open');
+    vi.stubGlobal('navigator', { ...fullPhone, sendBeacon });
+    vi.stubGlobal('screen', { width: 393, height: 852 });
+    HTMLCanvasElement.prototype.getContext.mockReturnValue({ getParameter: () => 'Mali-G78', getExtension: () => null });
+    const browserOffset = -new Date().getTimezoneOffset() * 60;
+    const slow = { ...lookup, timezone: { offset: browserOffset + 3600 } };
+    fetch.mockImplementationOnce(() => new Promise(resolve => setTimeout(() => resolve({ ok: true, json: async () => slow }), 2499)));
+    await openWithButton();
+    await ask('what is a closure?');
+    await act(async () => vi.advanceTimersByTimeAsync(14999));
+    expectFinished();
+    const sheet = [...host.querySelectorAll('.ask-sheet .ask-line')].map(line => line.textContent);
+    expect(sheet).toHaveLength(17);
+    expect(sheet).toContain('your graphics chip is Mali-G78');
+    expect(sheet).toContain('your device calls itself SM-S918B');
+    expect(sheet).toContain('your clock and your IP address are in different time zones: a VPN, or are you travelling?');
+    expect(fetch).toHaveBeenCalledTimes(1);
+    expect(fetch.mock.calls[0][0]).toBe('https://ipwho.is/');
+    expect(sendBeacon).not.toHaveBeenCalled();
+    expect(xhr).not.toHaveBeenCalled();
+  });
+
+  it('reads nothing extra until the visitor asks', async () => {
+    const getBattery = vi.fn(fullPhone.getBattery);
+    vi.stubGlobal('navigator', { ...fullPhone, getBattery });
+    await openWithButton();
+    await act(async () => typeQuestion(host.querySelector('#ask-input'), 'hello'));
+    expect(getBattery).not.toHaveBeenCalled();
+    expect(HTMLCanvasElement.prototype.getContext).not.toHaveBeenCalled();
+    await ask('hello');
+    expect(getBattery).toHaveBeenCalledTimes(1);
+  });
+
+  it('mentions the wait before typing and the deleted letters, and forgets them on close', async () => {
+    await openWithButton();
+    await act(async () => vi.advanceTimersByTimeAsync(6000));
+    const type = async value => act(async () => typeQuestion(host.querySelector('#ask-input'), value));
+    for (const value of ['h', 'he', 'hel', 'help', 'hel', 'hell', 'hello']) await type(value);
+    await ask('hello you');
+    await act(async () => vi.advanceTimersByTimeAsync(15000));
+    expect(host.querySelector('.ask-sheet').textContent).toContain('you waited 6 seconds before typing, and deleted 1 letter on the way');
+    await act(async () => button(/^Close$/).click());
+    await openWithButton();
+    await ask('again');
+    await act(async () => vi.advanceTimersByTimeAsync(15000));
+    const second = host.querySelector('.ask-sheet').textContent;
+    expect(second).toContain('you started typing right away');
+    expect(second).not.toContain('deleted');
+  });
+
+  it('does not call a pasted question typing', async () => {
+    await openWithButton();
+    const input = host.querySelector('#ask-input');
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, 'pasted');
+    await act(async () => input.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertFromPaste' })));
+    await act(async () => input.form.requestSubmit());
+    await act(async () => vi.advanceTimersByTimeAsync(15000));
+    expect(host.querySelector('.ask-sheet').textContent).not.toContain('typing');
   });
 
   it('opens Google only when the visitor clicks Search it yourself', async () => {
@@ -182,15 +253,5 @@ describe('Ask the Duck', () => {
   it('lists Rubber-ducked as the seventh achievement', () => {
     expect(ACHIEVEMENTS).toHaveLength(7);
     expect(ACHIEVEMENTS.find(item => item.id === 'duck').label).toBe('Rubber-ducked');
-  });
-
-  it('describes failed lookups and missing browser details honestly', () => {
-    expect(describeLookup({ success: false })).toEqual([]);
-    const lines = describeBrowser({ userAgent: 'Mozilla/5.0 (Windows NT 10.0) Chrome/130.0', hardwareConcurrency: 8, language: 'en-PH' }, '');
-    expect(lines).toContain('you are on Windows');
-    expect(lines).toContain('your device has 8 CPU cores');
-    expect(lines).toContain('you browse with Chrome, in en-PH');
-    expect(lines.some(line => line.includes('memory'))).toBe(false);
-    expect(lines.at(-1)).toBe('no referrer, so you came here directly');
   });
 });
