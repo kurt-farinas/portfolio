@@ -271,6 +271,10 @@
     "width": 1440,
     "height": 900
   },
+  "/images/projects/hris-landing.png": {
+    "width": 1440,
+    "height": 900
+  },
   "/images/projects/hris-print.jpg": {
     "width": 1440,
     "height": 900
@@ -480,6 +484,10 @@
     "height": 900
   },
   "/optimized/images/projects/hris-form.jpg.webp": {
+    "width": 1440,
+    "height": 900
+  },
+  "/optimized/images/projects/hris-landing.png.webp": {
     "width": 1440,
     "height": 900
   },

@@ -31,3 +31,5 @@ All 1440×900, headless Chrome, light look. Every person, amount and record is m
 - `gym-equipment.jpg`, `gym-trainer-plan.jpg`, `gym-member-plans.jpg`: an exported copy of the gym rebuild at commit 7c4c41b with its own seeder, in a new SQLite file. The app has only a dark look. They replace three pictures of the first thesis version.
 - `hris-form.jpg`, `hris-approver.jpg`, `hris-print.jpg`: an exported copy of the CS Form No. 6 system at commit d7c3368 with its three demo accounts, in a new SQLite file. The signatures are drawn curves, not real ones. They replace `hris-admin.png`, `hris-approver.png` and `hris-applicant.png`.
 - `better-san-jose.png`: compared with the live page on December 27, 2026 and kept; only the drawing follows the season.
+
+- `hris-landing.png`: The CS Form No. 6 (HRIS DepEd) portal's own landing page, captured January 2, 2027 at 1440×900 with headless Chrome from a local copy of the app, not signed in. No records or accounts are shown. `public/boiyets-landing.png` (the gym's landing page) moved to first place in its pictures the same day (card #595).

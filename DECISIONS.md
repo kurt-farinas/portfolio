@@ -2,6 +2,11 @@
 
 Project-wide decisions that outlast a single feature, newest first. Labels: **Locked** (Kurt decided), **Delegated** (an agent decided at Kurt's request), **Assumption** (an agent filled it in; Kurt has not confirmed), **Open**.
 
+## 2027-01-02 — No "public page" labels; landing pages on the gym and CS Form 6 cards (card #595)
+
+- **Locked — no featured project shows a "public page" or "public landing" label** (Kurt: "remove the \"public landing\" \"public page\" texts"). This replaces the label part of the 2026-12-27 "honesty captions stay" line for the project cards.
+- **Locked — the Boiyet's gym and CS Form No. 6 cards show each app's own landing page as the first picture** (Kurt: "have the landing page as the featured screenshot"). The "first picture shows the app at work, not its sign-in page" line from 2026-12-27 no longer applies to these two.
+
 ## 2026-12-30 — Small desktop icons, bigger windows (card #563)
 
 - **Locked — the icons on the left are small and the opened windows bigger and easier to read** (Kurt: "for the apps on the left make it smaller so that the contents when opened on the right side will be bigger and easier to view"). Replaces the "big" in "eight icons, nothing open".

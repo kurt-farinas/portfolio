@@ -5,7 +5,7 @@ import { useModal } from '../context/ModalContext';
 import { featuredProjectIds, projectDetails } from '../data/projectData';
 import { sentenceCase } from '../utils/sentenceCase';
 
-function ProjectPreview({ project, compact, eager = false, onOpen }) {
+function ProjectPreview({ project, eager = false, onOpen }) {
   const preview = project.slides?.[0];
   if (!preview) return null;
   // Distinct name from the "View project" button so each control stays uniquely addressable.
@@ -13,7 +13,6 @@ function ProjectPreview({ project, compact, eager = false, onOpen }) {
     <button type="button" className="studio-project-preview-open" aria-label={'Open case study: ' + project.title} onClick={onOpen}>
       <PortfolioImage src={preview.src} alt={preview.label} loading={eager ? 'eager' : 'lazy'} onError={event => { event.currentTarget.style.display = 'none'; }} />
     </button>
-    {project.previewCallout && <figcaption><strong>{compact ? project.previewCallout.label : sentenceCase(project.previewCallout.label)}</strong><span>{project.previewCallout.note}</span></figcaption>}
   </figure>;
 }
 
@@ -33,7 +32,7 @@ export function ProjectsContent({ compact = false }) {
 
             return (
               <article className={"studio-project-detail" + (compact ? " is-compact" : "")} id={project.id} key={project.id}>
-                <ProjectPreview project={project} compact={compact} eager={index === 0} onOpen={() => openProjectModal(projectKey)} />
+                <ProjectPreview project={project} eager={index === 0} onOpen={() => openProjectModal(projectKey)} />
                 <header className="studio-project-detail-header">
                   {project.ticketId && <p className="studio-project-detail-kicker">{project.ticketId}</p>}
                   <h2>{project.title}</h2>

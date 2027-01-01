@@ -243,9 +243,9 @@ try {
       expect(await projectRows.evaluateAll(rows => rows.map(row => row.id))).toEqual([
         'verve', 'pmpc-pis', 'pmpc-workforce', 'pmpc-gen-mdse', 'better-san-jose', 'gym', 'hris'
       ]);
-      await expect(page.locator('#pmpc-pis')).toContainText('PUBLIC PAGE');
-      await expect(page.locator('#pmpc-workforce')).toContainText('PUBLIC PAGE');
-      await expect(page.locator('#pmpc-gen-mdse')).toContainText('PUBLIC PAGE');
+      await expect(page.locator('.desktop-window.is-active')).not.toContainText(/public (page|landing)/i);
+      await expect(page.locator('#gym img')).toHaveAttribute('src', '/optimized/boiyets-landing.png.webp');
+      await expect(page.locator('#hris img')).toHaveAttribute('src', '/optimized/images/projects/hris-landing.png.webp');
       await expect(page.locator('#pmpc-workforce img')).toHaveAttribute('src', '/optimized/images/projects/pmpc-workforce.png.webp');
       await expect(page.locator('#pmpc-gen-mdse img')).toHaveAttribute('src', '/optimized/images/projects/pmpc-gen-mdse.jpg.webp');
       await expect(page.locator('#pmpc-pis').getByRole('link', { name: /Visit website/ })).toHaveCount(1);
