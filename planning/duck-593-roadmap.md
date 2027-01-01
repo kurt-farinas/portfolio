@@ -1,6 +1,6 @@
 # A better desk duck and Ask the Duck prank (card #593)
 
-Status: **Draft: discovery.** Questions are still open; no plan yet.
+Status: **Draft: approaches done, build size asked (Q6).** No plan yet. Planner: planner-593b (brief `C:\Users\Kurtong\.claude-pmpc\briefs\planner-593b.md`).
 
 Kurt's words (Jan 1 2027): "also can you make the duck better and the prank, make it more accurate and better prank"
 
@@ -30,7 +30,7 @@ Kurt's words (Jan 1 2027): "also can you make the duck better and the prank, mak
 - **Locked (Q3, Kurt Jan 1 2027, "A"):** both ducks as one character. The desk duck gets a real rubber-duck shape (raised tail, wing bumps, a proper beak, a yellow that stays yellow in the warm light) and a small wobble when clicked, none with reduced motion. The prank window's duck gets bigger and changes face through the act (helpful, nosy, caught). Look options go to Kurt through the inbox.
 - **Locked (Q4 round 2, Kurt Jan 1 2027, "C"):** the debug duck: the bright rubber duck (#ffd84a body, #f08a24 beak, round-2 recipe below) in small round glasses; in the prank window a 24x24 pixel duck in the Kurt-OS icon style (black `--pix-k` outline, `--pix-*` colours) with helpful, nosy and caught faces, the glasses slipping down one pixel row when caught. Canvas board: R2C.
 - **Not decided:** the Impeccable skill update (v4.13.22). Do not update it; the inbox asks Kurt separately.
-- **Not approved:** sending the location to a map service for a street name. Proposal (mine, to confirm at approaches): name the nearest town from a list shipped with the site, so nothing is sent.
+- **Locked (Q5, Kurt Jan 1 2027, inbox Q543 = "C"):** once the visitor allows location, the duck names the nearest town for the Philippines only, from a town list shipped with the site (GeoNames, credit line in Credits) and loaded only after the visitor allows; everyone else gets how far the browser's spot is from the internet-address guess and how exact the browser's spot is. Nothing is sent to a map service. Measure the list's real size before the plan.
 
 ## Questions (one at a time, through the inbox)
 
@@ -52,8 +52,8 @@ Facing +z inside today's group (position [1.7, 4.07, -1.3], rotation y 0.35), wr
 - eyes: sphere r 0.02 at [±0.06, 0.4, 0.17] in `colors.noteInk`; glint r 0.007 at [±0.055, 0.41, 0.188], white
 - glasses (C): torus (0.034, 0.005) at [±0.06, 0.4, 0.18] rotation y ±0.5; bridge cylinder r 0.004 length 0.06 at [0, 0.405, 0.2] rotation z 90°
 - roughness: body 0.28 (rubber) to 0.45 (ivory), beak 0.35
-- Q5 Approaches (asked Jan 1): how to name the place once the visitor allows location (see Handoff below).
-- Then: build size (minimal, balanced, hardened), then the plan.
+- Q5 Approaches (asked Jan 1): how to name the place once the visitor allows location: answered C (see Settled).
+- Q6 Build size (asked Jan 1, planner-593b): A minimal (everything picked, simplest form, fixes plus three new facts: graphics card, screen, battery; rough 4 to 6 hours), B balanced (A plus the other sharp facts: in-app browsers, Android model, VPN hint, time here and hesitation; fake-browser tests, a network check that nothing new is sent, click-through and screen check; rough 1 to 1.5 days), C hardened (B plus real-browser runs in Chrome, Firefox and Safari engines, every location failure, a size limit on the town list, a frame check on the desk duck; rough 2 to 3 days). Recommended B.
 
 ## Still unclear
 
