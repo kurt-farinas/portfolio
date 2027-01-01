@@ -1,3 +1,12 @@
+## 2027-01-02 07:53 — b6f65db — Ask the Duck: find you exactly, with the browser's own location prompt (PR #45, part 3 of 4)
+- By: Claude Code (planner-593c, built by builder-593), requested by Kurt Fariñas (yes via inbox, A)
+- Card: #593
+- Code: 1974a2c → b6f65db (merge of PR #45, feature/duck-593-locate; reviewed at 1481803). Hosting: vercel.json Permissions-Policy now geolocation=(self) (was geolocation=()); Credits gains the GeoNames line.
+- Migrations: none
+- Backup: none (no database)
+- Data changes: none
+- Verified: Vercel production deployment succeeded; /, /projects, /professional and /resume.pdf return 200 before and after; the live header reads `camera=(), microphone=(), geolocation=(self), payment=()`; one Ask the Duck run at 390 x 844 in headless Chrome before (no offer) and after (offer shown, "No thanks" answered, the no-thanks line and the reveal follow; no location asked), with no console or page errors either time.
+
 ## 2027-01-02 05:51 — c8c93f2 — Ask the Duck: the fake-assistant act and the glasses duck (PR #39, part 2 of 4)
 - By: Claude Code (planner-593c, built by builder-593), requested by Kurt Fariñas (yes via inbox Q557 A)
 - Card: #593
