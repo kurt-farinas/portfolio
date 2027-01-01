@@ -33,3 +33,5 @@ All 1440×900, headless Chrome, light look. Every person, amount and record is m
 - `better-san-jose.png`: compared with the live page on December 27, 2026 and kept; only the drawing follows the season.
 
 - `hris-landing.png`: The CS Form No. 6 (HRIS DepEd) portal's own landing page, captured January 2, 2027 at 1440×900 with headless Chrome from a local copy of the app, not signed in. No records or accounts are shown. `public/boiyets-landing.png` (the gym's landing page) moved to first place in its pictures the same day (card #595).
+
+- `public/boiyets-landing.png` recropped January 2, 2027 (card #595, Kurt's answer to Q559): only the top of the gym's landing page (logo, title, Sign in button) is kept, enlarged and centred on black at 1440×900. The "Demo access profiles" block (demo emails and the shared password) is cut out.
