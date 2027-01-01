@@ -70,10 +70,11 @@ Check the target through what a visitor sees: a new `scripts/verify-pro-craft.mj
 
 ### Phase 2: labels and rows (one builder, about 4 files)
 
-- [ ] Test first: `verify-pro-craft.mjs` expects `#ticket-pmpc-pis` to show "Public page" and the first career badge "Current role" on `/professional`, and the Creative Projects app to still show "PUBLIC PAGE".
-- [ ] Files: `src/components/sections/TimelineSection.jsx:17` and `ProjectsSection.jsx:31` render the label through `sentenceCase(text)` (keeps OJT, PMPC, DTR, DepEd, UI/UX); the helper goes in `src/utils/` with a unit test (`sentenceCase('98/100 OJT RATING')` is '98/100 OJT rating'; `sentenceCase('SEP 16, 2026 – PRESENT')` is 'Sep 16, 2026 – present'). Confirm with grep that both components render only on the Professional side.
-- [ ] `classic.css`: label font, size and spacing; project and career title sizes and gaps. Update `verify-portfolio-ui.mjs:246-248` only if they read the Professional page (spec change), never the Creative one.
-- [ ] Same checks, pictures, attack, click-through; go-live question.
+- [x] Test first: `verify-pro-craft.mjs` expects `#ticket-pmpc-pis` to show "Public page" and the first career badge "Current role" on `/professional`, and the Creative Projects app to still show "PUBLIC PAGE".
+- [x] Files: `src/components/sections/TimelineSection.jsx:17` and `ProjectsSection.jsx:31` render the label through `sentenceCase(text)` (keeps OJT, PMPC, DTR, DepEd, UI/UX); the helper goes in `src/utils/` with a unit test (`sentenceCase('98/100 OJT RATING')` is '98/100 OJT rating'; `sentenceCase('SEP 16, 2026 – PRESENT')` is 'Sep 16, 2026 – present'). Confirm with grep that both components render only on the Professional side.
+- [x] `classic.css`: label font, size and spacing; project and career title sizes and gaps. Update `verify-portfolio-ui.mjs:246-248` only if they read the Professional page (spec change), never the Creative one. (They read the Creative page, so they stay as they were.)
+- [x] Added while building (**Delegated**, builder): the separate Professional Projects page (`ProjectsPage.jsx`) shows the same label under its pictures, so it reads "Public page" too; the Creative Projects app keeps "PUBLIC PAGE". Row titles use letter-spacing -0.02em, as in the approved pictures.
+- [x] Same checks, pictures, attack, click-through; go-live question.
 
 ### Phase 3: windows (one builder, about 3 files)
 
