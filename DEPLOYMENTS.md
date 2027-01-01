@@ -1,3 +1,12 @@
+## 2027-01-01 17:34 — ae7eb80 — Professional side: bigger type and more space (PR #33, part 1 of 3)
+- By: Claude Code (planner-592b), requested by Kurt Fariñas (yes via inbox Q534 A)
+- Card: #592
+- Code: 219efeb → ae7eb80 (merge of PR #33, feature/premium-592; reviewed at a242392)
+- Migrations: none
+- Backup: none (static site; roll back by reverting PR #33 or redeploying 219efeb in Vercel)
+- Data changes: none
+- Verified: Vercel deployment succeeded on ae7eb80. Read-only checks on https://kurt-farinas-portfolio.vercel.app, before and after, headless Chromium at 1440×900 and 390×844: /, /projects and /professional return 200 with no console or page errors, /resume.pdf downloads. After: new build index-C70QLxXT.js (was index-R2L1THO2.js); the Professional headline is 58px on a laptop and 40px on a phone (was 32px and 26px); `scripts/verify-pro-craft.mjs` against the live site passes at 1440, 390 and 320 in both themes. Not checked on live: a real phone, the Creative picture comparison (checked against main on the built site before the merge).
+
 ## 2026-12-31 02:44 — e27b751 — Notes clean-up: feature details moved out of AGENTS.md, commit/push/PR need no approval (PR #31)
 - By: Claude Code (inbox), requested by Kurt Fariñas (yes via inbox Q457 A)
 - Card: #571, #572

@@ -36,7 +36,7 @@ Excluded: the Creative side (Kurt-OS, room, games, boot splash), Verve (later on
 - **Locked (project rule):** the two sides never swap looks (AGENTS.md); no gradients (Kurt); the 16px body, 44px targets and 3px focus outlines stay.
 - **Locked:** build size Balanced (Kurt, Q3 = B): 3 parts, each with its own go-live question, and the new `scripts/verify-pro-craft.mjs`. Left out under this size: checks at 768px and 1100px, and a Creative picture comparison at every width (the Creative check runs at 1440 and 390 only).
 - **Delegated:** the way to build it. There is one sensible way: CSS custom properties and rules in `src/styles/classic.css`, the file already scoped to `:root[data-mode='classic']`. Other ways were ruled out: per-component styles spread the change over many files, and a new theme system is far larger than a style pass.
-- **Delegated:** sentence-case labels are made in the two Professional section components with a small display helper. The data in `projectData.js` stays uppercase, so the Creative side and `tests/projectData.test.js` are untouched. If a component turns out to be shared with the Creative side, stop and ask the hub.
+- **Delegated:** sentence-case labels are made in the two Professional section components with a small display helper. The data in `projectData.js` stays uppercase, so the Creative side and `tests/projectData.test.js` are untouched. If a component turns out to be shared with the Creative side, stop and ask the hub. **Delegated (hub, Jan 1):** `TimelineSection` is shared with the Creative Experience app, so it applies the helper only when `useDesktopWorkspace().classicMode` is true; `ProjectsSection` renders only on the Professional side.
 - **Assumption:** the contour drawing at the right edge of the Professional page stays. It counts as the personal touch the reference has one of.
 
 **Standards applied:** `standards/web-portfolio.md` rules 3 to 6 (names, focus, 44px targets, reduced motion); type contrast, spacing and one-accent measurements taken from the reference on Jan 1 (headline 75px over 18px body, section padding 144px, one ink, one muted, one accent); WCAG 2.2 SC 1.4.3 contrast (the muted text keeps its current colours); SC 1.4.10 reflow (no horizontal scroll at 320px).
@@ -70,10 +70,11 @@ Check the target through what a visitor sees: a new `scripts/verify-pro-craft.mj
 
 ### Phase 2: labels and rows (one builder, about 4 files)
 
-- [ ] Test first: `verify-pro-craft.mjs` expects `#ticket-pmpc-pis` to show "Public page" and the first career badge "Current role" on `/professional`, and the Creative Projects app to still show "PUBLIC PAGE".
-- [ ] Files: `src/components/sections/TimelineSection.jsx:17` and `ProjectsSection.jsx:31` render the label through `sentenceCase(text)` (keeps OJT, PMPC, DTR, DepEd, UI/UX); the helper goes in `src/utils/` with a unit test (`sentenceCase('98/100 OJT RATING')` is '98/100 OJT rating'; `sentenceCase('SEP 16, 2026 – PRESENT')` is 'Sep 16, 2026 – present'). Confirm with grep that both components render only on the Professional side.
-- [ ] `classic.css`: label font, size and spacing; project and career title sizes and gaps. Update `verify-portfolio-ui.mjs:246-248` only if they read the Professional page (spec change), never the Creative one.
-- [ ] Same checks, pictures, attack, click-through; go-live question.
+- [x] Test first: `verify-pro-craft.mjs` expects `#ticket-pmpc-pis` to show "Public page" and the first career badge "Current role" on `/professional`, and the Creative Projects app to still show "PUBLIC PAGE".
+- [x] Files: `src/components/sections/TimelineSection.jsx:17` and `ProjectsSection.jsx:31` render the label through `sentenceCase(text)` (keeps OJT, PMPC, DTR, DepEd, UI/UX); the helper goes in `src/utils/` with a unit test (`sentenceCase('98/100 OJT RATING')` is '98/100 OJT rating'; `sentenceCase('SEP 16, 2026 – PRESENT')` is 'Sep 16, 2026 – present'). Confirm with grep that both components render only on the Professional side.
+- [x] `classic.css`: label font, size and spacing; project and career title sizes and gaps. Update `verify-portfolio-ui.mjs:246-248` only if they read the Professional page (spec change), never the Creative one. (They read the Creative page, so they stay as they were.)
+- [x] Added while building (**Delegated**, builder): the separate Professional Projects page (`ProjectsPage.jsx`) shows the same label under its pictures, so it reads "Public page" too; the Creative Projects app keeps "PUBLIC PAGE". Row titles use letter-spacing -0.02em, as in the approved pictures.
+- [x] Same checks, pictures, attack, click-through; go-live question.
 
 ### Phase 3: windows (one builder, about 3 files)
 
@@ -85,4 +86,4 @@ Check the target through what a visitor sees: a new `scripts/verify-pro-craft.mj
 
 ## 6. Dependencies and next step
 
-Phases run in order (they share `classic.css`). Nothing runs in parallel. Plan approved (Q522 = A); builder-592 builds Phase 1 on `feature/premium-592`.
+Phases run in order (they share `classic.css`). Nothing runs in parallel. Plan approved (Q522 = A). Phase 1 live (PR #33, ae7eb80, Jan 1). Phase 2: builder-592b on `feature/premium-592-labels`.
