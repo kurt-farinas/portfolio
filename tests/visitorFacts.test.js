@@ -132,13 +132,13 @@ describe('system facts', () => {
     [UA.androidApp + ' [FB_IAB/Orca-Android;FBAV/500.0;]', 'you browse inside Messenger, in en-PH'],
     [UA.androidApp + ' [FB_IAB/FB4A;FBAV/500.0;]', 'you browse inside Facebook, in en-PH'],
     // An app nobody can name is not Chrome or Safari.
-    [UA.androidApp, 'you browse in en-PH'],
-    [UA.iphoneApp, 'you browse in en-PH']
-  ])('names the browser in %s', (agent, line) => expect(text('browser', { agent })).toBe(line));
+    [UA.androidApp, 'you browse in en-PH', 'language'],
+    [UA.iphoneApp, 'you browse in en-PH', 'language']
+  ])('names the browser in %s', (agent, line, id = 'browser') => expect(text(id, { agent })).toBe(line));
 
   it('names Brave, and does not call an unknown Chromium browser Chrome', () => {
     expect(text('browser', { extras: { brave: true } })).toBe('you browse with Brave, in en-PH');
-    expect(text('browser', { nav: { userAgentData: { brands: [{ brand: 'Chromium' }, { brand: 'Not_A Brand' }] } } })).toBe('you browse in en-PH');
+    expect(text('language', { nav: { userAgentData: { brands: [{ brand: 'Chromium' }, { brand: 'Not_A Brand' }] } } })).toBe('you browse in en-PH');
     expect(text('browser', { nav: { userAgentData: { brands: [{ brand: 'Chromium' }, { brand: 'Google Chrome' }] } } })).toBe('you browse with Chrome, in en-PH');
   });
 

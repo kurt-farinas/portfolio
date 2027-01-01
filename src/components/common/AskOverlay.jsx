@@ -1,22 +1,48 @@
 /* ========================================
    ASK THE DUCK  |  A prank prompt (Alt+K, the desk duck, Start menu)
-   The duck looks like an assistant, fills a "Visitor Properties" sheet with
-   what the browser already exposes, explains why that matters, then admits
-   it is a rubber debugging duck. Google opens only from the visitor's click.
+   The duck answers like an AI assistant, fills a "Visitor Properties" sheet
+   with what the browser already exposes, a nosy remark on each line, then
+   admits it is a rubber debugging duck and says what every site can read.
+   Google opens only from the visitor's click.
    Nothing is stored or sent anywhere except the one IP lookup.
    ======================================== */
 
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useRetroOS } from '../../context/RetroOSContext';
 import { FACT_GROUPS, describeBrowser, lookupFacts, readExtras, screenRatio } from '../../utils/visitorFacts';
+import DuckPicture from './DuckPicture';
 import useDialogFocus from './useDialogFocus';
 import '../../styles/ask.css';
 
 const IP_LOOKUP_URL = 'https://ipwho.is/';
-// Worst case (slow lookup, all 17 facts): 600 + 2500 + 17 * 400 + 4 * 1100 ms, under 15 s.
+// Worst case (slow lookup, all 17 facts): 900 + 2500 + 17 * 400 + 3 * 1100 ms, under 15 s.
+const OPENER_DELAY = 900;
 const LOOKUP_TIMEOUT = 2500;
+const SKIP_GRACE = 500;
 const LINE_DELAY = 400;
 const BEAT_DELAY = 1100;
+
+// The duck's aside on each fact, by fact id. Each must stay true for every wording of its line.
+// 'language' (a browser it cannot name) has none: there is nothing to praise.
+const REMARKS = {
+  os: 'noted.',
+  model: 'fancy.',
+  cpu: 'plenty for one question.',
+  memory: 'and that is only what the browser admits.',
+  gpu: 'games or spreadsheets?',
+  screen: 'so this is what you see me on.',
+  battery: 'i will be quick.',
+  browser: 'good taste.',
+  clock: 'right on time.',
+  ip: 'every site gets one.',
+  isp: 'say hi to them for me.',
+  connection: 'i can work with that.',
+  vpn: 'i see you.',
+  place: 'not close enough.',
+  referrer: 'thanks for coming.',
+  'time-here': 'i noticed.',
+  hesitation: 'take your time. i was watching.'
+};
 
 const AskContext = createContext({ askOpen: false, openAsk: () => {}, closeAsk: () => {} });
 
@@ -50,7 +76,7 @@ export default function AskOverlay() {
   const { bootOpen, unlock } = useRetroOS();
   const [question, setQuestion] = useState('');
   const [asked, setAsked] = useState('');
-  const [status, setStatus] = useState('');
+  const [analyzing, setAnalyzing] = useState(false);
   const [lines, setLines] = useState([]);
   const [done, setDone] = useState(false);
   const sequenceRef = useRef(0);
@@ -100,7 +126,7 @@ export default function AskOverlay() {
     cancelSequence();
     setQuestion('');
     setAsked('');
-    setStatus('');
+    setAnalyzing(false);
     setLines([]);
     setDone(false);
     return undefined;
@@ -123,7 +149,7 @@ export default function AskOverlay() {
   useEffect(() => {
     const log = logRef.current;
     if (log) log.scrollTop = log.scrollHeight;
-  }, [lines, status]);
+  }, [lines, analyzing]);
 
   const runSequence = async text => {
     cancelSequence();
@@ -137,7 +163,7 @@ export default function AskOverlay() {
       timersRef.current.add(timer);
       waitersRef.current.add(finish);
     });
-    const say = (line, kind, group = '') => setLines(current => [...current, { id: current.length, text: line, kind, group }]);
+    const say = (line, kind, fact = {}) => setLines(current => [...current, { id: current.length, text: line, kind, group: fact.group, remark: REMARKS[fact.id] }]);
 
     const controller = new AbortController();
     abortRef.current = controller;
@@ -147,17 +173,16 @@ export default function AskOverlay() {
     const extrasRead = readExtras();
 
     setAsked(text);
-    setStatus('thinking');
-    await wait(600);
+    say('Sure! Great question. To answer that, I just need to check a few things about you…', 'assistant');
+    setAnalyzing(true);
+    await wait(OPENER_DELAY);
     if (!alive()) return;
-    setStatus('analyzing');
-    // Skip does not wait for a slow lookup: the sheet then leaves out the network lines.
-    const visitor = await Promise.race([lookup, new Promise(resolve => waitersRef.current.add(() => resolve({ success: false })))]);
+    const visitor = await lookup;
     window.clearTimeout(timeout);
     timersRef.current.delete(timeout);
     const extras = await extrasRead;
     if (!alive()) return;
-    setStatus('');
+    setAnalyzing(false);
 
     const now = new Date();
     const found = [...lookupFacts(visitor, -now.getTimezoneOffset() * 60), ...describeBrowser({
@@ -165,15 +190,14 @@ export default function AskOverlay() {
       visit: { sinceLoadMs: performance.now(), firstKeyMs: firstKeyRef.current, deleted: deletedRef.current }
     })];
     for (const fact of FACT_GROUPS.flatMap(group => found.filter(({ group: own }) => own === group))) {
-      say(fact.text, 'fact', fact.group);
+      say(fact.text, 'fact', fact);
       await wait(LINE_DELAY);
       if (!alive()) return;
     }
     for (const [line, kind] of [
-      ['none of this needed your permission.', 'lesson'],
-      ['every site you open can read the same details. a VPN hides your IP, and privacy-focused browsers trim the rest.', 'lesson'],
-      ["as for your question… i'm a rubber duck. developers explain their bugs to me, and the answer usually shows up while they talk.", 'answer'],
-      ['so say your question out loud. still stuck?', 'answer']
+      ["ok, confession: i'm not an AI. i'm a rubber duck.", 'answer'],
+      ['developers explain their bugs to me, and the answer usually shows up while they talk. so say your question out loud. still stuck?', 'answer'],
+      ['none of that needed your permission, and every site can read it. a VPN hides your IP address; privacy-focused browsers trim the rest.', 'lesson']
     ]) {
       say(line, kind);
       await wait(BEAT_DELAY);
@@ -185,6 +209,9 @@ export default function AskOverlay() {
 
   const skip = () => {
     skipRef.current = true;
+    // A slow lookup gets half a second more; then the sheet leaves out the network lines.
+    const controller = abortRef.current;
+    timersRef.current.add(window.setTimeout(() => controller?.abort(), SKIP_GRACE));
     [...waitersRef.current].forEach(finish => finish());
   };
 
@@ -216,7 +243,10 @@ export default function AskOverlay() {
   if (!askOpen) return null;
 
   const facts = lines.filter(line => line.kind === 'fact');
-  const spoken = lines.filter(line => line.kind !== 'fact');
+  const opener = lines.filter(line => line.kind === 'assistant');
+  const reveal = lines.filter(line => line.kind === 'answer' || line.kind === 'lesson');
+  const face = reveal.length ? 'caught' : facts.length ? 'nosy' : 'helpful';
+  const spoken = line => <p key={line.id} className={'ask-line ask-line-' + line.kind}>{line.text}</p>;
 
   return (
     <div className="ask-overlay" onClick={closeAsk}>
@@ -230,7 +260,7 @@ export default function AskOverlay() {
         onKeyDown={onKeyDown}
       >
         <div className="ask-duck-row">
-          <DuckPicture />
+          <DuckPicture face={face} />
           {!asked ? <label className="ask-prompt" htmlFor="ask-input">what do you want to ask the duck?</label> : <p className="ask-bubble"><span className="ask-visually-hidden">You asked: </span>{asked}</p>}
         </div>
         {!asked ? (
@@ -255,15 +285,16 @@ export default function AskOverlay() {
           </form>
         ) : (
           <div className="ask-conversation" ref={logRef} role="log" aria-live="polite">
-            {status && <p className="ask-status">{status === 'thinking' ? 'the duck is thinking…' : 'the duck is analyzing…'}{status === 'analyzing' && <span className="ask-loader" aria-hidden="true"><i /><i /><i /></span>}</p>}
+            {opener.map(spoken)}
+            {analyzing && <p className="ask-status">the duck is analyzing…<span className="ask-loader" aria-hidden="true"><i /><i /><i /></span></p>}
             {facts.length > 0 && <section className="ask-sheet" aria-labelledby="ask-sheet-title">
               <h3 id="ask-sheet-title" className="ask-sheet-title">Visitor Properties</h3>
               {FACT_GROUPS.map(group => {
                 const items = facts.filter(line => line.group === group);
-                return items.length > 0 && <fieldset key={group} className="ask-sheet-group"><legend>{group}</legend>{items.map(line => <p key={line.id} className="ask-line ask-line-fact">{line.text}</p>)}</fieldset>;
+                return items.length > 0 && <fieldset key={group} className="ask-sheet-group"><legend>{group}</legend>{items.map(line => <p key={line.id} className="ask-line ask-line-fact">{line.text}{line.remark && <span className="ask-remark"> — {line.remark}</span>}</p>)}</fieldset>;
               })}
             </section>}
-            {spoken.map(line => <p key={line.id} className={'ask-line ask-line-' + line.kind}>{line.text}</p>)}
+            {reveal.map(spoken)}
             {done
               ? <button type="button" className="ask-button" onClick={searchYourself}>Search it yourself <span aria-hidden="true">↗</span></button>
               : <button type="button" className="ask-button ask-skip" onClick={skip}>Skip to the answer</button>}
@@ -273,13 +304,4 @@ export default function AskOverlay() {
       </div>
     </div>
   );
-}
-
-// A flat pixel rubber duck in the desk duck's colours.
-function DuckPicture() {
-  return <svg className="ask-duck" viewBox="0 0 16 16" role="img" aria-label="A yellow rubber duck, the kind developers debug with" shapeRendering="crispEdges">
-    <path className="ask-duck-body" d="M6 2h4v1h1v4h-1v1h4v1h1v4h-1v1h-1v1H4v-1H3v-1H2V9h1V8h2V7H4V3h2Z" />
-    <path className="ask-duck-beak" d="M11 4h3v2h-3Z" />
-    <path className="ask-duck-eye" d="M8 4h1v1H8Z" />
-  </svg>;
 }
