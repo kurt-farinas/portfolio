@@ -141,11 +141,12 @@ describe('Fewer words', () => {
     for (const file of ['public/images/certificates/ai-dev-ph-fundamentals.png', 'public/optimized/images/certificates/ai-dev-ph-fundamentals.png.webp']) expect(fs.existsSync(file), file).toBe(false);
   });
 
-  it('11: Credits says only what Kurt-OS is built with', async () => {
+  it('11: Credits says only what Kurt-OS is built with, and where the place names come from', async () => {
     await mount('/#credits');
     const credits = host.querySelector('[data-app-scroll="credits"]');
     expect(credits.querySelectorAll('p')).toHaveLength(1);
     for (const tool of ['React', 'Vite', 'Three.js', 'React Three Fiber', 'Drei']) expect(credits.querySelector('p').textContent).toContain(tool);
+    expect(credits.querySelector('p').textContent).toContain('Place names from GeoNames, CC BY 4.0.');
     expect(credits.textContent).not.toMatch(/Cooperative|STI|PMPC|Champion|fictional|résumé/i);
     expect(credits.querySelectorAll('a, li')).toHaveLength(0);
   });

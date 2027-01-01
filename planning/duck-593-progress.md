@@ -14,3 +14,5 @@
 - Part 2 done: attack round 2 passed, suite, browser scripts, screen check and click-through passed, pictures at https://claude.ai/artifact/UNkoUMPLCRbn1ph5NNSZgJ, PR opened.
 - Hub's answer: the duck's box is grey (`--retro-etch`) so its outline shows, and a browser nobody can name gets no remark (fact id `language`). Both done and checked.
 - Next: merge question from the hub, then part 3 on a new branch `feature/duck-593-locate`.
+- Part 3, step 1: the place list (4,563 places, 1,285 shared, as planned), `placeFacts` and friends in `visitorFacts.js` with tests, the `vercel.json` header, the Credits line.
+- Next: the offer and the location step in `AskOverlay.jsx`, then docs, suite, attack, pictures, PR.

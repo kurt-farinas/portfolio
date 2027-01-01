@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { FACT_GROUPS, describeBrowser, gpuName, inAppBrowser, lookupFacts, readExtras, screenRatio } from '../src/utils/visitorFacts';
+import { FACT_GROUPS, askPosition, describeBrowser, distanceKm, gpuName, inAppBrowser, loadPlaces, lookupFacts, nearestPlace, placeFacts, readExtras, screenRatio } from '../src/utils/visitorFacts';
 
 const UA = {
   windows: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36',
@@ -261,4 +261,78 @@ describe('readExtras', () => {
     await vi.advanceTimersByTimeAsync(1);
     expect(done).toHaveBeenCalledWith({ hints: {}, battery: null, brave: false, gpu: '' });
   });
+});
+
+// One degree of latitude is 111.195 km.
+describe('finding the visitor', () => {
+  const at = (latitude, longitude, accuracy) => ({ latitude, longitude, accuracy });
+  const towns = [['Alpha', 14, 121], ['Beta', 14.1, 121]];
+  const texts = async (...args) => (await placeFacts(...args)).map(fact => fact.text);
+
+  it('measures the distance between two spots', () => {
+    expect(distanceKm(at(10, 123), at(10.05, 123))).toBeCloseTo(5.56, 2);
+    expect(distanceKm(at(14, 121), at(14.1, 121))).toBeCloseTo(11.12, 2);
+    // Along the 60th parallel a degree of longitude is half as long: 55.6 km.
+    expect(distanceKm(at(60, 10), at(60, 11))).toBeCloseTo(55.6, 1);
+  });
+
+  it('finds the nearest place, or the nearest one with a name of its own', () => {
+    expect(nearestPlace(at(14.01, 121), towns)).toMatchObject({ name: 'Alpha', km: expect.closeTo(1.11, 2), shared: false });
+    expect(nearestPlace(at(14, 121), [['San Isidro', 14, 121, 1], ['Cabiao', 14.03, 121]], { unique: true })).toMatchObject({ name: 'Cabiao', km: expect.closeTo(3.34, 2), shared: false });
+    expect(nearestPlace(at(14, 121), [])).toBeNull();
+  });
+
+  it('names a place up to 25 km away and gives its distance past 5 km', async () => {
+    expect(await texts(at(14.01, 121, 20), null, towns)).toEqual(['found you: near Alpha, give or take 20 m']);
+    expect(await texts(at(14.3, 121, 20), null, towns)).toEqual(['found you: 22 km from Beta, give or take 20 m']);
+    expect(await texts(at(14.4, 121, 20), null, towns)).toEqual(['found you, give or take 20 m']);
+  });
+
+  it('says which one when places share a name', async () => {
+    const shared = [['San Isidro', 14, 121, 1], ['Cabiao', 14.03, 121], ['San Isidro', 16, 122, 1]];
+    expect(await texts(at(14.001, 121, 20), null, shared)).toEqual(['found you: near San Isidro (the one 3.3 km from Cabiao), give or take 20 m']);
+    expect(await texts(at(14.001, 121, 20), null, [['Santa Cruz', 14, 121, 1], ['Quiapo', 14, 121]])).toEqual(['found you: near Santa Cruz (the one right by Quiapo), give or take 20 m']);
+  });
+
+  it('adds how far off the IP address was', async () => {
+    expect(await placeFacts(at(14.01, 121, 20), at(14.2, 121), towns)).toEqual([
+      { id: 'exact-place', group: 'Location', text: 'found you: near Alpha, give or take 20 m' },
+      { id: 'exact-distance', group: 'Location', text: 'that is 21 km from where your IP address put you' }
+    ]);
+    expect(await texts(at(14.01, 121, 20), at(14.0131, 121), towns)).toContain('that is 340 m from where your IP address put you');
+  });
+
+  it('gives only the distance outside the Philippines, without waiting for the list', async () => {
+    expect(await placeFacts(at(48.85, 2.35, 35), at(48.9, 2.35), new Promise(() => {}))).toEqual([
+      { id: 'exact-distance', group: 'Location', text: 'found you: 5.6 km from where your IP address put you, give or take 35 m' }
+    ]);
+    expect(await placeFacts(at(48.85, 2.35, 35), {}, towns)).toEqual([{ id: 'exact-place', group: 'Location', text: 'found you, give or take 35 m' }]);
+  });
+
+  it('names no place near Sabah, or from a fix vaguer than 5 km', async () => {
+    expect(await texts(at(6, 116.1, 20), at(6.05, 116.1), towns)).toEqual(['found you: 5.6 km from where your IP address put you, give or take 20 m']);
+    expect(await texts(at(14.01, 121, 5000), null, towns)).toEqual(['found you: near Alpha, give or take 5.0 km']);
+    expect(await texts(at(14.01, 121, 6000), null, towns)).toEqual(['found you, give or take 6.0 km']);
+    expect(await texts(at(14.01, 121, 999.6), null, towns)).toEqual(['found you: near Alpha, give or take 1.0 km']);
+  });
+
+  it('ships the GeoNames list for the Philippines', async () => {
+    const places = await loadPlaces();
+    expect(places).toHaveLength(4563);
+    expect(places.filter(place => place[3])).toHaveLength(1285);
+    // Rizal Park, Manila: 14.5826, 120.9787.
+    expect(nearestPlace(at(14.5826, 120.9787), places).km).toBeLessThan(2);
+  });
+
+  it('asks the browser for a fresh, exact spot and keeps only three numbers', async () => {
+    const getCurrentPosition = vi.fn(done => done({ coords: { latitude: 14, longitude: 121, accuracy: 20, altitude: 5, speed: 1 } }));
+    expect(await askPosition({ getCurrentPosition })).toEqual({ status: 'ok', position: { latitude: 14, longitude: 121, accuracy: 20 } });
+    expect(getCurrentPosition.mock.calls[0][2]).toEqual({ enableHighAccuracy: true, timeout: 10000, maximumAge: 0 });
+  });
+
+  it.each([[1, 'denied'], [2, 'unavailable'], [3, 'unavailable']])('reads refusal code %i as %s', async (code, status) => {
+    expect(await askPosition({ getCurrentPosition: (done, fail) => fail({ code }) })).toEqual({ status });
+  });
+
+  it('counts a browser without location as unavailable', async () => expect(await askPosition(undefined)).toEqual({ status: 'unavailable' }));
 });
