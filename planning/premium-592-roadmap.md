@@ -62,11 +62,11 @@ Check the target through what a visitor sees: a new `scripts/verify-pro-craft.mj
 
 ### Phase 1: type and spacing (one builder, about 3 files)
 
-- [ ] Test first: `scripts/verify-pro-craft.mjs` with expectations: hero 58px at 1440 and 40px at 390; `#projects h2` 40px and 30px; `#projects` padding-top 112px and 72px; `.studio-about-copy p` 19px and 17px; no horizontal overflow at 320px. Run it on main and show it fail.
-- [ ] Files: `src/styles/classic.css` (add tokens `--pro-hero`, `--pro-title`, `--pro-section-gap`, `--pro-lead` under `:root[data-mode='classic']` with the phone values in one `@media (max-width: 760px)` block, then the rules above, with no `!important` unless a rule is shown to need it). Read the matching rules in `src/styles/studio-home.css` and `studio-shared.css` first.
-- [ ] Side menu outlines and the filled Résumé action.
-- [ ] Check: `node scripts/verify-pro-craft.mjs` passes; `npm test -- --run`, `npm run build`, `npm run theme:check`, `git diff --check`, `node scripts/verify-portfolio-ui.mjs`, `node scripts/verify-retro-apps.mjs`, `node scripts/verify-fewer-words.mjs` on the production preview (full runs through heavy.ps1).
-- [ ] Before/after pictures at 390 (top, projects, career) and 1440 (top), both themes; attack (style change over 50 lines: both Opus attackers), screen check, click-through per `~/.claude/qa-pass.md`. Go-live question.
+- [x] Test first: `scripts/verify-pro-craft.mjs` with expectations: hero 58px at 1440 and 40px at 390; `#projects h2` 40px and 30px; `#projects` padding-top 112px and 72px; `.studio-about-copy p` 19px and 17px; no horizontal overflow at 320px. Run it on main and show it fail.
+- [x] Files: `src/styles/classic.css` (add tokens `--pro-hero`, `--pro-title`, `--pro-section-gap`, `--pro-lead` under `:root[data-mode='classic']` with the phone values in one `@media (max-width: 760px)` block, then the rules above, with no `!important` unless a rule is shown to need it). Read the matching rules in `src/styles/studio-home.css` and `studio-shared.css` first.
+- [x] Side menu outlines and the filled Résumé action.
+- [x] Check: `node scripts/verify-pro-craft.mjs` passes; `npm test -- --run`, `npm run build`, `npm run theme:check`, `git diff --check`, `node scripts/verify-portfolio-ui.mjs`, `node scripts/verify-retro-apps.mjs`, `node scripts/verify-fewer-words.mjs` on the production preview (full runs through heavy.ps1).
+- [x] Before/after pictures at 390 (top, projects, career) and 1440 (top), both themes; attack (style change over 50 lines: both Opus attackers), screen check, click-through per `~/.claude/qa-pass.md`. Go-live question.
 
 ### Phase 2: labels and rows (one builder, about 4 files)
 
