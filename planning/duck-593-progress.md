@@ -16,3 +16,5 @@
 - Next: merge question from the hub, then part 3 on a new branch `feature/duck-593-locate`.
 - Part 3, step 1: the place list (4,563 places, 1,285 shared, as planned), `placeFacts` and friends in `visitorFacts.js` with tests, the `vercel.json` header, the Credits line.
 - Next: the offer and the location step in `AskOverlay.jsx`, then docs, suite, attack, pictures, PR.
+- Part 3, step 2: the offer, the locating step, the found lines, refusals and the second lesson in `AskOverlay.jsx` with tests; docs and the `DECISIONS.md` entry.
+- Next: full suite, build, browser scripts, preview header, pictures, both attackers, screen check, click-through, PR.

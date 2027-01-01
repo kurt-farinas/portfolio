@@ -2,6 +2,12 @@
 
 Project-wide decisions that outlast a single feature, newest first. Labels: **Locked** (Kurt decided), **Delegated** (an agent decided at Kurt's request), **Assumption** (an agent filled it in; Kurt has not confirmed), **Open**.
 
+## 2027-01-02 — The duck may ask where you are (card #593)
+
+- **Locked — exact location through the browser's own prompt,** only after the visitor clicks Find me (Kurt, Jan 1, inbox Q535 "A B"). This opens `geolocation` to this site in vercel.json. No map service: the spot is never stored, sent or shown as coordinates.
+- **Locked — place names for the Philippines only,** from a list shipped with the site; elsewhere the distance from the IP address guess (Kurt, Jan 1, inbox Q543 "C").
+- **Delegated — the list is GeoNames cities1000, and Credits names it** in plain text, as its licence (CC BY 4.0) asks. This widens "Credits only says what Kurt-OS is built with" (2026-12-27). Decided by the planner.
+
 ## 2026-12-30 — Small desktop icons, bigger windows (card #563)
 
 - **Locked — the icons on the left are small and the opened windows bigger and easier to read** (Kurt: "for the apps on the left make it smaller so that the contents when opened on the right side will be bigger and easier to view"). Replaces the "big" in "eight icons, nothing open".

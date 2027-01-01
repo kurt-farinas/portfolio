@@ -4,6 +4,9 @@ import { createRoot } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import AskOverlay, { AskProvider, useAsk } from '../src/components/common/AskOverlay';
 import { ACHIEVEMENTS, RetroOSContext } from '../src/context/RetroOSContext';
+import { loadPlaces } from '../src/utils/visitorFacts';
+
+vi.mock('../src/utils/visitorFacts', async original => ({ ...await original(), loadPlaces: vi.fn() }));
 
 const lookup = { success: true, ip: '203.0.113.7', city: 'Quezon City', region: 'Metro Manila', country: 'Philippines', latitude: 14.676, longitude: 121.0437, connection: { isp: 'Example Fiber' } };
 
@@ -61,6 +64,7 @@ describe('Ask the Duck', () => {
     vi.stubGlobal('requestAnimationFrame', callback => setTimeout(callback, 0));
     vi.stubGlobal('cancelAnimationFrame', clearTimeout);
     vi.stubGlobal('matchMedia', query => ({ matches: reduced && query.includes('reduced-motion'), media: query, addEventListener() {}, removeEventListener() {} }));
+    loadPlaces.mockReset().mockResolvedValue([['Alpha', 14, 121], ['Beta', 14.1, 121]]);
     vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, json: async () => lookup })));
     vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
     openSpy = vi.spyOn(window, 'open').mockReturnValue(null);
@@ -95,16 +99,25 @@ describe('Ask the Duck', () => {
   const button = name => [...host.querySelectorAll('button')].find(element => name.test(element.textContent.trim()));
   const duckFace = () => host.querySelector('.ask-duck').dataset.face;
   const searchButton = () => button(/^Search it yourself/);
+  const finish = async ms => act(async () => vi.advanceTimersByTimeAsync(ms));
+  // Clicks the offer once it shows; it never answers itself.
+  const answerOffer = async name => act(async () => button(new RegExp('^' + name + '$')).click());
+  const spokenLines = () => [...host.querySelectorAll('.ask-line:not(.ask-line-fact)')].map(line => line.textContent);
+  const OFFER = 'i can narrow that down. want me to find you exactly?';
+  const LESSON = 'none of that needed your permission, and every site can read it. a VPN hides your IP address; privacy-focused browsers trim the rest.';
+  const ALLOWED_LESSON = 'only the exact spot needed your yes. every site can read the rest: a VPN hides your IP address; privacy-focused browsers trim the rest.';
   const expectFinished = () => {
     const text = host.querySelector('[role="dialog"]').textContent;
     expect(text).toContain('203.0.113.7');
     expect(text).toContain('Quezon City, Metro Manila, Philippines');
     expect(text).toContain('Example Fiber');
-    expect([...host.querySelectorAll('.ask-line:not(.ask-line-fact)')].map(line => line.textContent)).toEqual([
+    expect(spokenLines()).toEqual([
       'Sure! Great question. To answer that, I just need to check a few things about you…',
+      OFFER,
+      'suit yourself. i already know plenty.',
       "ok, confession: i'm not an AI. i'm a rubber duck.",
       'developers explain their bugs to me, and the answer usually shows up while they talk. so say your question out loud. still stuck?',
-      'none of that needed your permission, and every site can read it. a VPN hides your IP address; privacy-focused browsers trim the rest.'
+      LESSON
     ]);
     expect(duckFace()).toBe('caught');
     expect(searchButton()).toBeTruthy();
@@ -130,11 +143,13 @@ describe('Ask the Duck', () => {
     expect(fetch).toHaveBeenCalledTimes(1);
   });
 
-  it('fills the Visitor Properties sheet and reaches the punchline within 15 seconds', async () => {
+  it('fills the Visitor Properties sheet and reaches the punchline after the offer', async () => {
     await openWithButton();
     await ask('what is a closure & why?');
     expect(host.querySelector('.ask-bubble').textContent).toContain('what is a closure & why?');
-    await act(async () => vi.advanceTimersByTimeAsync(15000));
+    await finish(11000);
+    await answerOffer('No thanks');
+    await finish(4500);
     expectFinished();
     const sheet = host.querySelector('[aria-labelledby="ask-sheet-title"]');
     expect(host.querySelector('#ask-sheet-title').textContent).toBe('Visitor Properties');
@@ -143,16 +158,18 @@ describe('Ask the Duck', () => {
     expect(unlock).toHaveBeenCalledWith('duck');
   });
 
-  it('still finishes within 15 seconds when the lookup never answers', async () => {
+  it('still reaches the offer within 11 seconds when the lookup never answers', async () => {
     fetch.mockImplementationOnce((url, { signal }) => new Promise((resolve, reject) => signal.addEventListener('abort', () => reject(new Error('aborted')))));
     await openWithButton();
     await ask('slow network');
-    await act(async () => vi.advanceTimersByTimeAsync(15000));
+    await finish(11000);
+    await answerOffer('No thanks');
+    await finish(4500);
     expect(searchButton()).toBeTruthy();
     expect(host.textContent).not.toContain('your IP address is');
   });
 
-  it('still finishes within 15 seconds with a slow lookup and all 17 facts, and sends nothing else', async () => {
+  it('still reaches the offer within 11 seconds with a slow lookup and all 17 facts, ends 4.5 seconds after it, and sends nothing else', async () => {
     const sendBeacon = vi.fn();
     const xhr = vi.spyOn(XMLHttpRequest.prototype, 'open');
     vi.stubGlobal('navigator', { ...fullPhone, sendBeacon });
@@ -163,7 +180,9 @@ describe('Ask the Duck', () => {
     fetch.mockImplementationOnce(() => new Promise(resolve => setTimeout(() => resolve({ ok: true, json: async () => slow }), 2499)));
     await openWithButton();
     await ask('what is a closure?');
-    await act(async () => vi.advanceTimersByTimeAsync(14999));
+    await finish(10999);
+    await answerOffer('No thanks');
+    await finish(4499);
     expectFinished();
     const sheet = [...host.querySelectorAll('.ask-sheet .ask-line')].map(line => line.textContent);
     expect(sheet.map(line => line.replace(/it is .+ for you/, 'it is TIME for you').replace(/timezone is \S+,/, 'timezone is ZONE,'))).toEqual([
@@ -207,7 +226,8 @@ describe('Ask the Duck', () => {
     expect(host.querySelectorAll('.ask-sheet .ask-line')).toHaveLength(1);
     for (let waited = 0; !host.textContent.includes('confession') && waited < 15000; waited += 100) {
       expect(duckFace()).toBe('nosy');
-      await act(async () => vi.advanceTimersByTimeAsync(100));
+      if (button(/^No thanks$/)) await answerOffer('No thanks');
+      await finish(100);
     }
     expect(duckFace()).toBe('caught');
     expect(host.querySelector('.ask-duck').getAttribute('aria-label')).toBe('A rubber duck, caught out');
@@ -284,19 +304,25 @@ describe('Ask the Duck', () => {
   it('opens Google only when the visitor clicks Search it yourself', async () => {
     await openWithButton();
     await ask('what is a closure & why?');
-    await act(async () => vi.advanceTimersByTimeAsync(30000));
+    await finish(11000);
+    await answerOffer('No thanks');
+    await finish(30000);
     expect(openSpy).not.toHaveBeenCalled();
     await act(async () => searchButton().click());
     expect(openSpy).toHaveBeenCalledTimes(1);
     expect(openSpy).toHaveBeenCalledWith('https://www.google.com/search?q=what%20is%20a%20closure%20%26%20why%3F', '_blank', 'noopener');
   });
 
-  it('Skip to the answer shows everything at once', async () => {
+  it('Skip to the answer shows everything at once, but the offer waits', async () => {
     await openWithButton();
     await ask('skip me');
-    await act(async () => vi.advanceTimersByTimeAsync(10));
+    await finish(10);
     await act(async () => button(/^Skip to the answer$/).click());
-    await act(async () => vi.advanceTimersByTimeAsync(10));
+    await finish(60000);
+    expect(spokenLines().at(-1)).toBe(OFFER);
+    expect(button(/^Skip to the answer$/)).toBeFalsy();
+    await answerOffer('No thanks');
+    await finish(10);
     expectFinished();
     expect(button(/^Skip to the answer$/)).toBeFalsy();
   });
@@ -310,25 +336,149 @@ describe('Ask the Duck', () => {
     await ask('hurry');
     await act(async () => vi.advanceTimersByTimeAsync(100));
     await act(async () => button(/^Skip to the answer$/).click());
-    await act(async () => vi.advanceTimersByTimeAsync(510));
+    await finish(510);
+    await answerOffer('No thanks');
+    await finish(10);
     expect(duckFace()).toBe('caught');
     expect(searchButton()).toBeTruthy();
     expect(host.textContent.includes('your IP address is 203.0.113.7')).toBe(shown);
   });
 
-  it('shows everything at once with reduced motion', async () => {
+  it('shows everything at once with reduced motion, but the offer waits', async () => {
     reduced = true;
+    const getCurrentPosition = vi.fn();
+    vi.stubGlobal('navigator', { ...fullPhone, geolocation: { getCurrentPosition } });
     await openWithButton();
     await ask('calm please');
-    await act(async () => vi.advanceTimersByTimeAsync(10));
+    await finish(60000);
+    expect(spokenLines().at(-1)).toBe(OFFER);
+    expect(getCurrentPosition).not.toHaveBeenCalled();
+    await answerOffer('No thanks');
+    await finish(10);
     expectFinished();
+  });
+
+  describe('find you exactly', () => {
+    // A made-up spot; code answers like the browser: no code is a yes.
+    const spot = { coords: { latitude: 14.01, longitude: 121, accuracy: 20 } };
+    let getCurrentPosition;
+    let locationLines;
+    const reachOffer = async () => {
+      vi.stubGlobal('navigator', { ...fullPhone, geolocation: { getCurrentPosition } });
+      await openWithButton();
+      await ask('where am i?');
+      await finish(11000);
+    };
+
+    beforeEach(() => {
+      getCurrentPosition = vi.fn();
+      locationLines = () => [...[...host.querySelectorAll('.ask-sheet-group')].find(group => group.querySelector('legend').textContent === 'Location').querySelectorAll('.ask-line')].map(line => line.textContent);
+    });
+
+    it('asks the browser only after Find me, and adds the place and the distance to Location', async () => {
+      await reachOffer();
+      expect(getCurrentPosition).not.toHaveBeenCalled();
+      expect(loadPlaces).not.toHaveBeenCalled();
+      await answerOffer('Find me');
+      expect(getCurrentPosition).toHaveBeenCalledTimes(1);
+      expect(loadPlaces).toHaveBeenCalledTimes(1);
+      expect(host.querySelector('.ask-status').textContent).toBe('the duck is locating you…');
+      expect(duckFace()).toBe('nosy');
+      await act(async () => getCurrentPosition.mock.calls[0][0](spot));
+      await finish(4499);
+      // The lookup's spot is 14.676, 121.0437: 0.666 degrees north is 74.1 km, and a little east.
+      expect(locationLines()).toEqual([
+        'IP lookups place that address around Quezon City, Metro Manila, Philippines (a guess, not your door) — not close enough.',
+        'found you: near Alpha, give or take 20 m — got you.',
+        'that is 74 km from where your IP address put you — your IP address was only a guess.'
+      ]);
+      expect(spokenLines().slice(1, 3)).toEqual([OFFER, "ok, confession: i'm not an AI. i'm a rubber duck."]);
+      expect(spokenLines().at(-1)).toBe(ALLOWED_LESSON);
+      expect(searchButton()).toBeTruthy();
+      expect(fetch).toHaveBeenCalledTimes(1);
+      expect(JSON.stringify(fetch.mock.calls)).not.toMatch(/14\.01|121/);
+      expect(host.textContent).not.toMatch(/14\.01|121/);
+    });
+
+    it.each([[1, 'fair. your browser said no.'], [3, 'your device would not say. lucky you.']])('goes on after refusal code %i', async (code, line) => {
+      await reachOffer();
+      await answerOffer('Find me');
+      await act(async () => getCurrentPosition.mock.calls[0][1]({ code }));
+      await finish(4499);
+      expect(spokenLines()[2]).toBe(line);
+      expect(locationLines()).toHaveLength(1);
+      expect(spokenLines().at(-1)).toBe(LESSON);
+      expect(searchButton()).toBeTruthy();
+    });
+
+    it('takes No thanks for an answer', async () => {
+      await reachOffer();
+      await answerOffer('No thanks');
+      await finish(4499);
+      expectFinished();
+      expect(getCurrentPosition).not.toHaveBeenCalled();
+      expect(loadPlaces).not.toHaveBeenCalled();
+    });
+
+    it('Skip while locating moves on and ignores a late spot', async () => {
+      await reachOffer();
+      await answerOffer('Find me');
+      await finish(60000);
+      expect(spokenLines().at(-1)).toBe(OFFER);
+      await answerOffer('Skip to the answer');
+      await finish(10);
+      await act(async () => getCurrentPosition.mock.calls[0][0](spot));
+      await finish(5000);
+      expect(locationLines()).toHaveLength(1);
+      expect(spokenLines().at(-1)).toBe(LESSON);
+      expect(searchButton()).toBeTruthy();
+    });
+
+    it('adds nothing when the dialog closed while the browser was asking', async () => {
+      await reachOffer();
+      await answerOffer('Find me');
+      await answerOffer('Close');
+      await openWithButton();
+      await act(async () => getCurrentPosition.mock.calls[0][0](spot));
+      await finish(20000);
+      expect(host.querySelector('#ask-input')).toBeTruthy();
+      expect(host.querySelector('.ask-line')).toBeNull();
+      expect(unlock).not.toHaveBeenCalled();
+    });
+
+    it('a double click on Skip or Find me does not press the button that takes its place', async () => {
+      const press = async (name, detail) => act(async () => button(name).dispatchEvent(new MouseEvent('click', { bubbles: true, detail })));
+      vi.stubGlobal('navigator', { ...fullPhone, geolocation: { getCurrentPosition } });
+      await openWithButton();
+      await ask('where am i?');
+      await finish(1000);
+      await press(/^Skip to the answer$/, 1);
+      await finish(10);
+      await press(/^Find me$/, 2);
+      expect(getCurrentPosition).not.toHaveBeenCalled();
+      await press(/^Find me$/, 1);
+      await press(/^Skip to the answer$/, 2);
+      expect(host.querySelector('.ask-status')).toBeTruthy();
+    });
+
+    it('keeps the keyboard inside the dialog when a pressed button goes away', async () => {
+      await reachOffer();
+      const dialog = host.querySelector('[role="dialog"]');
+      expect(document.activeElement).toBe(button(/^Close$/));
+      button(/^Find me$/).focus();
+      await answerOffer('Find me');
+      expect(dialog.contains(document.activeElement)).toBe(true);
+      expect(document.activeElement).not.toBe(button(/^Close$/));
+    });
   });
 
   it('skips the IP lines when the lookup fails', async () => {
     fetch.mockRejectedValueOnce(new Error('offline'));
     await openWithButton();
     await ask('hello');
-    await act(async () => vi.advanceTimersByTimeAsync(15000));
+    await finish(11000);
+    await answerOffer('No thanks');
+    await finish(4500);
     const text = host.querySelector('[role="dialog"]').textContent;
     expect(text).not.toContain('your IP address is');
     expect(text).toContain('none of that needed your permission');
