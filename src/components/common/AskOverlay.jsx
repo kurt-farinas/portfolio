@@ -18,6 +18,7 @@ const IP_LOOKUP_URL = 'https://ipwho.is/';
 // Worst case (slow lookup, all 17 facts): 900 + 2500 + 17 * 400 + 3 * 1100 ms, under 15 s.
 const OPENER_DELAY = 900;
 const LOOKUP_TIMEOUT = 2500;
+const SKIP_GRACE = 500;
 const LINE_DELAY = 400;
 const BEAT_DELAY = 1100;
 
@@ -207,8 +208,9 @@ export default function AskOverlay() {
 
   const skip = () => {
     skipRef.current = true;
-    // Do not wait for a slow lookup: the sheet then leaves out the network lines.
-    abortRef.current?.abort();
+    // A slow lookup gets half a second more; then the sheet leaves out the network lines.
+    const controller = abortRef.current;
+    timersRef.current.add(window.setTimeout(() => controller?.abort(), SKIP_GRACE));
     [...waitersRef.current].forEach(finish => finish());
   };
 

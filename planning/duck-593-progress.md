@@ -9,3 +9,5 @@
 - Part 2 built: the fake-assistant act, a remark per fact, the 24px glasses duck with three faces, docs. Two remarks changed to stay true (ip "every site gets one.", place "not close enough."); Skip now also cuts a slow lookup short during the opener.
 - Next: full suite, build, browser scripts, pictures, both attackers, screen check, click-through, PR.
 - Decision (Delegated, builder): new token `--ask-remark` (dark green in the light theme), because `--retro-boot-accent` is unreadable on the light dialog.
+- Attack round 1 (both Opus): remark contrast 4.44 in the dark theme (now 5.01), tests that did not pin the drawing, the remarks or the reveal order (now exact), Skip in the opener dropped a fast lookup (now gets half a second). Fixed.
+- Next: suite and browser scripts again, a check of the fixes, pictures page, PR.
