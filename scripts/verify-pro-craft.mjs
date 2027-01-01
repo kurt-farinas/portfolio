@@ -50,10 +50,10 @@ async function professional(theme, width, height) {
     check(`${label} Switch to Creative outline`, await style(page, '.studio-navbar .studio-back-to-os', ['borderTopColor']), [none]);
     if (!phone) check(`${label} Contact me outline`, await style(page, '.studio-navbar .studio-sidebar-actions .studio-action', ['borderTopColor']), [none]);
     // Labels in normal words and the body font; project and career rows.
-    check(`${label} project label`, await page.locator('#ticket-pmpc-pis .studio-project-preview-label').innerText(), 'Public page');
+    check(`${label} project label`, await page.locator('.studio-project-preview-label').count(), 0);
     check(`${label} first career badge and date`, [await page.locator('.studio-proof').first().innerText(), await page.locator('.studio-timeline-meta p').first().innerText()], ['Current role', 'Sep 16, 2026 – present']);
     const [body] = await style(page, 'body', ['fontFamily']);
-    for (const selector of ['.studio-project-preview-label', '.studio-proof', '.studio-timeline-meta p']) check(`${label} ${selector}`, await styles(page, selector, ['fontFamily', 'fontSize', 'letterSpacing', 'textTransform']), [`${body} | 14px | normal | none`]);
+    for (const selector of ['.studio-proof', '.studio-timeline-meta p']) check(`${label} ${selector}`, await styles(page, selector, ['fontFamily', 'fontSize', 'letterSpacing', 'textTransform']), [`${body} | 14px | normal | none`]);
     check(`${label} project titles`, await styles(page, '.studio-project-title', ['fontSize', 'letterSpacing']), [phone ? '20px | -0.4px' : '22px | -0.44px']);
     check(`${label} project row gap`, await style(page, '.studio-project-list', ['rowGap']), [phone ? '40px' : '56px']);
     check(`${label} career titles`, await styles(page, '.studio-timeline-copy h3', ['fontSize', 'letterSpacing']), ['21px | -0.42px']);
@@ -69,9 +69,8 @@ async function professional(theme, width, height) {
   check(`${label} sideways scroll`, await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
   if (width !== 320) {
     await page.goto(base + '/projects');
-    const caption = '.studio-project-detail-preview figcaption strong';
-    check(`${label} Projects page label`, await page.locator(`#pmpc-pis ${caption}`).innerText(), 'Public page');
-    check(`${label} Projects page label style`, await styles(page, caption, ['fontSize', 'letterSpacing']), ['14px | normal']);
+    await expect(page.locator('#hris')).toBeAttached();
+    check(`${label} Projects page label`, await page.locator('#projects').innerText().then(text => /public (page|landing)/i.test(text)), false);
   }
   await page.context().close();
 }
@@ -138,7 +137,7 @@ const openResume = page => page.getByRole('button', { name: 'Open accessible ré
 // The Creative apps keep their capitals.
 async function creativeWords(width, height) {
   const page = await open('dark', width, height);
-  for (const [path, selector, text] of [['/projects', '#pmpc-pis figcaption strong', 'PUBLIC PAGE'], ['/#timeline', '.studio-proof', 'CURRENT ROLE'], ['/#timeline', '.studio-timeline-meta p', 'SEP 16, 2026 – PRESENT']]) {
+  for (const [path, selector, text] of [['/#timeline', '.studio-proof', 'CURRENT ROLE'], ['/#timeline', '.studio-timeline-meta p', 'SEP 16, 2026 – PRESENT']]) {
     await page.goto('about:blank'); await page.goto(base + path);
     check(`Creative ${path} ${width} ${selector}`, await page.locator(`.desktop-app-scroll ${selector}`).first().innerText(), text);
   }

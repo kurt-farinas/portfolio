@@ -55,7 +55,6 @@ describe('Fewer words', () => {
       expect(row.firstElementChild.tagName, row.id).toBe('FIGURE');
       expect(row.querySelector('h2').textContent).toBe(project.title);
       expect(row.textContent).toContain(project.cardSummary);
-      if (project.previewCallout) expect(row.textContent).toContain(project.previewCallout.note);
       for (const text of [...Object.values(project.caseStudy), ...project.highlights]) expect(row.textContent).not.toContain(text);
       expect(row.querySelectorAll('h3, h4, ul')).toHaveLength(0);
     }
