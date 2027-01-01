@@ -2,6 +2,8 @@
 
 How each part of the portfolio works and what to keep. Moved out of `AGENTS.md` on 2026-12-31 (card #572), word for word, so it is read only when needed. "(see ...)" names a section here, or in `AGENTS.md` for Hosting, Content safeguards and Required validation.
 
+Every `node scripts/verify-*.mjs` below runs through the test queue on Kurt's PC: see Required validation in `AGENTS.md`.
+
 ## Portfolio desktop
 
 In the zoomed-out overview the inert projected desktop is shown as a snapshot texture (modern-screenshot, captured 250 ms after a change once the browser is idle, copying only the styles the desktop uses and skipping app content below the visible window area) on a plane over the monitor glass, with mipmaps and anisotropic filtering, because CSS 3D-projected HTML has neither and looked blurry and jagged; the live Html page stays mounted at opacity 0 and returns as soon as the monitor is focused. Capturing blocks the main thread (about 0.3 s on a mid-range laptop), so an unchanged desktop (same markup, root theme attributes, and no scrolling) reuses the last snapshot, and text-only changes such as the taskbar clock do not recapture. A failed capture keeps the live page. Preserve the 1280x760 logical desktop and physical monitor alignment. Focused monitor, fullscreen, and mobile desktop use the live page. Keep input isolation and scroll state intact; do not increase the room canvas resolution to address HTML artifacts.
