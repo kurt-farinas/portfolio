@@ -22,7 +22,7 @@
 
 ## 1. Status, goal, success
 
-Status: Approved by Kurt on Jan 1 (Q522 = A); Phase 1 building. Not a yes to go live. Goal: the Professional side feels premium through craft alone: stronger type contrast, more space, restraint (one filled action, fewer outlines, no shouting labels). Success: computed sizes match the numbers below at 1440 and 390 in both themes; Creative pages pixel-identical to main; every existing check passes.
+Status: Done for the portfolio: all three parts live on Jan 1 (PR #33, #34, #35). Verve comes later on the same card. Goal: the Professional side feels premium through craft alone: stronger type contrast, more space, restraint (one filled action, fewer outlines, no shouting labels). Success: computed sizes match the numbers below at 1440 and 390 in both themes; Creative pages pixel-identical to main; every existing check passes.
 
 ## 2. Scope
 
