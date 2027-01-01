@@ -1,3 +1,12 @@
+## 2027-01-01 18:50 — f73794e — Professional side: bigger titles, more space and normal-word labels in the project, résumé and contact windows (PR #35, part 3 of 3)
+- By: Claude Code (planner-592b), requested by Kurt Fariñas (yes via inbox, A)
+- Card: #592
+- Code: 22fe864 → f73794e (merge of PR #35, feature/premium-592-windows; reviewed at 8f6d00c; also carries part 2's deploy log)
+- Migrations: none
+- Backup: none (static site; roll back by reverting PR #35 or redeploying 22fe864 in Vercel)
+- Data changes: none
+- Verified: Vercel deployment succeeded on f73794e. Read-only checks on https://kurt-farinas-portfolio.vercel.app, before and after, headless Chromium at 1440×900 and 390×844: /, /projects and /professional return 200 with no console or page errors, /resume.pdf downloads. After: new build index-rqz7Ecea.js (was index-Yshvj_U9.js); `scripts/verify-pro-craft.mjs` against the live site passes at 1440, 390 and 320 in both themes, the three dialogs included (opened and closed with Escape; the contact form was never sent). Not checked on live: a real phone, the PDF inside the résumé window, the Creative picture comparison (checked against main on the built site before the merge).
+
 ## 2027-01-01 18:14 — 22fe864 — Professional side: labels in normal words, bigger project and career rows (PR #34, part 2 of 3)
 - By: Claude Code (planner-592b), requested by Kurt Fariñas (yes via inbox, A)
 - Card: #592
