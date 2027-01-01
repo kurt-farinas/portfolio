@@ -12,4 +12,5 @@
 - Attack round 1 (both Opus): remark contrast 4.44 in the dark theme (now 5.01), tests that did not pin the drawing, the remarks or the reveal order (now exact), Skip in the opener dropped a fast lookup (now gets half a second). Fixed.
 - Next: suite and browser scripts again, a check of the fixes, pictures page, PR.
 - Part 2 done: attack round 2 passed, suite, browser scripts, screen check and click-through passed, pictures at https://claude.ai/artifact/UNkoUMPLCRbn1ph5NNSZgJ, PR opened.
-- Next: merge question from the hub (with the duck's box colour: dark like the mockup, or grey so its outline shows), then part 3 on a new branch `feature/duck-593-locate`.
+- Hub's answer: the duck's box is grey (`--retro-etch`) so its outline shows, and a browser nobody can name gets no remark (fact id `language`). Both done and checked.
+- Next: merge question from the hub, then part 3 on a new branch `feature/duck-593-locate`.
