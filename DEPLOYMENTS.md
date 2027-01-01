@@ -1,3 +1,12 @@
+## 2027-01-02 06:35 — 1974a2c — Featured projects: no "public page" labels; gym and CS Form 6 show their landing pages (PR #40)
+- By: Claude Code (fix-595), requested by Kurt Fariñas (yes via inbox Q560 A; gym logins cropped out first, Q559 A)
+- Card: #595
+- Code: df184a0 → 1974a2c (merge of PR #40, fix/featured-shots; reviewed at 9efbbdf)
+- Migrations: none
+- Backup: none (static site; roll back by reverting PR #40)
+- Data changes: none
+- Verified: read-only checks on https://kurt-farinas-portfolio.vercel.app, before and after, headless Chromium at 1440×900 and 390×844: /, /projects and /professional return 200 and /resume.pdf 200. Before: 5 "public page/landing" texts on /projects, 4 on /professional, no console errors. After: 0 on all three pages, no console or page errors (one transient 404 on the first /projects load right after the deploy did not come back in four later runs); the new gym and CS Form No. 6 pictures load (200, image/webp).
+
 ## 2027-01-02 05:51 — c8c93f2 — Ask the Duck: the fake-assistant act and the glasses duck (PR #39, part 2 of 4)
 - By: Claude Code (planner-593c, built by builder-593), requested by Kurt Fariñas (yes via inbox Q557 A)
 - Card: #593
