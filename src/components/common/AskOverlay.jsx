@@ -8,15 +8,15 @@
 
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useRetroOS } from '../../context/RetroOSContext';
+import { FACT_GROUPS, describeBrowser, lookupFacts, readExtras, screenRatio } from '../../utils/visitorFacts';
 import useDialogFocus from './useDialogFocus';
 import '../../styles/ask.css';
 
 const IP_LOOKUP_URL = 'https://ipwho.is/';
-// Worst case (lookup times out, 11 facts): 600 + 2500 + 11 * 450 + 4 * 1100 ms, under 15 s.
+// Worst case (slow lookup, all 17 facts): 600 + 2500 + 17 * 400 + 4 * 1100 ms, under 15 s.
 const LOOKUP_TIMEOUT = 2500;
-const LINE_DELAY = 450;
+const LINE_DELAY = 400;
 const BEAT_DELAY = 1100;
-const SHEET_GROUPS = ['System', 'Network', 'Location', 'Came from'];
 
 const AskContext = createContext({ askOpen: false, openAsk: () => {}, closeAsk: () => {} });
 
@@ -30,68 +30,6 @@ export function AskProvider({ children }) {
 
 export function useAsk() {
   return useContext(AskContext);
-}
-
-function detectOs(agent, platform) {
-  const source = (platform || '') + ' ' + agent;
-  if (/android/i.test(source)) return 'Android';
-  if (/iphone|ipad|ipod/i.test(source)) return 'iOS';
-  if (/cros/i.test(source)) return 'ChromeOS';
-  if (/win/i.test(source)) return 'Windows';
-  if (/mac/i.test(source)) return 'macOS';
-  if (/linux/i.test(source)) return 'Linux';
-  return '';
-}
-
-function detectBrowser(agent) {
-  if (/edg\//i.test(agent)) return 'Edge';
-  if (/opr\/|opera/i.test(agent)) return 'Opera';
-  if (/samsungbrowser/i.test(agent)) return 'Samsung Internet';
-  if (/firefox|fxios/i.test(agent)) return 'Firefox';
-  if (/chrome|crios|chromium/i.test(agent)) return 'Chrome';
-  if (/safari/i.test(agent)) return 'Safari';
-  return '';
-}
-
-// The lines a page can read without asking. Missing values are skipped rather than guessed.
-export function describeBrowser(nav = navigator, referrer = document.referrer, now = new Date()) {
-  const lines = [];
-  const agent = nav.userAgent || '';
-  const os = detectOs(agent, nav.userAgentData?.platform || nav.platform);
-  if (os) lines.push('you are on ' + os);
-  if (nav.hardwareConcurrency) lines.push('your device has ' + nav.hardwareConcurrency + ' CPU cores');
-  if (nav.deviceMemory) lines.push('and roughly ' + nav.deviceMemory + ' GB of memory');
-  const browser = detectBrowser(agent);
-  if (browser || nav.language) lines.push([browser && 'you browse with ' + browser, nav.language && 'in ' + nav.language].filter(Boolean).join(', '));
-  try {
-    const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-    const time = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-    lines.push((zone ? 'your timezone is ' + zone + ', so it is ' : 'it is ') + time + ' for you');
-  } catch { /* Intl is optional. */ }
-  const connection = nav.connection;
-  if (connection?.effectiveType) lines.push('your connection feels like ' + connection.effectiveType + (connection.downlink ? ' at about ' + connection.downlink + ' Mbps' : ''));
-  let host = '';
-  try { host = referrer ? new URL(referrer).host : ''; } catch { /* An unreadable referrer counts as none. */ }
-  lines.push(host ? 'you got here from ' + host : 'no referrer, so you came here directly');
-  return lines;
-}
-
-export function describeLookup(data) {
-  if (!data || data.success === false || !data.ip) return [];
-  const lines = ['your IP address is ' + data.ip];
-  const place = [data.city, data.region, data.country].filter(Boolean).join(', ');
-  if (place) lines.push('which puts you around ' + place);
-  if (data.connection?.isp) lines.push('your internet comes from ' + data.connection.isp);
-  if (Number.isFinite(data.latitude) && Number.isFinite(data.longitude)) lines.push('roughly at ' + data.latitude.toFixed(2) + ', ' + data.longitude.toFixed(2));
-  return lines;
-}
-
-// Sorts the describe* sentences into the Visitor Properties groups.
-function groupFor(line) {
-  if (/IP address|internet comes from|connection feels/.test(line)) return 'Network';
-  if (/puts you around|roughly at/.test(line)) return 'Location';
-  if (/referrer|got here from/.test(line)) return 'Came from';
-  return 'System';
 }
 
 async function lookupVisitor(signal) {
@@ -123,6 +61,10 @@ export default function AskOverlay() {
   const abortRef = useRef(null);
   const inputRef = useRef(null);
   const logRef = useRef(null);
+  // How the question was typed, kept in memory only until the dialog closes.
+  const openedAtRef = useRef(0);
+  const firstKeyRef = useRef(null);
+  const deletedRef = useRef(0);
   const closeRef = useRef(null);
   const dialogRef = useDialogFocus(askOpen);
 
@@ -149,7 +91,12 @@ export default function AskOverlay() {
   }, [openAsk, bootOpen]);
 
   useEffect(() => {
-    if (askOpen) return undefined;
+    if (askOpen) {
+      openedAtRef.current = performance.now();
+      firstKeyRef.current = null;
+      deletedRef.current = 0;
+      return undefined;
+    }
     cancelSequence();
     setQuestion('');
     setAsked('');
@@ -190,13 +137,14 @@ export default function AskOverlay() {
       timersRef.current.add(timer);
       waitersRef.current.add(finish);
     });
-    const say = (line, kind = 'fact') => setLines(current => [...current, { id: current.length, text: line, kind, group: kind === 'fact' ? groupFor(line) : '' }]);
+    const say = (line, kind, group = '') => setLines(current => [...current, { id: current.length, text: line, kind, group }]);
 
     const controller = new AbortController();
     abortRef.current = controller;
     const timeout = window.setTimeout(() => controller.abort(), LOOKUP_TIMEOUT);
     timersRef.current.add(timeout);
     const lookup = lookupVisitor(controller.signal);
+    const extrasRead = readExtras();
 
     setAsked(text);
     setStatus('thinking');
@@ -207,11 +155,17 @@ export default function AskOverlay() {
     const visitor = await Promise.race([lookup, new Promise(resolve => waitersRef.current.add(() => resolve({ success: false })))]);
     window.clearTimeout(timeout);
     timersRef.current.delete(timeout);
+    const extras = await extrasRead;
     if (!alive()) return;
     setStatus('');
 
-    for (const fact of [...describeLookup(visitor), ...describeBrowser()]) {
-      say(fact);
+    const now = new Date();
+    const found = [...lookupFacts(visitor, -now.getTimezoneOffset() * 60), ...describeBrowser({
+      nav: navigator, screen: window.screen, devicePixelRatio: screenRatio(), referrer: document.referrer, now, extras,
+      visit: { sinceLoadMs: performance.now(), firstKeyMs: firstKeyRef.current, deleted: deletedRef.current }
+    })];
+    for (const fact of FACT_GROUPS.flatMap(group => found.filter(({ group: own }) => own === group))) {
+      say(fact.text, 'fact', fact.group);
       await wait(LINE_DELAY);
       if (!alive()) return;
     }
@@ -235,6 +189,15 @@ export default function AskOverlay() {
   };
 
   const searchYourself = () => window.open('https://www.google.com/search?q=' + encodeURIComponent(asked), '_blank', 'noopener');
+
+  const onType = event => {
+    const { value } = event.target;
+    const { inputType } = event.nativeEvent;
+    if (firstKeyRef.current === null && !/^insertFrom(Paste|Drop)$/.test(inputType)) firstKeyRef.current = performance.now() - openedAtRef.current;
+    // Input methods and autocorrect also shorten the text; a delete says so or leaves the start of it.
+    if (!/^(deleteCompositionText|insertReplacementText)$/.test(inputType) && (/^delete/.test(inputType) || question.startsWith(value))) deletedRef.current += Math.max(0, [...question].length - [...value].length);
+    setQuestion(value);
+  };
 
   const submit = event => {
     event.preventDefault();
@@ -279,8 +242,9 @@ export default function AskOverlay() {
                 className="ask-input"
                 type="text"
                 value={question}
-                onChange={event => setQuestion(event.target.value)}
+                onChange={onType}
                 autoComplete="off"
+                autoCorrect="off"
                 spellCheck="false"
                 enterKeyHint="send"
                 maxLength="200"
@@ -294,7 +258,7 @@ export default function AskOverlay() {
             {status && <p className="ask-status">{status === 'thinking' ? 'the duck is thinking…' : 'the duck is analyzing…'}{status === 'analyzing' && <span className="ask-loader" aria-hidden="true"><i /><i /><i /></span>}</p>}
             {facts.length > 0 && <section className="ask-sheet" aria-labelledby="ask-sheet-title">
               <h3 id="ask-sheet-title" className="ask-sheet-title">Visitor Properties</h3>
-              {SHEET_GROUPS.map(group => {
+              {FACT_GROUPS.map(group => {
                 const items = facts.filter(line => line.group === group);
                 return items.length > 0 && <fieldset key={group} className="ask-sheet-group"><legend>{group}</legend>{items.map(line => <p key={line.id} className="ask-line ask-line-fact">{line.text}</p>)}</fieldset>;
               })}
