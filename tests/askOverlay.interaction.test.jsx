@@ -166,7 +166,7 @@ describe('Ask the Duck', () => {
     await act(async () => vi.advanceTimersByTimeAsync(14999));
     expectFinished();
     const sheet = [...host.querySelectorAll('.ask-sheet .ask-line')].map(line => line.textContent);
-    expect(sheet.map(line => line.replace(/\d+:\d+.[AP]M/, 'TIME').replace(/timezone is \S+,/, 'timezone is ZONE,'))).toEqual([
+    expect(sheet.map(line => line.replace(/it is .+ for you/, 'it is TIME for you').replace(/timezone is \S+,/, 'timezone is ZONE,'))).toEqual([
       'you are on Android 14 — noted.',
       'your device calls itself SM-S918B — fancy.',
       'your browser says your processor runs 8 threads at once — plenty for one question.',
