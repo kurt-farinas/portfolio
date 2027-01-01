@@ -3,13 +3,15 @@
    Resilient multi-tier PDF renderer with direct download & tab actions
    ======================================== */
 
-import React from 'react';
+import React, { useContext } from 'react';
 import { useModal } from '../../context/ModalContext';
+import { DesktopWorkspaceContext } from '../../context/DesktopWorkspaceContext';
 import useDialogFocus from './useDialogFocus';
 
 export default function ResumeModal() {
   const { resumeModalOpen, closeResumeModal } = useModal();
   const dialogRef = useDialogFocus(resumeModalOpen);
+  const classic = useContext(DesktopWorkspaceContext)?.classicMode;
 
   if (!resumeModalOpen) return null;
 
@@ -25,7 +27,7 @@ export default function ResumeModal() {
       <div ref={dialogRef} className="modal-card resume-modal-card studio-dialog" onClick={(e) => e.stopPropagation()}>
         <div className="resume-modal-header">
           <div>
-            <span className="modal-badge">OFFICIAL CURRICULUM VITAE</span>
+            <span className="modal-badge">{classic ? 'Official curriculum vitae' : 'OFFICIAL CURRICULUM VITAE'}</span>
             <h3 className="modal-title">
               Kurt Fariñas · Resume
             </h3>

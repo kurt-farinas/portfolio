@@ -34,6 +34,8 @@ Alt+K, the Start menu entry "Ask the duck…", the command palette and the rubbe
 
 The Professional app and direct /professional or /classic links switch to classic mode for the browser session: the editorial HomePage, ProjectsPage, Navbar, and Footer with their original Figtree/Space Grotesk type, rounded cards, and plain controls (src/styles/classic.css, scoped to :root[data-mode='classic']). Kurt-OS retro styling must not change classic mode and vice versa. A fixed Switch to Creative button leaves classic mode. Classic mode loads no 3D scene and shows no boot screen.
 
+Professional type scale (card #592, laptop / phone up to 760px): headline 58/40px, section titles 40/30px, dialog titles 30px, intro text 19/17px, project titles 22/20px, career titles 21px; 112/72px above each section and 24px between the sections of a dialog. Labels are 14px normal words in the body font (the Creative side keeps its capitals). The hero Résumé is the one filled button, and the menu has no outlines. The rules sit at the end of classic.css; check them, the three dialogs and an unchanged Creative side with node scripts/verify-pro-craft.mjs (PORTFOLIO_BASELINE_URL: a preview of main). Labels stored in capitals go through src/utils/sentenceCase.js in classic mode only.
+
 ## Retro extras
 
 - Share profile facts and terminal responses through src/data/portfolioFacts.js, deriving project and timeline content from projectData.js. Use BS Computer Science, STI College San Jose, September 2022–July 2026, Presidential List recognition, and the verified employment/OJT facts. Never copy unsupported prototype claims.

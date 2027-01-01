@@ -6,3 +6,5 @@
 - Next: the Phase 1 go-live question; then Phase 2 on a new branch.
 - Done: Phase 2 labels in normal words (also on the Professional Projects page) and bigger project and career rows; attack, screen check and click-through found nothing serious.
 - Next: the Phase 2 go-live question; then Phase 3 (windows), which also has the last capitals: "GET IN TOUCH" in Contact and the headers inside the project windows.
+- Done: Phase 3 dialog titles, spacing and labels, docs, and the extended `verify-pro-craft.mjs` (failed on the old build, passes now, Creative pictures unchanged).
+- Next: attack, screen check, click-through and the go-live question for Phase 3, the last part.
