@@ -63,7 +63,7 @@ describe('React Project Data Integrity', () => {
   });
 
   it('lists six certificates with images and https verify links only where issued', () => {
-    expect(certificatesData).toHaveLength(6);
+    expect(certificatesData).toHaveLength(7);
     certificatesData.forEach(c => {
       expect(c.image.startsWith('/images/certificates/')).toBe(true);
       expect(c.alt.length).toBeGreaterThan(20);
