@@ -23,6 +23,7 @@ const LINE_DELAY = 400;
 const BEAT_DELAY = 1100;
 
 // The duck's aside on each fact, by fact id. Each must stay true for every wording of its line.
+// 'language' (a browser it cannot name) has none: there is nothing to praise.
 const REMARKS = {
   os: 'noted.',
   model: 'fancy.',
@@ -290,7 +291,7 @@ export default function AskOverlay() {
               <h3 id="ask-sheet-title" className="ask-sheet-title">Visitor Properties</h3>
               {FACT_GROUPS.map(group => {
                 const items = facts.filter(line => line.group === group);
-                return items.length > 0 && <fieldset key={group} className="ask-sheet-group"><legend>{group}</legend>{items.map(line => <p key={line.id} className="ask-line ask-line-fact">{line.text}<span className="ask-remark"> — {line.remark}</span></p>)}</fieldset>;
+                return items.length > 0 && <fieldset key={group} className="ask-sheet-group"><legend>{group}</legend>{items.map(line => <p key={line.id} className="ask-line ask-line-fact">{line.text}{line.remark && <span className="ask-remark"> — {line.remark}</span>}</p>)}</fieldset>;
               })}
             </section>}
             {reveal.map(spoken)}

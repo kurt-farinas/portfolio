@@ -19,7 +19,7 @@
 .ask-duck-row { display: flex; align-items: center; gap: var(--space-4); }
 .ask-duck-row .ask-bubble { margin-left: auto; }
 /* 24 pixels drawn at 72px: every pixel is exactly 3px, inside the padding and border. */
-.ask-duck { flex: none; box-sizing: content-box; width: 72px; height: 72px; padding: 4px; border: 2px solid; border-color: var(--retro-edge) var(--retro-highlight) var(--retro-highlight) var(--retro-edge); background: var(--retro-terminal-bg); }
+.ask-duck { flex: none; box-sizing: content-box; width: 72px; height: 72px; padding: 4px; border: 2px solid; border-color: var(--retro-edge) var(--retro-highlight) var(--retro-highlight) var(--retro-edge); background: var(--retro-etch); }
 .ask-field {
   position: relative; min-height: 64px; padding: var(--space-3); border: 2px solid; border-color: var(--retro-edge) var(--retro-highlight) var(--retro-highlight) var(--retro-edge);
   background: var(--retro-terminal-bg); color: var(--retro-terminal-ink);

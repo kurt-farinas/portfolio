@@ -215,6 +215,15 @@ describe('Ask the Duck', () => {
     expect(searchButton()).toBeFalsy();
   });
 
+  it('does not praise a browser it cannot name', async () => {
+    vi.stubGlobal('navigator', { ...fullPhone, userAgentData: { brands: [{ brand: 'Chromium' }] } });
+    await openWithButton();
+    await ask('hello');
+    await act(async () => vi.advanceTimersByTimeAsync(15000));
+    const sheet = [...host.querySelectorAll('.ask-sheet .ask-line')].map(line => line.textContent);
+    expect(sheet).toContain('you browse in en-PH');
+  });
+
   it('reads nothing extra until the visitor asks', async () => {
     const getBattery = vi.fn(fullPhone.getBattery);
     vi.stubGlobal('navigator', { ...fullPhone, getBattery });
