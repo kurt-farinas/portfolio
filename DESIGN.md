@@ -125,7 +125,7 @@ On the fine-pointer desktop (1100px and wider), each reading app has its own Win
 
 Professional is the plain editorial side (work only: projects, experience, résumé, contact) and Creative is Kurt-OS with the desk, games and personal extras; the first-visit splash asks which one and waits, and each side has a visible switch to the other. Professional type scale (card #592, laptop / phone up to 760px): headline 58/40px, section titles 40/30px, dialog titles 30px, intro text 19/17px, project titles 22/20px, career titles 21px; 112/72px above each section and 24px between the sections of a dialog. Labels are 14px normal words in the body font (the Creative side keeps its capitals). The hero Résumé is the one filled button, and the menu has no outlines.
 
-Ask the Duck (Creative only) is a Win98 dialog with a flat pixel rubber duck and a "Visitor Properties" sheet of etched group boxes (System, Network, Location, This visit), finishing within 15 s with a Search it yourself button that opens Google only on click. Unknown URLs show a small static Win98-style 404 page (public/404.html) on solid colours.
+Ask the Duck (Creative only) is a Win98 dialog with a flat 24x24 pixel rubber duck in round glasses, drawn at 72px (3px per pixel) with a helpful, a nosy and a caught face, and a "Visitor Properties" sheet of etched group boxes (System, Network, Location, This visit); the duck's remark after each line is italic in --ask-remark. It finishes within 15 s with a Search it yourself button that opens Google only on click. Unknown URLs show a small static Win98-style 404 page (public/404.html) on solid colours.
 
 ## Room materials
 

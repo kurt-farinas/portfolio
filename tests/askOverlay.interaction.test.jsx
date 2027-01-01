@@ -78,15 +78,18 @@ describe('Ask the Duck', () => {
     await act(async () => input.form.requestSubmit());
   };
   const button = name => [...host.querySelectorAll('button')].find(element => name.test(element.textContent.trim()));
+  const duckFace = () => host.querySelector('.ask-duck').dataset.face;
   const searchButton = () => button(/^Search it yourself/);
   const expectFinished = () => {
     const text = host.querySelector('[role="dialog"]').textContent;
     expect(text).toContain('203.0.113.7');
     expect(text).toContain('Quezon City, Metro Manila, Philippines');
     expect(text).toContain('Example Fiber');
-    expect(text).toContain('none of this needed your permission');
-    expect(text).toMatch(/rubber duck/i);
-    expect(text).toMatch(/out loud/i);
+    expect(text).toContain('Sure! Great question. To answer that, I just need to check a few things about you…');
+    expect(text).toContain("ok, confession: i'm not an AI. i'm a rubber duck.");
+    expect(text).toContain('so say your question out loud. still stuck?');
+    expect([...host.querySelectorAll('.ask-line-lesson')].map(line => line.textContent)).toEqual(['none of that needed your permission, and every site can read it. a VPN hides your IP address; privacy-focused browsers trim the rest.']);
+    expect(duckFace()).toBe('caught');
     expect(searchButton()).toBeTruthy();
   };
 
@@ -129,7 +132,7 @@ describe('Ask the Duck', () => {
     await ask('slow network');
     await act(async () => vi.advanceTimersByTimeAsync(15000));
     expect(searchButton()).toBeTruthy();
-    expect(host.textContent).not.toContain('IP address');
+    expect(host.textContent).not.toContain('your IP address is');
   });
 
   it('still finishes within 15 seconds with a slow lookup and all 17 facts, and sends nothing else', async () => {
@@ -147,13 +150,38 @@ describe('Ask the Duck', () => {
     expectFinished();
     const sheet = [...host.querySelectorAll('.ask-sheet .ask-line')].map(line => line.textContent);
     expect(sheet).toHaveLength(17);
-    expect(sheet).toContain('your graphics chip is Mali-G78');
-    expect(sheet).toContain('your device calls itself SM-S918B');
-    expect(sheet).toContain('your clock and your IP address are in different time zones: a VPN, or are you travelling?');
+    expect(sheet).toContain('your graphics chip is Mali-G78 — games or spreadsheets?');
+    expect(sheet).toContain('your device calls itself SM-S918B — fancy.');
+    expect(sheet).toContain('your browser says your processor runs 8 threads at once — plenty for one question.');
+    expect(sheet).toContain('your IP address is 203.0.113.7 — every site gets one.');
+    expect(sheet).toContain('IP lookups place that address around Quezon City, Metro Manila, Philippines (a guess, not your door) — not close enough.');
+    expect(sheet).toContain('your clock and your IP address are in different time zones: a VPN, or are you travelling? — i see you.');
+    expect(sheet.filter(line => !/ — \S.*[.?]$/.test(line))).toEqual([]);
     expect(fetch).toHaveBeenCalledTimes(1);
     expect(fetch.mock.calls[0][0]).toBe('https://ipwho.is/');
     expect(sendBeacon).not.toHaveBeenCalled();
     expect(xhr).not.toHaveBeenCalled();
+  });
+
+  it('plays the assistant first, then goes nosy, then is caught', async () => {
+    await openWithButton();
+    expect(duckFace()).toBe('helpful');
+    await ask('what is a closure?');
+    expect([...host.querySelectorAll('.ask-line')].map(line => line.textContent)).toEqual(['Sure! Great question. To answer that, I just need to check a few things about you…']);
+    await act(async () => vi.advanceTimersByTimeAsync(890));
+    expect(duckFace()).toBe('helpful');
+    expect(host.querySelector('.ask-sheet')).toBeNull();
+    await act(async () => vi.advanceTimersByTimeAsync(20));
+    expect(duckFace()).toBe('nosy');
+    expect(host.querySelector('.ask-duck').getAttribute('aria-label')).toBe('A rubber duck, reading your details');
+    expect(host.querySelectorAll('.ask-sheet .ask-line')).toHaveLength(1);
+    for (let waited = 0; !host.textContent.includes('confession') && waited < 15000; waited += 100) {
+      expect(duckFace()).toBe('nosy');
+      await act(async () => vi.advanceTimersByTimeAsync(100));
+    }
+    expect(duckFace()).toBe('caught');
+    expect(host.querySelector('.ask-duck').getAttribute('aria-label')).toBe('A rubber duck, caught out');
+    expect(searchButton()).toBeFalsy();
   });
 
   it('reads nothing extra until the visitor asks', async () => {
@@ -200,7 +228,7 @@ describe('Ask the Duck', () => {
     }
     await act(async () => input.form.requestSubmit());
     await act(async () => vi.advanceTimersByTimeAsync(15000));
-    expect([...host.querySelectorAll('.ask-sheet .ask-line')].at(-1).textContent).toBe('you started typing right away' + ending);
+    expect([...host.querySelectorAll('.ask-sheet .ask-line')].at(-1).textContent).toBe('you started typing right away' + ending + ' — take your time. i was watching.');
   });
 
   it('does not call a pasted question typing', async () => {
@@ -233,6 +261,18 @@ describe('Ask the Duck', () => {
     expect(button(/^Skip to the answer$/)).toBeFalsy();
   });
 
+  it('Skip during the opener does not wait for a slow lookup', async () => {
+    fetch.mockImplementationOnce((url, { signal }) => new Promise((resolve, reject) => signal.addEventListener('abort', () => reject(new Error('aborted')))));
+    await openWithButton();
+    await ask('hurry');
+    await act(async () => vi.advanceTimersByTimeAsync(100));
+    await act(async () => button(/^Skip to the answer$/).click());
+    await act(async () => vi.advanceTimersByTimeAsync(10));
+    expect(duckFace()).toBe('caught');
+    expect(searchButton()).toBeTruthy();
+    expect(host.textContent).not.toContain('your IP address is');
+  });
+
   it('shows everything at once with reduced motion', async () => {
     reduced = true;
     await openWithButton();
@@ -247,8 +287,8 @@ describe('Ask the Duck', () => {
     await ask('hello');
     await act(async () => vi.advanceTimersByTimeAsync(15000));
     const text = host.querySelector('[role="dialog"]').textContent;
-    expect(text).not.toContain('IP address');
-    expect(text).toContain('none of this needed your permission');
+    expect(text).not.toContain('your IP address is');
+    expect(text).toContain('none of that needed your permission');
     expect(openSpy).not.toHaveBeenCalled();
   });
 

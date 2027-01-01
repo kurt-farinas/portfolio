@@ -6,3 +6,6 @@
 - Next: check of the fixes, suite, pictures, PR.
 - Part 1 done: attack round 2 passed after one more fix, click-through and pictures done (https://claude.ai/artifact/GQBYL2ss37QxbVrUGr2qeT), PR opened.
 - Next: merge question from the hub, then part 2 on a new branch `feature/duck-593-act`.
+- Part 2 built: the fake-assistant act, a remark per fact, the 24px glasses duck with three faces, docs. Two remarks changed to stay true (ip "every site gets one.", place "not close enough."); Skip now also cuts a slow lookup short during the opener.
+- Next: full suite, build, browser scripts, pictures, both attackers, screen check, click-through, PR.
+- Decision (Delegated, builder): new token `--ask-remark` (dark green in the light theme), because `--retro-boot-accent` is unreadable on the light dialog.
