@@ -383,6 +383,14 @@ export const certificatesData = [
     date: "Apr 23, 2026",
     image: "/images/certificates/deped-sipp-ojt.jpg",
     alt: "Department of Education Schools Division of San Jose City certificate of completion for the On-The-Job Training Program under the Student Internship Program, given to Kurt Vincent F. Fariñas on April 23, 2026"
+  },
+  {
+    id: "thinkquest-champion",
+    title: "ThinkQuest Champion | Tagisan ng Talino",
+    issuer: "STI College San Jose · Certificate of Academic Excellence · Local level 2024-25",
+    date: "Mar 3, 2025",
+    image: "/images/certificates/thinkquest-champion.jpg",
+    alt: "STI College San Jose Certificate of Academic Excellence awarded to Kurt Vincent F. Fariñas, Champion, Think Quest, Tagisan ng Talino 2024-25 Local Level, given on March 3, 2025"
   }
 ];
 
