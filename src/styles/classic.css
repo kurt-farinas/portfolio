@@ -64,6 +64,17 @@
 :root[data-mode='classic'] .studio-timeline-item { padding-block: 28px; }
 :root[data-mode='classic'] .studio-timeline-copy h3 { font-size: 1.3125rem; letter-spacing: -0.02em; }
 :root[data-mode='classic'] :is(.studio-project-preview-label, .studio-proof, .studio-timeline-meta p, .studio-project-detail-preview figcaption strong) { font-family: var(--font-body); font-size: var(--type-small); letter-spacing: normal; }
+/* The project, résumé and contact dialogs: one title size, 24px between sections, labels as normal words. */
+:root[data-mode='classic'] .modal-title { font-size: 1.875rem; font-weight: 600; line-height: 1.08; letter-spacing: -0.04em; }
+:root[data-mode='classic'] .modal-section-title { padding-top: 24px; }
+:root[data-mode='classic'] .case-study-label { font-size: var(--type-small); letter-spacing: normal; text-transform: none; }
+:root[data-mode='classic'] .resume-modal-header { padding-bottom: 24px; margin-bottom: 24px; }
+:root[data-mode='classic'] .resume-modal-header .modal-title { margin-top: 12px; }
+/* The form's own gap stays 16px between fields: 12px inside the heading, 24px around the fields. */
+:root[data-mode='classic'] .studio-contact-card .modal-badge { justify-self: start; }
+:root[data-mode='classic'] .studio-contact-card :is(.modal-title, .studio-contact-help) { margin-top: -4px; }
+:root[data-mode='classic'] .studio-contact-help { margin-bottom: 8px; }
+:root[data-mode='classic'] .studio-contact-actions { margin-top: 8px; }
 /* One filled action; the menu and its buttons keep their place and size without an outline. */
 :root[data-mode='classic'] .studio-hero .studio-profile-resume { padding: 8px 22px; border-color: var(--ink); border-radius: 999px; background: var(--ink); color: var(--paper); }
 :root[data-mode='classic'] .studio-hero .studio-profile-resume:is(:hover, :active) { border-color: var(--muted); background: var(--muted); color: var(--paper); }

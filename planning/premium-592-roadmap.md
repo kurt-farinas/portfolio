@@ -78,9 +78,9 @@ Check the target through what a visitor sees: a new `scripts/verify-pro-craft.mj
 
 ### Phase 3: windows (one builder, about 3 files)
 
-- [ ] The classic-mode project case study, résumé and contact dialogs get the same title scale and spacing (title 30px, section gaps 24px), focus containment unchanged.
-- [ ] Extend `verify-pro-craft.mjs` to open each dialog at 390 and 1440 and check the title size and that focus returns on close.
-- [ ] Same checks, pictures, attack, click-through; go-live question. Update `DESIGN.md` and `docs/desktop-guide.md` with the Professional type scale.
+- [x] The classic-mode project case study, résumé and contact dialogs get the same title scale and spacing (title 30px, section gaps 24px), focus containment unchanged.
+- [x] Extend `verify-pro-craft.mjs` to open each dialog at 390 and 1440 and check the title size and that focus returns on close.
+- [x] Same checks, pictures, attack, click-through; go-live question. Update `DESIGN.md` and `docs/desktop-guide.md` with the Professional type scale.
 
 **Watch out for:** long project titles at 40px on a 320px phone (overflow); the dark theme's muted text at 19px (contrast); `.studio-section h2` also matching a heading inside a dialog; the Creative side reusing a `studio-*` class under classic mode; the résumé button losing its 44px height when its padding changes.
 
