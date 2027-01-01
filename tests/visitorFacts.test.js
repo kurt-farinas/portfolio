@@ -60,7 +60,7 @@ describe('system facts', () => {
     expect(text('cpu', { nav, agent: UA.iphone })).toBeUndefined();
     expect(text('cpu', { nav, agent: UA.macSafari.replace('Mac OS X 10_15_7', 'iPad; CPU OS 12_0 like Mac OS X') })).toBeUndefined();
     const brave = facts({ nav, extras: { ...extras, brave: true } }).map(fact => fact.id);
-    expect(brave).toEqual(['os', 'screen', 'browser', 'clock', 'referrer', 'time-here']);
+    expect(brave).toEqual(['os', 'browser', 'clock', 'referrer', 'time-here']);
   });
 
   it.each([
@@ -76,6 +76,8 @@ describe('system facts', () => {
     ['WebKit WebGL', ''],
     ['ANGLE (NVIDIA, NVIDIA GeForce GTX 980 Direct3D11 vs_5_0 ps_5_0), or similar', ''],
     ['Mozilla', ''],
+    ['Generic Renderer', ''],
+    ['ANGLE (Samsung Xclipse 940) on Vulkan 1.3.264', 'Samsung Xclipse 940'],
     ['ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)', ''],
     ['ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11)', ''],
     ['', '']
@@ -94,6 +96,11 @@ describe('system facts', () => {
     [412, 915, 2.625, 'your screen is about 1082 × 2402'],
     [1707, 960, 1.5, 'your screen is about 2561 × 1440']
   ])('turns %i × %i at %f into real pixels', (width, height, devicePixelRatio, line) => expect(text('screen', { screen: { width, height }, devicePixelRatio })).toBe(line));
+
+  it('does not pass off a scaled Apple screen as the panel (a MacBook Air M2 panel is 2560 × 1664)', () => {
+    expect(text('screen', { agent: UA.macSafari, screen: { width: 1470, height: 956 }, devicePixelRatio: 2 })).toBe('your browser draws your screen at 2940 × 1912');
+    expect(text('screen', { agent: UA.iphone, screen: { width: 375, height: 812 }, devicePixelRatio: 3 })).toBe('your browser draws your screen at 1125 × 2436');
+  });
 
   it('leaves the screen out while the page is zoomed, which changes the pixel ratio', () => {
     expect(screenRatio({ devicePixelRatio: 1, innerWidth: 1920, outerWidth: 1920 })).toBe(1);
@@ -146,7 +153,9 @@ describe('system facts', () => {
 describe('network facts', () => {
   it.each([
     [{ effectiveType: '4g', downlink: 10 }, 'your connection is at least 10 Mbps (browsers stop counting at 10)'],
-    [{ downlink: 1.45, type: 'cellular' }, 'your connection is on mobile data, about 1.45 Mbps'],
+    // Chromium gives made-up speeds near 1.5 and 2.7 until it has measured enough, so only its 10 counts.
+    [{ downlink: 1.45, type: 'cellular' }, 'your connection is on mobile data'],
+    [{ effectiveType: '4g', downlink: 1.55 }, undefined],
     [{ downlink: 10, type: 'wifi', saveData: true }, 'your connection is on Wi-Fi, at least 10 Mbps (browsers stop counting at 10), with Data Saver on'],
     [{ saveData: true }, 'your connection has Data Saver on'],
     [{}, undefined]
@@ -206,14 +215,14 @@ it('shows a Safari visitor only what Safari tells the truth about', () => {
   });
   expect(list.map(fact => fact.id)).toEqual(['os', 'screen', 'browser', 'clock', 'referrer', 'time-here', 'hesitation']);
   expect(list.filter(fact => fact.id !== 'clock').map(fact => fact.text)).toEqual([
-    'you are on macOS', 'your screen is 2880 × 1800', 'you browse with Safari, in en-US',
+    'you are on macOS', 'your browser draws your screen at 2880 × 1800', 'you browse with Safari, in en-US',
     'no referrer: you typed the address, used a bookmark, or tapped a link in an app or email',
     'you have been on this site for 35 seconds', 'you waited 6 seconds before typing'
   ]);
 });
 
 it('keeps the facts in the order of the sheet', () => {
-  const groups = facts({ nav: { connection: { downlink: 5 } } }).map(fact => FACT_GROUPS.indexOf(fact.group));
+  const groups = facts({ nav: { connection: { downlink: 10 } } }).map(fact => FACT_GROUPS.indexOf(fact.group));
   expect(groups).toEqual([...groups].sort());
   expect(FACT_GROUPS).toEqual(['System', 'Network', 'Location', 'This visit']);
 });

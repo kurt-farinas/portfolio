@@ -184,6 +184,24 @@ describe('Ask the Duck', () => {
     expect(second).not.toContain('deleted');
   });
 
+  it.each([
+    ['Japanese and Chinese input', [['s', 'insertCompositionText'], ['sh', 'insertCompositionText'], ['し', 'insertCompositionText'], ['しnihao', 'insertCompositionText'], ['し你好', 'insertCompositionText']], ''],
+    ['Safari swapping its draft', [['nihao', 'insertCompositionText'], ['', 'deleteCompositionText'], ['你好', 'insertFromComposition']], ''],
+    ['an autocorrect to a shorter word', [['helllo', 'insertText'], ['hello', 'insertReplacementText']], ''],
+    ['Backspace in an Android draft', [['helo', 'insertCompositionText'], ['hel', 'insertCompositionText'], ['hello', 'insertCompositionText']], ', and deleted 1 letter on the way'],
+    ['Backspace in the middle', [['hxi', 'insertText'], ['hi', 'deleteContentBackward']], ', and deleted 1 letter on the way']
+  ])('counts only real deletes: %s', async (_, steps, ending) => {
+    await openWithButton();
+    const input = host.querySelector('#ask-input');
+    for (const [value, inputType] of steps) {
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, value);
+      await act(async () => input.dispatchEvent(new InputEvent('input', { bubbles: true, inputType })));
+    }
+    await act(async () => input.form.requestSubmit());
+    await act(async () => vi.advanceTimersByTimeAsync(15000));
+    expect([...host.querySelectorAll('.ask-sheet .ask-line')].at(-1).textContent).toBe('you started typing right away' + ending);
+  });
+
   it('does not call a pasted question typing', async () => {
     await openWithButton();
     const input = host.querySelector('#ask-input');

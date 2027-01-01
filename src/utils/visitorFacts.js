@@ -48,8 +48,8 @@ function osName(nav, agent, screen, platformVersion) {
 
 // Real graphics names only: Firefox and Safari give stand-ins, and software renderers are not a chip.
 export function gpuName(renderer) {
-  if (!renderer || /or similar|^Mozilla$|^Apple GPU$|^WebKit WebGL$|SwiftShader|llvmpipe|Basic Render Driver/i.test(renderer)) return '';
-  const angle = renderer.match(/^ANGLE \((.*)\)$/)?.[1];
+  if (!renderer || /or similar|^Mozilla$|^Generic Renderer$|^Apple GPU$|^WebKit WebGL$|SwiftShader|llvmpipe|Basic Render Driver/i.test(renderer)) return '';
+  const angle = renderer.match(/^ANGLE \((.*)\)( on .*)?$/)?.[1];
   // "ANGLE (vendor, name, driver)"; commas inside brackets belong to the name.
   const parts = angle ? angle.split(/,\s*(?![^()]*\))/) : [renderer];
   return (parts[1] || parts[0])
@@ -77,7 +77,8 @@ function connectionText(connection) {
   const { type, downlink, saveData } = connection || {};
   const parts = [
     { cellular: 'on mobile data', wifi: 'on Wi-Fi' }[type],
-    downlink >= 10 ? 'at least 10 Mbps (browsers stop counting at 10)' : downlink > 0 && 'about ' + downlink + ' Mbps'
+    // Until it has measured enough, Chromium gives a made-up speed under 3, so lower numbers are left out.
+    downlink >= 10 && 'at least 10 Mbps (browsers stop counting at 10)'
   ].filter(Boolean);
   if (!parts.length) return saveData ? 'your connection has Data Saver on' : '';
   return 'your connection is ' + parts.join(', ') + (saveData ? ', with Data Saver on' : '');
@@ -112,8 +113,10 @@ export function describeBrowser({ nav, screen, devicePixelRatio, referrer, now, 
   const app = inAppBrowser(agent);
   const os = osName(nav, agent, screen, hints.platformVersion);
   const browser = app ? 'inside ' + app : brave ? 'with Brave' : browserName(nav, agent) && 'with ' + browserName(nav, agent);
-  // Safari's engine always reports 4 or 8 processors. Brave randomizes processors and memory, and fakes graphics and battery.
+  // Safari's engine always reports 4 or 8 processors. Brave randomizes processors and memory, and fakes graphics, battery and screen.
   const webkit = /AppleWebKit/.test(agent) && !/Chrome\//.test(agent);
+  // Macs and some iPhones draw at one size and scale it to the panel.
+  const apple = /Macintosh|iPhone|iPad|iPod/.test(agent);
   const gpu = gpuName(extras.gpu);
   const size = screenText(screen, devicePixelRatio);
   // A desktop PC reports a full, charging battery too.
@@ -124,7 +127,7 @@ export function describeBrowser({ nav, screen, devicePixelRatio, referrer, now, 
     ['cpu', 'System', !brave && !webkit && nav.hardwareConcurrency && 'your browser says your processor runs ' + count(nav.hardwareConcurrency, 'thread') + ' at once'],
     ['memory', 'System', !brave && nav.deviceMemory && 'your browser rounds your memory to ' + nav.deviceMemory + ' GB'],
     ['gpu', 'System', !brave && gpu && 'your graphics chip is ' + gpu],
-    ['screen', 'System', size && 'your screen is ' + size],
+    ['screen', 'System', !brave && size && (apple ? 'your browser draws your screen at ' : 'your screen is ') + size],
     ['battery', 'System', !brave && hasBattery && 'your battery is at ' + Math.round(battery.level * 100) + '% and ' + (battery.charging ? '' : 'not ') + 'charging'],
     ['browser', 'System', (browser || nav.language) && 'you browse ' + [browser, nav.language && 'in ' + nav.language].filter(Boolean).join(', ')],
     ['clock', 'System', clockText(now)],
