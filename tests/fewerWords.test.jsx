@@ -96,8 +96,8 @@ describe('Fewer words', () => {
     expect(entry('BS Computer Science | STI College San Jose').textContent).toContain('Thesis: gym system, defended Nov 2025');
     const ojt = entry('Software Developer Intern (OJT) | DepEd San Jose').textContent;
     expect(count(ojt, '98/100')).toBe(1);
-    expect(ojt).toContain('98/100 OJT RATING');
-    expect(ojt).toContain('342 HOURS');
+    expect(ojt).toContain('98/100 OJT rating');
+    expect(ojt).toContain('342 hours');
     expect(host.textContent).not.toContain('Thesis Defense (Defended)');
   });
 

@@ -1,4 +1,4 @@
-// Professional side type and spacing (card #592), and the Creative side left alone. Under a minute.
+// Professional side type, spacing and labels (card #592), and the Creative side left alone. Under a minute.
 // PORTFOLIO_BASELINE_URL: a preview of the build to compare the Creative side with (main), needed for that part.
 import { chromium, expect } from '@playwright/test';
 const base = process.env.PORTFOLIO_PREVIEW_URL || 'http://127.0.0.1:4593';
@@ -17,6 +17,8 @@ const open = async (theme, width, height) => {
   return page;
 };
 const style = (page, selector, names) => page.locator(selector).first().evaluate((el, names) => names.map(name => getComputedStyle(el)[name]), names);
+// Every match, not only the first: the different values found, so one item that drifts shows up.
+const styles = (page, selector, names) => page.locator(selector).evaluateAll((els, names) => [...new Set(els.map(el => names.map(name => getComputedStyle(el)[name]).join(' | ')))], names);
 const failures = [];
 const check = (label, actual, expected) => { if (JSON.stringify(actual) !== JSON.stringify(expected)) failures.push(`${label}: expected ${JSON.stringify(expected)}, got ${JSON.stringify(actual)}`); };
 
@@ -46,6 +48,15 @@ async function professional(theme, width, height) {
     check(`${label} menu outline`, await style(page, '.studio-navbar', phone ? ['borderBottomColor', 'borderBottomWidth'] : ['borderTopColor', 'borderRightColor']), phone ? [line, '1px'] : [none, none]);
     check(`${label} Switch to Creative outline`, await style(page, '.studio-navbar .studio-back-to-os', ['borderTopColor']), [none]);
     if (!phone) check(`${label} Contact me outline`, await style(page, '.studio-navbar .studio-sidebar-actions .studio-action', ['borderTopColor']), [none]);
+    // Labels in normal words and the body font; project and career rows.
+    check(`${label} project label`, await page.locator('#ticket-pmpc-pis .studio-project-preview-label').innerText(), 'Public page');
+    check(`${label} first career badge and date`, [await page.locator('.studio-proof').first().innerText(), await page.locator('.studio-timeline-meta p').first().innerText()], ['Current role', 'Sep 16, 2026 – present']);
+    const [body] = await style(page, 'body', ['fontFamily']);
+    for (const selector of ['.studio-project-preview-label', '.studio-proof', '.studio-timeline-meta p']) check(`${label} ${selector}`, await styles(page, selector, ['fontFamily', 'fontSize', 'letterSpacing', 'textTransform']), [`${body} | 14px | normal | none`]);
+    check(`${label} project titles`, await styles(page, '.studio-project-title', ['fontSize', 'letterSpacing']), [phone ? '20px | -0.4px' : '22px | -0.44px']);
+    check(`${label} project row gap`, await style(page, '.studio-project-list', ['rowGap']), [phone ? '40px' : '56px']);
+    check(`${label} career titles`, await styles(page, '.studio-timeline-copy h3', ['fontSize', 'letterSpacing']), ['21px | -0.42px']);
+    check(`${label} career item padding`, await styles(page, '.studio-timeline-item', ['paddingTop', 'paddingBottom']), ['28px | 28px']);
     // A section link lands with its title near the top, under the phone's bar (72px), as it did before the extra space.
     for (const id of ['projects', 'timeline', 'skills', 'awards']) {
       await page.goto('about:blank'); await page.goto(`${base}/#${id}`);
@@ -55,6 +66,22 @@ async function professional(theme, width, height) {
     }
   }
   check(`${label} sideways scroll`, await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
+  if (width !== 320) {
+    await page.goto(base + '/projects');
+    const caption = '.studio-project-detail-preview figcaption strong';
+    check(`${label} Projects page label`, await page.locator(`#pmpc-pis ${caption}`).innerText(), 'Public page');
+    check(`${label} Projects page label style`, await styles(page, caption, ['fontSize', 'letterSpacing']), ['14px | normal']);
+  }
+  await page.context().close();
+}
+
+// The Creative apps keep their capitals.
+async function creativeWords(width, height) {
+  const page = await open('dark', width, height);
+  for (const [path, selector, text] of [['/projects', '#pmpc-pis figcaption strong', 'PUBLIC PAGE'], ['/#timeline', '.studio-proof', 'CURRENT ROLE'], ['/#timeline', '.studio-timeline-meta p', 'SEP 16, 2026 – PRESENT']]) {
+    await page.goto('about:blank'); await page.goto(base + path);
+    check(`Creative ${path} ${width} ${selector}`, await page.locator(`.desktop-app-scroll ${selector}`).first().innerText(), text);
+  }
   await page.context().close();
 }
 
@@ -80,8 +107,9 @@ async function creative(path, theme, width, height) {
 try {
   const sizes = [[1440, 900], [390, 844]], themes = ['dark', 'light'];
   await Promise.all(themes.flatMap(theme => [...sizes, [320, 740]].map(size => professional(theme, ...size))));
+  await Promise.all(sizes.map(size => creativeWords(...size)));
   if (baseline) for (const path of ['/', '/#about', '/#timeline', '/#skills', '/#awards', '/projects']) await Promise.all(themes.flatMap(theme => sizes.map(size => creative(path, theme, ...size))));
   else console.log('NOT CHECKED: the Creative side (set PORTFOLIO_BASELINE_URL to a preview of main).');
   if (failures.length) { console.error(failures.join('\n')); process.exitCode = 1; }
-  else console.log('Professional sizes and spacing verified at 1440, 390 and 320 in both themes' + (baseline ? '; Creative pictures are unchanged.' : '.'));
+  else console.log('Professional sizes, spacing and labels verified at 1440, 390 and 320 in both themes' + (baseline ? '; Creative pictures are unchanged.' : '.'));
 } finally { await browser.close(); }
