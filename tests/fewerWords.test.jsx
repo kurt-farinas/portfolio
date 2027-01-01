@@ -126,12 +126,12 @@ describe('Fewer words', () => {
     expect(about).toBe("Now building member, attendance and payroll systems at People's Multi-Purpose Cooperative · OJT rated 98/100.Previously, I built all the screens of DepEd San Jose City's CS Form No. 6 system, and built and defended Boiyet's Fitness gym system alone.I plan, decide and check the work, and use Claude Code to build it.");
   });
 
-  it('9: four awards and six certificates, four with a Verify link', async () => {
+  it('9: four awards and seven certificates, four with a Verify link', async () => {
     expect(awardsData.map(item => item.id)).toEqual(['thinkquest-champ', 'alumni-president', 'cisco-cyber', 'java-oracle']);
-    expect(certificatesData).toHaveLength(6);
+    expect(certificatesData).toHaveLength(7);
     await mount('/', true);
     expect(host.querySelectorAll('.studio-award')).toHaveLength(4);
-    expect(host.querySelectorAll('.studio-cert')).toHaveLength(6);
+    expect(host.querySelectorAll('.studio-cert')).toHaveLength(7);
     expect(host.querySelectorAll('.studio-cert-verify')).toHaveLength(4);
     const gallery = host.querySelector('.studio-cert-grid').textContent;
     expect(gallery).toContain('DepEd SIPP OJT Certificate of Completion');

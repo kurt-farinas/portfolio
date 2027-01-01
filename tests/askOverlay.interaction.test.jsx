@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -18,6 +19,20 @@ const fullPhone = {
   userAgentData: { brands: [{ brand: 'Google Chrome' }], getHighEntropyValues: async () => ({ platformVersion: '14.0.0', model: 'SM-S918B' }) },
   getBattery: async () => ({ level: 0.43, charging: false })
 };
+
+// The three faces as Kurt picked them: a name, then 24 rows of one letter per pixel colour.
+const grids = readFileSync('tests/fixtures/duck24-grids.txt', 'utf8').replace(/\r/g, '');
+const pickedFace = face => grids.split('\n' + face + '\n')[1].split('\n').slice(0, 24);
+
+// Turns the drawn paths back into rows of pixels.
+function drawnPixels(svg) {
+  const rows = Array.from({ length: 24 }, () => Array(24).fill('.'));
+  svg.querySelectorAll('path').forEach(path => {
+    const colour = path.getAttribute('fill').match(/^var\(--pix-(\w)\)$/)[1];
+    for (const [, x, y, width] of path.getAttribute('d').matchAll(/M(\d+) (\d+)h(\d+)v1h-\d+z/g)) rows[y].fill(colour, +x, +x + +width);
+  });
+  return rows.map(row => row.join(''));
+}
 
 function typeQuestion(input, value) {
   const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
@@ -78,15 +93,20 @@ describe('Ask the Duck', () => {
     await act(async () => input.form.requestSubmit());
   };
   const button = name => [...host.querySelectorAll('button')].find(element => name.test(element.textContent.trim()));
+  const duckFace = () => host.querySelector('.ask-duck').dataset.face;
   const searchButton = () => button(/^Search it yourself/);
   const expectFinished = () => {
     const text = host.querySelector('[role="dialog"]').textContent;
     expect(text).toContain('203.0.113.7');
     expect(text).toContain('Quezon City, Metro Manila, Philippines');
     expect(text).toContain('Example Fiber');
-    expect(text).toContain('none of this needed your permission');
-    expect(text).toMatch(/rubber duck/i);
-    expect(text).toMatch(/out loud/i);
+    expect([...host.querySelectorAll('.ask-line:not(.ask-line-fact)')].map(line => line.textContent)).toEqual([
+      'Sure! Great question. To answer that, I just need to check a few things about you…',
+      "ok, confession: i'm not an AI. i'm a rubber duck.",
+      'developers explain their bugs to me, and the answer usually shows up while they talk. so say your question out loud. still stuck?',
+      'none of that needed your permission, and every site can read it. a VPN hides your IP address; privacy-focused browsers trim the rest.'
+    ]);
+    expect(duckFace()).toBe('caught');
     expect(searchButton()).toBeTruthy();
   };
 
@@ -129,7 +149,7 @@ describe('Ask the Duck', () => {
     await ask('slow network');
     await act(async () => vi.advanceTimersByTimeAsync(15000));
     expect(searchButton()).toBeTruthy();
-    expect(host.textContent).not.toContain('IP address');
+    expect(host.textContent).not.toContain('your IP address is');
   });
 
   it('still finishes within 15 seconds with a slow lookup and all 17 facts, and sends nothing else', async () => {
@@ -146,14 +166,62 @@ describe('Ask the Duck', () => {
     await act(async () => vi.advanceTimersByTimeAsync(14999));
     expectFinished();
     const sheet = [...host.querySelectorAll('.ask-sheet .ask-line')].map(line => line.textContent);
-    expect(sheet).toHaveLength(17);
-    expect(sheet).toContain('your graphics chip is Mali-G78');
-    expect(sheet).toContain('your device calls itself SM-S918B');
-    expect(sheet).toContain('your clock and your IP address are in different time zones: a VPN, or are you travelling?');
+    expect(sheet.map(line => line.replace(/it is .+ for you/, 'it is TIME for you').replace(/timezone is \S+,/, 'timezone is ZONE,'))).toEqual([
+      'you are on Android 14 — noted.',
+      'your device calls itself SM-S918B — fancy.',
+      'your browser says your processor runs 8 threads at once — plenty for one question.',
+      'your browser rounds your memory to 8 GB — and that is only what the browser admits.',
+      'your graphics chip is Mali-G78 — games or spreadsheets?',
+      'your screen is 393 × 852 — so this is what you see me on.',
+      'your battery is at 43% and not charging — i will be quick.',
+      'you browse with Chrome, in en-PH — good taste.',
+      'your timezone is ZONE, so it is TIME for you — right on time.',
+      'your IP address is 203.0.113.7 — every site gets one.',
+      'your internet comes from Example Fiber — say hi to them for me.',
+      'your clock and your IP address are in different time zones: a VPN, or are you travelling? — i see you.',
+      'your connection is on Wi-Fi, at least 10 Mbps (browsers stop counting at 10) — i can work with that.',
+      'IP lookups place that address around Quezon City, Metro Manila, Philippines (a guess, not your door) — not close enough.',
+      'no referrer: you typed the address, used a bookmark, or tapped a link in an app or email — thanks for coming.',
+      'you have been on this site for 3 seconds — i noticed.',
+      'you started typing right away — take your time. i was watching.'
+    ]);
     expect(fetch).toHaveBeenCalledTimes(1);
     expect(fetch.mock.calls[0][0]).toBe('https://ipwho.is/');
     expect(sendBeacon).not.toHaveBeenCalled();
     expect(xhr).not.toHaveBeenCalled();
+  });
+
+  it('plays the assistant first, then goes nosy, then is caught', async () => {
+    await openWithButton();
+    expect(duckFace()).toBe('helpful');
+    expect(drawnPixels(host.querySelector('.ask-duck'))).toEqual(pickedFace('helpful'));
+    await ask('what is a closure?');
+    expect([...host.querySelectorAll('.ask-line')].map(line => line.textContent)).toEqual(['Sure! Great question. To answer that, I just need to check a few things about you…']);
+    await act(async () => vi.advanceTimersByTimeAsync(890));
+    expect(duckFace()).toBe('helpful');
+    expect(host.querySelector('.ask-sheet')).toBeNull();
+    await act(async () => vi.advanceTimersByTimeAsync(20));
+    expect(duckFace()).toBe('nosy');
+    expect(host.querySelector('.ask-duck').getAttribute('aria-label')).toBe('A rubber duck, reading your details');
+    expect(drawnPixels(host.querySelector('.ask-duck'))).toEqual(pickedFace('nosy'));
+    expect(host.querySelectorAll('.ask-sheet .ask-line')).toHaveLength(1);
+    for (let waited = 0; !host.textContent.includes('confession') && waited < 15000; waited += 100) {
+      expect(duckFace()).toBe('nosy');
+      await act(async () => vi.advanceTimersByTimeAsync(100));
+    }
+    expect(duckFace()).toBe('caught');
+    expect(host.querySelector('.ask-duck').getAttribute('aria-label')).toBe('A rubber duck, caught out');
+    expect(drawnPixels(host.querySelector('.ask-duck'))).toEqual(pickedFace('caught'));
+    expect(searchButton()).toBeFalsy();
+  });
+
+  it('does not praise a browser it cannot name', async () => {
+    vi.stubGlobal('navigator', { ...fullPhone, userAgentData: { brands: [{ brand: 'Chromium' }] } });
+    await openWithButton();
+    await ask('hello');
+    await act(async () => vi.advanceTimersByTimeAsync(15000));
+    const sheet = [...host.querySelectorAll('.ask-sheet .ask-line')].map(line => line.textContent);
+    expect(sheet).toContain('you browse in en-PH');
   });
 
   it('reads nothing extra until the visitor asks', async () => {
@@ -200,7 +268,7 @@ describe('Ask the Duck', () => {
     }
     await act(async () => input.form.requestSubmit());
     await act(async () => vi.advanceTimersByTimeAsync(15000));
-    expect([...host.querySelectorAll('.ask-sheet .ask-line')].at(-1).textContent).toBe('you started typing right away' + ending);
+    expect([...host.querySelectorAll('.ask-sheet .ask-line')].at(-1).textContent).toBe('you started typing right away' + ending + ' — take your time. i was watching.');
   });
 
   it('does not call a pasted question typing', async () => {
@@ -233,6 +301,21 @@ describe('Ask the Duck', () => {
     expect(button(/^Skip to the answer$/)).toBeFalsy();
   });
 
+  it.each([[300, true], [2400, false]])('Skip during the opener gives a %i ms lookup half a second', async (answersAt, shown) => {
+    fetch.mockImplementationOnce((url, { signal }) => new Promise((resolve, reject) => {
+      setTimeout(() => resolve({ ok: true, json: async () => lookup }), answersAt);
+      signal.addEventListener('abort', () => reject(new Error('aborted')));
+    }));
+    await openWithButton();
+    await ask('hurry');
+    await act(async () => vi.advanceTimersByTimeAsync(100));
+    await act(async () => button(/^Skip to the answer$/).click());
+    await act(async () => vi.advanceTimersByTimeAsync(510));
+    expect(duckFace()).toBe('caught');
+    expect(searchButton()).toBeTruthy();
+    expect(host.textContent.includes('your IP address is 203.0.113.7')).toBe(shown);
+  });
+
   it('shows everything at once with reduced motion', async () => {
     reduced = true;
     await openWithButton();
@@ -247,8 +330,8 @@ describe('Ask the Duck', () => {
     await ask('hello');
     await act(async () => vi.advanceTimersByTimeAsync(15000));
     const text = host.querySelector('[role="dialog"]').textContent;
-    expect(text).not.toContain('IP address');
-    expect(text).toContain('none of this needed your permission');
+    expect(text).not.toContain('your IP address is');
+    expect(text).toContain('none of that needed your permission');
     expect(openSpy).not.toHaveBeenCalled();
   });
 

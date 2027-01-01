@@ -18,10 +18,8 @@
 .ask-prompt { font: 400 clamp(1.5rem, 4.5vw, 2.5rem)/1.1 var(--font-pixel); }
 .ask-duck-row { display: flex; align-items: center; gap: var(--space-4); }
 .ask-duck-row .ask-bubble { margin-left: auto; }
-.ask-duck { flex: none; width: 64px; height: 64px; padding: 4px; border: 2px solid; border-color: var(--retro-edge) var(--retro-highlight) var(--retro-highlight) var(--retro-edge); background: var(--retro-terminal-bg); }
-.ask-duck-body { fill: var(--desk-duck); }
-.ask-duck-beak { fill: var(--desk-duck-beak); }
-.ask-duck-eye { fill: var(--retro-ink); }
+/* 24 pixels drawn at 72px: every pixel is exactly 3px, inside the padding and border. */
+.ask-duck { flex: none; box-sizing: content-box; width: 72px; height: 72px; padding: 4px; border: 2px solid; border-color: var(--retro-edge) var(--retro-highlight) var(--retro-highlight) var(--retro-edge); background: var(--retro-etch); }
 .ask-field {
   position: relative; min-height: 64px; padding: var(--space-3); border: 2px solid; border-color: var(--retro-edge) var(--retro-highlight) var(--retro-highlight) var(--retro-edge);
   background: var(--retro-terminal-bg); color: var(--retro-terminal-ink);
@@ -51,14 +49,15 @@
 .ask-sheet-group legend { padding: 0 6px; font-weight: 700; }
 .ask-sheet .ask-line-fact::before { color: var(--retro-ink); }
 .ask-conversation p { margin: 0; overflow-wrap: anywhere; }
-.ask-line-lesson, .ask-line-answer { padding: var(--space-2) var(--space-3); border: 2px solid; border-color: var(--retro-edge) var(--retro-highlight) var(--retro-highlight) var(--retro-edge); background: var(--retro-terminal-bg); font: 400 1.125rem/1.35 var(--font-pixel); }
-.ask-status { display: flex; align-items: center; gap: var(--space-3); color: var(--retro-boot-accent); }
+.ask-line-assistant, .ask-line-lesson, .ask-line-answer { padding: var(--space-2) var(--space-3); border: 2px solid; border-color: var(--retro-edge) var(--retro-highlight) var(--retro-highlight) var(--retro-edge); background: var(--retro-terminal-bg); font: 400 1.125rem/1.35 var(--font-pixel); }
+.ask-status { display: flex; align-items: center; gap: var(--space-3); color: var(--ask-remark); }
 .ask-line { animation: ask-line-in var(--motion-short) steps(2) both; }
 .ask-line-fact::before { content: '> '; color: var(--retro-boot-accent); }
 .ask-line-lesson { color: var(--retro-crt-beam); }
-.ask-line-answer { color: var(--ask-loader); }
+.ask-remark { color: var(--ask-remark); font-style: italic; }
+.ask-line-assistant, .ask-line-answer { color: var(--ask-loader); }
 .ask-loader { display: inline-flex; gap: 4px; }
-.ask-loader i { width: 10px; height: 10px; background: var(--ask-loader); animation: ask-blink 0.9s steps(1) infinite; }
+.ask-loader i { width: 10px; height: 10px; background: var(--ask-remark); animation: ask-blink 0.9s steps(1) infinite; }
 .ask-loader i:nth-child(2) { animation-delay: 0.3s; }
 .ask-loader i:nth-child(3) { animation-delay: 0.6s; }
 .ask-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }

@@ -25,7 +25,7 @@
   --desk-hardware-black: #151619; --desk-hardware-edge: #303237;
   --desk-display-glass: #11151b; --desk-purple-led: #8e47e6; --desk-key-legend: #aaa1ba;
   --desk-object-dark: #1a1b1a; --desk-key: #202125; --desk-accent: #ad7852; --desk-paper: #f0e9df;
-  --ask-backdrop: #050608e0; --ask-loader: #80bf96; --desk-duck: #f2c230; --desk-duck-beak: #e0782a;
+  --ask-backdrop: #050608e0; --ask-loader: #80bf96; --ask-remark: #8ccaa2; --desk-duck: #f2c230; --desk-duck-beak: #e0782a;
   --grain-opacity: 0.04; color-scheme: dark;
   --font-body: Tahoma, 'Segoe UI', Verdana, sans-serif; --font-display: var(--font-body);
   --font-pixel: 'VT323', Tahoma, 'Segoe UI', sans-serif;
@@ -58,7 +58,7 @@
   --retro-chrome: #c0c0c0; --retro-ink: #161616; --retro-highlight: #ffffff; --retro-edge: #555555; --retro-etch: #808080;
   --retro-title: #000080; --retro-inactive-title: #707070;
   --retro-wallpaper-0: #008080; --retro-wallpaper-1: #255273; --retro-wallpaper-2: #574264;
-  --retro-icon-ink: #fff0c3;
+  --retro-icon-ink: #fff0c3; --ask-remark: #14532d;
   --sweep-tile: #c0c0c0; --sweep-open: #d4d4d4; --sweep-exploded: #ff0000;
   --sweep-1: #0000ff; --sweep-2: #007b00; --sweep-3: #ff0000; --sweep-4: #00007b; --sweep-5: #7b0000; --sweep-6: #007b7b; --sweep-7: #000000; --sweep-8: #7b7b7b;
   --paper: #faf9f6; --ink: #242426; --surface: #ffffff; --surface-soft: #f1f0ed;
