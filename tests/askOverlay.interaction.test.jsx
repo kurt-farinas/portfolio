@@ -446,6 +446,38 @@ describe('Ask the Duck', () => {
       expect(unlock).not.toHaveBeenCalled();
     });
 
+    it('adds nothing to the next question when the spot of the last one comes late', async () => {
+      await reachOffer();
+      await answerOffer('Find me');
+      await answerOffer('Close');
+      await openWithButton();
+      await ask('and now?');
+      await finish(11000);
+      await act(async () => getCurrentPosition.mock.calls[0][0](spot));
+      await finish(5000);
+      expect(locationLines()).toHaveLength(1);
+      expect(spokenLines().at(-1)).toBe(OFFER);
+    });
+
+    it('a second press on Skip, before the offer is drawn, does not answer it', async () => {
+      let answerLookup;
+      fetch.mockImplementationOnce(() => new Promise(resolve => { answerLookup = () => resolve({ ok: true, json: async () => lookup }); }));
+      vi.stubGlobal('navigator', { ...fullPhone, geolocation: { getCurrentPosition } });
+      await openWithButton();
+      await ask('where am i?');
+      await finish(1000);
+      await answerOffer('Skip to the answer');
+      await act(async () => {
+        answerLookup();
+        for (let i = 0; i < 300; i += 1) await Promise.resolve();
+        button(/^Skip to the answer$/).click();
+      });
+      await finish(5000);
+      expect(getCurrentPosition).not.toHaveBeenCalled();
+      expect(spokenLines().at(-1)).toBe(OFFER);
+      expect(button(/^Find me$/)).toBeTruthy();
+    });
+
     it('a double click on Skip or Find me does not press the button that takes its place', async () => {
       const press = async (name, detail) => act(async () => button(name).dispatchEvent(new MouseEvent('click', { bubbles: true, detail })));
       vi.stubGlobal('navigator', { ...fullPhone, geolocation: { getCurrentPosition } });
@@ -469,6 +501,9 @@ describe('Ask the Duck', () => {
       await answerOffer('Find me');
       expect(dialog.contains(document.activeElement)).toBe(true);
       expect(document.activeElement).not.toBe(button(/^Close$/));
+      // Nothing before the log can take the focus, so the browser would leave the dialog here.
+      await act(async () => document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true, cancelable: true })));
+      expect(document.activeElement).toBe(button(/^Close$/));
     });
   });
 

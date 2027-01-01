@@ -92,8 +92,10 @@ export default function AskOverlay() {
   const skipRef = useRef(false);
   const waitersRef = useRef(new Set());
   const abortRef = useRef(null);
-  // Answers the offer; while locating, lets Skip stop the wait.
+  // Answers the offer. Only its own two buttons use it.
   const answerRef = useRef(null);
+  // Lets Skip stop the wait while locating.
+  const stopLocatingRef = useRef(null);
   const inputRef = useRef(null);
   const logRef = useRef(null);
   // How the question was typed, kept in memory only until the dialog closes.
@@ -111,6 +113,7 @@ export default function AskOverlay() {
     waitersRef.current.clear();
     skipRef.current = false;
     answerRef.current = null;
+    stopLocatingRef.current = null;
     abortRef.current?.abort();
     abortRef.current = null;
   }, []);
@@ -213,10 +216,9 @@ export default function AskOverlay() {
       if (!alive()) return;
     }
 
-    const answer = () => new Promise(resolve => { answerRef.current = resolve; });
     setStep('offer');
     say('i can narrow that down. want me to find you exactly?', 'offer');
-    const wanted = await answer();
+    const wanted = await new Promise(resolve => { answerRef.current = resolve; });
     if (!alive()) return;
     let allowed = false;
     if (wanted) {
@@ -227,7 +229,7 @@ export default function AskOverlay() {
         const { status, position } = await askPosition();
         return { status, exact: position && await placeFacts(position, visitor, places) };
       };
-      const { status, exact } = await Promise.race([locate(), answer()]);
+      const { status, exact } = await Promise.race([locate(), new Promise(resolve => { stopLocatingRef.current = resolve; })]);
       if (!alive()) return;
       allowed = status === 'ok';
       if (allowed) exact.forEach(fact => say(fact.text, 'fact', fact));
@@ -255,7 +257,7 @@ export default function AskOverlay() {
 
   const skip = () => {
     skipRef.current = true;
-    answerRef.current?.({});
+    stopLocatingRef.current?.({});
     // A slow lookup gets half a second more; then the sheet leaves out the network lines.
     const controller = abortRef.current;
     timersRef.current.add(window.setTimeout(() => controller?.abort(), SKIP_GRACE));
@@ -347,7 +349,7 @@ export default function AskOverlay() {
               <button type="button" className="ask-button" onClick={once(() => answerRef.current(false))}>No thanks</button>
             </div>}
             {step !== 'offer' && (done
-              ? <button type="button" className="ask-button" onClick={searchYourself}>Search it yourself <span aria-hidden="true">↗</span></button>
+              ? <button type="button" className="ask-button" onClick={once(searchYourself)}>Search it yourself <span aria-hidden="true">↗</span></button>
               : <button type="button" className="ask-button ask-skip" onClick={once(skip)}>Skip to the answer</button>)}
           </div>
         )}

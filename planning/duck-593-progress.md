@@ -18,3 +18,5 @@
 - Next: the offer and the location step in `AskOverlay.jsx`, then docs, suite, attack, pictures, PR.
 - Part 3, step 2: the offer, the locating step, the found lines, refusals and the second lesson in `AskOverlay.jsx` with tests; docs and the `DECISIONS.md` entry.
 - Next: full suite, build, browser scripts, preview header, pictures, both attackers, screen check, click-through, PR.
+- Attack round 1: two serious findings, both reproduced and fixed with tests: a second press on Skip could answer the offer before it was drawn, and Shift+Tab left the dialog from the log. Tests added for the 5 and 25 km limits, real places across the Philippines, and a late spot after a new question.
+- Next: suite, browser scripts, click-through on the fixed build, a check of the fixes, screen check, pictures, PR.

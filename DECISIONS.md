@@ -6,7 +6,7 @@ Project-wide decisions that outlast a single feature, newest first. Labels: **Lo
 
 - **Locked — exact location through the browser's own prompt,** only after the visitor clicks Find me (Kurt, Jan 1, inbox Q535 "A B"). This opens `geolocation` to this site in vercel.json. No map service: the spot is never stored, sent or shown as coordinates.
 - **Locked — place names for the Philippines only,** from a list shipped with the site; elsewhere the distance from the IP address guess (Kurt, Jan 1, inbox Q543 "C").
-- **Delegated — the list is GeoNames cities1000, and Credits names it** in plain text, as its licence (CC BY 4.0) asks. This widens "Credits only says what Kurt-OS is built with" (2026-12-27). Decided by the planner.
+- **Delegated — the list is GeoNames cities1000, and Credits names it** and its licence (CC BY 4.0) in plain text, without links. This widens "Credits only says what Kurt-OS is built with" (2026-12-27). Decided by the planner.
 
 ## 2026-12-30 — Small desktop icons, bigger windows (card #563)
 

@@ -288,6 +288,19 @@ describe('finding the visitor', () => {
     expect(await texts(at(14.4, 121, 20), null, towns)).toEqual(['found you, give or take 20 m']);
   });
 
+  it.each([
+    // 0.044 and 0.046 degrees are 4.9 and 5.1 km; 0.224 and 0.226 are 24.9 and 25.1 km.
+    [14.144, 'found you: near Beta, give or take 20 m'], [14.146, 'found you: 5.1 km from Beta, give or take 20 m'],
+    [14.324, 'found you: 25 km from Beta, give or take 20 m'], [14.326, 'found you, give or take 20 m']
+  ])('keeps the 5 km and 25 km limits at latitude %s', async (latitude, line) => expect(await texts(at(latitude, 121, 20), null, towns)).toEqual([line]));
+
+  it.each([
+    // Town halls, from the far north to the far south and west.
+    ['Basco', 20.449, 121.97], ['Baguio', 16.4134, 120.591], ['Cebu City', 10.293, 123.902], ['Davao', 7.0648, 125.608], ['Puerto Princesa', 9.739, 118.735], ['Bongao', 5.029, 119.773]
+  ])('names a real place in %s', async (_, latitude, longitude) => {
+    expect((await placeFacts(at(latitude, longitude, 20), null, loadPlaces()))[0].text).toMatch(/^found you: near /);
+  });
+
   it('says which one when places share a name', async () => {
     const shared = [['San Isidro', 14, 121, 1], ['Cabiao', 14.03, 121], ['San Isidro', 16, 122, 1]];
     expect(await texts(at(14.001, 121, 20), null, shared)).toEqual(['found you: near San Isidro (the one 3.3 km from Cabiao), give or take 20 m']);
