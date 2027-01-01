@@ -1,0 +1,62 @@
+# A better desk duck and Ask the Duck prank (card #593)
+
+Status: **Draft: discovery.** Questions are still open; no plan yet.
+
+Kurt's words (Jan 1 2027): "also can you make the duck better and the prank, make it more accurate and better prank"
+
+## How it works today, and why
+
+- **The prank** (`src/components/common/AskOverlay.jsx`, `src/styles/ask.css`, test `tests/askOverlay.interaction.test.jsx`). Built Dec 2 2026 (Phase 3 of `planning/portfolio-improvement-roadmap.md`), replacing the Oct 2026 "Ask anything" prank. Opens from the desk duck, Alt+K, Start menu and the command palette, on the Creative side only (DECISIONS.md: personal extras are Creative only). The visitor types a question; the duck "thinks", makes one lookup to ipwho.is (2.5 s timeout), fills a Win98 "Visitor Properties" sheet (System, Network, Location, Came from), says none of it needed permission and how to limit it, then admits it is a rubber debugging duck and offers "Search it yourself" (Google, only on click). Whole run within 15 s; Skip and reduced motion show it all at once; unlocks "Rubber-ducked". The one lookup is the only third-party request besides Vercel Analytics (DECISIONS.md, Locked, 2026-12-02).
+- **The desk duck** (`src/components/desktop/RubberDuck.jsx`, 24 lines): six plain shapes (body ball, tail cone, head ball, flattened beak ball, two eye balls), merged into one static mesh (MergeStatic) for speed, sitting on top of the monitor at its right (the code comment's "front-left of the desk" is stale; moved Oct 21 2026). In the warm room light it reads olive, not yellow, and the beak is a flat brown blob (picture: `C:\Users\Kurtong\.claude-pmpc\jobs\a2a26621\tmp\shots\today-desk-duck.png`; whole room: `desk-full.png` in the same folder). A click leans closer, then opens the prank (DECISIONS.md, Locked, Dec 25). The dialog's duck is a 16x16 pixel SVG.
+- Picture of today's prank, with a made-up IP (203.0.113.42, "Example Telecom", Quezon City): `C:\Users\Kurtong\.claude-pmpc\jobs\a2a26621\tmp\shots\today-prank.png`.
+
+## What today's lines get wrong (checked in the code, Jan 1 2027)
+
+- "your connection feels like 4g at about 10 Mbps": Chrome reports 4g and caps the speed at 10 Mbps, so fast Wi-Fi reads as a slow phone line.
+- "you are on Windows" / macOS: the browser's text is frozen, so Windows 10 and 11 look the same; Brave shows as Chrome; in-app browsers (Messenger, Facebook, Instagram, LinkedIn) are not named.
+- "roughly at 14.68, 121.04": the IP lookup's city centre, shown as if it were the visitor's spot.
+- "no referrer, so you came here directly": also shown for links from apps and email, which send no referrer.
+- Memory: the browser rounds and caps it.
+
+## Settled
+
+- Facts: the prank code, entry points and limits above.
+- Constraint (brief): nothing new is read without the visitor's own click or the browser's permission prompt; nothing stored or sent anywhere new without Kurt's yes.
+- Constraint: the site blocks location, camera and microphone on purpose (`vercel.json` Permissions-Policy, pinned by `tests/hosting.test.js`). Turning location on is a hosting change that needs Kurt's yes.
+- Constraint: design options are made in Claude Design, in rounds, with impeccable, with pictures; no gradients; no new library without Kurt's yes.
+- Card #592 (Professional side) is merged (PR #33); no shared files expected.
+- **Locked (Q1, Kurt Jan 1 2027, "A B"):** fix the wrong lines and add sharper true facts with no pop-up, AND exact location through the browser's own permission prompt. His pick is his yes to changing `geolocation=()` in `vercel.json` (and `tests/hosting.test.js`) so this site may ask; the merge question names it.
+- **Locked (Q2, Kurt Jan 1 2027, "A"):** the fake assistant act. The duck replies like a real AI ("Sure! To answer that, I just need to check a few things…"), comments on each fact as it reads the visitor, then asks whether they want to be found exactly, then the reveal (rubber duck). The privacy lesson shrinks to one line at the end.
+- **Locked (Q3, Kurt Jan 1 2027, "A"):** both ducks as one character. The desk duck gets a real rubber-duck shape (raised tail, wing bumps, a proper beak, a yellow that stays yellow in the warm light) and a small wobble when clicked, none with reduced motion. The prank window's duck gets bigger and changes face through the act (helpful, nosy, caught). Look options go to Kurt through the inbox.
+- **Not approved:** sending the location to a map service for a street name. Proposal (mine, to confirm at approaches): name the nearest town from a list shipped with the site, so nothing is sent.
+
+## Questions (one at a time, through the inbox)
+
+- Q1 What "more accurate" means: answered A+B (see Settled).
+- Q2 What "better prank" means: answered A (see Settled).
+- Q3 Which duck: answered A (see Settled).
+- Q4 The duck's look, round 1 (asked Jan 1): Claude Design canvas https://claude.ai/artifact/NnnRWqcL9VEyzJwCeCXaU1 (slug b0745fcc-e861-40a3-b2d4-16bfc2009702), overview picture `C:\Users\Kurtong\.claude-pmpc\jobs\a2a26621\tmp\shots\duck-looks-round1.png`. A classic bath duck, B sticker (outline, toon material), C 1990s low-poly, D debug duck (A + round glasses that slip when caught), E assistant duck (big eyes, brow, tip balloon). Recommended D. Generator for the boards: `C:\Users\Kurtong\.claude-pmpc\jobs\a2a26621\tmp\gen.py`. Impeccable ran as a refinement of the incumbent look (no PRODUCT.md; init not run).
+- Q4 round 1 answer (Kurt, Jan 1): none picked; "make the duck match the look of portfolio".
+- Q4 round 2 (asked Jan 1): same canvas, row "Round 2". Overview `C:\Users\Kurtong\.claude-pmpc\jobs\a2a26621\tmp\shots\duck-looks-round2.png`. Each desk duck was rendered in the real room (throwaway trial in this worktree, since removed); each prank duck uses the Kurt-OS pixel icon rules (16x16 grid or 24x24, black `--pix-k` outline, `--pix-*` colours). A icon duck (`--pix-y` #f2c94c body, `--pix-o` #b4702a beak, 16px), B bright rubber (#ffd84a, beak #f08a24, 24px), C debug duck (B + round glasses, 24px with glasses that slip when caught), D ivory desk toy (#f0e2c2, oxblood beak #8a3434, 16px in `--retro-icon-ink` ivory). Recommended C. Generator: `...\tmp\gen2.py`.
+
+## Trial duck recipe (round 2 renders; for the builder)
+
+Facing +z inside today's group (position [1.7, 4.07, -1.3], rotation y 0.35), wrapped in `<group scale={1.15}>`, all `meshStandardMaterial` with `emissive` = the body colour at `emissiveIntensity` 0.22 to 0.3 (without it the warm light turns the yellow olive):
+- body sphere r 0.2 (32x20) at [0, 0.13, -0.02] scale [1, 0.62, 1.3]; chest sphere r 0.14 at [0, 0.16, 0.1] scale [1, 0.9, 1]
+- tail cone (0.1, 0.22, 20) at [0, 0.24, -0.29] rotation x -0.6
+- wings: sphere r 0.09 at [±0.17, 0.17, -0.05], rotation [0.2, 0, ±0.12], scale [0.3, 0.6, 1.5]
+- head sphere r 0.125 at [0, 0.37, 0.07]
+- beak: sphere r 0.07 at [0, 0.35, 0.2] scale [1.25, 0.32, 1.1]; lower beak r 0.055 at [0, 0.325, 0.19] scale [1.1, 0.28, 0.9], darker
+- eyes: sphere r 0.02 at [±0.06, 0.4, 0.17] in `colors.noteInk`; glint r 0.007 at [±0.055, 0.41, 0.188], white
+- glasses (C): torus (0.034, 0.005) at [±0.06, 0.4, 0.18] rotation y ±0.5; bridge cylinder r 0.004 length 0.06 at [0, 0.405, 0.2] rotation z 90°
+- roughness: body 0.28 (rubber) to 0.45 (ivory), beak 0.35
+- Then: approaches, build size (minimal, balanced, hardened).
+
+## Still unclear
+
+- Whether the prank should use what the visitor did on the site (time here, apps opened, typing hesitation): in-page only, nothing sent.
+
+## Excluded
+
+- Nothing stored or sent about visitors beyond the one lookup (Locked, DECISIONS.md).
+- The Professional side gets no prank (Locked).
