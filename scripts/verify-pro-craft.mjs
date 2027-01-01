@@ -90,6 +90,7 @@ async function dialogs(theme, width, height) {
     await expect(page.locator(card)).toBeVisible();
     check(`${label} ${name} title`, await style(page, `${card} .modal-title`, ['fontSize', 'fontWeight', 'lineHeight', 'letterSpacing']), ['30px', '600', '32.4px', '-1.2px']);
     check(`${label} ${name} sideways scroll`, await page.evaluate(card => [document.documentElement.scrollWidth - innerWidth, (el => el.scrollWidth - el.clientWidth)(document.querySelector(card))], card), [0, 0]);
+    check(`${label} ${name} labels`, await styles(page, `${card} :is(.modal-badge, .stamp, .browser-chrome-status)`, ['fontFamily', 'fontSize', 'letterSpacing', 'textTransform']), [`${body} | 14px | normal | none`]);
     const { width: w, height: h } = await page.locator(`${card} .modal-close`).boundingBox();
     check(`${label} ${name} close button`, [w, h], [44, 44]);
     await inside?.();
@@ -126,7 +127,7 @@ async function dialogs(theme, width, height) {
     check(`${label} contact badge clear of the close button`, await top('.studio-contact-card .modal-badge', 'right') < await top('.studio-contact-card .modal-close', 'left'), true);
     check(`${label} contact gaps`, await page.locator('.studio-contact-card').evaluate(card => [...card.children].slice(2).map(el => Math.round(el.getBoundingClientRect().top - el.previousElementSibling.getBoundingClientRect().bottom))), [12, 12, 24, 16, 16, 24]);
   });
-  if (width >= 1100) await back('contact', contact);
+  await back('contact', width >= 1100 ? contact : button('Toggle navigation'));
   await page.context().close();
 }
 
