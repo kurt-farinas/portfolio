@@ -1,3 +1,12 @@
+## 2027-01-01 18:14 — 22fe864 — Professional side: labels in normal words, bigger project and career rows (PR #34, part 2 of 3)
+- By: Claude Code (planner-592b), requested by Kurt Fariñas (yes via inbox, A)
+- Card: #592
+- Code: ae7eb80 → 22fe864 (merge of PR #34, feature/premium-592-labels; reviewed at ec81b5e; also carries part 1's deploy log)
+- Migrations: none
+- Backup: none (static site; roll back by reverting PR #34 or redeploying ae7eb80 in Vercel)
+- Data changes: none
+- Verified: Vercel deployment succeeded on 22fe864. Read-only checks on https://kurt-farinas-portfolio.vercel.app, before and after, headless Chromium at 1440×900 and 390×844: /, /projects and /professional return 200 with no console or page errors, /resume.pdf downloads. After: new build index-Yshvj_U9.js (was index-C70QLxXT.js); `scripts/verify-pro-craft.mjs` against the live site passes at 1440, 390 and 320 in both themes (labels "Public page", "Current role", "Sep 16, 2026 – present"; row sizes). Not checked on live: a real phone, the Creative picture comparison (checked against main on the built site before the merge).
+
 ## 2027-01-01 17:34 — ae7eb80 — Professional side: bigger type and more space (PR #33, part 1 of 3)
 - By: Claude Code (planner-592b), requested by Kurt Fariñas (yes via inbox Q534 A)
 - Card: #592
