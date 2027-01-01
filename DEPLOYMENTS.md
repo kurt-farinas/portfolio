@@ -1,3 +1,12 @@
+## 2027-01-02 05:40 — df184a0 — ThinkQuest Champion certificate picture added to Certificates and badges (PR #41)
+- By: Claude Code (fix-596), requested by Kurt Fariñas (yes via inbox Q558 A)
+- Card: #596
+- Code: 13155a4 → df184a0 (merge of PR #41, fix/cert-photo; reviewed at 0c85689; newer main also included)
+- Migrations: none
+- Backup: none (static site; roll back by reverting PR #41 in Vercel)
+- Data changes: none
+- Verified: read-only, headless Chromium, before and after on https://kurt-farinas-portfolio.vercel.app: /, /projects, /professional return 200 with no console or page errors both times, /resume.pdf downloads. The new picture /images/certificates/thinkquest-champion.jpg went from 404 to 200; the Recognition app shows it in the gallery and opens it full size (WebP, 1920 wide) at 1280 and 375 wide with no errors. Not checked: light theme, a real phone.
+
 ## 2027-01-02 05:51 — c8c93f2 — Ask the Duck: the fake-assistant act and the glasses duck (PR #39, part 2 of 4)
 - By: Claude Code (planner-593c, built by builder-593), requested by Kurt Fariñas (yes via inbox Q557 A)
 - Card: #593
