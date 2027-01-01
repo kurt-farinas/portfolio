@@ -4,7 +4,10 @@
 // Run: node scripts/make-ph-towns.mjs <downloaded cities.json>
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const rows = JSON.parse(readFileSync(process.argv[2], 'utf8')).filter(({ country }) => country === 'PH');
+// Two decimals or fewer are rounded guesses, kilometres off: "Adlaon 10.3,123.9", a mountain village, lands in downtown Cebu City.
+const decimals = number => (String(+number).split('.')[1] || '').length;
+const rows = JSON.parse(readFileSync(process.argv[2], 'utf8'))
+  .filter(({ country, lat, lng }) => country === 'PH' && Math.max(decimals(lat), decimals(lng)) > 2);
 const times = new Map();
 for (const { name } of rows) times.set(name, (times.get(name) || 0) + 1);
 

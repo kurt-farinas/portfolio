@@ -20,3 +20,5 @@
 - Next: full suite, build, browser scripts, preview header, pictures, both attackers, screen check, click-through, PR.
 - Attack round 1: two serious findings, both reproduced and fixed with tests: a second press on Skip could answer the offer before it was drawn, and Shift+Tab left the dialog from the log. Tests added for the 5 and 25 km limits, real places across the Philippines, and a late spot after a new question.
 - Next: suite, browser scripts, click-through on the fixed build, a check of the fixes, screen check, pictures, PR.
+- Attack round 2: both fixes hold; one new serious finding, a wrong GeoNames row that named downtown Cebu City "Adlaon". `make-ph-towns.mjs` now leaves out the 40 rows with rounded coordinates (two decimals or fewer): 4,523 places, 1,273 shared, instead of the plan's 4,563 and 1,285. Town-hall tests expect exact names.
+- Next: suite and build again, screen check, pictures page, PR.

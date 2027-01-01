@@ -297,8 +297,8 @@ describe('finding the visitor', () => {
   it.each([
     // Town halls, from the far north to the far south and west.
     ['Basco', 20.449, 121.97], ['Baguio', 16.4134, 120.591], ['Cebu City', 10.293, 123.902], ['Davao', 7.0648, 125.608], ['Puerto Princesa', 9.739, 118.735], ['Bongao', 5.029, 119.773]
-  ])('names a real place in %s', async (_, latitude, longitude) => {
-    expect((await placeFacts(at(latitude, longitude, 20), null, loadPlaces()))[0].text).toMatch(/^found you: near /);
+  ])('names the right place at the town hall of %s', async (name, latitude, longitude) => {
+    expect(await texts(at(latitude, longitude, 20), null, loadPlaces())).toEqual([expect.stringMatching(new RegExp('^found you: near ' + name + '( City)?, give or take 20 m$'))]);
   });
 
   it('says which one when places share a name', async () => {
@@ -331,8 +331,8 @@ describe('finding the visitor', () => {
 
   it('ships the GeoNames list for the Philippines', async () => {
     const places = await loadPlaces();
-    expect(places).toHaveLength(4563);
-    expect(places.filter(place => place[3])).toHaveLength(1285);
+    expect(places).toHaveLength(4523);
+    expect(places.filter(place => place[3])).toHaveLength(1273);
     // Rizal Park, Manila: 14.5826, 120.9787.
     expect(nearestPlace(at(14.5826, 120.9787), places).km).toBeLessThan(2);
   });
