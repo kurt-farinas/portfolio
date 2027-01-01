@@ -28,6 +28,8 @@ Kurt's words (Jan 1 2027): "also can you make the duck better and the prank, mak
 - **Locked (Q1, Kurt Jan 1 2027, "A B"):** fix the wrong lines and add sharper true facts with no pop-up, AND exact location through the browser's own permission prompt. His pick is his yes to changing `geolocation=()` in `vercel.json` (and `tests/hosting.test.js`) so this site may ask; the merge question names it.
 - **Locked (Q2, Kurt Jan 1 2027, "A"):** the fake assistant act. The duck replies like a real AI ("Sure! To answer that, I just need to check a few things…"), comments on each fact as it reads the visitor, then asks whether they want to be found exactly, then the reveal (rubber duck). The privacy lesson shrinks to one line at the end.
 - **Locked (Q3, Kurt Jan 1 2027, "A"):** both ducks as one character. The desk duck gets a real rubber-duck shape (raised tail, wing bumps, a proper beak, a yellow that stays yellow in the warm light) and a small wobble when clicked, none with reduced motion. The prank window's duck gets bigger and changes face through the act (helpful, nosy, caught). Look options go to Kurt through the inbox.
+- **Locked (Q4 round 2, Kurt Jan 1 2027, "C"):** the debug duck: the bright rubber duck (#ffd84a body, #f08a24 beak, round-2 recipe below) in small round glasses; in the prank window a 24x24 pixel duck in the Kurt-OS icon style (black `--pix-k` outline, `--pix-*` colours) with helpful, nosy and caught faces, the glasses slipping down one pixel row when caught. Canvas board: R2C.
+- **Not decided:** the Impeccable skill update (v4.13.22). Do not update it; the inbox asks Kurt separately.
 - **Not approved:** sending the location to a map service for a street name. Proposal (mine, to confirm at approaches): name the nearest town from a list shipped with the site, so nothing is sent.
 
 ## Questions (one at a time, through the inbox)
@@ -50,7 +52,8 @@ Facing +z inside today's group (position [1.7, 4.07, -1.3], rotation y 0.35), wr
 - eyes: sphere r 0.02 at [±0.06, 0.4, 0.17] in `colors.noteInk`; glint r 0.007 at [±0.055, 0.41, 0.188], white
 - glasses (C): torus (0.034, 0.005) at [±0.06, 0.4, 0.18] rotation y ±0.5; bridge cylinder r 0.004 length 0.06 at [0, 0.405, 0.2] rotation z 90°
 - roughness: body 0.28 (rubber) to 0.45 (ivory), beak 0.35
-- Then: approaches, build size (minimal, balanced, hardened).
+- Q5 Approaches (asked Jan 1): how to name the place once the visitor allows location (see Handoff below).
+- Then: build size (minimal, balanced, hardened), then the plan.
 
 ## Still unclear
 
@@ -60,3 +63,12 @@ Facing +z inside today's group (position [1.7, 4.07, -1.3], rotation y 0.35), wr
 
 - Nothing stored or sent about visitors beyond the one lookup (Locked, DECISIONS.md).
 - The Professional side gets no prank (Locked).
+
+## Handoff for a fresh planner (written Jan 1 2027, planner-593 context full)
+
+- Card #593, column planning, blocked on Q5. Worktree `C:\xampp\htdocs\portfolio\.claude\worktrees\duck-593`, branch `feature/duck-593` (pushed; only this file). Canvas https://claude.ai/artifact/NnnRWqcL9VEyzJwCeCXaU1.
+- Settled: Q1 to Q4 above (all Locked). Kurt's words for the Handoff block: "also can you make the duck better and the prank, make it more accurate and better prank"; Q4 round 1: "make the duck match the look of portfolio".
+- Q5 as sent to Kurt: once the visitor allows location, how does the duck say where they are? A) a built-in list of towns and cities (GeoNames, free with a credit line in Credits; loaded only after the visitor allows, rough size 300 to 400 KB for the world) B) no town name: how far the browser's spot is from the IP guess and how exact it is C) A for the Philippines only (rough 50 to 150 KB), B elsewhere. Recommended C. Sizes are rough, not measured: measure before the plan.
+- Proposed parts (small parts, one PR and go-live question each), to confirm in the plan: 1) the facts: fix the wrong lines (connection 4g/10 Mbps, Windows 10 vs 11 via `userAgentData.getHighEntropyValues`, Brave, in-app browsers, IP city centre wording, referrer wording, memory as "at least"), add true ones with no pop-up (graphics card via WebGL, Android model, battery, screen size, VPN hint from IP timezone vs clock, time spent and hesitation before asking), and the location step behind the visitor's click with `geolocation=(self)` in vercel.json and tests/hosting.test.js; 2) the act: fake assistant script, one comment per fact, the "find you exactly?" offer, the reveal, one-line privacy lesson, the 24px pixel duck with three faces, still about 15 s plus the opt-in step, Skip and reduced motion kept; 3) the desk duck: round-2 recipe, glasses, a small wobble on click, none with reduced motion, demand rendering kept (MergeStatic stays inside an animated group).
+- Next steps: get Q5, ask build size, write the plan sections (feature-planner), attack the plan with both Opus attackers (it reads visitor data), show For your approval, then start builder-593 per the brief `C:\Users\Kurtong\.claude-pmpc\briefs\planner-593.md`.
+- Pictures live in `C:\Users\Kurtong\.claude-pmpc\jobs\a2a26621\tmp\shots\` (job folder; copy any the plan needs before this job is deleted).
