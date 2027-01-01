@@ -27,13 +27,17 @@ async function professional(theme, width, height) {
   await page.evaluate(() => document.fonts.ready);
   if (width !== 320) {
     const color = name => page.evaluate(name => { const probe = document.createElement('i'); probe.style.color = `var(${name})`; document.body.append(probe); const value = getComputedStyle(probe).color; probe.remove(); return value; }, name);
-    check(`${label} headline`, await style(page, '.studio-hero-name', ['fontSize', 'fontWeight']), [phone ? '40px' : '58px', '600']);
+    check(`${label} headline`, await style(page, '.studio-hero-name', ['fontSize', 'fontWeight', 'lineHeight', 'letterSpacing']), phone ? ['40px', '600', '41.6px', '-1.8px'] : ['58px', '600', '60.32px', '-2.61px']);
+    // As wide as in the approved pictures: 4 lines on a laptop, 5 on a phone.
+    check(`${label} headline lines`, Math.round((await page.locator('.studio-hero-name').boundingBox()).height), phone ? 208 : 241);
     for (const id of ['projects', 'timeline', 'skills', 'awards']) {
-      check(`${label} #${id} title`, await style(page, `#${id} h2`, ['fontSize', 'fontWeight']), [phone ? '30px' : '40px', '600']);
+      check(`${label} #${id} title`, await style(page, `#${id} h2`, ['fontSize', 'fontWeight', 'lineHeight', 'letterSpacing']), phone ? ['30px', '600', '32.4px', '-1.2px'] : ['40px', '600', '43.2px', '-1.6px']);
+      const gap = await page.locator(`#${id}`).evaluate(el => el.querySelector('h2').getBoundingClientRect().top - el.previousElementSibling.querySelector('.studio-container').getBoundingClientRect().bottom);
+      check(`${label} #${id} real gap to the section before it`, Math.round(gap), phone ? 72 : 112);
       check(`${label} #${id} space above`, await style(page, `#${id}`, ['paddingTop']), [phone ? '72px' : '112px']);
     }
     check(`${label} intro space above`, await style(page, '#about', ['paddingTop']), [phone ? '36px' : '48px']);
-    check(`${label} intro text`, await style(page, '.studio-about-copy p', ['fontSize']), [phone ? '17px' : '19px']);
+    check(`${label} intro text`, await style(page, '.studio-about-copy p', ['fontSize', 'lineHeight', 'maxWidth']), phone ? ['17px', '27.2px', '578px'] : ['19px', '30.4px', '646px']);
     const resume = '.studio-profile-resume';
     check(`${label} Résumé colours`, await style(page, resume, ['backgroundColor', 'color']), [await color('--ink'), await color('--paper')]);
     const { height: tall } = await page.locator(resume).boundingBox();
@@ -41,11 +45,14 @@ async function professional(theme, width, height) {
     const none = 'rgba(0, 0, 0, 0)', line = await color('--border');
     check(`${label} menu outline`, await style(page, '.studio-navbar', phone ? ['borderBottomColor', 'borderBottomWidth'] : ['borderTopColor', 'borderRightColor']), phone ? [line, '1px'] : [none, none]);
     check(`${label} Switch to Creative outline`, await style(page, '.studio-navbar .studio-back-to-os', ['borderTopColor']), [none]);
+    if (!phone) check(`${label} Contact me outline`, await style(page, '.studio-navbar .studio-sidebar-actions .studio-action', ['borderTopColor']), [none]);
     // A section link lands with its title near the top, under the phone's bar (72px), as it did before the extra space.
-    await page.goto('about:blank'); await page.goto(base + '/#timeline');
-    await expect.poll(async () => (await page.locator('#timeline h2').boundingBox()).y, { timeout: 5000 }).toBeLessThan(400).catch(() => {});
-    const { y } = await page.locator('#timeline h2').boundingBox();
-    check(`${label} Career link lands with its title 90 to 130px from the top (${Math.round(y)}px)`, y >= 90 && y <= 130, true);
+    for (const id of ['projects', 'timeline', 'skills', 'awards']) {
+      await page.goto('about:blank'); await page.goto(`${base}/#${id}`);
+      const top = async () => Math.round((await page.locator(`#${id} h2`).boundingBox()).y);
+      await expect.poll(top, { timeout: 4000 }).toBe(108).catch(() => {});
+      check(`${label} link to #${id}: title from the top`, await top(), 108);
+    }
   }
   check(`${label} sideways scroll`, await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
   await page.context().close();
@@ -59,11 +66,12 @@ async function creative(path, theme, width, height) {
     await expect(page.locator('html')).not.toHaveAttribute('data-mode', 'classic');
     return page;
   }));
-  // Late images and fonts settle within a few tries; a changed style never matches.
+  // Late images and fonts settle within a few tries; a changed style never matches. App photos are masked
+  // (their place and size still count): the browser may smooth the same photo differently on each load.
   let same = false;
   for (let tries = 0; !same && tries < 10; tries++) {
     if (tries) await pages[0].waitForTimeout(500);
-    const [now, before] = await Promise.all(pages.map(page => page.screenshot({ animations: 'disabled' })));
+    const [now, before] = await Promise.all(pages.map(page => page.screenshot({ animations: 'disabled', mask: [page.locator('.desktop-app-scroll img')] })));
     same = now.equals(before);
   }
   check(`Creative ${path} ${width} ${theme} same picture as the baseline`, same, true);
@@ -72,7 +80,7 @@ async function creative(path, theme, width, height) {
 try {
   const sizes = [[1440, 900], [390, 844]], themes = ['dark', 'light'];
   await Promise.all(themes.flatMap(theme => [...sizes, [320, 740]].map(size => professional(theme, ...size))));
-  if (baseline) for (const path of ['/', '/#about', '/#timeline', '/#skills']) await Promise.all(themes.flatMap(theme => sizes.map(size => creative(path, theme, ...size))));
+  if (baseline) for (const path of ['/', '/#about', '/#timeline', '/#skills', '/#awards', '/projects']) await Promise.all(themes.flatMap(theme => sizes.map(size => creative(path, theme, ...size))));
   else console.log('NOT CHECKED: the Creative side (set PORTFOLIO_BASELINE_URL to a preview of main).');
   if (failures.length) { console.error(failures.join('\n')); process.exitCode = 1; }
   else console.log('Professional sizes and spacing verified at 1440, 390 and 320 in both themes' + (baseline ? '; Creative pictures are unchanged.' : '.'));

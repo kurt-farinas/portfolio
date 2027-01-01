@@ -61,7 +61,7 @@
 /* One filled action; the menu and its buttons keep their place and size without an outline. */
 :root[data-mode='classic'] .studio-hero .studio-profile-resume { padding: 8px 22px; border-color: var(--ink); border-radius: 999px; background: var(--ink); color: var(--paper); }
 :root[data-mode='classic'] .studio-hero .studio-profile-resume:is(:hover, :active) { border-color: var(--muted); background: var(--muted); color: var(--paper); }
-:root[data-mode='classic'] .studio-navbar :is(.studio-back-to-os, .studio-sidebar-actions .studio-action):not(:hover) { border-color: transparent; background: transparent; }
+:root[data-mode='classic'] .studio-navbar :is(.studio-back-to-os, .studio-sidebar-actions .studio-action):not(:hover, :active) { border-color: transparent; background: transparent; }
 @media (min-width: 1100px) { :root[data-mode='classic'] .studio-navbar { border-color: transparent; } }
 @media (max-width: 760px) {
   :root[data-mode='classic'] { --pro-hero: 2.5rem; --pro-title: 1.875rem; --pro-section-gap: 72px; --pro-about-gap: 36px; --pro-lead: 1.0625rem; }
