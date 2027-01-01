@@ -35,7 +35,7 @@ function ContactDialog({ open, onClose }) {
   return <dialog ref={dialogRef} className="studio-contact-dialog" aria-labelledby="contact-title" onCancel={event => { event.preventDefault(); onClose(); }} onClick={event => { if (event.target === dialogRef.current) onClose(); }}>
     <form className="studio-contact-card" onSubmit={openGmailDraft}>
       <button className="modal-close" type="button" aria-label="Close contact form" onClick={onClose}><NavIcon path="m6 6 12 12M6 18 18 6" /></button>
-      <p className="modal-badge">GET IN TOUCH</p>
+      <p className="modal-badge">Get in touch</p>
       <h2 className="modal-title" id="contact-title">Send me a message</h2>
       <p className="studio-contact-help">Your message will open as a draft in Gmail, ready for you to send.</p>
       <label className="studio-contact-field">Your name<input name="name" autoComplete="name" required maxLength="120" /></label>

@@ -1,3 +1,30 @@
+## 2027-01-01 18:50 — f73794e — Professional side: bigger titles, more space and normal-word labels in the project, résumé and contact windows (PR #35, part 3 of 3)
+- By: Claude Code (planner-592b), requested by Kurt Fariñas (yes via inbox, A)
+- Card: #592
+- Code: 22fe864 → f73794e (merge of PR #35, feature/premium-592-windows; reviewed at 8f6d00c; also carries part 2's deploy log)
+- Migrations: none
+- Backup: none (static site; roll back by reverting PR #35 or redeploying 22fe864 in Vercel)
+- Data changes: none
+- Verified: Vercel deployment succeeded on f73794e. Read-only checks on https://kurt-farinas-portfolio.vercel.app, before and after, headless Chromium at 1440×900 and 390×844: /, /projects and /professional return 200 with no console or page errors, /resume.pdf downloads. After: new build index-rqz7Ecea.js (was index-Yshvj_U9.js); `scripts/verify-pro-craft.mjs` against the live site passes at 1440, 390 and 320 in both themes, the three dialogs included (opened and closed with Escape; the contact form was never sent). Not checked on live: a real phone, the PDF inside the résumé window, the Creative picture comparison (checked against main on the built site before the merge).
+
+## 2027-01-01 18:14 — 22fe864 — Professional side: labels in normal words, bigger project and career rows (PR #34, part 2 of 3)
+- By: Claude Code (planner-592b), requested by Kurt Fariñas (yes via inbox, A)
+- Card: #592
+- Code: ae7eb80 → 22fe864 (merge of PR #34, feature/premium-592-labels; reviewed at ec81b5e; also carries part 1's deploy log)
+- Migrations: none
+- Backup: none (static site; roll back by reverting PR #34 or redeploying ae7eb80 in Vercel)
+- Data changes: none
+- Verified: Vercel deployment succeeded on 22fe864. Read-only checks on https://kurt-farinas-portfolio.vercel.app, before and after, headless Chromium at 1440×900 and 390×844: /, /projects and /professional return 200 with no console or page errors, /resume.pdf downloads. After: new build index-Yshvj_U9.js (was index-C70QLxXT.js); `scripts/verify-pro-craft.mjs` against the live site passes at 1440, 390 and 320 in both themes (labels "Public page", "Current role", "Sep 16, 2026 – present"; row sizes). Not checked on live: a real phone, the Creative picture comparison (checked against main on the built site before the merge).
+
+## 2027-01-01 17:34 — ae7eb80 — Professional side: bigger type and more space (PR #33, part 1 of 3)
+- By: Claude Code (planner-592b), requested by Kurt Fariñas (yes via inbox Q534 A)
+- Card: #592
+- Code: 219efeb → ae7eb80 (merge of PR #33, feature/premium-592; reviewed at a242392)
+- Migrations: none
+- Backup: none (static site; roll back by reverting PR #33 or redeploying 219efeb in Vercel)
+- Data changes: none
+- Verified: Vercel deployment succeeded on ae7eb80. Read-only checks on https://kurt-farinas-portfolio.vercel.app, before and after, headless Chromium at 1440×900 and 390×844: /, /projects and /professional return 200 with no console or page errors, /resume.pdf downloads. After: new build index-C70QLxXT.js (was index-R2L1THO2.js); the Professional headline is 58px on a laptop and 40px on a phone (was 32px and 26px); `scripts/verify-pro-craft.mjs` against the live site passes at 1440, 390 and 320 in both themes. Not checked on live: a real phone, the Creative picture comparison (checked against main on the built site before the merge).
+
 ## 2026-12-31 02:44 — e27b751 — Notes clean-up: feature details moved out of AGENTS.md, commit/push/PR need no approval (PR #31)
 - By: Claude Code (inbox), requested by Kurt Fariñas (yes via inbox Q457 A)
 - Card: #571, #572
