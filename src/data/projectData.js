@@ -80,7 +80,7 @@ export const projectDetails = {
     ticketId: "PMPC · Inherited Website",
     roleTag: "Maintenance & Development",
     browserStatus: "DEPLOYED IMPROVEMENTS",
-    badge: "Inherited Website · Management",
+    badge: "Inherited Website · Contributor",
     cardSummary: "Shared stock counting, a faster till that also sells offline, and closing totals that add up, for a cooperative's store.",
     desc: "Contributions: since September 16, 2026 (ongoing). An inherited system: this covers my work, not the whole application.",
     caseStudy: {
@@ -108,7 +108,7 @@ export const projectDetails = {
   },
   pmpcWorkforce: {
     decisionSummary: "Pay hours straight from the time records, and ask about anything missing or wrong. Every question is answered before the payroll is final.",
-    resultSummary: "Preparing payroll went from a full day to about 1 to 2 hours, checking hours and absences included.",
+    resultSummary: "Preparing payroll went from a full day to about 1 to 2 hours with the earlier payroll pages, checking hours and absences included.",
     id: "pmpc-workforce",
     title: "PMPC WorkForce / DTR",
     ticketId: "PMPC · Inherited System",
@@ -122,7 +122,7 @@ export const projectDetails = {
       decision: "Pay hours straight from the time records, and ask about anything missing or wrong. Every question is answered before the payroll is final.",
       implementation: "The server computes every amount, and a finished payroll keeps its figures. The newest version is one page shaped like the office's Excel sheet, with missing items in yellow. A day corrected after it was paid is asked about in the next payroll.",
       tradeoffs: "The one-page payroll went live in late December and has not run a real payroll yet; most other new pages are not yet checked with a real sign-in. The pay rules follow the office's accountant; no outside body has certified them.",
-      result: "A full day of payroll work became about 1 to 2 hours, checking hours and absences included."
+      result: "A full day of payroll work became about 1 to 2 hours with the earlier payroll pages, checking hours and absences included."
     },
     highlights: [
       "Payroll: one page like the Excel, missing items in yellow, a 13th month page, Excel files and payslips.",
@@ -150,6 +150,7 @@ export const projectDetails = {
     stamp: "98/100 OJT Rating (342 Hrs)",
     roleTag: "Frontend Ownership",
     statusBadge: "<span class=\"status-dot-amber\"></span> Delivered to Division Office",
+    browserStatus: "DELIVERED",
     badge: "DepEd OJT · Frontend Owner",
     desc: "I built all the screens; Denver Ballesteros built the backend.",
     cardSummary: "DepEd leave forms, moved from paper to the web. I built all the screens; Denver Ballesteros built the backend.",
@@ -183,6 +184,7 @@ export const projectDetails = {
     stamp: "Laravel 12 Rebuild",
     roleTag: "Solo Full-Stack Developer",
     statusBadge: "<span class=\"status-dot-green\"></span> Live Demo",
+    browserStatus: "LIVE DEMO",
     badge: "Solo Full-Stack",
     cardSummary: "My thesis: a gym system for admins, trainers and members. I built it alone, then rebuilt it on Laravel 12 for better security.",
     desc: "My thesis, built alone. The rebuild is a demo with made-up data.",
@@ -218,11 +220,12 @@ export const projectDetails = {
     ticketId: "Civic Portal · Co-built",
     stamp: "Live · Independent Civic Site",
     roleTag: "Frontend Co-Developer",
-    badge: "Co-built · Frontend Lead",
+    badge: "Co-built · Frontend Co-Developer",
     browserStatus: "LIVE SITE",
     cardSummary: "A live city guide in English and Filipino for San Jose City, Nueva Ecija, co-built with Denver Ballesteros.",
     desc: "Co-built with Denver Ballesteros since October 29, 2026, and I'm still improving it.",
-    websiteUrl: "https://sanjose.betternuevaecija.org/",
+    // Down since January 2, 2027 (card #597); put this line back when the site answers again:
+    // websiteUrl: "https://sanjose.betternuevaecija.org/",
     codeUrl: "https://github.com/denver6000/bettersanjosecity-ne",
     caseStudy: {
       problem: "City services, taxes and contacts were spread across separate pages, with no English and Filipino version in one place.",
@@ -268,51 +271,41 @@ export const timelineData = [
     isFeatured: true
   },
   {
+    id: 2,
+    date: "FEB – MAR 2026",
+    title: "Software Developer Intern (OJT) | DepEd San Jose",
+    desc: "342 hours of internship. Built all the screens of the leave form system in React and Inertia.js, for three approval roles. Denver Ballesteros built the Laravel backend.",
+    badge: "98/100 OJT RATING",
+    isFeatured: true
+  },
+  {
     id: 1,
     date: "SEP 2022 – JUL 2026",
     title: "BS Computer Science | STI College San Jose",
     desc: "Coursework included software engineering, database architecture, and object-oriented programming. Thesis: gym system, defended Nov 2025.",
     badge: "PRESIDENTIAL LIST (2022)",
     isFeatured: true
-  },
-  {
-    id: 2,
-    date: "FEB - MAR 2026 (342 HOURS)",
-    title: "Software Developer Intern (OJT) | DepEd San Jose",
-    desc: "Built all the screens of the leave form system in React and Inertia.js, for three approval roles. Denver Ballesteros built the Laravel backend.",
-    badge: "98/100 OJT RATING",
-    isFeatured: true
   }
 ];
 
 export const awardsData = [
   {
-    id: "thinkquest-champ",
-    title: "ThinkQuest Champion | Tagisan ng Talino",
-    issuer: "STI College San Jose · School Level · Mar 2025",
-    category: "Academic Competition",
-    isChampion: true
-  },
-  {
     id: "alumni-president",
     title: "Alumni President | Batch 2026 Graduates",
     issuer: "STI College San Jose · Batch 2026",
-    category: "Leadership",
-    isChampion: false
+    category: "Leadership"
   },
   {
     id: "cisco-cyber",
     title: "Introduction to Cybersecurity",
     issuer: "Cisco Networking Academy · Sep 2025",
-    category: "Industry Certification",
-    isChampion: false
+    category: "Industry Certification"
   },
   {
     id: "java-oracle",
     title: "Java Fundamentals | Terms 1 & 2",
     issuer: "Oracle Academy · 2023",
-    category: "Technical Certification",
-    isChampion: false
+    category: "Technical Certification"
   }
 ];
 
@@ -355,7 +348,7 @@ export const certificatesData = [
   {
     id: "aidev-all-four",
     title: "Fundamentals of AI-Driven Development",
-    issuer: "AI Dev PH (Discord community) · All four courses",
+    issuer: "AI Dev PH (Discord community) · All four courses · Issued to my username, kosaki",
     date: "Oct 19, 2026",
     image: "/images/certificates/ai-dev-ph-all-four.png",
     alt: "AI Dev PH certificate of completion for completing all four AI Dev PH courses, issued to the kosaki account",

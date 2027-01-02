@@ -58,6 +58,8 @@ export default function ProjectModal() {
     if (Math.abs(x) > 40 && Math.abs(x) > Math.abs(y) * 1.5) setActiveSlideIndex(step(x < 0 ? 1 : -1));
   };
 
+  const address = project.websiteUrl || project.demoUrl;
+
   return (
     <div
       className="modal-overlay active"
@@ -101,7 +103,7 @@ export default function ProjectModal() {
         {slides.length > 0 && <div id="modalViewScreens">
             <div className="screenshot-carousel" data-project={project.id} onKeyDown={handleKeyDown}>
               <BrowserChrome
-                label={`${project.id}-case-study.local`}
+                label={address && new URL(address).hostname}
                 statusLabel={project.browserStatus}
               />
               {many && (

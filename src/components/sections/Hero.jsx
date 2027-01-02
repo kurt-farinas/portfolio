@@ -11,7 +11,7 @@ export default function Hero() {
         <div className="studio-profile-row">
           <PortfolioImage src="/images/kurt-farinas-profile.png" alt="Kurt Fariñas" className="studio-profile-photo" loading="eager" />
           <div><p className="studio-profile-name">Kurt Fariñas</p><p className="studio-hero-role">{portfolioProfile.role}</p></div>
-          <a href={portfolioProfile.resume} target="_blank" rel="noopener noreferrer" className="studio-action studio-action-outline studio-profile-resume">Resume</a>
+          <a href={portfolioProfile.resume} target="_blank" rel="noopener noreferrer" className="studio-action studio-action-outline studio-profile-resume">Résumé</a>
         </div>
         <h1 className="studio-hero-name">{portfolioProfile.statement}</h1>
         <nav className="studio-hero-actions studio-hero-socials" aria-label="Contact and profiles">

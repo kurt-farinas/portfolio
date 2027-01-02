@@ -8,7 +8,10 @@ import { useTheme } from '../../context/ThemeContext';
 import { useOptionalDesktopWorkspace } from '../../context/DesktopWorkspaceContext';
 import useDialogFocus from './useDialogFocus';
 import { useAsk } from './AskOverlay';
-import { awardsData } from '../../data/projectData';
+import { awardsData, certificatesData } from '../../data/projectData';
+
+// ThinkQuest is told once, with its certificate; search still finds it by name.
+const honors = [certificatesData.find(item => item.id === 'thinkquest-champion'), ...awardsData];
 
 export default function CommandPalette() {
   const {
@@ -80,7 +83,7 @@ export default function CommandPalette() {
       id: 'jump-awards',
       group: 'Navigation',
       title: 'Open Recognition',
-      subtitle: [...awardsData.map(award => award.title.split(' | ')[0]), ...new Set(awardsData.map(award => award.issuer.split(' · ')[0]))].join(', '),
+      subtitle: [...honors.map(award => award.title.split(' | ')[0]), ...new Set(honors.map(award => award.issuer.split(' · ')[0]))].join(', '),
       icon: 'award',
       shortcut: 'W',
       handler: () => openApplication('recognition')
