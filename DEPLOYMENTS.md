@@ -1,4 +1,4 @@
-## 2027-01-02 19:45 — c63dc01 — No intro text under the headline (PR #52)
+## 2027-01-02 19:36 — c63dc01 — No intro text under the headline (PR #52)
 - By: Claude Code (fix-598), requested by Kurt Fariñas (yes via inbox, A)
 - Card: #598
 - Code: 9b9bfbb → c63dc01 (merge of PR #52, fix/intro-598; reviewed at 79b559d)
