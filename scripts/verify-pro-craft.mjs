@@ -132,7 +132,7 @@ async function dialogs(theme, width, height) {
 
 const openVerve = page => page.getByRole('button', { name: 'Open case study: Verve', exact: true }).click();
 const openVerveHeaders = async page => { await openVerve(page); await page.locator('.modal-list').evaluate(el => el.scrollIntoView({ block: 'end', behavior: 'instant' })); };
-const openResume = page => page.getByRole('button', { name: 'Open accessible résumé preview' }).click();
+const openResume = page => page.getByRole('button', { name: 'Read résumé here' }).click();
 
 // The Creative apps keep their capitals.
 async function creativeWords(width, height) {

@@ -97,7 +97,7 @@ try {
     await page.keyboard.press('Escape');
     await page.goto(base + '/#resume');
     await expect(active.locator('a[download]')).toHaveAttribute('href', '/resume.pdf');
-    await active.getByRole('button', { name: 'Open accessible résumé preview' }).click();
+    await active.getByRole('button', { name: 'Read résumé here' }).click();
     await expect(page.locator('#resumeModal')).toBeVisible();
     await page.keyboard.press('Escape');
     await page.goto(base + '/#contact');

@@ -12,3 +12,5 @@
 - Done: Part 2a (words and facts) built on feature/phone-review-597-words; narrow tests green.
 - Next: attack, full checks, pictures, PR.
 - Done: attack round 1 (résumé window title, payroll card sentence, San Jose status, résumé PDF); tests first.
+- Done: Part 2a live (PR #58). Part 2b (Creative words, first-visit words, résumé file name) built on feature/phone-review-597-creative-words; tests first.
+- Next: full checks, pictures, PR.

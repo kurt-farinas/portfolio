@@ -40,7 +40,7 @@ export default function CommandPalette() {
 
   const commands = useMemo(() => [
     ...(desktopWorkspace ? [desktopWorkspace.classicMode
-      ? { id: 'switch-side', group: 'Navigation', title: 'Switch to Creative', subtitle: 'My 3D retro desk: Kurt-OS, games and life after hours', icon: 'code', handler: () => desktopWorkspace.exitClassic() }
+      ? { id: 'switch-side', group: 'Navigation', title: 'Switch to Creative', subtitle: `My ${desktopWorkspace.canUse3D || desktopWorkspace.roomPicture ? '3D retro desk' : 'retro desk'}: Kurt-OS, games and life after hours`, icon: 'code', handler: () => desktopWorkspace.exitClassic() }
       : { id: 'switch-side', group: 'Navigation', title: 'Switch to Professional', subtitle: 'Projects, experience and résumé on plain pages', icon: 'briefcase', handler: () => desktopWorkspace.enterClassic() }] : []),
     ...(desktopWorkspace?.apps.filter(app => ['my-computer', 'kurtordle', 'bugsweeper', 'bughunter', 'terminal', 'credits'].includes(app.id)).map(app => ({ id: 'app-' + app.id, group: 'Portfolio extras', title: 'Open ' + app.label, subtitle: app.description, icon: 'code', handler: () => openApplication(app.id) })) || []),
     {
@@ -252,7 +252,7 @@ export default function CommandPalette() {
             ref={inputRef}
             type="text"
             className="cmd-palette-input"
-            placeholder="Type a command or search (e.g. projects, resume, theme)..."
+            placeholder="Type a command or search (e.g. projects, résumé, theme)..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             role="combobox"

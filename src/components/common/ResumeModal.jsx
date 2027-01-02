@@ -64,7 +64,7 @@ export default function ResumeModal() {
             <button
               type="button"
               className="modal-close"
-              aria-label="Close resume modal"
+              aria-label="Close résumé modal"
               onClick={closeResumeModal}
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
