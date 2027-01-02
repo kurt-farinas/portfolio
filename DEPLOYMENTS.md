@@ -1,3 +1,12 @@
+## 2027-01-02 19:48 — 29d6e04 — Résumé without the line about AI (PR #54)
+- By: Claude Code (fix-598), requested by Kurt Fariñas (yes via inbox, A)
+- Card: #598
+- Code: c63dc01 → 29d6e04 (merge of PR #54, fix/resume-598; reviewed at 0783bb8)
+- Migrations: none
+- Backup: none (no database)
+- Data changes: none
+- Verified: Vercel deployment succeeded; / and /resume.pdf return 200; the live file is byte for byte the reviewed one and no longer has the sentence.
+
 ## 2027-01-02 19:36 — c63dc01 — No intro text under the headline (PR #52)
 - By: Claude Code (fix-598), requested by Kurt Fariñas (yes via inbox, A)
 - Card: #598
