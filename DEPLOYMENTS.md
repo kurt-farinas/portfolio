@@ -1,3 +1,12 @@
+## 2027-01-02 19:02 — 583114f — Back closes what is open (PR #48, part 1a)
+- By: Claude Code (builder-597p), requested by Kurt Fariñas (yes via inbox Q570 A)
+- Card: #597
+- Code: 6978ed9 → 583114f (merge of PR #48, feature/phone-review-597; reviewed at 2446ff2)
+- Migrations: none
+- Backup: none (no database)
+- Data changes: none
+- Verified: Vercel production deployment succeeded; /, /projects, /professional and /resume.pdf return 200. In headless Chrome at 393 x 852 (both sides) and 1440 x 900 (Professional): with a story and its picture open, one Back left the site before; after, the first Back closes the picture, the second the story, and the page stays. Home opens at 393 (Professional) and 1440 (Creative). No console or page errors after.
+
 ## 2027-01-02 07:53 — b6f65db — Ask the Duck: find you exactly, with the browser's own location prompt (PR #45, part 3 of 4)
 - By: Claude Code (planner-593c, built by builder-593), requested by Kurt Fariñas (yes via inbox, A)
 - Card: #593
