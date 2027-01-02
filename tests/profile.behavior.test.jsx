@@ -30,7 +30,7 @@ describe('Profile introduction and original imagery', () => {
     expect(host.querySelector('.studio-hero-description')).toBeNull();
     expect(host.querySelector('[aria-label="GitHub profile"] svg')).not.toBeNull();
     expect(host.querySelector('[aria-label="LinkedIn profile"] svg')).not.toBeNull();
-    expect(host.querySelector('[aria-label="Copy email address"] svg')).not.toBeNull();
+    expect([...host.querySelectorAll('button')].find(item => item.textContent === 'Copy email').querySelector('svg')).not.toBeNull();
   });
   it('renders original screenshots with their original dimensions in any scheme', async () => {
     document.documentElement.dataset.theme = 'dark';

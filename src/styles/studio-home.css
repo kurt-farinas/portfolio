@@ -10,6 +10,7 @@
 .studio-hero-actions { margin-top: 20px; }
 .studio-hero-socials { gap: 4px; }
 .studio-hero-socials :is(a, button) { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--ink); }
+.studio-hero-socials .studio-copy-email { gap: 8px; width: auto; padding-inline: 12px; font-size: var(--type-small); }
 .studio-hero-socials svg { width: 20px; height: 20px; }
 .studio-hero-socials :is(a, button):hover { background: var(--surface-soft); }
 .studio-section { padding-block: var(--section-inset); scroll-margin-top: 88px; }
@@ -57,6 +58,16 @@
   .studio-section { padding-block: var(--section-inset-mobile); }
   .studio-skill-row { grid-template-columns: minmax(86px, 0.38fr) minmax(0, 1fr); gap: 12px; }
 }
+.studio-profile-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.studio-profile-contact { font-size: var(--type-small); }
+.studio-project-role { margin-top: 4px; font-size: var(--type-small); font-weight: 600; }
+.studio-project-summary { margin-top: 4px; color: var(--muted); font-size: var(--type-case-body); line-height: 1.5; }
+@media (min-width: 761px) {
+  /* A last card without a neighbour takes the whole row: picture left, words right, at the size of the others. */
+  .studio-project:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-4); align-items: center; }
+}
+@media (min-width: 1100px) { .studio-profile-contact { display: none; } } /* The sidebar has it. */
+@media (max-width: 760px) { .studio-profile-actions { margin-left: 0; } }
 .studio-cert-heading { margin-top: 56px; font-size: 1.15rem; }
 .studio-cert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 28px 24px; margin: 20px 0 0; padding: 0; list-style: none; }
 .studio-cert { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
@@ -67,3 +78,7 @@
 .studio-cert-meta p { margin-top: 6px; font-size: var(--type-case-body); color: var(--muted); }
 .studio-cert-meta .studio-cert-date { font-size: var(--type-label); }
 .studio-cert-verify { display: inline-flex; align-items: center; min-height: 44px; margin-top: 2px; font-size: var(--type-small); font-weight: 600; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 760px) {
+  .studio-cert-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+  .studio-cert:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 16px; }
+}

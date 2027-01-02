@@ -409,3 +409,8 @@
 .desktop-app-scroll .studio-cert { padding: 12px; border: 2px groove var(--retro-etch); }
 .desktop-app-scroll .studio-cert-open { border: 2px solid; border-color: var(--retro-edge) var(--retro-highlight) var(--retro-highlight) var(--retro-edge); background: var(--paper); }
 .desktop-app-scroll .studio-cert-grid { gap: 14px; }
+/* The smallest phones: with the group box around each, two per row would split words. */
+@media (max-width: 374px) {
+  .desktop-app-scroll .studio-cert-grid { grid-template-columns: minmax(0, 1fr); }
+  .desktop-app-scroll .studio-cert:last-child:nth-child(odd) { display: flex; }
+}

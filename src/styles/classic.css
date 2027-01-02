@@ -45,14 +45,16 @@
   min-height: 44px; padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--radius-control);
   background: var(--surface); color: var(--ink); font: 600 var(--type-small)/1.2 var(--font-body); cursor: pointer;
 }
+@media (max-width: 359px) { .studio-nav-inner .studio-back-long { display: none; } }
 .studio-back-to-os:hover { background: var(--surface-soft); border-color: var(--muted); }
 
 /* Type and spacing of the Professional pages (card #592). scripts/verify-pro-craft.mjs pins the numbers. */
 :root[data-mode='classic'] { --pro-hero: 3.625rem; --pro-title: 2.5rem; --pro-section-gap: 112px; --pro-about-gap: 48px; --pro-row-title: 1.375rem; --pro-row-gap: 56px; }
-:root[data-mode='classic'] .studio-hero-name { margin-top: 36px; max-width: 21ch; font-size: var(--pro-hero); font-weight: 600; line-height: 1.04; letter-spacing: -0.045em; }
+:root[data-mode='classic'] .studio-hero-name { margin-top: 36px; max-width: 21ch; font-size: var(--pro-hero); font-weight: 600; line-height: 1.04; letter-spacing: -0.045em; text-wrap: balance; }
 /* A link to a section still lands with its title 108px from the top: the bigger gap above it scrolls past. */
 :root[data-mode='classic'] .studio-section { padding-block: var(--pro-section-gap) 0; scroll-margin-top: calc(108px - var(--pro-section-gap)); }
 :root[data-mode='classic'] .studio-hero + .studio-section { --pro-section-gap: var(--pro-about-gap); }
+:root[data-mode='classic'] .studio-award:last-child:nth-child(odd) { grid-column: 1 / -1; }
 :root[data-mode='classic'] .studio-recognition { padding-bottom: var(--section-inset); }
 :root[data-mode='classic'] .studio-section h2 { font-size: var(--pro-title); font-weight: 600; line-height: 1.08; letter-spacing: -0.04em; }
 :root[data-mode='classic'] .studio-stack-heading { padding-bottom: 20px; }
@@ -74,9 +76,12 @@
 :root[data-mode='classic'] .studio-contact-help { margin-bottom: 8px; }
 :root[data-mode='classic'] .studio-contact-actions { margin-top: 8px; }
 /* One filled action; the menu and its buttons keep their place and size without an outline. */
-:root[data-mode='classic'] .studio-hero .studio-profile-resume { padding: 8px 22px; border-color: var(--ink); border-radius: 999px; background: var(--ink); color: var(--paper); }
-:root[data-mode='classic'] .studio-hero .studio-profile-resume:is(:hover, :active) { border-color: var(--muted); background: var(--muted); color: var(--paper); }
+:root[data-mode='classic'] .studio-hero .studio-profile-actions .studio-action { padding: 8px 22px; border-radius: 999px; }
+:root[data-mode='classic'] .studio-hero .studio-profile-resume, :root[data-mode='classic'] .studio-mobile-menu .studio-sidebar-actions .studio-action { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+:root[data-mode='classic'] :is(.studio-hero .studio-profile-resume, .studio-mobile-menu .studio-sidebar-actions .studio-action):is(:hover, :active) { border-color: var(--muted); background: var(--muted); color: var(--paper); }
 :root[data-mode='classic'] .studio-navbar :is(.studio-back-to-os, .studio-sidebar-actions .studio-action):not(:hover, :active) { border-color: transparent; background: transparent; }
+/* In line with the menu items under it. */
+:root[data-mode='classic'] .studio-nav-desktop .studio-sidebar-actions .studio-action { justify-content: flex-start; padding-inline: 12px; }
 @media (min-width: 1100px) { :root[data-mode='classic'] .studio-navbar { border-color: transparent; } }
 @media (max-width: 760px) {
   :root[data-mode='classic'] { --pro-hero: 2.5rem; --pro-title: 1.875rem; --pro-section-gap: 72px; --pro-about-gap: 36px; --pro-row-title: 1.25rem; --pro-row-gap: 40px; }

@@ -14,3 +14,5 @@
 - Done: attack round 1 (résumé window title, payroll card sentence, San Jose status, résumé PDF); tests first.
 - Done: Part 2a live (PR #58). Part 2b (Creative words, first-visit words, résumé file name) built on feature/phone-review-597-creative-words; tests first.
 - Next: full checks, pictures, PR.
+- Done: Part 2b live (PR #60). Part 3 (the Professional home on phones) built on feature/phone-review-597-home; tests first.
+- Next: attack, full checks, pictures, PR.

@@ -78,9 +78,62 @@ describe('Fewer words', () => {
     await mount('/', true);
     expect(host.querySelector('.studio-profile-resume').textContent).toBe('Résumé');
     expect(host.innerHTML).not.toMatch(/\bResume\b/);
-    await click(button('View Résumé CV'));
+    await act(async () => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true })));
+    await click(host.querySelector('#command-action-resume'));
     expect(host.querySelector('#resumeModal .modal-title').textContent).toBe('Kurt Fariñas · Résumé');
     expect(host.innerHTML).not.toMatch(/\bResume\b/);
+  });
+
+  it('597: each project card on the home page says the role and one sentence', async () => {
+    await mount('/', true);
+    const cards = [...host.querySelectorAll('.studio-project')].map(card => [...card.querySelectorAll('.studio-project-role, .studio-project-summary')].map(item => item.textContent));
+    expect(cards).toEqual([
+      ['Frontend and UI/UX Developer', 'The front page, feed, chats and profiles of a live social network, checked on phone sizes.'],
+      ['Maintenance & Improvements', "Safer corrections, petty cash that no longer gets stuck, and reports straight from a cooperative's accounting system."],
+      ['Maintenance & Improvements', "Attendance, leave, overtime and payroll for a cooperative's staff."],
+      ['Maintenance & Development', "Shared stock counting, a faster till that also sells offline, and closing totals that add up, for a cooperative's store."],
+      ['Frontend Co-Developer', 'A live city guide in English and Filipino for San Jose City, Nueva Ecija, co-built with Denver Ballesteros.'],
+      ['Solo Full-Stack Developer', 'My thesis: a gym system for admins, trainers and members.'],
+      ['Frontend Ownership', 'DepEd leave forms, moved from paper to the web.']
+    ]);
+    // The link's short name replaces its content for screen readers, so the role and the sentence are its description.
+    const first = host.querySelector('.studio-project');
+    expect(first.getAttribute('aria-label')).toBe('Read about Verve');
+    expect(first.getAttribute('aria-describedby').split(' ').map(id => document.getElementById(id).textContent)).toEqual(cards[0]);
+  });
+
+  it('597: Contact me sits beside Résumé on the Professional home and opens the form', async () => {
+    await mount('/', true);
+    const actions = host.querySelector('.studio-hero .studio-profile-actions');
+    expect([...actions.children].map(item => item.textContent)).toEqual(['Résumé', 'Contact me']);
+    await click(actions.querySelector('button'));
+    expect(host.querySelector('.studio-contact-dialog').open).toBe(true);
+  });
+
+  it('597: the Creative About window gets no second way to Contact', async () => {
+    await mount('/#about');
+    expect(host.querySelector('.studio-hero .studio-profile-resume')).toBeTruthy();
+    expect(button('Contact me', host.querySelector('.studio-hero'))).toBeUndefined();
+  });
+
+  it('597: both email icons say Copy email, and both résumé buttons open the PDF in a new tab', async () => {
+    await mount('/', true);
+    const hero = host.querySelector('.studio-hero'), footer = host.querySelector('footer');
+    expect(button('Copy email', hero).textContent).toBe('Copy email');
+    expect(button('Copy email', footer)).toBeTruthy();
+    for (const scope of [hero, footer]) {
+      const resume = scope.querySelector('a[href="/resume.pdf"]');
+      expect([resume.target, resume.rel]).toEqual(['_blank', 'noopener noreferrer']);
+    }
+    expect(footer.querySelector('a[href="/resume.pdf"]').getAttribute('aria-label')).toBe('Résumé PDF');
+  });
+
+  it('597: on tiny phones only "Creative" shows, under the same name', async () => {
+    await mount('/', true);
+    const way = host.querySelector('.studio-nav-inner .studio-back-to-os');
+    expect(way.getAttribute('aria-label')).toBe('Switch to Creative');
+    expect(way.querySelector('.studio-back-long').textContent).toBe('Switch to ');
+    expect(way.textContent).toBe('Switch to Creative');
   });
 
   const search = async words => {
