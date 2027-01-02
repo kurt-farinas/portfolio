@@ -83,14 +83,53 @@ describe('Fewer words', () => {
     expect(host.innerHTML).not.toMatch(/\bResume\b/);
   });
 
-  it('597: search still finds ThinkQuest under Recognition', async () => {
-    await mount('/', true);
+  const search = async words => {
     await act(async () => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true })));
     const input = host.querySelector('[role="dialog"] input');
     await act(async () => {
-      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, 'thinkquest');
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, words);
       input.dispatchEvent(new Event('input', { bubbles: true }));
     });
+    return input;
+  };
+
+  it.each([['a phone', 375, false, 'My retro desk: Kurt-OS, games and life after hours.'], ['a computer', 1440, true, 'My 3D retro desk: Kurt-OS, games and life after hours.']])('597: the first visit on %s promises the desk it will show', async (device, width, fine, words) => {
+    Object.defineProperty(window, 'innerWidth', { configurable: true, value: width });
+    window.matchMedia = query => ({ matches: fine && /pointer: fine|min-width/.test(query), media: query, addEventListener() {}, removeEventListener() {} });
+    sessionStorage.removeItem('kurt-os-boot-seen');
+    await mount('/');
+    const creative = [...host.querySelectorAll('.retro-boot-choice')].find(item => item.textContent.startsWith('Creative'));
+    expect(creative.querySelector('span').textContent).toBe(words);
+  });
+
+  it.each([['a phone', 375, false, 'My retro desk: Kurt-OS'], ['a computer', 1440, true, 'My 3D retro desk: Kurt-OS']])('597: search on %s promises the same desk', async (device, width, fine, words) => {
+    Object.defineProperty(window, 'innerWidth', { configurable: true, value: width });
+    window.matchMedia = query => ({ matches: fine && /pointer: fine|min-width/.test(query), media: query, addEventListener() {}, removeEventListener() {} });
+    await mount('/', true);
+    const input = await search('creative');
+    expect(input.placeholder).toBe('Type a command or search (e.g. projects, résumé, theme)...');
+    expect(host.textContent).toContain(words);
+  });
+
+  it('597: the Creative Résumé window uses plain words', async () => {
+    await mount('/#resume');
+    const app = id => host.querySelector(`[data-app-scroll="${id}"]`);
+    expect([...app('resume').querySelectorAll('.desktop-action-row > *')].map(item => item.textContent)).toEqual(['Read résumé here', 'Open PDF in new tab', 'Download PDF']);
+    await click(button('Read résumé here'));
+    expect(host.querySelector('#resumeModal')).toBeTruthy();
+    expect(button('Close résumé modal')).toBeTruthy();
+  });
+
+  it('597: the Contact window says where the message goes, not which service carries it', async () => {
+    await mount('/#contact');
+    const form = host.querySelector('.retro-mail-form').textContent;
+    expect(form).toContain('Your message will be sent directly to Kurt’s inbox.');
+    expect(form).not.toContain('Web3Forms');
+  });
+
+  it('597: search still finds ThinkQuest under Recognition', async () => {
+    await mount('/', true);
+    await search('thinkquest');
     expect(host.textContent).not.toContain('Open Stack');
     expect(host.textContent).toContain('ThinkQuest Champion, Alumni President, Introduction to Cybersecurity, Java Fundamentals, STI College San Jose');
   });

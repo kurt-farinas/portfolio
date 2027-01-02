@@ -47,7 +47,7 @@ function ResumeApp() {
       <div className="desktop-app-intro">
         <h1 className="desktop-app-heading">Résumé</h1>
         <div className="desktop-action-row">
-          <button type="button" className="studio-action" onClick={openResumeModal}>Open accessible résumé preview</button>
+          <button type="button" className="studio-action" onClick={openResumeModal}>Read résumé here</button>
           <a className="studio-action studio-action-outline" href="/resume.pdf" target="_blank" rel="noopener noreferrer">Open PDF in new tab</a>
           <a className="studio-action studio-action-outline" href="/resume.pdf" download="Kurt_Farinas_Resume.pdf">Download PDF</a>
         </div>

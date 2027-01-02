@@ -15,7 +15,7 @@ When sources conflict, follow: current user instruction; active implementation a
 
 ## Hosting
 
-vercel.json rewrites only the app routes (/, /projects, /after-hours, /gear, /downtime, /outside-the-ide, /classic, /professional) to index.html, so any other path gets a real 404 from public/404.html (noindex, links home). Hashed /assets files are cached for a year (immutable), and every path sends nosniff, strict-origin-when-cross-origin, a Permissions-Policy that turns off camera, microphone and payment and lets only this site ask for location (used only after the duck's Find me click), and frame-ancestors 'self'. tests/hosting.test.js pins this; check headers and the 404 on a Vercel preview, since vite preview does not apply vercel.json. Add any new route to both the router and the rewrite list.
+vercel.json rewrites only the app routes (/, /projects, /after-hours, /gear, /downtime, /outside-the-ide, /classic, /professional) to index.html, so any other path gets a real 404 from public/404.html (noindex, links home). Hashed /assets files are cached for a year (immutable), /resume.pdf opens in the browser and is saved as Kurt_Farinas_Resume.pdf (a Content-Disposition header), and every path sends nosniff, strict-origin-when-cross-origin, a Permissions-Policy that turns off camera, microphone and payment and lets only this site ask for location (used only after the duck's Find me click), and frame-ancestors 'self'. tests/hosting.test.js pins this; check headers and the 404 on a Vercel preview, since vite preview does not apply vercel.json. Add any new route to both the router and the rewrite list.
 
 ## How each part works (read before changing it)
 
@@ -46,7 +46,7 @@ Never: give the Professional side the retro look or the other way around; load t
 - Keep the supplied portrait, the project screenshots that remain (the Job Hunt Ledger and Kanban pictures were deleted on purpose), After Hours photos, gear photos and image fallbacks, original image dimensions, and public asset paths.
 - PortfolioImage serves WebP copies from public/optimized/ and falls back to the original path. After adding or replacing images, run node scripts/prepare-portfolio-assets.mjs, then npm run images.
 - Use the Win98 system font stack (Tahoma) for content text and headings; window chrome, title bars, buttons, the taskbar, and the boot screen keep the pixel font (--font-pixel), keeping sizes and weights from variables.css. No rounded corners except avatars and status dots. Keep typography and color variables in src/styles/variables.css. Preserve the saved dark/light choice and dark default.
-- Keep /resume.pdf unchanged in the hero/app/modal links. The PDF is printed from docs/resume.html with node scripts/make-resume.mjs (one page); keep its facts the same as projectData.js. The Résumé app must retain open-in-tab, download, and accessible preview actions.
+- Keep /resume.pdf unchanged in the hero/app/modal links. The PDF is printed from docs/resume.html with node scripts/make-resume.mjs (one page); keep its facts the same as projectData.js. The Résumé app must retain open-in-tab, download, and accessible preview ("Read résumé here") actions.
 
 ## Accessibility and behavior
 

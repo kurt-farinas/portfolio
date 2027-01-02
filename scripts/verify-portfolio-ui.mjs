@@ -351,7 +351,7 @@ try {
       const pdfResponse = await page.request.get(base + '/resume.pdf');
       expect(pdfResponse.status()).toBe(200);
       expect(pdfResponse.headers()['content-type']).toContain('application/pdf');
-      await page.getByRole('button', { name: 'Open accessible résumé preview' }).click();
+      await page.getByRole('button', { name: 'Read résumé here' }).click();
       await expect(page.locator('#resumeModal')).toBeVisible();
       await page.keyboard.press('Escape');
       await expect(page.locator('#resumeModal')).toHaveCount(0);

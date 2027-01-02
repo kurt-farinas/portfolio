@@ -8,7 +8,7 @@ export default function PortfolioContactForm() {
   return <form className="retro-mail-form" onSubmit={event => { event.preventDefault(); sendContact(event.currentTarget); }}>
     <p className="retro-mail-to"><strong>To:</strong> {portfolioProfile.name} &lt;{portfolioProfile.email}&gt;</p>
     <p className="retro-mail-to"><strong>Subject:</strong> Portfolio message</p>
-    <p>Your message will be sent directly to Kurt’s inbox through Web3Forms.</p>
+    <p>Your message will be sent directly to Kurt’s inbox.</p>
     <input className="studio-contact-honeypot" type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" />
     <label>Your name<input name="name" autoComplete="name" required maxLength={120} value={contactDraft.name} onChange={update} disabled={sending} /></label>
     <label>Your email<input name="email" type="email" autoComplete="email" required maxLength={254} value={contactDraft.email} onChange={update} disabled={sending} /></label>

@@ -29,6 +29,10 @@ describe('Vercel hosting', () => {
     });
   });
 
+  it('597: names the saved résumé after Kurt, and still shows it in the browser', () => {
+    expect(headersFor('/resume.pdf')['Content-Disposition']).toBe('inline; filename="Kurt_Farinas_Resume.pdf"');
+  });
+
   it('has a noindex 404 page that links home', () => {
     const page = 'public/404.html';
     expect(existsSync(page)).toBe(true);

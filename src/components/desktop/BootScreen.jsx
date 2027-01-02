@@ -27,7 +27,7 @@ export default function BootScreen() {
       <h2 id="retro-boot-question" className="retro-boot-question">How do you want to see my work?</h2>
       <div className="retro-boot-choices">
         <button type="button" className="retro-boot-choice" onClick={() => finishBoot('professional')}><strong>Professional</strong><span>Projects, experience and résumé. Plain, fast pages.</span></button>
-        <button type="button" className="retro-boot-choice" onClick={() => finishBoot(hasDesk ? '3d' : '2d')}><strong>Creative</strong><span>My 3D retro desk: Kurt-OS, games and life after hours.</span></button>
+        <button type="button" className="retro-boot-choice" onClick={() => finishBoot(hasDesk ? '3d' : '2d')}><strong>Creative</strong><span>My {hasDesk ? '3D retro desk' : 'retro desk'}: Kurt-OS, games and life after hours.</span></button>
       </div>
     </div>
     {soundError && <p role="status">{soundError}</p>}
