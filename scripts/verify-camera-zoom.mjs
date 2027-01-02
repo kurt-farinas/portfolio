@@ -146,6 +146,13 @@ async function moves(theme) {
   await page.mouse.move(720, 450); await settled();
   await press('window'); await page.waitForTimeout(1200); await page.mouse.click(720, 850); await expect(back, 'an empty spot goes back').toHaveCount(0);
   await page.mouse.move(720, 450); await settled();
+  // The browser's Back sits the visitor up and stays on the site; Forward has nothing to lean to.
+  await press('window'); await expect(back).toBeVisible();
+  await page.evaluate(() => history.back()); await expect(back, "the browser's Back sits up").toHaveCount(0);
+  await expect(shell).toHaveAttribute('data-view', 'desk');
+  await page.mouse.move(720, 450); await expectSeat([0, 0], "the chair after the browser's Back");
+  await page.evaluate(() => history.forward()); await page.waitForTimeout(400); await expect(back).toHaveCount(0);
+  await expectSeat([0, 0], 'still in the chair after Forward');
   // Escape during a glide wins: the photo never opens.
   await press('photo'); await page.waitForTimeout(200);
   await page.keyboard.press('Escape'); await page.mouse.move(720, 450);

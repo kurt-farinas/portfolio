@@ -70,9 +70,9 @@ describe('Professional and Creative sides', () => {
   it.each(['/professional', '/classic'])('%s opens the professional side without a boot', async path => {
     await mount(path);
     expect(document.documentElement.dataset.mode).toBe('classic');
-    expect(location()).toBe('/');
+    expect(location()).toBe('/professional');
     expect(boot()?.open ?? false).toBe(false);
-    // A reload lands on "/", so the session must remember Professional.
+    // The bare address opened again in this tab must stay Professional.
     expect(sessionStorage.getItem('kurt-os-classic')).toBe('true');
   });
 
@@ -91,7 +91,7 @@ describe('Professional and Creative sides', () => {
   it('Professional on the boot screen adds no duplicate history entry', async () => {
     await mount('/');
     await press(/^Professional/, boot());
-    expect(location()).toBe('/');
+    expect(location()).toBe('/professional');
     // MemoryRouter keeps its own stack; a push would show up as a second entry via useNavigationType.
     expect(host.querySelector('[data-testid="nav-type"]').textContent).not.toBe('PUSH');
   });
