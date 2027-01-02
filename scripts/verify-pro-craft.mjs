@@ -132,6 +132,9 @@ async function dialogs(theme, width, height) {
   });
   // On a phone the button sits in the menu, which closes as the form opens.
   if (width < 1100) await button('Toggle navigation').click();
+  const shade = name => page.evaluate(name => { const probe = document.createElement('i'); probe.style.color = `var(${name})`; document.body.append(probe); const value = getComputedStyle(probe).color; probe.remove(); return value; }, name);
+  if (width < 1100) check(`${label} menu Contact me is filled`, await style(page, '#mobileMenu .studio-sidebar-actions .studio-action', ['backgroundColor', 'color']), [await shade('--ink'), await shade('--paper')]);
+  else check(`${label} sidebar Contact me starts on the left`, await style(page, '.studio-nav-desktop .studio-sidebar-actions .studio-action', ['justifyContent']), ['flex-start']);
   const contact = button('Contact me');
   await visit('contact', contact, '.studio-contact-card', async () => {
     check(`${label} contact badge`, await page.locator('.studio-contact-card .modal-badge').innerText(), 'Get in touch');
@@ -160,6 +163,15 @@ async function creativeWords(width, height) {
   await page.context().close();
 }
 
+// Two certificates per row in the Recognition window, one on the smallest phones, where two would split words (card #597, part 3).
+async function creativeCertificates(width, perRow) {
+  const page = await open('dark', width, 700);
+  await page.goto(base + '/#awards');
+  const tops = await page.locator('.desktop-app-scroll .studio-cert').evaluateAll(els => els.map(el => el.getBoundingClientRect().top));
+  check(`Creative certificates per row ${width}`, [tops.length, tops.filter(top => top === tops[0]).length], [7, perRow]);
+  await page.context().close();
+}
+
 // The desk, and the apps built from the same sections as the Professional pages.
 async function creative(path, theme, width, height, act) {
   const pages = await Promise.all([base, baseline].map(async url => {
@@ -185,6 +197,7 @@ try {
   await Promise.all(themes.flatMap(theme => [...sizes, [320, 740]].map(size => professional(theme, ...size))));
   await Promise.all(themes.flatMap(theme => [...sizes, [320, 740]].map(size => dialogs(theme, ...size))));
   await Promise.all(sizes.map(size => creativeWords(...size)));
+  await Promise.all([[320, 1], [360, 1], [375, 2], [390, 2]].map(args => creativeCertificates(...args)));
   if (baseline) for (const [path, act] of [['/'], ['/#about'], ['/#timeline'], ['/#skills'], ['/#awards'], ['/projects'], ['/projects', openVerve], ['/projects', openVerveHeaders], ['/#resume', openResume]]) await Promise.all(themes.flatMap(theme => sizes.map(size => creative(path, theme, ...size, act))));
   else console.log('NOT CHECKED: the Creative side (set PORTFOLIO_BASELINE_URL to a preview of main).');
   if (!failures.length) console.log('Professional sizes, spacing, labels and dialogs verified at 1440, 390 and 320 in both themes' + (baseline ? '; Creative pictures are unchanged.' : '.'));
