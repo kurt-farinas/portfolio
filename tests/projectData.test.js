@@ -205,6 +205,7 @@ describe('Words and facts (card #597, part 2a)', () => {
   const { betterSanJose, pmpcGenMdse, pmpcWorkforce, hris, gym } = projectDetails;
   it('1: hides the Better San Jose address while the site is down and keeps the code link', () => {
     expect(betterSanJose).not.toHaveProperty('websiteUrl');
+    expect([betterSanJose.browserStatus, betterSanJose.stamp].join()).not.toMatch(/live/i);
     expect(betterSanJose.codeUrl).toBe('https://github.com/denver6000/bettersanjosecity-ne');
   });
   it('3: the 1 to 2 hours belong to the payroll pages before the one-page payroll', () => {
@@ -212,6 +213,10 @@ describe('Words and facts (card #597, part 2a)', () => {
       expect(text).toContain('about 1 to 2 hours with the earlier payroll pages');
       expect(text).toContain('checking hours and absences included');
     }
+    expect(pmpcWorkforce.cardSummary).toContain('about 1 to 2 hours with the earlier payroll pages');
+    const resume = fs.readFileSync('docs/resume.html', 'utf8');
+    expect(resume).toContain('about 1 to 2 hours with the earlier payroll pages');
+    expect(resume).not.toContain('sanjose.betternuevaecija.org');
   });
   it('4: every project says its own status', () => {
     for (const id of featuredProjectIds) expect(projectDetails[id].browserStatus, id).toBeTruthy();

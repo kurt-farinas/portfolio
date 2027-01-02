@@ -78,11 +78,20 @@ describe('Fewer words', () => {
     await mount('/', true);
     expect(host.querySelector('.studio-profile-resume').textContent).toBe('Résumé');
     expect(host.innerHTML).not.toMatch(/\bResume\b/);
+    await click(button('View Résumé CV'));
+    expect(host.querySelector('#resumeModal .modal-title').textContent).toBe('Kurt Fariñas · Résumé');
+    expect(host.innerHTML).not.toMatch(/\bResume\b/);
   });
 
   it('597: search still finds ThinkQuest under Recognition', async () => {
     await mount('/', true);
     await act(async () => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true })));
+    const input = host.querySelector('[role="dialog"] input');
+    await act(async () => {
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, 'thinkquest');
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    expect(host.textContent).not.toContain('Open Stack');
     expect(host.textContent).toContain('ThinkQuest Champion, Alumni President, Introduction to Cybersecurity, Java Fundamentals, STI College San Jose');
   });
 

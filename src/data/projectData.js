@@ -115,7 +115,7 @@ export const projectDetails = {
     roleTag: "Maintenance & Improvements",
     browserStatus: "DEPLOYED IMPROVEMENTS",
     badge: "Inherited System · Contributor",
-    cardSummary: "Attendance, leave, overtime and payroll for a cooperative's staff. Preparing payroll went from a full day to about 1 to 2 hours.",
+    cardSummary: "Attendance, leave, overtime and payroll for a cooperative's staff. Preparing payroll went from a full day to about 1 to 2 hours with the earlier payroll pages.",
     desc: "Contributions: since September 16, 2026 (ongoing). An inherited system: this covers my work, not the whole application.",
     caseStudy: {
       problem: "Payroll was prepared one employee at a time, the offices' deduction sheets disagreed, and a wrong time record blocked the save.",
@@ -218,13 +218,13 @@ export const projectDetails = {
     id: "better-san-jose",
     title: "Better San Jose (BetterLGU)",
     ticketId: "Civic Portal · Co-built",
-    stamp: "Live · Independent Civic Site",
+    stamp: "Independent Civic Site",
     roleTag: "Frontend Co-Developer",
     badge: "Co-built · Frontend Co-Developer",
-    browserStatus: "LIVE SITE",
+    browserStatus: "PUBLIC CODE",
     cardSummary: "A live city guide in English and Filipino for San Jose City, Nueva Ecija, co-built with Denver Ballesteros.",
     desc: "Co-built with Denver Ballesteros since October 29, 2026, and I'm still improving it.",
-    // Down since January 2, 2027 (card #597); put this line back when the site answers again:
+    // Down since January 2, 2027 (card #597); when the site answers again, put this line back, with "LIVE SITE" and "Live · " above and the address in docs/resume.html:
     // websiteUrl: "https://sanjose.betternuevaecija.org/",
     codeUrl: "https://github.com/denver6000/bettersanjosecity-ne",
     caseStudy: {
