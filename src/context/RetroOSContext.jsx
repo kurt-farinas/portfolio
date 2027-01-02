@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import React, { createContext, startTransition, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useTheme } from './ThemeContext';
 import { useDesktopWorkspace } from './DesktopWorkspaceContext';
@@ -123,7 +123,8 @@ export function RetroOSProvider({ children }) {
     earned.current = [...earned.current, id];
     setAchievements(earned.current);
     try { sessionStorage.setItem(ACHIEVEMENT_KEY, JSON.stringify(earned.current)); } catch { /* Session storage is optional. */ }
-    if (!classicMode) setUnannounced(current => [...current, id]);
+    // The router opens a story in a transition; in the same one, a story opened by this click is already known below.
+    if (!classicMode) startTransition(() => setUnannounced(current => [...current, id]));
   }, [classicMode]);
   useEffect(() => {
     if (!unannounced.length || selectedProjectId || classicMode) return;

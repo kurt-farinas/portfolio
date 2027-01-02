@@ -104,7 +104,12 @@ function ImmersivePortfolio() {
   const {
     view, canUse3D, roomPicture, sceneFailed, reducedMotion, openApplication, focusMonitor, showDesk, expandDesktop, failScene, switchToLighterRoom
   } = useDesktopWorkspace();
-  const { openResumeModal, toggleCommandPalette } = useModal();
+  const { openResumeModal, toggleCommandPalette, contactModalOpen, closeContactModal, mobileMenuOpen, closeMobileMenu } = useModal();
+  // Forward can return to a dialog only the Professional side draws; here it would lock the page unseen.
+  useEffect(() => {
+    if (contactModalOpen) closeContactModal();
+    if (mobileMenuOpen) closeMobileMenu();
+  }, [contactModalOpen, closeContactModal, mobileMenuOpen, closeMobileMenu]);
   const [sceneRetryKey, setSceneRetryKey] = useState(0);
   const [roomStruggling, setRoomStruggling] = useState(false);
   const onStruggling = useCallback(() => setRoomStruggling(true), []);

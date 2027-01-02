@@ -1,6 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { useModal } from './ModalContext';
+import { ModalContext } from './ModalContext';
 import { featuredProjectIds } from '../data/projectData';
 
 export const DESKTOP_APPS = [
@@ -117,7 +117,7 @@ const initialWindow = {
 export function DesktopWorkspaceProvider({ children }) {
   const location = useLocation();
   const navigate = useNavigate();
-  const { goTo } = useModal();
+  const goTo = useContext(ModalContext)?.goTo ?? navigate;
   const [canUse3D, setCanUse3D] = useState(() => canUseWebGL());
   // Large screens without usable WebGL (or after a 3D crash) show the room as a still picture with clickable objects.
   const [roomPicture, setRoomPicture] = useState(() => isLargeFine() && !canUseWebGL());

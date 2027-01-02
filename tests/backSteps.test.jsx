@@ -238,6 +238,17 @@ describe('Back closes what is open', () => {
       expect(activeApp()).toBe('experience');
     });
 
+    it('Forward to a contact form of the Professional side does not lock the Creative one', async () => {
+      await mount('/');
+      await tap(/^Contact me$/);
+      await tap(/^Close contact form$/);
+      await tap(/^Switch to Creative$/);
+      await forward();
+      expect(document.body.style.overflow).toBe('');
+      await key({ key: 'k', ctrlKey: true });
+      expect(open.palette()).toBe(true);
+    });
+
     it('Ask the duck opened from search keeps the keyboard, not the button behind it', async () => {
       await mount('/projects', { side: 'creative' });
       await command('action-ask');
