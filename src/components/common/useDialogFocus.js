@@ -40,7 +40,8 @@ export default function useDialogFocus(isOpen) {
 
       const first = elements[0];
       const last = elements[elements.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
+      // Focus can also rest on something Tab skips, such as a scrolled log: nothing may come before it in the dialog.
+      if (event.shiftKey && (document.activeElement === first || !elements.includes(document.activeElement))) {
         event.preventDefault();
         last.focus();
       } else if (!event.shiftKey && document.activeElement === last) {

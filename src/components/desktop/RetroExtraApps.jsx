@@ -205,7 +205,7 @@ export function TerminalApp() {
 }
 
 export function CreditsApp() {
-  return <section className="retro-extra-app"><h1 className="desktop-app-heading">Credits</h1><p>Kurt-OS is built with React, Vite, Three.js, React Three Fiber, and Drei.</p></section>;
+  return <section className="retro-extra-app"><h1 className="desktop-app-heading">Credits</h1><p>Kurt-OS is built with React, Vite, Three.js, React Three Fiber, and Drei. Place names from GeoNames, CC BY 4.0.</p></section>;
 }
 
 function sweeperCellName(cell, row, col) {

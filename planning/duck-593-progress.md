@@ -14,3 +14,13 @@
 - Part 2 done: attack round 2 passed, suite, browser scripts, screen check and click-through passed, pictures at https://claude.ai/artifact/UNkoUMPLCRbn1ph5NNSZgJ, PR opened.
 - Hub's answer: the duck's box is grey (`--retro-etch`) so its outline shows, and a browser nobody can name gets no remark (fact id `language`). Both done and checked.
 - Next: merge question from the hub, then part 3 on a new branch `feature/duck-593-locate`.
+- Part 3, step 1: the place list (4,563 places, 1,285 shared, as planned), `placeFacts` and friends in `visitorFacts.js` with tests, the `vercel.json` header, the Credits line.
+- Next: the offer and the location step in `AskOverlay.jsx`, then docs, suite, attack, pictures, PR.
+- Part 3, step 2: the offer, the locating step, the found lines, refusals and the second lesson in `AskOverlay.jsx` with tests; docs and the `DECISIONS.md` entry.
+- Next: full suite, build, browser scripts, preview header, pictures, both attackers, screen check, click-through, PR.
+- Attack round 1: two serious findings, both reproduced and fixed with tests: a second press on Skip could answer the offer before it was drawn, and Shift+Tab left the dialog from the log. Tests added for the 5 and 25 km limits, real places across the Philippines, and a late spot after a new question.
+- Next: suite, browser scripts, click-through on the fixed build, a check of the fixes, screen check, pictures, PR.
+- Attack round 2: both fixes hold; one new serious finding, a wrong GeoNames row that named downtown Cebu City "Adlaon". `make-ph-towns.mjs` now leaves out the 40 rows with rounded coordinates (two decimals or fewer): 4,523 places, 1,273 shared, instead of the plan's 4,563 and 1,285. Town-hall tests expect exact names.
+- Next: suite and build again, screen check, pictures page, PR.
+- Part 3 done: screen check, click-through, `verify-portfolio-ui` and `verify-retro-apps` pass; main merged in (both new DECISIONS entries kept); pictures page and PR next.
+- Next: merge question from the hub, then part 4 on a new branch `feature/duck-593-desk`.

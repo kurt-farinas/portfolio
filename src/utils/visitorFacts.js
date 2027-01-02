@@ -186,3 +186,68 @@ export async function readExtras(nav = navigator, capMs = 800) {
   ]);
   return { hints, battery: battery && { level: battery.level, charging: battery.charging }, brave, gpu: readRenderer() };
 }
+
+// Finding the visitor, only after they click Find me and say yes to the browser. Nothing here is stored or sent.
+const PH_BOX = { south: 4.2, north: 21.3, west: 116, east: 127 };
+
+// A list that cannot load counts as an empty one: then no place is named.
+export const loadPlaces = () => import('../data/phTowns.json').then(module => module.default).catch(() => []);
+
+export function askPosition(geo = navigator.geolocation) {
+  return new Promise(resolve => {
+    if (!geo) { resolve({ status: 'unavailable' }); return; }
+    geo.getCurrentPosition(
+      ({ coords: { latitude, longitude, accuracy } }) => resolve({ status: 'ok', position: { latitude, longitude, accuracy } }),
+      ({ code }) => resolve({ status: code === 1 ? 'denied' : 'unavailable' }),
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+    );
+  });
+}
+
+// Haversine, on a round earth.
+export function distanceKm(a, b) {
+  const rad = degrees => degrees * Math.PI / 180;
+  const half = (one, other) => Math.sin(rad(other - one) / 2) ** 2;
+  return 2 * 6371 * Math.asin(Math.sqrt(half(a.latitude, b.latitude) + Math.cos(rad(a.latitude)) * Math.cos(rad(b.latitude)) * half(a.longitude, b.longitude)));
+}
+
+export function nearestPlace(point, places, { unique = false } = {}) {
+  let nearest = null;
+  for (const [name, latitude, longitude, shared] of places) {
+    if (unique && shared) continue;
+    const km = distanceKm(point, { latitude, longitude });
+    if (!nearest || km < nearest.km) nearest = { name, km, shared: Boolean(shared), latitude, longitude };
+  }
+  return nearest;
+}
+
+function distanceText(km) {
+  const metres = Math.round(km * 100) * 10;
+  if (metres < 1000) return metres + ' m';
+  return (km < 9.95 ? km.toFixed(1) : Math.round(km)) + ' km';
+}
+
+const accuracyText = metres => (Math.round(metres) < 1000 ? Math.round(metres) + ' m' : (metres / 1000).toFixed(1) + ' km');
+
+// "San Isidro" alone could be any of 18, so a shared name also gets its nearest neighbour with a name of its own.
+function placeName(place, places) {
+  const neighbour = place.shared && nearestPlace(place, places, { unique: true });
+  if (!neighbour) return place.name;
+  return place.name + ' (the one ' + (neighbour.km < 0.1 ? 'right by ' : distanceText(neighbour.km) + ' from ') + neighbour.name + ')';
+}
+
+// `places` may still be loading; it is waited for only when a Philippine place could be named.
+export async function placeFacts(position, lookup, places) {
+  const { latitude, longitude, accuracy } = position;
+  const give = ', give or take ' + accuracyText(accuracy);
+  const inBox = latitude >= PH_BOX.south && latitude <= PH_BOX.north && longitude >= PH_BOX.west && longitude <= PH_BOX.east;
+  const list = inBox && accuracy <= 5000 ? await places : [];
+  const place = nearestPlace(position, list);
+  const off = Number.isFinite(lookup?.latitude) && Number.isFinite(lookup?.longitude) && distanceText(distanceKm(position, lookup)) + ' from where your IP address put you';
+  const fact = (id, text) => ({ id, group: 'Location', text });
+  if (place && place.km <= 25) {
+    const where = place.km <= 5 ? 'near ' : distanceText(place.km) + ' from ';
+    return [fact('exact-place', 'found you: ' + where + placeName(place, list) + give), ...(off ? [fact('exact-distance', 'that is ' + off)] : [])];
+  }
+  return [off ? fact('exact-distance', 'found you: ' + off + give) : fact('exact-place', 'found you' + give)];
+}
