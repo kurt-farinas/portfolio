@@ -1,5 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { useModal } from './ModalContext';
 import { featuredProjectIds } from '../data/projectData';
 
 export const DESKTOP_APPS = [
@@ -116,6 +117,7 @@ const initialWindow = {
 export function DesktopWorkspaceProvider({ children }) {
   const location = useLocation();
   const navigate = useNavigate();
+  const { goTo } = useModal();
   const [canUse3D, setCanUse3D] = useState(() => canUseWebGL());
   // Large screens without usable WebGL (or after a 3D crash) show the room as a still picture with clickable objects.
   const [roomPicture, setRoomPicture] = useState(() => isLargeFine() && !canUseWebGL());
@@ -138,8 +140,8 @@ export function DesktopWorkspaceProvider({ children }) {
   const enterClassic = useCallback(() => {
     setClassicMode(true);
     // Already on the home URL (the boot splash): no duplicate history entry.
-    if (location.pathname !== '/' || location.hash) navigate('/');
-  }, [navigate, location.pathname, location.hash]);
+    if (location.pathname !== '/' || location.hash) goTo('/');
+  }, [goTo, location.pathname, location.hash]);
   // A path keeps the visitor's URL, so the Creative side opens the matching app (e.g. /after-hours).
   const exitTarget = useRef(null);
   const exitClassic = useCallback((path = '/') => {
@@ -147,8 +149,8 @@ export function DesktopWorkspaceProvider({ children }) {
     setClassicMode(false);
     // Creative on the home URL means the room, even when the visit began on /professional.
     if (path === '/' && (canUse3D || roomPicture)) setView('desk');
-    if (path !== location.pathname + location.hash) navigate(path);
-  }, [navigate, location.pathname, location.hash, canUse3D, roomPicture]);
+    if (path !== location.pathname + location.hash) goTo(path);
+  }, [goTo, location.pathname, location.hash, canUse3D, roomPicture]);
   useEffect(() => {
     if (classicMode) document.documentElement.dataset.mode = 'classic';
     else delete document.documentElement.dataset.mode;
@@ -188,9 +190,9 @@ export function DesktopWorkspaceProvider({ children }) {
     setView(current => current === 'desk' ? 'screen' : current);
     if (options.writeHistory !== false) {
       const nextPath = options.path || pathForApp(appId, location.pathname);
-      if (nextPath !== location.pathname + location.hash) navigate(nextPath, { state: { desktopApp: appId } });
+      if (nextPath !== location.pathname + location.hash) goTo(nextPath, { state: { desktopApp: appId } });
     }
-  }, [location.pathname, location.hash, navigate, enterClassic, canUse3D, view]);
+  }, [location.pathname, location.hash, goTo, enterClassic, canUse3D, view]);
 
   const syncedRoute = useRef('');
   useEffect(() => {

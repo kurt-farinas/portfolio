@@ -3,7 +3,6 @@
    ======================================== */
 
 import React, { useState, useEffect, useRef, useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { useModal } from '../../context/ModalContext';
 import { useTheme } from '../../context/ThemeContext';
 import { useOptionalDesktopWorkspace } from '../../context/DesktopWorkspaceContext';
@@ -17,17 +16,17 @@ export default function CommandPalette() {
     closeCommandPalette,
     openProjectModal,
     openResumeModal,
-    copyEmail
+    copyEmail,
+    goTo
   } = useModal();
 
   const { theme, toggleTheme } = useTheme();
-  const navigate = useNavigate();
   const desktopWorkspace = useOptionalDesktopWorkspace();
   const { openAsk } = useAsk();
   const openApplication = appId => {
     if (desktopWorkspace) return desktopWorkspace.openApplication(appId);
     const fallbackPaths = { about: '/#about', projects: '/projects', experience: '/#timeline', stack: '/#skills', recognition: '/#awards', 'after-hours': '/after-hours', gear: '/gear', contact: '/#contact' };
-    navigate(fallbackPaths[appId] || '/');
+    goTo(fallbackPaths[appId] || '/');
   };
 
   const [query, setQuery] = useState('');
@@ -207,8 +206,9 @@ export default function CommandPalette() {
   }, [commandPaletteOpen]);
 
   const executeCommand = (cmd) => {
-    closeCommandPalette();
+    // What the command opens takes the place of search in the history; if it opened nothing, search steps back.
     cmd.handler();
+    closeCommandPalette();
   };
 
   const handleKeyDown = (e) => {

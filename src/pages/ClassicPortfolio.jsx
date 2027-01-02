@@ -34,7 +34,7 @@ export default function ClassicPortfolio() {
   useEffect(() => {
     if (!location.hash) return;
     document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: scrollBehavior() });
-  }, [location]);
+  }, [location.pathname, location.hash]); // A dialog opening or closing is a new location at the same address.
   return (
     <div className="app-shell studio-system classic-portfolio">
       <CustomCursor />

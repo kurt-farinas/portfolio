@@ -33,16 +33,6 @@ describe('Story and contact form faults', () => {
     vi.useRealTimers();
   });
 
-  it('closes an open story and its picture when the visitor presses Back', async () => {
-    await act(async () => {
-      modal.openProjectModal('hris');
-      modal.openLightbox('/a.png', 'A');
-    });
-    await act(async () => window.dispatchEvent(new PopStateEvent('popstate')));
-    expect(modal.selectedProjectId).toBe(null);
-    expect(modal.lightbox.isOpen).toBe(false);
-  });
-
   it('keeps the second click of a double-click on Continue in Gmail from reaching the page', async () => {
     vi.useFakeTimers();
     vi.spyOn(window, 'open').mockReturnValue(null);

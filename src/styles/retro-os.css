@@ -85,6 +85,8 @@
   --ink: var(--retro-ink); --muted: var(--retro-ink); --surface: var(--retro-chrome); --surface-soft: var(--retro-highlight); --border: var(--retro-edge);
   background: var(--retro-chrome); color: var(--retro-ink); border: 2px solid; border-color: var(--retro-highlight) var(--retro-edge) var(--retro-edge) var(--retro-highlight);
 }
+/* Creative popups sit above the 64px taskbar, so they never cover Start. */
+.immersive-portfolio-shell #toastLayer { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
 /* Reading dialogs keep a paper client area inside a gray window frame. */
 .modal-card, .screenshot-modal-content { border: 2px solid; border-color: var(--retro-highlight) var(--retro-edge) var(--retro-edge) var(--retro-highlight); box-shadow: inset 0 0 0 4px var(--retro-chrome); }
 .cmd-palette-input { min-height: 44px; border: 2px solid; border-color: var(--retro-edge) var(--retro-highlight) var(--retro-highlight) var(--retro-edge); background: var(--paper); color: var(--ink); }
