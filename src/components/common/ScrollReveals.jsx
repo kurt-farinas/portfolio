@@ -2,7 +2,6 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
 const revealTargets = [
-  '.studio-about-layout',
   '.studio-section-heading',
   '.studio-project',
   '.studio-timeline-item',

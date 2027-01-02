@@ -30,7 +30,7 @@ function Fixture({ itemClass = 'studio-project' }) {
       <button onClick={() => navigate('/gear')}>Change route</button>
       <ScrollReveals />
       <main>
-        <div className="studio-about-layout" data-reveal="visible">Already visible</div>
+        <div className="studio-section-heading" data-reveal="visible">Already visible</div>
         <div className="items">
           {[0, 1, 2, 3, 4].map(index => <div className={itemClass} key={index}>Item {index}</div>)}
         </div>

@@ -285,8 +285,6 @@
   .desktop-app-scroll .studio-hero-name { margin-top: 16px; }
   .desktop-app-scroll .studio-hero-actions { margin-top: 16px; }
   .desktop-app-scroll .studio-hero { padding-bottom: 20px; }
-  .desktop-app-scroll .studio-about { padding-block: 8px 20px; }
-  .desktop-app-scroll .studio-about-lead, .desktop-app-scroll .studio-about-ai { font-size: var(--type-body); line-height: 1.6; }
   .desktop-app-scroll :is(.desktop-contact-app, .desktop-document-app, .retro-extra-app) { padding-inline: 12px; }
   .desktop-app-scroll .retro-profile-facts { padding-inline: 12px; }
   .desktop-app-scroll .studio-project-detail.is-compact .studio-project-detail-preview img { max-height: 160px; object-fit: cover; object-position: top center; }
@@ -335,7 +333,7 @@
 
 /* One shared inset prevents nested editorial containers from misaligning the profile. */
 .desktop-about-app { display: flex; flex-direction: column; gap: 16px; padding: 24px; container-type: inline-size; }
-.desktop-app-scroll .desktop-about-app :is(.studio-hero, .studio-about) { padding: 0; }
+.desktop-app-scroll .desktop-about-app .studio-hero { padding: 0; }
 .desktop-app-scroll .desktop-about-app .studio-container { width: 100%; max-width: none; padding: 0; }
 .desktop-about-app .studio-profile-row { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 12px; }
 .desktop-about-app .studio-profile-resume { margin: 0; }
@@ -343,8 +341,6 @@
 @media (max-width: 1099px), (pointer: coarse) { .desktop-about-app:has(.mobile-workbench) .studio-profile-resume { display: none; } }
 .desktop-about-app .studio-hero-name { max-width: none; margin-top: 16px; font-size: var(--type-mobile-heading); line-height: 1.25; }
 .desktop-about-app .studio-hero-actions { margin-top: 16px; }
-.desktop-about-app .studio-about-copy { display: grid; gap: 16px; }
-.desktop-about-app .studio-about-lead, .desktop-about-app .studio-about-ai { font-size: var(--type-body); line-height: 1.6; }
 .desktop-about-app .retro-profile-facts { margin: 0; padding: 16px 0 0; border-top: 1px solid var(--border); }
 .desktop-about-app .retro-profile-facts > div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; }
 .desktop-about-app .mobile-workbench { margin: 0; }
@@ -368,7 +364,7 @@
 
 /* Desktop reading apps: each window gets its own Win98 composition (group boxes, raised tags, sunken frames). Mobile and Classic are unchanged. */
 @media (min-width: 1100px) and (pointer: fine) {
-  /* About: a profile card, then the biography, then a facts group box. */
+  /* About: a profile card, then a facts group box. */
   .desktop-about-app { gap: 20px; padding: 24px; }
   .desktop-about-app .studio-hero > .studio-container { padding: 20px; border: 2px groove var(--retro-etch); background: var(--surface); }
   .desktop-about-app .studio-profile-row { grid-template-columns: 96px minmax(0, 1fr) auto; align-items: center; gap: 16px; }

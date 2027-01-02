@@ -24,7 +24,7 @@ The workstation uses simple reusable Three.js geometry with a demand-rendered Re
 
 ## Content and routes
 
-- Kurt-OS About is a compact profile: portrait/name/role and wrapping résumé action, a 24px statement, the proof line, one biography paragraph and one line about AI, and paired Education/Current role rows. A single 24px inset (12px mobile) aligns all content with 16px gaps. Container queries stack actions and facts below 480px of app content width. Classic keeps the original editorial presentation. `#about` belongs to the app root; route entry starts at the profile while app/view changes preserve scroll. Validate using `scripts/verify-about-layout.mjs`.
+- Kurt-OS About is a compact profile: portrait/name/role and wrapping résumé action, a 24px statement (no intro paragraph under it on either side) and paired Education/Current role rows. A single 24px inset (12px mobile) aligns all content with 16px gaps. Container queries stack actions and facts below 480px of app content width. Classic keeps the original editorial presentation. `#about` belongs to the app root; route entry starts at the profile while app/view changes preserve scroll. Validate using `scripts/verify-about-layout.mjs`.
 
 The single source of portfolio facts remains src/data/projectData.js with current React section components and public assets. Keep all seven projects in this order: Verve, PMPC PIS, WorkForce/DTR, General Merchandise, Better San Jose (BetterLGU), Gym Management System, CS Form No. 6 (Job Hunt Ledger and Kanban were removed on purpose, DECISIONS.md 2026-12-17). Preserve ownership wording, release caveats, project screenshots, website/code links, the OJT 98/100 rating and 342 hours, and current job and education dates. Ongoing work shows only a start date.
 
@@ -119,7 +119,7 @@ Start is the only app-menu trigger on every screen; the desktop toolbar has no s
 
 ## Desktop app compositions
 
-On the fine-pointer desktop (1100px and wider), each reading app has its own Win98 composition inside its window, with no shared side pane or status bar. About shows a profile card group box (96px sunken portrait, name, role, Resume button, statement, and profile icons), the biography, and an Education/Current role group box. Experience entries and Recognition awards are groove group boxes (awards in two columns); Stack lists technologies as raised tags beside each category; Contact places its mail lines and form in one group box; Résumé keeps its actions and a sunken preview frame at one width. Mobile and Classic layouts are unchanged. The Kurt-OS About Resume button is hidden only on mobile/coarse-pointer screens, where the Résumé shortcut sits directly above it.
+On the fine-pointer desktop (1100px and wider), each reading app has its own Win98 composition inside its window, with no shared side pane or status bar. About shows a profile card group box (96px sunken portrait, name, role, Resume button, statement, and profile icons) and an Education/Current role group box. Experience entries and Recognition awards are groove group boxes (awards in two columns); Stack lists technologies as raised tags beside each category; Contact places its mail lines and form in one group box; Résumé keeps its actions and a sunken preview frame at one width. Mobile and Classic layouts are unchanged. The Kurt-OS About Resume button is hidden only on mobile/coarse-pointer screens, where the Résumé shortcut sits directly above it.
 
 ## Two sides and Ask the Duck
 

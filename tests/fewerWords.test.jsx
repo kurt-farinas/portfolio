@@ -120,10 +120,17 @@ describe('Fewer words', () => {
     for (const fact of ['live social network', 'front page', 'feed', 'chats', 'profiles']) expect(projectDetails.verve.cardSummary).toContain(fact);
   });
 
-  it.each([['Professional', '/', true], ['Creative', '/#about', false]])('8: About on the %s side says once where Kurt works, and how he uses AI', async (side, path, professional) => {
+  it('598: a link to About on the Professional side lands on the profile', async () => {
+    const landed = [];
+    HTMLElement.prototype.scrollIntoView = vi.fn(function () { landed.push(this.id); });
+    await mount('/#about', true);
+    expect(landed).toContain('hero');
+  });
+
+  it.each([['Professional', '/', true], ['Creative', '/#about', false]])('598: no intro block under the headline on the %s side', async (side, path, professional) => {
     await mount(path, professional);
-    const about = host.querySelector('.studio-about').textContent;
-    expect(about).toBe("Now building member, attendance and payroll systems at People's Multi-Purpose Cooperative · OJT rated 98/100.Previously, I built all the screens of DepEd San Jose City's CS Form No. 6 system, and built and defended Boiyet's Fitness gym system alone.I plan, decide and check the work, and use Claude Code to build it.");
+    expect(host.querySelector('.studio-hero-name')).toBeTruthy();
+    expect(host.textContent).not.toMatch(/Now building member|Previously, I built all the screens|I plan, decide and check the work/);
   });
 
   it('9: four awards and seven certificates, four with a Verify link', async () => {

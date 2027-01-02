@@ -1,6 +1,5 @@
 import React, { lazy, Suspense, useLayoutEffect, useRef } from 'react';
 import Hero from '../sections/Hero';
-import AboutSection from '../sections/AboutSection';
 import TimelineSection from '../sections/TimelineSection';
 import SkillsSection from '../sections/SkillsSection';
 import AwardsSection from '../sections/AwardsSection';
@@ -33,7 +32,6 @@ function AboutApp() {
     <div className="desktop-about-app" id="about">
       <MobileWorkbench />
       <Hero />
-      <AboutSection compact />
       <dl className="retro-profile-facts">
         <div><dt>Education</dt><dd>{portfolioProfile.education}<br />{portfolioProfile.educationDates}</dd></div>
         <div><dt>Current role</dt><dd>{portfolioProfile.employer}<br />Since {portfolioProfile.roleStarted}</dd></div>
