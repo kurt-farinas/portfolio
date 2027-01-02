@@ -1,3 +1,12 @@
+## 2027-01-02 22:15 — 6e7afe8 — Plain words on the Creative side, and a named résumé file (PR #60, part 2b)
+- By: Claude Code (builder-597, part 2b), requested by Kurt Fariñas (yes via inbox Q576 A)
+- Card: #597
+- Code: f0a373b → 6e7afe8 (merge of PR #60, feature/phone-review-597-creative-words; reviewed at 8b5b63b). Hosting: vercel.json sends /resume.pdf with Content-Disposition `inline; filename="Kurt_Farinas_Resume.pdf"`.
+- Migrations: none
+- Backup: none (no database)
+- Data changes: none
+- Verified: Vercel production deployment succeeded; /, /projects, /professional and /resume.pdf return 200 after. In headless Chromium at 390 x 844 and 1440 x 900, before and after: the first visit and search say "My retro desk" on the phone and "My 3D retro desk" on the computer, Contact no longer names Web3Forms, "Read résumé here" opens the résumé and Back closes it, and the download is saved as Kurt_Farinas_Resume.pdf (was resume.pdf). The contact form was not sent. No page errors before or after. Not checked: a real iPhone.
+
 ## 2027-01-02 19:02 — 583114f — Back closes what is open (PR #48, part 1a)
 - By: Claude Code (builder-597p), requested by Kurt Fariñas (yes via inbox Q570 A)
 - Card: #597
