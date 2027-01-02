@@ -5,7 +5,7 @@ Project-wide decisions that outlast a single feature, newest first. Labels: **Lo
 ## 2027-01-02 — No intro text under the headline (card #598)
 
 - **Locked — the block under the headline is gone on both sides** (the "Now building" line, the DepEd and gym sentence and the line about AI). Kurt: "it like unnecessary and it looms cleaner wirhour it". This replaces the "line about AI on the site" decision of 2026-12-27.
-- **Delegated — the résumé keeps the line about AI.** Kurt asked about the page; the résumé was left as it is.
+- **Delegated — the résumé keeps the line about AI.** At first Kurt asked about the page only; on 2027-01-02 he asked for it out of the résumé too, so it is gone there as well (Locked).
 
 ## 2027-01-02 — The duck may ask where you are (card #593)
 
