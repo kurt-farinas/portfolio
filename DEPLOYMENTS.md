@@ -1,3 +1,12 @@
+## 2027-01-02 19:45 — c63dc01 — No intro text under the headline (PR #52)
+- By: Claude Code (fix-598), requested by Kurt Fariñas (yes via inbox, A)
+- Card: #598
+- Code: 9b9bfbb → c63dc01 (merge of PR #52, fix/intro-598; reviewed at 79b559d)
+- Migrations: none
+- Backup: none (no database)
+- Data changes: none
+- Verified: Vercel deployment succeeded; /, /professional, /projects and /resume.pdf return 200. Headless Chrome at 390 x 844 and 1440 x 900, both sides: the three sentences showed before and do not after; no console or page errors.
+
 ## 2027-01-02 19:02 — 583114f — Back closes what is open (PR #48, part 1a)
 - By: Claude Code (builder-597p), requested by Kurt Fariñas (yes via inbox Q570 A)
 - Card: #597
