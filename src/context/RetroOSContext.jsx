@@ -177,13 +177,15 @@ export function RetroOSProvider({ children }) {
     body.set('subject', 'New Portfolio Message from ' + contactDraft.name.trim());
     postGate.current = true; setSending(true); setContactStatus({ kind: '', message: '' });
     requestController.current = new AbortController();
+    const failed = 'Your message could not be sent. Please try again or email ' + portfolioProfile.email + ' directly.';
     try {
       const response = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { Accept: 'application/json' }, body, signal: requestController.current.signal });
       const result = await response.json();
-      if (!response.ok || result.success !== true) throw new Error(result.message || 'Message could not be sent.');
+      if (!response.ok || result.success !== true) throw new Error(result.message || result.body?.message || failed);
       setContactStatus({ kind: 'success', message: 'Message sent. Thanks for reaching out.' }); setContactDraft(EMPTY_DRAFT);
     } catch (error) {
-      if (error.name !== 'AbortError') setContactStatus({ kind: 'error', message: error.message || 'Your message could not be sent. Please try again or email ' + portfolioProfile.email + ' directly.' });
+      // Only the service's own answer is worth showing; the browser's ("Failed to fetch") is not.
+      if (error.name !== 'AbortError') setContactStatus({ kind: 'error', message: error.name === 'Error' ? error.message : failed });
     } finally { postGate.current = false; setSending(false); }
   }, [contactDraft]);
 
