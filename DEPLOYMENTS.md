@@ -1,3 +1,12 @@
+## 2027-01-02 21:55 — f0a373b — Words and facts match everywhere (PR #58, part 2a)
+- By: Claude Code (builder-597, part 2a), requested by Kurt Fariñas (yes via inbox Q575 A)
+- Card: #597
+- Code: aa6497e → f0a373b (merge of PR #58, feature/phone-review-597-words; reviewed at 30d490c). public/resume.pdf printed again.
+- Migrations: none
+- Backup: none (no database)
+- Data changes: none
+- Verified: Vercel production deployment succeeded; /, /projects, /professional and /resume.pdf return 200 before and after. In headless Chrome at 390 x 844 and 1440 x 900, before showed the old words and after the new ones: "Résumé" button, Career order with the 342 hours in the text, three honors and the "kosaki" caption, no "Visit website" on Better San Jose, real or no address in the story frames, the payroll result, Back out of a story stays on /projects. The live PDF is the new file. No page errors before or after.
+
 ## 2027-01-02 19:02 — 583114f — Back closes what is open (PR #48, part 1a)
 - By: Claude Code (builder-597p), requested by Kurt Fariñas (yes via inbox Q570 A)
 - Card: #597
