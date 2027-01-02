@@ -9,7 +9,7 @@ Findings list with pictures and code places: [phone-review-597-findings.md](phon
 - **Parts 2-8:** words and facts; the Professional home on phones; project stories and big pictures; a contact form that sends straight to Kurt's inbox; Creative search, Start and windows (search will find all 7 projects); the three games on phones and laptops; more project pictures.
 - **Two things code cannot fix:** the Better San Jose site is down (it times out from two networks): Kurt or Denver must bring it back on Hostinger. Until then "Visit website" is hidden and the code link stays. The AI Dev PH certificate says "kosaki": only AI Dev PH can issue a new one; until then it gets the caption "Issued to my username, kosaki".
 - **Filled in by the planner, please check:** the payroll story will say the 1 to 2 hours came with the payroll pages before the new one-page payroll; ThinkQuest keeps the certificate's own words ("Local level"); the résumé line "Open to remote part-time and freelance work" stays.
-- **Size:** balanced (recommended), about 30 to 38 hours of builder time over 3 to 5 days, rough. It waits for the duck card (#593) only where the same files are changed (the games and some words).
+- **Size:** balanced (Kurt's pick), about 30 to 38 hours of builder time over 3 to 5 days, rough. It waits for the duck card (#593) only where the same files are changed (the games and some words).
 - **Live data:** none. No database. Each part can be undone by putting the old version back.
 - **Done when:** every finding is fixed and seen on the live site on a phone, or named with why not.
 
@@ -26,7 +26,7 @@ Findings list with pictures and code places: [phone-review-597-findings.md](phon
 
 ## 1. Status, goal and success criteria
 
-Status: Draft, waiting for Kurt's yes and build size. Parts 2 and 7 wait for card #593 part 3 to be Live (shared files), part 6's colour fix avoids `src/styles/variables.css` until #593 part 4 is Live.
+Status: Approved (Kurt, Q564 = A, Balanced, Jan 2 2027); Part 1a first. Parts 2 and 7 wait for card #593 part 3 to be Live (shared files), part 6's colour fix avoids `src/styles/variables.css` until #593 part 4 is Live.
 
 Goal: a recruiter on a phone or a laptop can read every project, get the résumé and contact Kurt without a dead end, a wrong fact or a confusing control.
 
@@ -38,7 +38,7 @@ Included: findings 1-32 and 33 onward from the findings file. Excluded: the duck
 
 ## 3. Decisions and rationale
 
-- **Open — build size** (Kurt picks). All three fix every finding and keep the project's required checks (tests, attack, screen check).
+- **Locked — build size: Balanced** (Kurt, Q564 = A, Jan 2 2027). All three fix every finding and keep the project's required checks (tests, attack, screen check).
   - Minimal: one click-through after the last part; pictures only where a screen check needs them. About 24 to 30 hours of builder time, rough.
   - Balanced (recommended): per part, a short phone and desktop look at the changed screens on the Vercel preview, old and new pictures on one private page, and the same look on the live site after it goes live, which is Kurt's "seen on the live site on a phone". About 30 to 38 hours, rough.
   - Hardened: balanced plus an automatic phone layout check of every page and window (cut-off buttons, overlap, sideways scroll, 44px targets, Back) that every later change runs, and a weekly check of the outside project links. About 40 to 48 hours, rough.
@@ -156,4 +156,4 @@ Finding 5: 2 or 3 more Verve pictures from a local Verve with made-up test accou
 - Order: 1a, 1b, 2a, 2b, 3, 4, 5, 6a, 6b, 7a, 7b, 8; one builder at a time, each part on a new branch from the updated `main`. Parts 2 and 7 wait for #593 part 3 Live; part 6b's colour line waits for #593 part 4 or avoids `variables.css`.
 - Kurt only: bring Better San Jose back (or ask Denver); ask AI Dev PH for a certificate in his name.
 - Not checkable here: a real iPhone and Safari, the real on-screen keyboard.
-- Next step: Kurt's yes and the build size, then builder-597 starts Part 1a.
+- Next step: builder-597 builds Part 1a.
