@@ -1,3 +1,12 @@
+## 2027-01-02 23:16 — 325b80b — The contact form on the Professional side sends by itself (PR #64, part 5)
+- By: Claude Code (builder-597v), requested by Kurt Fariñas (yes via inbox Q578 A)
+- Card: #597
+- Code: b780e6d → 325b80b (merge of PR #64, feature/phone-review-597-contact; reviewed at 4abcabf)
+- Migrations: none
+- Backup: none (no database)
+- Data changes: none
+- Verified: Vercel production deployment succeeded; /, /projects, /professional and /resume.pdf return 200. In headless Chromium on the live site at 390, 320, 820 and 1440 wide, with the send faked (no real message sent): double-click on Contact me stays open, blank and wrong fields, double tap on Send makes one request, no connection, Gmail draft, sent message, Back and Escape; 70 steps, 0 failed. No page errors before or after on /, /professional and /#contact at 390 and 1440.
+
 ## 2027-01-02 19:02 — 583114f — Back closes what is open (PR #48, part 1a)
 - By: Claude Code (builder-597p), requested by Kurt Fariñas (yes via inbox Q570 A)
 - Card: #597
