@@ -77,8 +77,8 @@
 :root[data-mode='classic'] .studio-contact-actions { margin-top: 8px; }
 /* One filled action; the menu and its buttons keep their place and size without an outline. */
 :root[data-mode='classic'] .studio-hero .studio-profile-actions .studio-action { padding: 8px 22px; border-radius: 999px; }
-:root[data-mode='classic'] .studio-hero .studio-profile-resume, :root[data-mode='classic'] .studio-mobile-menu .studio-sidebar-actions .studio-action { border-color: var(--ink); background: var(--ink); color: var(--paper); }
-:root[data-mode='classic'] :is(.studio-hero .studio-profile-resume, .studio-mobile-menu .studio-sidebar-actions .studio-action):is(:hover, :active) { border-color: var(--muted); background: var(--muted); color: var(--paper); }
+:root[data-mode='classic'] .studio-hero .studio-profile-resume, :root[data-mode='classic'] .studio-mobile-menu .studio-sidebar-actions .studio-action, :root[data-mode='classic'] .studio-contact-send { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+:root[data-mode='classic'] :is(.studio-hero .studio-profile-resume, .studio-mobile-menu .studio-sidebar-actions .studio-action, .studio-contact-send):is(:hover, :active) { border-color: var(--muted); background: var(--muted); color: var(--paper); }
 :root[data-mode='classic'] .studio-navbar :is(.studio-back-to-os, .studio-sidebar-actions .studio-action):not(:hover, :active) { border-color: transparent; background: transparent; }
 /* In line with the menu items under it. */
 :root[data-mode='classic'] .studio-nav-desktop .studio-sidebar-actions .studio-action { justify-content: flex-start; padding-inline: 12px; }

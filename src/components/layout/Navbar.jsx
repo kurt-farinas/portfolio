@@ -5,25 +5,47 @@ import useDialogFocus from '../common/useDialogFocus';
 import { useModal } from '../../context/ModalContext';
 import { scrollBehavior } from '../../utils/motion';
 import { DesktopWorkspaceContext } from '../../context/DesktopWorkspaceContext';
+import { useRetroOS } from '../../context/RetroOSContext';
+import { portfolioProfile } from '../../data/portfolioFacts';
 
-const CONTACT_EMAIL = 'kurtfarinas2022@gmail.com';
+// Errors stand next to their field; the sending itself is the Creative Contact window's (RetroOSContext).
+const CONTACT_FIELDS = [
+  { name: 'name', label: 'Your name', error: 'Enter your name.', autoComplete: 'name', maxLength: 120 },
+  { name: 'email', label: 'Your email', error: 'Enter your full email address, like name@example.com.', type: 'email', autoComplete: 'email', maxLength: 254 },
+  { name: 'message', label: 'Message', error: 'Write a message.', as: 'textarea', rows: 5, maxLength: 5000 }
+];
 
 function ContactDialog({ open, onClose }) {
   const dialogRef = useDialogFocus(open);
+  const formRef = useRef(null);
+  const { contactDraft, setContactDraft, contactStatus, sending, sendContact } = useRetroOS();
+  const [wrong, setWrong] = useState([]);
+  const changedAt = useRef(0);
 
   useEffect(() => {
     const dialog = dialogRef.current;
-    if (open && dialog && !dialog.open) dialog.showModal();
+    if (open && dialog && !dialog.open) { dialog.showModal(); changedAt.current = performance.now(); }
     if (!open && dialog?.open) dialog.close();
   }, [open]);
 
-  const openGmailDraft = event => {
+  const update = event => setContactDraft(current => ({ ...current, [event.target.name]: event.target.value }));
+  const filledIn = () => {
+    const fields = formRef.current.elements;
+    const names = CONTACT_FIELDS.map(field => field.name).filter(name => !fields[name].value.trim() || !fields[name].validity.valid);
+    setWrong(names);
+    changedAt.current = performance.now();
+    fields[names[0]]?.focus();
+    return !names.length;
+  };
+  const send = event => {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const subject = `Portfolio inquiry from ${data.get('name')}`;
-    const body = `Name: ${data.get('name')}\nEmail: ${data.get('email')}\n\n${data.get('message')}`;
+    if (!sending && filledIn()) sendContact(event.currentTarget);
+  };
+  const openGmailDraft = () => {
+    if (!filledIn()) return;
+    const { name, email, message } = contactDraft;
     const gmailUrl = new URL('https://mail.google.com/mail/');
-    gmailUrl.search = new URLSearchParams({ view: 'cm', fs: '1', to: CONTACT_EMAIL, su: subject, body });
+    gmailUrl.search = new URLSearchParams({ view: 'cm', fs: '1', to: portfolioProfile.email, su: `Portfolio inquiry from ${name}`, body: `Name: ${name}\nEmail: ${email}\n\n${message}` });
     window.open(gmailUrl.toString(), '_blank', 'noopener,noreferrer');
     onClose();
     // The form is gone now, so a double-click's second click would press whatever is behind it.
@@ -31,17 +53,31 @@ function ContactDialog({ open, onClose }) {
     window.addEventListener('click', swallow, true);
     window.setTimeout(() => window.removeEventListener('click', swallow, true), 600);
   };
+  // The form opens, grows and shrinks under the pointer, so a double-click's second click would land outside it, or on another button.
+  // A mouse numbers it 2, a touch screen can number every tap 1 (so the time counts too), the keyboard 0.
+  const firstClickOnly = event => { if (event.detail > 1 || (event.detail === 1 && performance.now() - changedAt.current < 600)) { event.preventDefault(); event.stopPropagation(); } };
+  const status = wrong.length ? { kind: '', message: '' } : contactStatus;
 
-  return <dialog ref={dialogRef} className="studio-contact-dialog" aria-labelledby="contact-title" onCancel={event => { event.preventDefault(); onClose(); }} onClose={onClose} onClick={event => { if (event.target === dialogRef.current) onClose(); }}>
-    <form className="studio-contact-card" onSubmit={openGmailDraft}>
+  return <dialog ref={dialogRef} className="studio-contact-dialog" aria-labelledby="contact-title" onClickCapture={firstClickOnly} onCancel={event => { event.preventDefault(); onClose(); }} onClose={onClose} onClick={event => { if (event.target === dialogRef.current) onClose(); }}>
+    <form ref={formRef} className="studio-contact-card" noValidate onSubmit={send}>
       <button className="modal-close" type="button" aria-label="Close contact form" onClick={onClose}><NavIcon path="m6 6 12 12M6 18 18 6" /></button>
       <p className="modal-badge">Get in touch</p>
       <h2 className="modal-title" id="contact-title">Send me a message</h2>
-      <p className="studio-contact-help">Your message will open as a draft in Gmail, ready for you to send.</p>
-      <label className="studio-contact-field">Your name<input name="name" autoComplete="name" required maxLength="120" /></label>
-      <label className="studio-contact-field">Your email<input name="email" type="email" autoComplete="email" required maxLength="254" /></label>
-      <label className="studio-contact-field">Message<textarea name="message" required rows="5" maxLength="5000" /></label>
-      <div className="studio-contact-actions"><button className="studio-action studio-action-outline" type="button" onClick={onClose}>Cancel</button><button className="studio-action" type="submit">Continue in Gmail</button></div>
+      <p className="studio-contact-help">Your message goes straight to my inbox.</p>
+      <input className="studio-contact-honeypot" type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+      {CONTACT_FIELDS.map(({ name, label, error, as: Field = 'input', ...field }) => {
+        const isWrong = wrong.includes(name);
+        return <div key={name} className="studio-contact-field">
+          <label>{label}<Field name={name} required {...field} value={contactDraft[name]} onChange={update} readOnly={sending} aria-invalid={isWrong || undefined} aria-describedby={isWrong ? `contact-${name}-error` : undefined} /></label>
+          {isWrong && <p className="studio-contact-error" id={`contact-${name}-error`}>{error}</p>}
+        </div>;
+      })}
+      <p className={'studio-contact-status' + (status.kind && ' is-' + status.kind)} role="status">{status.message}</p>
+      <div className="studio-contact-actions">
+        <button className="studio-action studio-contact-send" type="submit" aria-disabled={sending || undefined}>{sending ? 'Sending…' : 'Send message'}</button>
+        <button className="studio-action studio-action-outline" type="button" onClick={openGmailDraft}>Open in Gmail</button>
+        <a className="studio-text-action" href={'mailto:' + portfolioProfile.email}>Email me directly</a>
+      </div>
     </form>
   </dialog>;
 }

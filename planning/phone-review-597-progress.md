@@ -16,3 +16,7 @@
 - Next: full checks, pictures, PR.
 - Done: Part 2b live (PR #60). Part 3 (the Professional home on phones) built on feature/phone-review-597-home; tests first.
 - Next: attack, full checks, pictures, PR.
+- Done: Part 3 live (PR #62). Part 5 (contact form on Professional, double-click fix) built on feature/phone-review-597-contact; tests first.
+- Next: attack, full checks, pictures, PR.
+- Done: attack round 1 (a slow double tap on a tablet still shut the form); test first, fixed.
+- Next: final checks, click-through, merge question.
