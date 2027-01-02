@@ -158,8 +158,10 @@ export function DesktopWorkspaceProvider({ children }) {
     lastSide.current = classicMode;
     // The session flag mirrors the mode, so an address opened again in this tab keeps its side.
     try {
-      if (classicMode) sessionStorage.setItem('kurt-os-classic', 'true');
-      else sessionStorage.removeItem('kurt-os-classic');
+      if (classicMode) {
+        sessionStorage.setItem('kurt-os-classic', 'true');
+        sessionStorage.setItem('kurt-os-boot-seen', 'true'); // The boot screen asks for a side; this visitor has one.
+      } else sessionStorage.removeItem('kurt-os-classic');
     } catch { /* Session storage is optional. */ }
   }, [classicMode]);
   useEffect(() => {

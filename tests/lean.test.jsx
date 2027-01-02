@@ -15,6 +15,7 @@ describe('Back from a lean', () => {
     lean = useLean(canLean);
     return null;
   }
+  const glided = () => act(async () => { await new Promise(resolve => setTimeout(resolve, 1150)); });
   const settle = () => act(async () => { await new Promise(resolve => setTimeout(resolve, 60)); });
   const run = async action => { await act(async () => action()); await settle(); };
   const render = () => run(() => root.render(<BrowserRouter useTransitions={false}><ModalProvider><Room /></ModalProvider></BrowserRouter>));
@@ -56,7 +57,7 @@ describe('Back from a lean', () => {
     await run(() => modal.openLightbox('/a.jpg', 'A'));
     expect([lean.leaned, open()]).toEqual([true, ['lean', 'lightbox']]);
     await run(() => { modal.closeLightbox(); lean.sitUp(); });
-    await settle();
+    await glided();
     expect([lean.leaned, at(), open()]).toEqual([false, '/', []]);
     await back();
     expect(at()).toBe('/?before');
@@ -71,6 +72,28 @@ describe('Back from a lean', () => {
     expect([lean.leaned, open()]).toEqual([true, ['lean']]);
     await back();
     expect([lean.leaned, at()]).toEqual([false, '/']);
+  });
+
+  it('Back while the view still glides to the chair stays on the site', async () => {
+    await run(() => lean.leanIn());
+    await run(() => lean.sitUp());
+    expect(lean.leaned).toBe(false);
+    await back();
+    expect([at(), open()]).toEqual(['/', []]);
+    await back();
+    expect(at()).toBe('/?before');
+  });
+
+  it('search opened from a lean takes its step, so Forward passes', async () => {
+    await run(() => lean.leanIn());
+    await run(() => modal.openCommandPalette());
+    expect([lean.leaned, open()]).toEqual([false, ['palette']]);
+    await run(() => modal.goTo('/projects'));
+    await back();
+    expect([at(), open()]).toEqual(['/', []]);
+    await run(() => window.history.forward());
+    await glided();
+    expect(at()).toBe('/projects');
   });
 
   it('Back closes the picture first and the visitor is still leaned in', async () => {
@@ -95,6 +118,7 @@ describe('Back from a lean', () => {
   it('leaving the chair for the screen takes the step away', async () => {
     await run(() => lean.leanIn());
     await run(() => setCanLean(false));
+    await glided();
     expect([lean.leaned, at(), open()]).toEqual([false, '/', []]);
   });
 
@@ -102,13 +126,13 @@ describe('Back from a lean', () => {
     await run(() => lean.leanIn());
     await back();
     await run(() => window.history.forward());
-    await settle();
+    await glided();
     expect([lean.leaned, at(), open()]).toEqual([false, '/', []]);
     await run(() => lean.leanIn());
     await act(async () => root.unmount());
     root = createRoot(host);
     await render();
-    await settle();
+    await glided();
     expect([lean.leaned, at(), open()]).toEqual([false, '/', []]);
   });
 

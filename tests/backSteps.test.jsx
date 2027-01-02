@@ -304,6 +304,17 @@ describe('Back closes what is open', () => {
       expect([side(), at()]).toEqual(['creative', '/projects']);
     });
 
+    it('a reload after the switch does not ask for the side again', async () => {
+      sessionStorage.removeItem('kurt-os-boot-seen');
+      await mount('/professional', { side: 'creative' });
+      await tap(/^Switch to Creative$/);
+      await act(async () => root.unmount());
+      root = createRoot(host);
+      await act(async () => root.render(<App />));
+      await settle();
+      expect([side(), at(), host.querySelector('.retro-boot')?.open ?? false]).toEqual(['creative', '/', false]);
+    });
+
     it('Professional picked on the replayed boot screen is a step, the first time it is not', async () => {
       sessionStorage.removeItem('kurt-os-boot-seen');
       await mount('/', { side: 'creative' });

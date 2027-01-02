@@ -18,7 +18,9 @@ function stackWith(stack, name, data) {
   const top = stack.at(-1)?.name;
   // Search would open unseen behind the contact form, which is a native dialog.
   if (top === 'contact' && name === 'palette') return stack;
-  return [...(top === name || DOORWAYS.includes(top) ? stack.slice(0, -1) : stack), { name, ...data }];
+  // Search takes a lean's step too: what it opens can replace only one.
+  const replaces = top === name || DOORWAYS.includes(top) || (top === 'lean' && name === 'palette');
+  return [...(replaces ? stack.slice(0, -1) : stack), { name, ...data }];
 }
 
 // Every open dialog is its own step in the browser history, at the same address: the entry's state lists
