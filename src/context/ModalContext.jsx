@@ -57,9 +57,11 @@ function useHistoryOverlays() {
     navigate.current({ pathname, search, hash }, { state, replace: next.length === current.length });
   }, []);
 
+  // Without a name it closes whatever is on top.
   const close = useCallback((name, then) => {
     const { location: from, stack: current } = latest.current;
-    if (steppingBack.current || current.at(-1)?.name !== name) return;
+    const top = current.at(-1)?.name;
+    if (steppingBack.current || !top || (name ?? top) !== top) return;
     steppingBack.current = true;
     queued.current = then ?? null;
     latest.current = { location: from, stack: current.slice(0, -1) };
@@ -83,7 +85,7 @@ function useHistoryOverlays() {
 function useLocalOverlays() {
   const [stack, setStack] = useState(NONE);
   const open = useCallback((name, data) => setStack(current => stackWith(current, name, data)), []);
-  const close = useCallback((name, then) => { setStack(current => (current.at(-1)?.name === name ? current.slice(0, -1) : current)); then?.(); }, []);
+  const close = useCallback((name, then) => { setStack(current => ((name ?? current.at(-1)?.name) === current.at(-1)?.name ? current.slice(0, -1) : current)); then?.(); }, []);
   const goTo = useCallback(to => window.location.assign(to), []);
   return { stack, open, close, goTo };
 }
@@ -187,11 +189,11 @@ export function ModalProvider({ children }) {
         e.preventDefault();
         toggleCommandPalette();
       }
-      if (e.key === 'Escape' && topOverlay) close(topOverlay);
+      if (e.key === 'Escape') close(); // also one that is still on its way to the screen
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [topOverlay, close, toggleCommandPalette]);
+  }, [close, toggleCommandPalette]);
 
   return (
     <ModalContext.Provider

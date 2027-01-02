@@ -109,7 +109,8 @@ export default function Navbar() {
   const handleNavClick = sectionId => {
     if (location.pathname !== '/') { goTo(`/#${sectionId}`); return; }
     const scroll = () => document.getElementById(sectionId)?.scrollIntoView({ behavior: scrollBehavior() });
-    if (mobileMenuOpen) closeMobileMenu(scroll);
+    // Stepping back from the menu, the browser puts the page where it was in the next frame: scroll after that.
+    if (mobileMenuOpen) closeMobileMenu(() => requestAnimationFrame(() => requestAnimationFrame(scroll)));
     else scroll();
   };
   // From the menu a link replaces the menu's step; to the page already open, only the menu closes.
