@@ -1,3 +1,12 @@
+## 2027-01-02 22:42 — b780e6d — The Professional home on phones (PR #62, part 3)
+- By: Claude Code (builder-597u), requested by Kurt Fariñas (yes via inbox Q577 A)
+- Card: #597
+- Code: 6e7afe8 → b780e6d (merge of PR #62, feature/phone-review-597-home; reviewed at f6b7583)
+- Migrations: none
+- Backup: none (no database)
+- Data changes: none
+- Verified: Vercel production deployment succeeded; /, /professional, /projects and /resume.pdf return 200 before and after. In headless Chrome at 393 x 852, 320 x 568 and 1440 x 900 on /professional: before, no Contact me beside Résumé, no role on the project cards, one certificate per row on phones; after, Contact me shows on phones (opens the form, Back closes it and stays on the page), all 7 cards say the role, two certificates per row, the last project fills its row, Copy email and the footer résumé link are there, and the 320 top button reads Creative. No sideways scroll, no console or page errors either time. Not checked: a real iPhone.
+
 ## 2027-01-02 19:02 — 583114f — Back closes what is open (PR #48, part 1a)
 - By: Claude Code (builder-597p), requested by Kurt Fariñas (yes via inbox Q570 A)
 - Card: #597
