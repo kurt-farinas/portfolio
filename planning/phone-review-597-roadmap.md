@@ -26,7 +26,7 @@ Findings list with pictures and code places: [phone-review-597-findings.md](phon
 
 ## 1. Status, goal and success criteria
 
-Status: Approved (Kurt, Q564 = A, Balanced, Jan 2 2027); Part 1a first. Parts 2 and 7 wait for card #593 part 3 to be Live (shared files), part 6's colour fix avoids `src/styles/variables.css` until #593 part 4 is Live.
+Status: Approved (Kurt, Q564 = A, Balanced, Jan 2 2027); Part 1a first. #593 part 3 went live Jan 2 (PR #45), so Parts 2 and 7 no longer wait; #593 part 4 is still being built. Parts 2 and 7 wait for card #593 part 3 to be Live (shared files), part 6's colour fix avoids `src/styles/variables.css` until #593 part 4 is Live.
 
 Goal: a recruiter on a phone or a laptop can read every project, get the résumé and contact Kurt without a dead end, a wrong fact or a confusing control.
 
