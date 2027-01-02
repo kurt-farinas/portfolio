@@ -6,13 +6,13 @@
 }
 :root[data-mode='classic'], :root[data-mode='classic'] * { scrollbar-color: var(--muted) var(--paper); }
 
-:root[data-mode='classic'] :is(.studio-action, .studio-icon-button, .btn, .code-link-btn, .screenshot-product-btn, .modal-close, .screenshot-modal-close, .carousel-arrow) {
+:root[data-mode='classic'] :is(.studio-action, .studio-icon-button, .btn, .code-link-btn, .screenshot-product-btn, .modal-close, .screenshot-modal-close) {
   padding: 10px 16px; border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--surface); color: var(--ink); font: inherit; font-weight: 500;
 }
 :root[data-mode='classic'] .studio-icon-button { padding: 0; }
-:root[data-mode='classic'] :is(.modal-close, .screenshot-modal-close, .carousel-arrow) { padding: 0; }
+:root[data-mode='classic'] :is(.modal-close, .screenshot-modal-close) { padding: 0; }
 :root[data-mode='classic'] .studio-action-outline { background: transparent; }
-:root[data-mode='classic'] :is(.studio-action, .studio-icon-button, .btn, .code-link-btn, .screenshot-product-btn, .modal-close, .screenshot-modal-close, .carousel-arrow):is(:hover, :active) {
+:root[data-mode='classic'] :is(.studio-action, .studio-icon-button, .btn, .code-link-btn, .screenshot-product-btn, .modal-close, .screenshot-modal-close):is(:hover, :active) {
   background: var(--surface-soft); border-color: var(--muted); color: var(--ink);
 }
 :root[data-mode='classic'] :is(.studio-text-action, .desk-text-action):hover { text-decoration: none; }

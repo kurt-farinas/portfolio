@@ -100,7 +100,7 @@ describe('Back closes what is open', () => {
   it('Back closes the picture first, then its story, and stays on Projects', async () => {
     await mount('/projects');
     await tap(/^View project: /);
-    await act(async () => host.querySelector('#projectModal [role="button"]').click());
+    await act(async () => host.querySelector('#projectModal .project-screenshot').click());
     await settle();
     expect([open.story(), open.picture()]).toEqual([true, true]);
     await back();

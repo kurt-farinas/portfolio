@@ -12,16 +12,15 @@
 .desktop-toolbar-button, .desktop-taskbar-item, .desktop-taskbar-home,
 .retro-extra-app button, .retro-terminal-app button, .retro-mail-form button,
 .retro-start-items > button, .retro-monitor-off button, .retro-monitor-off a,
-.studio-action, .studio-icon-button, .btn, .code-link-btn, .screenshot-product-btn, .modal-close, .screenshot-modal-close, .carousel-arrow {
+.studio-action, .studio-icon-button, .btn, .code-link-btn, .screenshot-product-btn, .modal-close, .screenshot-modal-close {
   min-width: 44px; min-height: 44px; padding: 8px 12px; border: 2px solid; border-color: var(--retro-highlight) var(--retro-edge) var(--retro-edge) var(--retro-highlight); border-radius: 0; background: var(--retro-chrome); color: var(--retro-ink); font: 600 13px/1.3 var(--font-pixel);
 }
 .desktop-toolbar-button:hover, .desktop-taskbar-item:hover, .desktop-taskbar-home:hover, .retro-start-items > button:hover,
-:is(.studio-action, .studio-icon-button, .btn, .code-link-btn, .screenshot-product-btn, .modal-close, .screenshot-modal-close, .carousel-arrow):hover { background: var(--retro-highlight); color: var(--retro-edge); border-color: var(--retro-highlight) var(--retro-edge) var(--retro-edge) var(--retro-highlight); }
+:is(.studio-action, .studio-icon-button, .btn, .code-link-btn, .screenshot-product-btn, .modal-close, .screenshot-modal-close):hover { background: var(--retro-highlight); color: var(--retro-edge); border-color: var(--retro-highlight) var(--retro-edge) var(--retro-edge) var(--retro-highlight); }
 .desktop-toolbar-button:active, .desktop-taskbar-item.is-active, .desktop-taskbar-home[aria-expanded='true'],
-:is(.studio-action, .studio-icon-button, .btn, .code-link-btn, .screenshot-product-btn, .modal-close, .screenshot-modal-close, .carousel-arrow):active { border-color: var(--retro-edge) var(--retro-highlight) var(--retro-highlight) var(--retro-edge); }
+:is(.studio-action, .studio-icon-button, .btn, .code-link-btn, .screenshot-product-btn, .modal-close, .screenshot-modal-close):active { border-color: var(--retro-edge) var(--retro-highlight) var(--retro-highlight) var(--retro-edge); }
 /* Win98 buttons press in instead of lifting; this overrides studio-motion.css. */
 :is(.studio-action, .studio-text-action, .studio-icon-button, .btn, .code-link-btn, .screenshot-product-btn, .cmd-palette-item, .studio-project):is(:hover, :active) { transform: none; }
-.carousel-arrow:is(:hover, :active) { transform: translateY(-50%); }
 :is(.studio-text-action, .desk-text-action):hover { background: transparent; text-decoration: underline dotted; }
 .desktop-toolbar-button kbd { border-radius: 0; color: inherit; }
 .retro-icon { flex: 0 0 auto; shape-rendering: crispEdges; }

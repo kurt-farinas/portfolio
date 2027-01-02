@@ -3,7 +3,7 @@
    ======================================== */
 
 import PortfolioImage from './PortfolioImage';
-import React from 'react';
+import React, { useRef } from 'react';
 import { useModal } from '../../context/ModalContext';
 import { projectDetails } from '../../data/projectData';
 import useDialogFocus from './useDialogFocus';
@@ -18,6 +18,8 @@ export default function ProjectModal() {
     openLightbox
   } = useModal();
   const dialogRef = useDialogFocus(Boolean(selectedProjectId));
+  const tabRefs = useRef([]);
+  const swipeStart = useRef(null);
 
   if (!selectedProjectId) return null;
 
@@ -27,12 +29,33 @@ export default function ProjectModal() {
   const slides = project.slides || [];
   const currentSlide = slides[activeSlideIndex] || { src: '', label: '' };
 
-  const prevSlide = () => {
-    setActiveSlideIndex((prev) => (prev - 1 + slides.length) % slides.length);
+  const many = slides.length > 1;
+  const step = (by) => (activeSlideIndex + by + slides.length) % slides.length;
+
+  // Arrow keys work on the tabs (which also take the focus along) and on the picture under them.
+  const handleKeyDown = (event) => {
+    const onTab = event.target.getAttribute('role') === 'tab';
+    const target = { ArrowLeft: step(-1), ArrowRight: step(1), ...(onTab && { Home: 0, End: slides.length - 1 }) }[event.key];
+    if (!many || target === undefined || event.ctrlKey || event.metaKey || event.altKey) return;
+    event.preventDefault();
+    setActiveSlideIndex(target);
+    if (onTab) tabRefs.current[target]?.focus();
   };
 
-  const nextSlide = () => {
-    setActiveSlideIndex((prev) => (prev + 1) % slides.length);
+  // One finger sideways changes the picture; on a pinch-zoomed page that move pans instead.
+  const pinchZoomed = () => window.visualViewport?.scale > 1.01;
+  const handleTouchStart = ({ touches }) => {
+    swipeStart.current = touches.length === 1 && !pinchZoomed() ? { x: touches[0].clientX, y: touches[0].clientY } : null;
+  };
+  // The second finger of a pinch may land outside the picture, where only a move tells about it.
+  const handleTouchMove = ({ touches }) => { if (touches.length > 1) swipeStart.current = null; };
+  const handleTouchEnd = ({ changedTouches }) => {
+    const start = swipeStart.current;
+    swipeStart.current = null;
+    if (!many || !start || pinchZoomed()) return;
+    const x = changedTouches[0].clientX - start.x;
+    const y = changedTouches[0].clientY - start.y;
+    if (Math.abs(x) > 40 && Math.abs(x) > Math.abs(y) * 1.5) setActiveSlideIndex(step(x < 0 ? 1 : -1));
   };
 
   return (
@@ -76,17 +99,23 @@ export default function ProjectModal() {
 
         {/* Screenshots Carousel */}
         {slides.length > 0 && <div id="modalViewScreens">
-            <div className="screenshot-carousel" data-project={project.id}>
+            <div className="screenshot-carousel" data-project={project.id} onKeyDown={handleKeyDown}>
               <BrowserChrome
                 label={`${project.id}-case-study.local`}
                 statusLabel={project.browserStatus}
               />
-              {slides.length > 1 && (
-                <div className="carousel-tabs">
+              {many && (
+                <div className="carousel-tabs" role="tablist" aria-label="Screenshots">
                   {slides.map((s, idx) => (
                     <button
                       key={idx}
+                      ref={(tab) => { tabRefs.current[idx] = tab; }}
                       type="button"
+                      role="tab"
+                      id={`screenshot-tab-${idx}`}
+                      aria-selected={idx === activeSlideIndex}
+                      aria-controls="screenshot-panel"
+                      tabIndex={idx === activeSlideIndex ? 0 : -1}
                       className={`carousel-tab ${idx === activeSlideIndex ? 'active' : ''}`}
                       onClick={() => setActiveSlideIndex(idx)}
                     >
@@ -96,72 +125,29 @@ export default function ProjectModal() {
                 </div>
               )}
 
-              <div className="carousel-frame">
-                <div
+              <div {...(many && { id: 'screenshot-panel', role: 'tabpanel', 'aria-labelledby': `screenshot-tab-${activeSlideIndex}` })}>
+                <button
+                  type="button"
                   className="project-screenshot"
-                  role="button"
-                  tabIndex={0}
+                  aria-label={`View full screenshot: ${currentSlide.label}`}
                   onClick={() => openLightbox(currentSlide.src, `${currentSlide.label} | ${project.title}`)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      openLightbox(currentSlide.src, `${currentSlide.label} | ${project.title}`);
-                    }
-                  }}
+                  onTouchStart={handleTouchStart}
+                  onTouchMove={handleTouchMove}
+                  onTouchEnd={handleTouchEnd}
+                  onTouchCancel={() => { swipeStart.current = null; }}
                 >
                   <PortfolioImage
                     src={currentSlide.src}
-                    alt={currentSlide.label || "Project Screenshot"}
+                    alt=""
                     loading="lazy"
                     onError={(e) => {
                       e.currentTarget.onerror = null;
                       e.currentTarget.hidden = true;
                     }}
                   />
-                  <div className="project-screenshot-overlay">View Full Screenshot ↗</div>
-                </div>
-
-                {slides.length > 1 && (
-                  <>
-                    <button
-                      type="button"
-                      className="carousel-arrow carousel-prev"
-                      onClick={(e) => { e.stopPropagation(); prevSlide(); }}
-                      aria-label="Previous slide"
-                    >
-                      &#8249;
-                    </button>
-                    <button
-                      type="button"
-                      className="carousel-arrow carousel-next"
-                      onClick={(e) => { e.stopPropagation(); nextSlide(); }}
-                      aria-label="Next slide"
-                    >
-                      &#8250;
-                    </button>
-                  </>
-                )}
-              </div>
-
-              <div className="carousel-footer">
-                <span className="carousel-label">{currentSlide.label}</span>
-                {slides.length > 1 && (
-                  <div className="carousel-slide-chips" role="tablist" aria-label="Screenshot slide selection">
-                    {slides.map((s, idx) => (
-                      <button
-                        key={idx}
-                        type="button"
-                        className={`carousel-slide-chip ${idx === activeSlideIndex ? 'active' : ''}`}
-                        onClick={() => setActiveSlideIndex(idx)}
-                        aria-label={`Slide 0${idx + 1}: ${s.tab || s.label}`}
-                        aria-selected={idx === activeSlideIndex}
-                      >
-                        <span className="chip-counter">0{idx + 1}/0{slides.length}</span>
-                        <span className="chip-label-text">{s.tab || s.label}</span>
-                      </button>
-                    ))}
-                  </div>
-                )}
+                  <span className="project-screenshot-hint">View full screenshot ↗</span>
+                </button>
+                <p className="carousel-label">{currentSlide.label}</p>
               </div>
             </div>
           </div>}

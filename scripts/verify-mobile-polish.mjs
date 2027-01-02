@@ -59,6 +59,37 @@ try {
     const opener = page.getByRole('button', { name: "View project: PMPC People's Information System", exact: true });
     await opener.click();
     await expect(page.locator('#projectModal')).toBeVisible();
+    // Story pictures: a real swipe changes them, and nothing sits on the picture.
+    const shot = page.locator('.project-screenshot img'), tab = page.locator('.carousel-tab[aria-selected="true"]');
+    await shot.scrollIntoViewIfNeeded();
+    const box = await shot.boundingBox();
+    const touch = await context.newCDPSession(page);
+    const point = x => [{ x: box.x + box.width * x, y: box.y + box.height / 2 }];
+    for (const [from, to, name] of [[0.8, 0.2, 'Petty Cash'], [0.2, 0.8, 'Front page']]) {
+      await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: point(from) });
+      for (const part of [0.25, 0.5, 0.75, 1]) await touch.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: point(from + (to - from) * part) });
+      await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      await expect(tab).toHaveText(name);
+    }
+    expect((await page.locator('.project-screenshot-hint').boundingBox()).y).toBeGreaterThanOrEqual(box.y + box.height - 1);
+    await shot.click();
+    const big = page.locator('#screenshotModalImg'), zoom = page.getByRole('button', { name: 'Zoom in', exact: true });
+    await expect(big).toBeVisible();
+    if (width <= 760 || height <= 500) {
+      expect((await big.boundingBox()).width).toBe(width);
+      await zoom.click();
+      expect(await page.locator('.screenshot-modal-frame').evaluate(el => Math.abs(el.scrollLeft * 2 + el.clientWidth - el.scrollWidth))).toBeLessThanOrEqual(2);
+      expect((await big.boundingBox()).width).toBe(Math.max(1200, width * 2));
+      await page.locator('.screenshot-modal-frame').evaluate(el => { el.scrollLeft = 9999; });
+      expect(Math.round((await big.boundingBox()).x)).toBe(width - Math.max(1200, width * 2));
+      for (const name of ['Zoom out', 'Close image preview']) {
+        const target = await page.getByRole('button', { name, exact: true }).boundingBox();
+        expect(Math.min(target.width, target.height), name).toBeGreaterThanOrEqual(44);
+        expect(target.x >= 0 && target.x + target.width <= width, name).toBe(true);
+      }
+    } else await expect(zoom).toBeHidden();
+    await page.keyboard.press('Escape');
+    await expect(big).toHaveCount(0);
     await page.keyboard.press('Escape');
     await expect(opener).toBeFocused();
     await page.getByRole('button', { name: 'Open app search' }).click();
@@ -107,6 +138,13 @@ try {
       await page.getByRole('navigation', { name: 'Start menu' }).getByRole('button', { name: 'Open Professional', exact: true }).click();
       await expect(page.locator('html')).toHaveAttribute('data-mode', 'classic');
       await expect(page.getByRole('button', { name: 'Switch to Creative', exact: true })).toBeVisible();
+      // The big picture is shared: a certificate fills the phone on this side too.
+      await page.getByRole('button', { name: /^Open certificate: AI Fluency/ }).click();
+      await expect(big).toBeVisible();
+      expect((await big.boundingBox()).width).toBe(width);
+      await expect(zoom).toBeVisible();
+      await page.keyboard.press('Escape');
+      await expect(big).toHaveCount(0);
       // Closing the menu steps back in the history, which must not undo the jump to the section (only a real browser shows it).
       await page.getByRole('button', { name: 'Toggle navigation' }).click();
       await page.locator('#mobileMenu').getByRole('button', { name: 'Stack', exact: true }).click();
