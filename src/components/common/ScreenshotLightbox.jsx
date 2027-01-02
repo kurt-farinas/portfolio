@@ -3,7 +3,7 @@
    ======================================== */
 
 import PortfolioImage, { isUprightImage } from './PortfolioImage';
-import React, { useLayoutEffect, useState } from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 import { useModal } from '../../context/ModalContext';
 import useDialogFocus from './useDialogFocus';
 
@@ -13,6 +13,9 @@ export default function ScreenshotLightbox() {
   // Phones only (studio-overlays.css): the picture grows past the screen and scrolls sideways.
   const [zoomed, setZoomed] = useState(false);
   useLayoutEffect(() => setZoomed(false), [lightbox.isOpen, lightbox.src]);
+  // Zoom starts in the middle: the corner of a certificate is empty.
+  const frameRef = useRef(null);
+  useLayoutEffect(() => { const frame = frameRef.current; if (zoomed && frame) frame.scrollLeft = (frame.scrollWidth - frame.clientWidth) / 2; }, [zoomed]);
 
   if (!lightbox.isOpen) return null;
 
@@ -40,7 +43,7 @@ export default function ScreenshotLightbox() {
           </button>
           <button type="button" className="btn screenshot-modal-zoom" onClick={() => setZoomed(!zoomed)}>{zoomed ? 'Zoom out' : 'Zoom in'}</button>
         </div>
-        <div className="screenshot-modal-frame" {...(zoomed && { tabIndex: 0, role: 'region', 'aria-label': 'Zoomed picture, scrolls sideways' })}>
+        <div ref={frameRef} className="screenshot-modal-frame" {...(zoomed && { tabIndex: 0, role: 'region', 'aria-label': 'Zoomed picture, scrolls sideways' })}>
           <PortfolioImage
             id="screenshotModalImg"
             className="screenshot-modal-img"

@@ -78,6 +78,7 @@ try {
     if (width <= 760 || height <= 500) {
       expect((await big.boundingBox()).width).toBe(width);
       await zoom.click();
+      expect(await page.locator('.screenshot-modal-frame').evaluate(el => Math.abs(el.scrollLeft * 2 + el.clientWidth - el.scrollWidth))).toBeLessThanOrEqual(2);
       expect((await big.boundingBox()).width).toBe(Math.max(1200, width * 2));
       await page.locator('.screenshot-modal-frame').evaluate(el => { el.scrollLeft = 9999; });
       expect(Math.round((await big.boundingBox()).x)).toBe(width - Math.max(1200, width * 2));
@@ -137,6 +138,13 @@ try {
       await page.getByRole('navigation', { name: 'Start menu' }).getByRole('button', { name: 'Open Professional', exact: true }).click();
       await expect(page.locator('html')).toHaveAttribute('data-mode', 'classic');
       await expect(page.getByRole('button', { name: 'Switch to Creative', exact: true })).toBeVisible();
+      // The big picture is shared: a certificate fills the phone on this side too.
+      await page.getByRole('button', { name: /^Open certificate: AI Fluency/ }).click();
+      await expect(big).toBeVisible();
+      expect((await big.boundingBox()).width).toBe(width);
+      await expect(zoom).toBeVisible();
+      await page.keyboard.press('Escape');
+      await expect(big).toHaveCount(0);
       // Closing the menu steps back in the history, which must not undo the jump to the section (only a real browser shows it).
       await page.getByRole('button', { name: 'Toggle navigation' }).click();
       await page.locator('#mobileMenu').getByRole('button', { name: 'Stack', exact: true }).click();

@@ -60,6 +60,7 @@ describe('the pictures of a project story', () => {
     await press('ArrowRight', tabs()[3]);
     expect(shown()).toEqual(['Sign-in']);
     await press('ArrowLeft', tabs()[0]);
+    expect(shown()).toEqual(['Admin Home']);
     await press('Home', tabs()[3]);
     expect(shown()).toEqual(['Sign-in']);
   });
@@ -69,6 +70,8 @@ describe('the pictures of a project story', () => {
     await press('ArrowRight', picture());
     expect(shown()).toEqual(['Payroll']);
     expect(document.activeElement).toBe(picture());
+    await press('End', picture()); // End scrolls the story there
+    expect(shown()).toEqual(['Payroll']);
   });
 
   it('changes the picture with a sideways swipe, not with a scroll, a tap or two fingers', async () => {
@@ -79,6 +82,15 @@ describe('the pictures of a project story', () => {
     await swipe([300, 400], [240, 200]);
     await swipe([300, 200], [280, 200]);
     await touch('touchstart', [[300, 200]]); await touch('touchstart', [[300, 200], [100, 200]]); await touch('touchend', [[100, 200]]);
+    expect(shown()).toEqual(['Sign-in']);
+  });
+
+  it('does not switch on a pinch whose second finger lands outside the picture', async () => {
+    // Pinching in: the page stays at its normal size, so only the second finger tells it apart.
+    await touch('touchstart', [[300, 200]]); await touch('touchmove', [[260, 200], [60, 320]]); await touch('touchend', [[200, 200]]);
+    expect(shown()).toEqual(['Sign-in']);
+    // Spreading: the page is bigger when the finger lifts.
+    await touch('touchstart', [[300, 200]]); vi.stubGlobal('visualViewport', { scale: 2 }); await touch('touchend', [[200, 200]]);
     expect(shown()).toEqual(['Sign-in']);
   });
 

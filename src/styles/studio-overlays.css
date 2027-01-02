@@ -111,7 +111,7 @@
   .screenshot-modal-frame { flex-shrink: 0; overflow-x: auto; }
   .screenshot-modal-frame:focus-visible { outline-offset: -3px; }
   .screenshot-modal-img { width: 100%; max-height: none; }
-  .is-upright .screenshot-modal-img { max-height: calc(100dvh - 52px); }
+  .is-upright .screenshot-modal-img { max-height: calc(100dvh - 56px); }
   .is-zoomed .screenshot-modal-img { width: max(200%, 1200px); max-width: none; max-height: none; }
   .is-zoomed.is-upright .screenshot-modal-img { width: 200%; }
   .screenshot-modal-caption, .screenshot-modal-actions { margin: 0; padding: 12px 12px 0; }

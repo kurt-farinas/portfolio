@@ -34,23 +34,27 @@ export default function ProjectModal() {
 
   // Arrow keys work on the tabs (which also take the focus along) and on the picture under them.
   const handleKeyDown = (event) => {
-    const target = { ArrowLeft: step(-1), ArrowRight: step(1), Home: 0, End: slides.length - 1 }[event.key];
+    const onTab = event.target.getAttribute('role') === 'tab';
+    const target = { ArrowLeft: step(-1), ArrowRight: step(1), ...(onTab && { Home: 0, End: slides.length - 1 }) }[event.key];
     if (!many || target === undefined || event.ctrlKey || event.metaKey || event.altKey) return;
     event.preventDefault();
     setActiveSlideIndex(target);
-    if (event.target.getAttribute('role') === 'tab') tabRefs.current[target]?.focus();
+    if (onTab) tabRefs.current[target]?.focus();
   };
 
   // One finger sideways changes the picture; on a pinch-zoomed page that move pans instead.
+  const pinchZoomed = () => window.visualViewport?.scale > 1.01;
   const handleTouchStart = ({ touches }) => {
-    swipeStart.current = touches.length === 1 && !(window.visualViewport?.scale > 1.01) ? touches[0] : null;
+    swipeStart.current = touches.length === 1 && !pinchZoomed() ? { x: touches[0].clientX, y: touches[0].clientY } : null;
   };
+  // The second finger of a pinch may land outside the picture, where only a move tells about it.
+  const handleTouchMove = ({ touches }) => { if (touches.length > 1) swipeStart.current = null; };
   const handleTouchEnd = ({ changedTouches }) => {
     const start = swipeStart.current;
     swipeStart.current = null;
-    if (!many || !start) return;
-    const x = changedTouches[0].clientX - start.clientX;
-    const y = changedTouches[0].clientY - start.clientY;
+    if (!many || !start || pinchZoomed()) return;
+    const x = changedTouches[0].clientX - start.x;
+    const y = changedTouches[0].clientY - start.y;
     if (Math.abs(x) > 40 && Math.abs(x) > Math.abs(y) * 1.5) setActiveSlideIndex(step(x < 0 ? 1 : -1));
   };
 
@@ -128,6 +132,7 @@ export default function ProjectModal() {
                   aria-label={`View full screenshot: ${currentSlide.label}`}
                   onClick={() => openLightbox(currentSlide.src, `${currentSlide.label} | ${project.title}`)}
                   onTouchStart={handleTouchStart}
+                  onTouchMove={handleTouchMove}
                   onTouchEnd={handleTouchEnd}
                   onTouchCancel={() => { swipeStart.current = null; }}
                 >
