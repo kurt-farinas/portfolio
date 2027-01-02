@@ -189,11 +189,25 @@ describe('Contact form on the Professional side', () => {
     expect(fetch).not.toHaveBeenCalled();
   });
 
-  it('stays open when the second click of a double-click lands outside it; a single click there closes it', async () => {
-    const outside = detail => act(async () => dialog().dispatchEvent(new MouseEvent('click', { bubbles: true, detail })));
-    await outside(2);
+  // A mouse numbers the second click 2; a touch screen can number every tap 1.
+  it.each([2, 1])('stays open when the second click of a double-click, numbered %i, lands outside it; a later one there closes it', async detail => {
+    const outside = number => act(async () => dialog().dispatchEvent(new MouseEvent('click', { bubbles: true, detail: number })));
+    await outside(detail);
     expect(dialog().open).toBe(true);
+    const later = performance.now() + 700;
+    vi.spyOn(performance, 'now').mockReturnValue(later);
     await outside(1);
     expect(dialog().open).toBe(false);
+  });
+
+  it('ignores a second tap numbered 1 on a button that moved under it after Send', async () => {
+    await fill('Ana', 'ana@example.com', 'Hello Kurt');
+    fetch.mockReturnValueOnce(new Promise(() => {}));
+    const later = performance.now() + 700; // the form has been open for a while
+    vi.spyOn(performance, 'now').mockReturnValue(later);
+    await send();
+    const second = new MouseEvent('click', { bubbles: true, cancelable: true, detail: 1 });
+    await act(async () => dialog().querySelector('a[href^="mailto:"]').dispatchEvent(second));
+    expect(second.defaultPrevented).toBe(true);
   });
 });

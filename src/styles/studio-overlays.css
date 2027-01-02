@@ -66,7 +66,7 @@
 .studio-contact-status { padding: 12px; border: 1px solid var(--border); border-left: 4px solid var(--word-present); }
 .studio-contact-status.is-success { border-left-color: var(--word-correct); }
 /* It stays on the page while it is silent, without its box or the gap above it. */
-.studio-contact-status:empty { margin-top: -16px; padding: 0; border: 0; }
+.studio-contact-status:empty { position: absolute; padding: 0; border: 0; }
 .studio-contact-field input, .studio-contact-field textarea { width: 100%; padding: 10px 12px; font-size: var(--type-body); font-weight: 400; }
 .studio-contact-field textarea { min-height: 120px; resize: vertical; }
 .studio-contact-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }

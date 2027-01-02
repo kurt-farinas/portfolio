@@ -20,10 +20,11 @@ function ContactDialog({ open, onClose }) {
   const formRef = useRef(null);
   const { contactDraft, setContactDraft, contactStatus, sending, sendContact } = useRetroOS();
   const [wrong, setWrong] = useState([]);
+  const changedAt = useRef(0);
 
   useEffect(() => {
     const dialog = dialogRef.current;
-    if (open && dialog && !dialog.open) dialog.showModal();
+    if (open && dialog && !dialog.open) { dialog.showModal(); changedAt.current = performance.now(); }
     if (!open && dialog?.open) dialog.close();
   }, [open]);
 
@@ -32,6 +33,7 @@ function ContactDialog({ open, onClose }) {
     const fields = formRef.current.elements;
     const names = CONTACT_FIELDS.map(field => field.name).filter(name => !fields[name].value.trim() || !fields[name].validity.valid);
     setWrong(names);
+    changedAt.current = performance.now();
     fields[names[0]]?.focus();
     return !names.length;
   };
@@ -52,7 +54,8 @@ function ContactDialog({ open, onClose }) {
     window.setTimeout(() => window.removeEventListener('click', swallow, true), 600);
   };
   // The form opens, grows and shrinks under the pointer, so a double-click's second click would land outside it, or on another button.
-  const firstClickOnly = event => { if (event.detail > 1) { event.preventDefault(); event.stopPropagation(); } };
+  // A mouse numbers it 2, a touch screen can number every tap 1 (so the time counts too), the keyboard 0.
+  const firstClickOnly = event => { if (event.detail > 1 || (event.detail === 1 && performance.now() - changedAt.current < 600)) { event.preventDefault(); event.stopPropagation(); } };
   const status = wrong.length ? { kind: '', message: '' } : contactStatus;
 
   return <dialog ref={dialogRef} className="studio-contact-dialog" aria-labelledby="contact-title" onClickCapture={firstClickOnly} onCancel={event => { event.preventDefault(); onClose(); }} onClose={onClose} onClick={event => { if (event.target === dialogRef.current) onClose(); }}>

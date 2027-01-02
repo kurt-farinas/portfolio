@@ -139,13 +139,21 @@ async function dialogs(theme, width, height) {
   await visit('contact', contact, '.studio-contact-card', async () => {
     check(`${label} contact badge`, await page.locator('.studio-contact-card .modal-badge').innerText(), 'Get in touch');
     check(`${label} contact badge clear of the close button`, await top('.studio-contact-card .modal-badge', 'right') < await top('.studio-contact-card .modal-close', 'left'), true);
-    check(`${label} contact gaps`, await page.locator('.studio-contact-card').evaluate(card => [...card.children].filter(el => el.getBoundingClientRect().height).slice(2).map(el => Math.round(el.getBoundingClientRect().top - el.previousElementSibling.getBoundingClientRect().bottom))), [12, 12, 24, 16, 16, 24]);
+    check(`${label} contact gaps`, await page.locator('.studio-contact-card').evaluate(card => [...card.children].map(el => el.getBoundingClientRect()).filter(box => box.height).map((box, i, all) => Math.round(box.top - all[i - 1]?.bottom)).slice(2)), [12, 12, 24, 16, 16, 24]);
   });
   await back('contact', width >= 1100 ? contact : button('Toggle navigation'));
   if (width >= 1100) {
     await contact.dblclick();
     await page.waitForTimeout(400);
     check(`${label} contact stays open after a double-click`, await page.locator('.studio-contact-card').isVisible(), true);
+    // A slow double tap on a tablet: the browser numbers both taps 1.
+    const tablet = await open(theme, 820, 1180);
+    await tablet.goto(base + '/professional');
+    const box = await tablet.locator('.studio-profile-contact').boundingBox();
+    const tap = () => tablet.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+    await tap(); await tablet.waitForTimeout(420); await tap(); await tablet.waitForTimeout(400);
+    check(`820 ${theme} contact stays open after a slow double tap`, await tablet.locator('.studio-contact-card').isVisible(), true);
+    await tablet.context().close();
   }
   await page.context().close();
 }
