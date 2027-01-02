@@ -36,7 +36,8 @@ const APP_RECTS = {
 };
 
 // Matches the <title> in index.html.
-const CLASSIC_PATHS = ['/classic', '/professional'];
+const PROFESSIONAL_HOME = '/professional';
+const CLASSIC_PATHS = ['/classic', PROFESSIONAL_HOME];
 const BASE_TITLE = 'Kurt Fariñas | Junior Full-Stack Developer';
 
 const ROUTE_TO_APP = {
@@ -46,6 +47,14 @@ const ROUTE_TO_APP = {
   '/downtime': 'gear',
   '/outside-the-ide': 'gear'
 };
+
+// Every history entry carries its side (`kfSide`), so Back and Forward return to the side a page was on. An entry
+// without one (a fresh visit, a typed address) gets the side the visitor is on; the personal pages exist only on Creative.
+function isProfessional({ pathname, state }, current) {
+  if (CLASSIC_PATHS.includes(pathname)) return true;
+  if (ROUTE_TO_APP[pathname] && pathname !== '/projects') return false;
+  return state?.kfSide ? state.kfSide === 'professional' : current;
+}
 
 function appFromLocation(pathname, hash) {
   if (ROUTE_TO_APP[pathname]) return ROUTE_TO_APP[pathname];
@@ -118,6 +127,12 @@ export function DesktopWorkspaceProvider({ children }) {
   const location = useLocation();
   const navigate = useNavigate();
   const goTo = useContext(ModalContext)?.goTo ?? navigate;
+  // Classic mode is the Professional side: it swaps the OS for the plain portfolio pages. It follows the address, so Back can change it.
+  const lastSide = useRef(null);
+  if (lastSide.current === null) {
+    try { lastSide.current = sessionStorage.getItem('kurt-os-classic') === 'true'; } catch { lastSide.current = false; }
+  }
+  const classicMode = isProfessional(location, lastSide.current);
   const [canUse3D, setCanUse3D] = useState(() => canUseWebGL());
   // Large screens without usable WebGL (or after a 3D crash) show the room as a still picture with clickable objects.
   const [roomPicture, setRoomPicture] = useState(() => isLargeFine() && !canUseWebGL());
@@ -126,41 +141,35 @@ export function DesktopWorkspaceProvider({ children }) {
   const [activeAppId, setActiveAppId] = useState(() => canUse3D || roomPicture ? null : 'about');
   // A visitor whose room stays slow can switch to the picture for this visit.
   const preferPicture = useRef(false);
-  const [view, setView] = useState(() => (canUse3D || roomPicture) && location.pathname === '/' && !location.hash ? 'desk' : 'workspace');
+  const [view, setView] = useState(() => (canUse3D || roomPicture) && (classicMode || (location.pathname === '/' && !location.hash)) ? 'desk' : 'workspace');
   const [sceneFailed, setSceneFailed] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const scrollPositions = useRef(new Map());
   const appStates = useRef(new Map());
-  const didSyncRoute = useRef(false);
-  // Classic mode is the Professional side: it swaps the OS for the plain portfolio pages, lasts for the browser session, and /professional and /classic link straight to it.
-  const [classicMode, setClassicMode] = useState(() => {
-    if (CLASSIC_PATHS.includes(location.pathname)) return true;
-    try { return sessionStorage.getItem('kurt-os-classic') === 'true'; } catch { return false; }
-  });
-  const enterClassic = useCallback(() => {
-    setClassicMode(true);
-    // Already on the home URL (the boot splash): no duplicate history entry.
-    if (location.pathname !== '/' || location.hash) goTo('/');
-  }, [goTo, location.pathname, location.hash]);
-  // A path keeps the visitor's URL, so the Creative side opens the matching app (e.g. /after-hours).
-  const exitTarget = useRef(null);
-  const exitClassic = useCallback((path = '/') => {
-    exitTarget.current = path;
-    setClassicMode(false);
-    // Creative on the home URL means the room, even when the visit began on /professional.
-    if (path === '/' && (canUse3D || roomPicture)) setView('desk');
-    if (path !== location.pathname + location.hash) goTo(path);
-  }, [goTo, location.pathname, location.hash, canUse3D, roomPicture]);
+  const enterClassic = useCallback(options => goTo(PROFESSIONAL_HOME, { ...options, state: { kfSide: 'professional' } }), [goTo]);
+  const exitClassic = useCallback(() => {
+    // Creative on the home URL means the room.
+    if (canUse3D || roomPicture) setView('desk');
+    goTo('/', { state: { kfSide: 'creative' } });
+  }, [goTo, canUse3D, roomPicture]);
   useEffect(() => {
     if (classicMode) document.documentElement.dataset.mode = 'classic';
     else delete document.documentElement.dataset.mode;
-    // The session flag mirrors the mode, so direct /professional visits are remembered and a reload on "/" stays Professional.
+    lastSide.current = classicMode;
+    // The session flag mirrors the mode, so an address opened again in this tab keeps its side.
     try {
-      if (classicMode) sessionStorage.setItem('kurt-os-classic', 'true');
-      else sessionStorage.removeItem('kurt-os-classic');
+      if (classicMode) {
+        sessionStorage.setItem('kurt-os-classic', 'true');
+        sessionStorage.setItem('kurt-os-boot-seen', 'true'); // The boot screen asks for a side; this visitor has one.
+      } else sessionStorage.removeItem('kurt-os-classic');
     } catch { /* Session storage is optional. */ }
-    if (classicMode && CLASSIC_PATHS.includes(location.pathname)) navigate('/', { replace: true });
-  }, [classicMode, location.pathname, navigate]);
+  }, [classicMode]);
+  useEffect(() => {
+    const kfSide = classicMode ? 'professional' : 'creative';
+    const pathname = classicMode && ['/', ...CLASSIC_PATHS].includes(location.pathname) ? PROFESSIONAL_HOME : location.pathname;
+    if (pathname === location.pathname && location.state?.kfSide === kfSide) return;
+    navigate({ pathname, search: location.search, hash: location.hash }, { replace: true, state: { ...location.state, kfSide } });
+  }, [classicMode, location, navigate]);
 
   useEffect(() => {
     const appId = classicMode ? ROUTE_TO_APP[location.pathname] : activeAppId;
@@ -171,6 +180,12 @@ export function DesktopWorkspaceProvider({ children }) {
   const openApplication = useCallback((appId, options = {}) => {
     if (appId === 'classic') { enterClassic(); return; }
     if (!DESKTOP_APPS.some(app => app.id === appId)) return;
+    if (classicMode) {
+      // The same sections, on the Professional pages; the Creative windows stay as they were left.
+      const path = pathForApp(appId, location.pathname).replace(/^\/(?=#|$)/, PROFESSIONAL_HOME);
+      if (path !== location.pathname + location.hash) goTo(path);
+      return;
+    }
     const maximize = GAME_APPS.includes(appId) || (READING_APPS.includes(appId) && canUse3D);
     // Reopening from the room or monitor maximizes again; the expanded desktop keeps a restored window as the visitor left it.
     const remaximize = maximize && (GAME_APPS.includes(appId) || view === 'desk' || view === 'screen');
@@ -192,27 +207,15 @@ export function DesktopWorkspaceProvider({ children }) {
       const nextPath = options.path || pathForApp(appId, location.pathname);
       if (nextPath !== location.pathname + location.hash) goTo(nextPath, { state: { desktopApp: appId } });
     }
-  }, [location.pathname, location.hash, goTo, enterClassic, canUse3D, view]);
+  }, [location.pathname, location.hash, goTo, enterClassic, classicMode, canUse3D, view]);
 
-  const syncedRoute = useRef('');
+  // The home URL keeps the windows as they are on a first visit and when coming from Professional.
+  const keepHome = useRef(true);
   useEffect(() => {
-    const route = location.pathname + location.hash;
-    const sameRoute = syncedRoute.current === route;
-    syncedRoute.current = route;
-    if (classicMode) return;
-    // The router applies the side switch's URL a render after classic mode ends; until then the old Professional URL must not open an app.
-    if (exitTarget.current !== null) {
-      if (route !== exitTarget.current) return;
-      exitTarget.current = null;
-      if (route === '/') { didSyncRoute.current = true; return; }
-    }
+    const keep = keepHome.current;
+    keepHome.current = classicMode;
+    if (classicMode || (keep && location.pathname === '/' && !location.hash)) return;
     const nextApp = appFromLocation(location.pathname, location.hash);
-    // Leaving Professional on the home URL keeps the current view; on an app URL it opens that app.
-    if (location.pathname === '/' && !location.hash && (!didSyncRoute.current || sameRoute)) {
-      didSyncRoute.current = true;
-      return;
-    }
-    didSyncRoute.current = true;
     if (!nextApp) return;
     // Back to the home URL on a large screen shows the empty desktop; the apps stay in the taskbar.
     if (location.pathname === '/' && !location.hash && (canUse3D || roomPicture)) {
@@ -264,7 +267,7 @@ export function DesktopWorkspaceProvider({ children }) {
       setCanUse3D(available);
       setRoomPicture(picture);
       if (!available && !picture) setView('workspace');
-      else if (!wasAvailable && !picture && window.location.pathname === '/' && !window.location.hash) setView('desk');
+      else if (!wasAvailable && !picture && ['/', ...CLASSIC_PATHS].includes(window.location.pathname) && !window.location.hash) setView('desk');
       // Phones hide the icons, so an empty desktop that shrinks to one starts on About, like any phone.
       if (wasLarge && !available && !picture) {
         setWindows(current => current.some(item => !item.minimized) ? current : [...current.filter(item => item.appId !== 'about'), initialWindow]);

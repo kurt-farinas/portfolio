@@ -5,3 +5,6 @@
 - Done: Part 4 (pictures first, Kurt Jan 2) built on feature/phone-review-597-pictures: tabs, swipe, arrow keys, full-width big picture with zoom; tests green.
 - Done: Part 4 attack, checks and pictures; PR #51 waits for the merge yes.
 - Next: Part 1b.
+- Done: Part 4 live (PR #51).
+- Done: Part 1b built on feature/phone-review-597-sides: /professional is the Professional home, Back returns to the side before, Back sits up from a lean; narrow tests green.
+- Next: attack, full checks, click-through, pictures, PR.

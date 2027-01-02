@@ -53,6 +53,7 @@ const sections = [
   { id: 'skills', label: 'Stack', icon: 'm8 5-6 7 6 7m8-14 6 7-6 7M14 3l-4 18' },
   { id: 'awards', label: 'Recognition', icon: 'M7 3h10v7a5 5 0 0 1-10 0ZM7 5H3v3a4 4 0 0 0 4 4M17 5h4v3a4 4 0 0 1-4 4M12 15v6M8 21h8' }
 ];
+const isHome = pathname => pathname === '/' || pathname === '/professional';
 const homeSectionIds = ['hero', 'projects', 'timeline', 'skills', 'awards'];
 
 function NavIcon({ path }) {
@@ -70,7 +71,7 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      if (location.pathname !== '/') return;
+      if (!isHome(location.pathname)) return;
       const readingLine = window.innerHeight / 3;
       let current = 'hero';
       homeSectionIds.forEach(id => {
@@ -107,7 +108,7 @@ export default function Navbar() {
   }, [mobileMenuOpen, closeMobileMenu]);
 
   const handleNavClick = sectionId => {
-    if (location.pathname !== '/') { goTo(`/#${sectionId}`); return; }
+    if (!isHome(location.pathname)) { goTo(`/professional#${sectionId}`); return; }
     const scroll = () => document.getElementById(sectionId)?.scrollIntoView({ behavior: scrollBehavior() });
     // Stepping back from the menu, the browser puts the page where it was in the next frame: scroll after that.
     if (mobileMenuOpen) closeMobileMenu(() => requestAnimationFrame(() => requestAnimationFrame(scroll)));
@@ -122,8 +123,8 @@ export default function Navbar() {
   const themeControl = <button type="button" className="studio-icon-button" onClick={toggleTheme} aria-label="Toggle Theme" title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}><NavIcon path={theme === 'dark' ? 'M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4M5.6 18.4 7 17m10-10 1.4-1.4M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z' : 'M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z'} /></button>;
   const navigation = <div className="studio-nav-links">
     {sections.map(section => section.to
-      ? <Link key={section.to} to={section.to} aria-current={location.pathname === section.to ? 'page' : location.pathname === '/' && activeSection === section.id ? 'location' : undefined} replace={mobileMenuOpen} onClick={event => closeMenuHere(event, section.to)}><NavIcon path={section.icon} />{section.label}</Link>
-      : <button type="button" key={section.id} onClick={() => handleNavClick(section.id)} aria-current={location.pathname === '/' && activeSection === section.id ? 'location' : undefined}><NavIcon path={section.icon} />{section.label}</button>)}
+      ? <Link key={section.to} to={section.to} aria-current={location.pathname === section.to ? 'page' : isHome(location.pathname) && activeSection === section.id ? 'location' : undefined} replace={mobileMenuOpen} onClick={event => closeMenuHere(event, section.to)}><NavIcon path={section.icon} />{section.label}</Link>
+      : <button type="button" key={section.id} onClick={() => handleNavClick(section.id)} aria-current={isHome(location.pathname) && activeSection === section.id ? 'location' : undefined}><NavIcon path={section.icon} />{section.label}</button>)}
   </div>;
   const themeRow = <div className="studio-sidebar-theme"><span>{theme === 'dark' ? 'Dark' : 'Light'} appearance</span>{themeControl}</div>;
   const actions = <div className="studio-sidebar-actions">
@@ -136,8 +137,8 @@ export default function Navbar() {
   return <>
     <nav className="studio-navbar" aria-label="Main navigation">
       <div className="studio-nav-inner">
-        {backToOs || <Link to="/" className="studio-logo" aria-label="Kurt Fariñas Home" onClick={() => {
-          if (location.pathname === '/') window.scrollTo({ top: 0, behavior: scrollBehavior() });
+        {backToOs || <Link to="/professional" className="studio-logo" aria-label="Kurt Fariñas Home" onClick={() => {
+          if (isHome(location.pathname)) window.scrollTo({ top: 0, behavior: scrollBehavior() });
         }}>Kurt Fariñas</Link>}
         <div className="studio-mobile-actions">{themeControl}<button type="button" className="studio-icon-button studio-menu-toggle" onClick={openMobileMenu} aria-label="Toggle navigation" aria-expanded={mobileMenuOpen} aria-controls="mobileMenu"><NavIcon path="M4 6h16M4 12h16M4 18h16" /></button></div>
       </div>

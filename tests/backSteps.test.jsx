@@ -51,6 +51,8 @@ describe('Back closes what is open', () => {
   const back = async () => { await act(async () => window.history.back()); await settle(); };
   const forward = async () => { await act(async () => window.history.forward()); await settle(); };
   const at = () => window.location.pathname + window.location.hash;
+  const side = () => document.documentElement.dataset.mode ?? 'creative';
+  const activeApp = () => host.querySelector('.desktop-window.is-active')?.dataset.appId;
   const named = (name, scope = host) => [...scope.querySelectorAll('button, a, [role="option"]')].find(item => name.test(item.getAttribute('aria-label') || item.textContent.trim()));
   const tap = async (name, scope) => { const item = named(name, scope); expect(item, String(name)).toBeTruthy(); await act(async () => item.click()); await settle(); };
   const key = async (init, target = window) => { await act(async () => target.dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, cancelable: true, ...init }))); await settle(); };
@@ -76,7 +78,7 @@ describe('Back closes what is open', () => {
     expect(open[name]()).toBe(true);
     await back();
     expect(open[name]()).toBe(false);
-    expect(at()).toBe('/');
+    expect(at()).toBe('/professional');
     await back();
     expect(window.location.search).toBe('?before');
   });
@@ -92,7 +94,7 @@ describe('Back closes what is open', () => {
     });
     await settle();
     expect(open[name]()).toBe(false);
-    expect(at()).toBe('/');
+    expect(at()).toBe('/professional');
     await back();
     expect(window.location.search).toBe('?before');
   });
@@ -117,7 +119,7 @@ describe('Back closes what is open', () => {
     await tap(/^Close project modal$/);
     expect([open.story(), at()]).toEqual([false, '/projects']);
     await back();
-    expect([open.story(), at()]).toEqual([false, '/']);
+    expect([open.story(), at()]).toEqual([false, '/professional']);
   });
 
   it('a double tap on the close button closes one thing and does not leave the page', async () => {
@@ -134,7 +136,7 @@ describe('Back closes what is open', () => {
     await command('jump-projects');
     expect([open.palette(), at()]).toEqual([false, '/projects']);
     await back();
-    expect([open.palette(), at(), window.location.search]).toEqual([false, '/', '']);
+    expect([open.palette(), at(), window.location.search]).toEqual([false, '/professional', '']);
     await back();
     expect(window.location.search).toBe('?before');
   });
@@ -144,7 +146,7 @@ describe('Back closes what is open', () => {
     await command('open-gym');
     expect([open.story(), open.palette()]).toEqual([true, false]);
     await back();
-    expect([open.story(), open.palette(), at(), window.location.search]).toEqual([false, false, '/', '']);
+    expect([open.story(), open.palette(), at(), window.location.search]).toEqual([false, false, '/professional', '']);
     await back();
     expect(window.location.search).toBe('?before');
   });
@@ -152,7 +154,7 @@ describe('Back closes what is open', () => {
   it('a command that opens nothing leaves no empty Back step', async () => {
     await mount('/');
     await command('action-theme');
-    expect([open.palette(), at()]).toEqual([false, '/']);
+    expect([open.palette(), at()]).toEqual([false, '/professional']);
     await back();
     expect(window.location.search).toBe('?before');
   });
@@ -164,11 +166,11 @@ describe('Back closes what is open', () => {
     await tap(/^Contact me$/, menu());
     expect([open.contact(), open.menu()]).toEqual([true, false]);
     await back();
-    expect([open.contact(), open.menu(), at()]).toEqual([false, false, '/']);
+    expect([open.contact(), open.menu(), at()]).toEqual([false, false, '/professional']);
 
     await tap(/^Toggle navigation$/);
     await tap(/^Stack$/, menu());
-    expect([open.menu(), at()]).toEqual([false, '/']);
+    expect([open.menu(), at()]).toEqual([false, '/professional']);
     expect(Element.prototype.scrollIntoView.mock.instances.at(-1).id).toBe('skills');
 
     await tap(/^Toggle navigation$/);
@@ -179,7 +181,7 @@ describe('Back closes what is open', () => {
     await tap(/^Projects$/, menu());
     expect([open.menu(), at()]).toEqual([false, '/projects']);
     await back();
-    expect([open.menu(), at(), window.location.search]).toEqual([false, '/', '']);
+    expect([open.menu(), at(), window.location.search]).toEqual([false, '/professional', '']);
     await back();
     expect(window.location.search).toBe('?before');
   });
@@ -192,7 +194,7 @@ describe('Back closes what is open', () => {
     await settle();
     expect(open.picture()).toBe(true);
     await back();
-    expect([open.picture(), at()]).toEqual([false, '/#awards']);
+    expect([open.picture(), at()]).toEqual([false, '/professional#awards']);
     expect(scrolls).toHaveBeenCalledTimes(1);
   });
 
@@ -210,7 +212,7 @@ describe('Back closes what is open', () => {
     await tap(/^Toggle navigation$/);
     expect(open.menu()).toBe(true);
     await back();
-    expect([open.menu(), at(), window.location.search]).toEqual([false, '/', '']);
+    expect([open.menu(), at(), window.location.search]).toEqual([false, '/professional', '']);
     await back();
     expect(window.location.search).toBe('?before');
   });
@@ -225,9 +227,114 @@ describe('Back closes what is open', () => {
     expect([open.story(), at()]).toEqual([false, '/projects']);
   });
 
-  describe('on the Creative side', () => {
-    const activeApp = () => host.querySelector('.desktop-window.is-active')?.dataset.appId;
+  describe('the address of the Professional home', () => {
+    it.each([['/', '/professional'], ['/classic', '/professional'], ['/professional#projects', '/professional#projects'], ['/#projects', '/professional#projects']])('%s in a Professional session is %s, without an extra step', async (path, home) => {
+      await mount(path);
+      expect([side(), at()]).toEqual(['classic', home]);
+      if (home.includes('#')) expect(Element.prototype.scrollIntoView.mock.instances.at(-1).id).toBe('projects');
+      await back();
+      expect(window.location.search).toBe('?before');
+    });
 
+    it('the footer logo, a section button and search stay on it', async () => {
+      await mount('/projects');
+      await tap(/^Kurt Fariñas Home$/);
+      expect(at()).toBe('/professional');
+      const menu = host.querySelector('.studio-nav-desktop');
+      expect(menu.querySelectorAll('[aria-current="location"]')).toHaveLength(1);
+      await tap(/^Projects$/, menu);
+      await tap(/^Stack$/, menu);
+      expect(at()).toBe('/professional#skills');
+      await command('jump-experience');
+      expect([side(), at()]).toEqual(['classic', '/professional#timeline']);
+      await back();
+      expect(at()).toBe('/professional#skills');
+    });
+  });
+
+  describe('Back after switching sides', () => {
+    it('returns from Creative to the Professional page before, and Forward to Creative again', async () => {
+      await mount('/');
+      await tap(/^Projects$/, host.querySelector('.studio-nav-desktop'));
+      await tap(/^Switch to Creative$/);
+      expect([side(), at()]).toEqual(['creative', '/']);
+      await back();
+      expect([side(), at()]).toEqual(['classic', '/projects']);
+      expect(sessionStorage.getItem('kurt-os-classic')).toBe('true');
+      await back();
+      expect([side(), at()]).toEqual(['classic', '/professional']);
+      await forward();
+      await forward();
+      expect([side(), at()]).toEqual(['creative', '/']);
+    });
+
+    it('returns from Professional to the same Creative window', async () => {
+      await mount('/projects', { side: 'creative' });
+      await command('switch-side');
+      expect([side(), at()]).toEqual(['classic', '/professional']);
+      await command('jump-experience');
+      await back();
+      await back();
+      expect([side(), at(), activeApp()]).toEqual(['creative', '/projects', 'projects']);
+      await back();
+      expect(window.location.search).toBe('?before');
+    });
+
+    it('every page keeps its own side when several steps are taken at once', async () => {
+      await mount('/#timeline', { side: 'creative' });
+      await command('switch-side');
+      await tap(/^Projects$/, host.querySelector('.studio-nav-desktop'));
+      await act(async () => window.history.go(-2));
+      await settle();
+      expect([side(), at()]).toEqual(['creative', '/#timeline']);
+      await act(async () => window.history.go(2));
+      await settle();
+      expect([side(), at()]).toEqual(['classic', '/projects']);
+    });
+
+    it('a reload keeps the side of the page, whatever the session remembers', async () => {
+      await mount('/projects', { side: 'creative' });
+      await command('switch-side');
+      await back();
+      await act(async () => root.unmount());
+      sessionStorage.setItem('kurt-os-classic', 'true');
+      root = createRoot(host);
+      await act(async () => root.render(<App />));
+      await settle();
+      expect([side(), at()]).toEqual(['creative', '/projects']);
+    });
+
+    it('a reload after the switch does not ask for the side again', async () => {
+      sessionStorage.removeItem('kurt-os-boot-seen');
+      await mount('/professional', { side: 'creative' });
+      await tap(/^Switch to Creative$/);
+      await act(async () => root.unmount());
+      root = createRoot(host);
+      await act(async () => root.render(<App />));
+      await settle();
+      expect([side(), at(), host.querySelector('.retro-boot')?.open ?? false]).toEqual(['creative', '/', false]);
+    });
+
+    it('Professional picked on the replayed boot screen is a step, the first time it is not', async () => {
+      sessionStorage.removeItem('kurt-os-boot-seen');
+      await mount('/', { side: 'creative' });
+      const boot = () => host.querySelector('.retro-boot');
+      await tap(/^Professional/, boot());
+      await tap(/^Switch to Creative$/);
+      await tap(/^Open application list$/);
+      await tap(/^Replay boot$/);
+      await tap(/^Professional/, boot());
+      expect([side(), at()]).toEqual(['classic', '/professional']);
+      await back();
+      expect([side(), at()]).toEqual(['creative', '/']);
+      await back();
+      expect([side(), at()]).toEqual(['classic', '/professional']);
+      await back();
+      expect(window.location.search).toBe('?before');
+    });
+  });
+
+  describe('on the Creative side', () => {
     it('Back closes a certificate picture and Recognition stays', async () => {
       await mount('/projects', { side: 'creative' });
       await command('jump-awards');

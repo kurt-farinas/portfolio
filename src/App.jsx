@@ -14,6 +14,7 @@ import CommandPalette from './components/common/CommandPalette';
 import AskOverlay, { AskProvider } from './components/common/AskOverlay';
 import ToastContainer from './components/common/ToastContainer';
 import DesktopWorkspace from './components/desktop/DesktopWorkspace';
+import useLean from './components/desktop/useLean';
 import RoomPicture from './components/desktop/RoomPicture';
 import { Analytics } from '@vercel/analytics/react';
 import { portfolioProfile } from './data/portfolioFacts';
@@ -124,16 +125,15 @@ function ImmersivePortfolio() {
   const renderPicture = !renderScene && roomPicture && view === 'desk';
   const presentation = view === 'workspace' ? 'workspace' : 'expanded';
   // Leaned toward a thing in the 3D room; Back, Escape or an empty spot returns to the chair.
-  const [leaned, setLeaned] = useState(false);
   const backByKey = useRef(false); // the Back button goes away with the focus in it: hand the focus to the name bar
-  const canGoBack = leaned && renderScene && view === 'desk';
+  const { leaned, leanIn, sitUp } = useLean(renderScene && view === 'desk');
   useEffect(() => {
-    if (!canGoBack) { setLeaned(false); return undefined; }
+    if (!leaned) return undefined;
     // Capture runs before an open dialog closes itself, so the same Escape does not also go back.
-    const back = event => { if (event.key === 'Escape' && !document.querySelector('[aria-modal="true"]')) { backByKey.current = Boolean(document.activeElement?.closest('.desk-back')); setLeaned(false); } };
+    const back = event => { if (event.key === 'Escape' && !document.querySelector('[aria-modal="true"]')) { backByKey.current = Boolean(document.activeElement?.closest('.desk-back')); sitUp(); } };
     window.addEventListener('keydown', back, true);
     return () => window.removeEventListener('keydown', back, true);
-  }, [canGoBack]);
+  }, [leaned, sitUp]);
 
   return (
     <div className={'immersive-portfolio-shell theme-' + theme} data-view={view} onKeyDownCapture={event => {
@@ -151,8 +151,9 @@ function ImmersivePortfolio() {
               view={view}
               leaned={leaned}
               onLean={value => {
-                if (!value) backByKey.current = Boolean(document.activeElement?.closest('.desk-back'));
-                setLeaned(value);
+                if (value) { leanIn(); return; }
+                backByKey.current = Boolean(document.activeElement?.closest('.desk-back'));
+                sitUp();
               }}
               theme={theme}
               reducedMotion={reducedMotion}
@@ -168,7 +169,7 @@ function ImmersivePortfolio() {
 
           {view === 'desk' && (
             <main className="desk-welcome">
-              {canGoBack ? <button type="button" className="desktop-toolbar-button desk-back" onClick={event => { backByKey.current = event.detail === 0; setLeaned(false); }}>Back</button> : <div className="desk-welcome-copy">
+              {leaned ? <button type="button" className="desktop-toolbar-button desk-back" onClick={event => { backByKey.current = event.detail === 0; sitUp(); }}>Back</button> : <div className="desk-welcome-copy">
                 <div><h1>{portfolioProfile.name}</h1><p>{portfolioProfile.role}</p></div>
                 <div className="desk-welcome-actions">
                   {/* Keyboard route to the monitor; visible only on focus. */}

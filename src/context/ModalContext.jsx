@@ -18,7 +18,9 @@ function stackWith(stack, name, data) {
   const top = stack.at(-1)?.name;
   // Search would open unseen behind the contact form, which is a native dialog.
   if (top === 'contact' && name === 'palette') return stack;
-  return [...(top === name || DOORWAYS.includes(top) ? stack.slice(0, -1) : stack), { name, ...data }];
+  // Search takes a lean's step too: what it opens can replace only one.
+  const replaces = top === name || DOORWAYS.includes(top) || (top === 'lean' && name === 'palette');
+  return [...(replaces ? stack.slice(0, -1) : stack), { name, ...data }];
 }
 
 // Every open dialog is its own step in the browser history, at the same address: the entry's state lists
@@ -61,7 +63,10 @@ function useHistoryOverlays() {
   const close = useCallback((name, then) => {
     const { location: from, stack: current } = latest.current;
     const top = current.at(-1)?.name;
-    if (steppingBack.current || !top || (name ?? top) !== top) return;
+    // Sitting up from a lean happens by itself, so it waits for a picture that is still closing.
+    if (steppingBack.current) { if (name === 'lean') queued.current ??= () => close(name); return; }
+    // The room has its own Escape for a lean (App.jsx).
+    if (!top || (name ?? top) !== top || (top === 'lean' && !name)) return;
     steppingBack.current = true;
     queued.current = then ?? null;
     latest.current = { location: from, stack: current.slice(0, -1) };
@@ -69,13 +74,14 @@ function useHistoryOverlays() {
     navigate.current(-1);
   }, []);
 
-  // A page opened from a dialog takes the dialog's place in the history, so Back skips it.
+  // A page opened from a dialog takes the dialog's place in the history, so Back skips it. It stays on the same side.
   const goTo = useCallback((to, options) => {
     if (steppingBack.current) { queued.current = () => goTo(to, options); return; }
     const { location: from, stack: current } = latest.current;
-    latest.current = { location: { pathname: '/', search: '', hash: '', ...parsePath(to), state: options?.state }, stack: NONE };
+    const state = { kfSide: from.state?.kfSide, ...options?.state };
+    latest.current = { location: { pathname: '/', search: '', hash: '', ...parsePath(to), state }, stack: NONE };
     if (current.length) setHiddenKey(from.key);
-    navigate.current(to, current.length ? { ...options, replace: true } : options);
+    navigate.current(to, { ...options, state, replace: current.length > 0 || options?.replace });
   }, []);
 
   return { stack, open, close, goTo };
@@ -106,6 +112,7 @@ export function ModalProvider({ children }) {
   const picture = find('lightbox');
   const lightbox = picture ? { ...picture, isOpen: true } : NO_PICTURE;
   const topOverlay = stack.at(-1)?.name;
+  const leanId = stack.find(item => item.name === 'lean')?.id;
 
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
   useLayoutEffect(() => setActiveSlideIndex(0), [selectedProjectId]);
@@ -140,8 +147,8 @@ export function ModalProvider({ children }) {
     toastTimersRef.current.clear();
   }, []);
 
-  // The phone menu keeps the page still by itself (Navbar.jsx).
-  const anyDialogOpen = shown.some(item => item.name !== 'menu');
+  // The phone menu keeps the page still by itself (Navbar.jsx); a lean covers nothing.
+  const anyDialogOpen = shown.some(item => !['menu', 'lean'].includes(item.name));
   useEffect(() => {
     if (anyDialogOpen && document.body.style.overflow !== 'hidden') {
       savedBodyOverflowRef.current = document.body.style.overflow;
@@ -172,6 +179,9 @@ export function ModalProvider({ children }) {
   const openMobileMenu = useCallback(() => open('menu'), [open]);
   // `then` runs once the menu's own Back step is gone.
   const closeMobileMenu = useCallback(then => close('menu', then), [close]);
+
+  const openLean = useCallback(id => open('lean', { id }), [open]);
+  const closeLean = useCallback(() => close('lean'), [close]);
 
   const copyEmail = useCallback(() => {
     const email = 'kurtfarinas2022@gmail.com';
@@ -219,6 +229,10 @@ export function ModalProvider({ children }) {
         mobileMenuOpen,
         openMobileMenu,
         closeMobileMenu,
+        topOverlay,
+        leanId,
+        openLean,
+        closeLean,
         goTo,
         toasts,
         spawnToast,

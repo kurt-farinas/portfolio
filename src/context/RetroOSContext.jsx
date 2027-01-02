@@ -146,12 +146,14 @@ export function RetroOSProvider({ children }) {
     else kit.current.stopAmbient();
   }, [soundEnabled, audioReady, monitorOn, pageVisible]);
   const togglePower = useCallback(() => { if (!monitorOn) playSound('power'); setMonitorOn(value => !value); }, [monitorOn, playSound]);
+  // Picked on arrival, Professional takes the boot's place in the history; on a replay it is a switch that Back undoes.
+  const replaying = useRef(false);
   const finishBoot = useCallback(mode => {
     try { sessionStorage.setItem('kurt-os-boot-seen', 'true'); } catch { /* Session storage is optional. */ }
     setBootOpen(false);
     bootTimers.current.forEach(clearTimeout); bootTimers.current = [];
     // Professional goes straight to the plain pages, without the boot sound or a half-run monitor intro.
-    if (mode === 'professional') { setScreenBooting(false); enterClassic(); return; }
+    if (mode === 'professional') { setScreenBooting(false); enterClassic({ replace: !replaying.current }); return; }
     setMonitorOn(true);
     if (mode !== '2d' && canUse3D && roomReady.current && !reducedMotion) {
       // The room's monitor powers on during the intro: CRT thunk first, then the POST beep as the BIOS text appears.
@@ -185,6 +187,6 @@ export function RetroOSProvider({ children }) {
     } finally { postGate.current = false; setSending(false); }
   }, [contactDraft]);
 
-  return <RetroOSContext.Provider value={{ theme, bootOpen, introKey, claimIntro, roomReady, achievements, unlock, noteDeskOpen, soundEnabled, soundError, screenBooting, endScreenBoot, crtEffects, warmLamp, wallpaper, monitorOn, pressedKey, contactDraft, contactStatus, sending, toggleSound, playSound, pressKey, finishBoot, replayBoot: () => setBootOpen(true), toggleCrt: () => setCrtEffects(value => { try { localStorage.setItem(CRT_KEY, value ? 'off' : 'on'); } catch { /* Storage is optional. */ } return !value; }), toggleLamp: () => setWarmLamp(value => !value), cycleWallpaper: () => setWallpaper(value => (value + 1) % WALLPAPERS.length), togglePower, powerOn: () => { setMonitorOn(true); playSound('power'); }, setContactDraft, sendContact }}>{children}</RetroOSContext.Provider>;
+  return <RetroOSContext.Provider value={{ theme, bootOpen, introKey, claimIntro, roomReady, achievements, unlock, noteDeskOpen, soundEnabled, soundError, screenBooting, endScreenBoot, crtEffects, warmLamp, wallpaper, monitorOn, pressedKey, contactDraft, contactStatus, sending, toggleSound, playSound, pressKey, finishBoot, replayBoot: () => { replaying.current = true; setBootOpen(true); }, toggleCrt: () => setCrtEffects(value => { try { localStorage.setItem(CRT_KEY, value ? 'off' : 'on'); } catch { /* Storage is optional. */ } return !value; }), toggleLamp: () => setWarmLamp(value => !value), cycleWallpaper: () => setWallpaper(value => (value + 1) % WALLPAPERS.length), togglePower, powerOn: () => { setMonitorOn(true); playSound('power'); }, setContactDraft, sendContact }}>{children}</RetroOSContext.Provider>;
 }
 export function useRetroOS() { return useContext(RetroOSContext) || defaults; }
