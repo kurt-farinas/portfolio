@@ -365,7 +365,7 @@
 
 /* Desktop reading apps: each window gets its own Win98 composition (group boxes, raised tags, sunken frames). Mobile and Classic are unchanged. */
 @media (min-width: 1100px) and (pointer: fine) {
-  /* About: a profile card, then the biography, then a facts group box. */
+  /* About: a profile card, then a facts group box. */
   .desktop-about-app { gap: 20px; padding: 24px; }
   .desktop-about-app .studio-hero > .studio-container { padding: 20px; border: 2px groove var(--retro-etch); background: var(--surface); }
   .desktop-about-app .studio-profile-row { grid-template-columns: 96px minmax(0, 1fr) auto; align-items: center; gap: 16px; }

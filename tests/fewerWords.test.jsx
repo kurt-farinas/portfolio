@@ -120,6 +120,13 @@ describe('Fewer words', () => {
     for (const fact of ['live social network', 'front page', 'feed', 'chats', 'profiles']) expect(projectDetails.verve.cardSummary).toContain(fact);
   });
 
+  it('598: a link to About on the Professional side lands on the profile', async () => {
+    const landed = [];
+    HTMLElement.prototype.scrollIntoView = vi.fn(function () { landed.push(this.id); });
+    await mount('/#about', true);
+    expect(landed).toContain('hero');
+  });
+
   it.each([['Professional', '/', true], ['Creative', '/#about', false]])('598: no intro block under the headline on the %s side', async (side, path, professional) => {
     await mount(path, professional);
     expect(host.querySelector('.studio-hero-name')).toBeTruthy();

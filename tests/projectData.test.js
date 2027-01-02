@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
-import { portfolioProfile, technologyGroups } from '../src/data/portfolioFacts.js';
+import { technologyGroups } from '../src/data/portfolioFacts.js';
 import { featuredProjectIds, projectDetails, timelineData, awardsData, certificatesData, gearCatalogData, snapshotsDeckData } from '../src/data/projectData.js';
 
 describe('React Project Data Integrity', () => {

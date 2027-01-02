@@ -74,7 +74,8 @@ try {
         await expect(page.locator('.desktop-workspace-expanded')).toBeVisible();
         await expect.poll(() => scroll.evaluate((el, saved) => el.scrollTop === Math.min(saved, el.scrollHeight - el.clientHeight), monitorSaved)).toBe(true);
         // A shorter expanded layout may clamp the position; the monitor restores whatever the visitor last saw.
-        const expandedSaved = await scroll.evaluate(el => el.scrollTop);
+        // With nothing to scroll in the expanded layout, the monitor keeps its own position.
+        const expandedSaved = await scroll.evaluate((el, saved) => el.scrollHeight <= el.clientHeight ? saved : el.scrollTop, monitorSaved);
         await page.getByRole('button', { name: 'Back to monitor', exact: true }).click();
         await expect(page.locator('.desktop-workspace-screen')).toBeVisible({ timeout: 30000 });
         await expect.poll(() => scroll.evaluate(el => el.scrollTop)).toBe(expandedSaved);
