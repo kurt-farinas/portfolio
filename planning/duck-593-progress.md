@@ -24,3 +24,5 @@
 - Next: suite and build again, screen check, pictures page, PR.
 - Part 3 done: screen check, click-through, `verify-portfolio-ui` and `verify-retro-apps` pass; main merged in (both new DECISIONS entries kept); pictures page and PR next.
 - Next: merge question from the hub, then part 4 on a new branch `feature/duck-593-desk`.
+- Part 4, step 1: the debug duck on the monitor (recipe as planned), its 0.6 s wobble (`duckWobble`), `MergeStatic` `freeze` prop, the phone drawing with glasses (drawn 1.5x larger so they show). Draw calls 151 before, 153 after.
+- Next: room pictures again, docs, suite, browser scripts, speed check, attackers, screen check, click-through, PR.
