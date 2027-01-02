@@ -33,8 +33,8 @@ try {
       await expect(about.locator('.studio-profile-resume')).toHaveAttribute('href', '/resume.pdf');
       await expect(about.getByLabel('GitHub profile')).toHaveAttribute('href', /github.com\/kurt-farinas/);
       await expect(about.getByLabel('LinkedIn profile')).toHaveAttribute('href', /linkedin.com/);
-      await about.getByLabel('Copy email address').focus();
-      await expect(about.getByLabel('Copy email address')).toBeFocused();
+      await about.getByRole('button', { name: 'Copy email', exact: true }).focus();
+      await expect(about.getByRole('button', { name: 'Copy email', exact: true })).toBeFocused();
       await scroll.press('Control+Home');
       await page.screenshot({ path: `${output}/${width}-${theme}-after.png` });
 

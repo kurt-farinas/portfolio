@@ -67,6 +67,18 @@ async function professional(theme, width, height) {
     }
   }
   check(`${label} sideways scroll`, await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
+  // Home on phones (card #597, part 3): contact beside Résumé, two certificates per row, no card or word left alone.
+  const boxes = selector => page.locator(selector).evaluateAll(els => els.map(el => el.getBoundingClientRect()).map(({ x, y, width, height }) => ({ x, y, width, height })));
+  const [first, second] = await boxes('.studio-cert');
+  check(`${label} two certificates per row`, [first.y === second.y, second.x > first.x], [true, true]);
+  for (const [name, item, list] of [['certificate', '.studio-cert:last-child', '.studio-cert-grid'], ['project', '.studio-project:last-child', '.studio-project-list'], ['honor', '.studio-award:last-child', '.studio-awards']]) {
+    if (name === 'certificate' && !phone) continue;
+    check(`${label} last ${name} spans the row`, Math.round((await boxes(item))[0].width), Math.round((await boxes(list))[0].width));
+  }
+  const [contactBox] = await boxes('.studio-profile-contact'), [resumeBox] = await boxes('.studio-profile-resume');
+  check(`${label} Contact me beside Résumé`, phone ? [contactBox.y === resumeBox.y, contactBox.height] : contactBox.height, phone ? [true, 44] : 0);
+  check(`${label} way to Creative`, await page.locator('.studio-nav-inner .studio-back-to-os').innerText(), width < 360 ? 'Creative' : 'Switch to Creative');
+  if (!phone) check(`${label} headline's last line has more than one word`, await page.locator('.studio-hero-name').evaluate(el => { const range = document.createRange(), text = el.firstChild, at = text.data.lastIndexOf(' '); const top = index => { range.setStart(text, index); range.setEnd(text, index + 1); return range.getBoundingClientRect().top; }; return top(at - 1) === top(at + 1); }), true);
   if (width !== 320) {
     await page.goto(base + '/projects');
     await expect(page.locator('#hris')).toBeAttached();
@@ -111,13 +123,13 @@ async function dialogs(theme, width, height) {
     });
     await back(name, opener);
   }
-  const resume = button('View Résumé CV');
+  // The résumé window opens from search; the buttons on the page open the PDF.
+  const resume = { click: async () => { await page.keyboard.press('Control+k'); await page.locator('#command-action-resume').click(); } };
   await visit('résumé', resume, '#resumeModal .modal-card', async () => {
     check(`${label} résumé badge`, await page.locator('#resumeModal .modal-badge').innerText(), 'Official curriculum vitae');
     check(`${label} résumé badge to title`, Math.round(await top('#resumeModal .modal-title') - await top('#resumeModal .modal-badge', 'bottom')), 12);
     check(`${label} résumé header gaps`, await style(page, '.resume-modal-header', ['paddingBottom', 'marginBottom']), ['24px', '24px']);
   });
-  await back('résumé', resume);
   // On a phone the button sits in the menu, which closes as the form opens.
   if (width < 1100) await button('Toggle navigation').click();
   const contact = button('Contact me');

@@ -13,6 +13,7 @@ export default function ProjectsSection() {
           {featuredProjectIds.map(projectKey => {
             const project = projectDetails[projectKey];
             const preview = project.slides?.[0];
+            const roleId = `role-${project.id}`, summaryId = `summary-${project.id}`;
 
             return (
               <Link
@@ -21,13 +22,18 @@ export default function ProjectsSection() {
                 className="studio-project"
                 id={`ticket-${project.id}`}
                 aria-label={`Read about ${project.title}`}
+                aria-describedby={`${roleId} ${summaryId}`}
               >
                 <figure className="studio-project-preview">
                   <div className="studio-project-image">
                     {preview && <PortfolioImage src={preview.src} alt={preview.label} loading="lazy" onError={event => { event.currentTarget.style.display = 'none'; }} />}
                   </div>
                 </figure>
-                <h3 className="studio-project-title">{project.title}</h3>
+                <div className="studio-project-copy">
+                  <h3 className="studio-project-title">{project.title}</h3>
+                  <p className="studio-project-role" id={roleId}>{project.roleTag}</p>
+                  <p className="studio-project-summary" id={summaryId}>{project.cardSummary.match(/^.+?\.(?= |$)/)[0]}</p>
+                </div>
               </Link>
             );
           })}

@@ -132,7 +132,7 @@ export default function Navbar() {
   </div>;
 
   // On the Professional side the top of the sidebar switches to Creative; the name stays in the profile intro.
-  const backToOs = exitClassic && <button type="button" className="studio-logo studio-back-to-os" onClick={() => { exitClassic(); closeMobileMenu(); }}>Switch to Creative</button>;
+  const backToOs = exitClassic && <button type="button" className="studio-logo studio-back-to-os" aria-label="Switch to Creative" onClick={() => { exitClassic(); closeMobileMenu(); }}><span><span className="studio-back-long">Switch to </span>Creative</span></button>;
 
   return <>
     <nav className="studio-navbar" aria-label="Main navigation">
