@@ -1,4 +1,4 @@
 # Card #597 progress
 
-- Done: Part 1a code and tests (Back closes the top dialog; achievement popup), docs and standards 14-17.
-- Next: full suite, build, browser scripts, attack, screen check, click-through, PR.
+- Done: Part 1a (Back closes the top dialog; achievement popup). PR #48: tests, attack, screen check and click-through passed; waiting for the merge yes.
+- Next: Part 1b (addresses, sides and the lean), on a new branch from the updated main.
