@@ -64,6 +64,37 @@ describe('Fewer words', () => {
     expect(host.querySelector('#gym').textContent).toContain('Thesis Project');
   });
 
+  it('597: the picture frame names the real address, or none', async () => {
+    await mount('/projects', true);
+    const addresses = { verve: 'verveme.com', pmpcPis: 'peoplesmpcoop.com', gym: 'gym-management-systemv2.vercel.app' };
+    for (const key of featuredProjectIds) {
+      await click(button('View project: ' + projectDetails[key].title));
+      expect(host.querySelector('.browser-chrome-label')?.textContent, key).toBe(addresses[key]);
+      await click(button('Close project modal'));
+    }
+  });
+
+  it('597: Résumé is spelled one way on the Professional home', async () => {
+    await mount('/', true);
+    expect(host.querySelector('.studio-profile-resume').textContent).toBe('Résumé');
+    expect(host.innerHTML).not.toMatch(/\bResume\b/);
+    await click(button('View Résumé CV'));
+    expect(host.querySelector('#resumeModal .modal-title').textContent).toBe('Kurt Fariñas · Résumé');
+    expect(host.innerHTML).not.toMatch(/\bResume\b/);
+  });
+
+  it('597: search still finds ThinkQuest under Recognition', async () => {
+    await mount('/', true);
+    await act(async () => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true })));
+    const input = host.querySelector('[role="dialog"] input');
+    await act(async () => {
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, 'thinkquest');
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    expect(host.textContent).not.toContain('Open Stack');
+    expect(host.textContent).toContain('ThinkQuest Champion, Alumni President, Introduction to Cybersecurity, Java Fundamentals, STI College San Jose');
+  });
+
   it('6: each of the seven dialogs holds the whole story under real headings', async () => {
     await mount('/projects', true);
     for (const key of featuredProjectIds) {
@@ -112,7 +143,7 @@ describe('Fewer words', () => {
     // Five titles, three sentences, five badges.
     expect(lines).toHaveLength(13);
     expect(lines).toContain('98/100 OJT RATING');
-    expect(lines).toContain('FEB - MAR 2026 (342 HOURS) | Software Developer Intern (OJT) | DepEd San Jose');
+    expect(lines).toContain('FEB – MAR 2026 | Software Developer Intern (OJT) | DepEd San Jose');
   });
 
   it('10: the sentence for Verve does not start with the role again', () => {
@@ -133,11 +164,11 @@ describe('Fewer words', () => {
     expect(host.textContent).not.toMatch(/Now building member|Previously, I built all the screens|I plan, decide and check the work/);
   });
 
-  it('9: four awards and seven certificates, four with a Verify link', async () => {
-    expect(awardsData.map(item => item.id)).toEqual(['thinkquest-champ', 'alumni-president', 'cisco-cyber', 'java-oracle']);
+  it('9: three awards and seven certificates, four with a Verify link', async () => {
+    expect(awardsData.map(item => item.id)).toEqual(['alumni-president', 'cisco-cyber', 'java-oracle']);
     expect(certificatesData).toHaveLength(7);
     await mount('/', true);
-    expect(host.querySelectorAll('.studio-award')).toHaveLength(4);
+    expect(host.querySelectorAll('.studio-award')).toHaveLength(3);
     expect(host.querySelectorAll('.studio-cert')).toHaveLength(7);
     expect(host.querySelectorAll('.studio-cert-verify')).toHaveLength(4);
     const gallery = host.querySelector('.studio-cert-grid').textContent;

@@ -8,3 +8,7 @@
 - Done: Part 4 live (PR #51).
 - Done: Part 1b built on feature/phone-review-597-sides: /professional is the Professional home, Back returns to the side before, Back sits up from a lean; narrow tests green.
 - Next: attack, full checks, click-through, pictures, PR.
+- Done: Part 1b live (PR #56).
+- Done: Part 2a (words and facts) built on feature/phone-review-597-words; narrow tests green.
+- Next: attack, full checks, pictures, PR.
+- Done: attack round 1 (résumé window title, payroll card sentence, San Jose status, résumé PDF); tests first.

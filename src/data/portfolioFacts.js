@@ -18,7 +18,7 @@ export const technologyGroups = {
   Frontend: ['React', 'TypeScript', 'JavaScript', 'Inertia.js', 'Next.js', 'Tailwind CSS', 'HTML / CSS', 'Chart.js'],
   Backend: ['Laravel', 'PHP'],
   Data: ['MySQL', 'Supabase'],
-  Languages: ['Java'],
+  Languages: ['Java', 'PHP', 'JavaScript', 'TypeScript', 'SQL'],
   Testing: ['Vitest', 'Playwright'],
   Tools: ['Git / GitHub']
 };

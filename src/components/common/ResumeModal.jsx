@@ -21,7 +21,7 @@ export default function ResumeModal() {
       id="resumeModal"
       role="dialog"
       aria-modal="true"
-      aria-label="Kurt Fariñas Resume PDF Preview"
+      aria-label="Kurt Fariñas Résumé PDF Preview"
       onClick={closeResumeModal}
     >
       <div ref={dialogRef} className="modal-card resume-modal-card studio-dialog" onClick={(e) => e.stopPropagation()}>
@@ -29,7 +29,7 @@ export default function ResumeModal() {
           <div>
             <span className="modal-badge">{classic ? 'Official curriculum vitae' : 'OFFICIAL CURRICULUM VITAE'}</span>
             <h3 className="modal-title">
-              Kurt Fariñas · Resume
+              Kurt Fariñas · Résumé
             </h3>
           </div>
 
@@ -80,7 +80,7 @@ export default function ResumeModal() {
           <iframe
             id="resumeIframe"
             src="/resume.pdf#toolbar=1&navpanes=0"
-            title="Kurt Fariñas Resume PDF"
+            title="Kurt Fariñas Résumé PDF"
             width="100%"
             height="100%"
             className="resume-object-embed"

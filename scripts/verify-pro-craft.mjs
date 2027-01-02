@@ -106,12 +106,12 @@ async function dialogs(theme, width, height) {
       const sections = await page.locator('.modal-section-title').evaluateAll(els => [...new Set(els.map(el => `${Math.round(el.getBoundingClientRect().top - el.previousElementSibling.getBoundingClientRect().bottom)} above the line, ${getComputedStyle(el).paddingTop} under it`))]);
       check(`${label} ${name} section gaps`, sections, ['24 above the line, 24px under it']);
       check(`${label} ${name} headers`, await styles(page, '.case-study-label', ['fontFamily', 'fontSize', 'letterSpacing', 'textTransform']), [`${body} | 14px | normal | none`]);
-      const expected = { Verve: 'Live site', "PMPC People's Information System": 'Deployed improvements', "Boiyet's Fitness Gym Management System": 'Live UI' }[name.replace('Open case study: ', '')];
+      const expected = { Verve: 'Live site', "PMPC People's Information System": 'Deployed improvements', "Boiyet's Fitness Gym Management System": 'Live demo' }[name.replace('Open case study: ', '')];
       if (expected) check(`${label} ${name} status`, await page.locator('.browser-chrome-status').innerText(), expected);
     });
     await back(name, opener);
   }
-  const resume = button('View Resume CV');
+  const resume = button('View Résumé CV');
   await visit('résumé', resume, '#resumeModal .modal-card', async () => {
     check(`${label} résumé badge`, await page.locator('#resumeModal .modal-badge').innerText(), 'Official curriculum vitae');
     check(`${label} résumé badge to title`, Math.round(await top('#resumeModal .modal-title') - await top('#resumeModal .modal-badge', 'bottom')), 12);

@@ -54,10 +54,10 @@ describe('React Project Data Integrity', () => {
     expect(titles).toContain('Software Developer Intern (OJT) | DepEd San Jose');
   });
 
-  it('verifies 4 curated honors, certifications, and leadership roles', () => {
-    expect(awardsData).toHaveLength(4);
+  it('verifies 3 curated honors, certifications, and leadership roles', () => {
+    expect(awardsData).toHaveLength(3);
     const titles = awardsData.map(a => a.title);
-    expect(titles).toContain('ThinkQuest Champion | Tagisan ng Talino');
+    expect(titles).not.toContain('ThinkQuest Champion | Tagisan ng Talino'); // told once, with its certificate
     expect(titles).toContain('Alumni President | Batch 2026 Graduates');
     expect(titles).toContain('Introduction to Cybersecurity');
     expect(titles).toContain('Java Fundamentals | Terms 1 & 2');
@@ -198,6 +198,44 @@ describe('Portfolio update (card #459)', () => {
     const { slides, ...gm } = projectDetails.pmpcGenMdse;
     expect(JSON.stringify(gm)).not.toMatch(/not deployed|stay local|audit safeguards remain local|implemented locally/);
     expect(projectDetails.pmpcGenMdse.browserStatus).toBe('DEPLOYED IMPROVEMENTS');
+  });
+});
+
+describe('Words and facts (card #597, part 2a)', () => {
+  const { betterSanJose, pmpcGenMdse, pmpcWorkforce, hris, gym } = projectDetails;
+  it('1: hides the Better San Jose address while the site is down and keeps the code link', () => {
+    expect(betterSanJose).not.toHaveProperty('websiteUrl');
+    expect([betterSanJose.browserStatus, betterSanJose.stamp].join()).not.toMatch(/live/i);
+    expect(betterSanJose.codeUrl).toBe('https://github.com/denver6000/bettersanjosecity-ne');
+  });
+  it('3: the 1 to 2 hours belong to the payroll pages before the one-page payroll', () => {
+    for (const text of [pmpcWorkforce.resultSummary, pmpcWorkforce.caseStudy.result]) {
+      expect(text).toContain('about 1 to 2 hours with the earlier payroll pages');
+      expect(text).toContain('checking hours and absences included');
+    }
+    expect(pmpcWorkforce.cardSummary).toContain('about 1 to 2 hours with the earlier payroll pages');
+    const resume = fs.readFileSync('docs/resume.html', 'utf8');
+    expect(resume).toContain('about 1 to 2 hours with the earlier payroll pages');
+    expect(resume).not.toContain('sanjose.betternuevaecija.org');
+  });
+  it('4: every project says its own status', () => {
+    for (const id of featuredProjectIds) expect(projectDetails[id].browserStatus, id).toBeTruthy();
+    expect(hris.browserStatus).toBe('DELIVERED');
+    expect(gym.browserStatus).toBe('LIVE DEMO');
+  });
+  it('13: says whose name is on the AI Dev PH certificate', () => {
+    expect(certificatesData.find(item => item.id === 'aidev-all-four').issuer).toContain('Issued to my username, kosaki');
+  });
+  it('14: ThinkQuest is told once, in the words of its certificate', () => {
+    expect([...awardsData, ...certificatesData].filter(item => item.title.includes('ThinkQuest')).map(item => item.issuer)).toEqual(['STI College San Jose · Certificate of Academic Excellence · Local level 2024-25']);
+  });
+  it('22 and 36: the full-time job first, then newest first, with the hours in the text', () => {
+    expect(timelineData.map(item => item.date)).toEqual(['SEP 16, 2026 – PRESENT', 'NOV 2026 – PRESENT', 'OCT 2026 – PRESENT', 'FEB – MAR 2026', 'SEP 2022 – JUL 2026']);
+    expect(timelineData[3].desc).toContain('342 hours');
+  });
+  it('35 and 37: badges tell the same role as the card', () => {
+    expect(betterSanJose.badge).toBe('Co-built · Frontend Co-Developer');
+    expect(pmpcGenMdse.badge).toBe('Inherited Website · Contributor');
   });
 });
 
