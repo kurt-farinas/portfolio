@@ -33,14 +33,14 @@ async function professional(theme, width, height) {
     check(`${label} headline`, await style(page, '.studio-hero-name', ['fontSize', 'fontWeight', 'lineHeight', 'letterSpacing']), phone ? ['40px', '600', '41.6px', '-1.8px'] : ['58px', '600', '60.32px', '-2.61px']);
     // As wide as in the approved pictures: 4 lines on a laptop, 5 on a phone.
     check(`${label} headline lines`, Math.round((await page.locator('.studio-hero-name').boundingBox()).height), phone ? 208 : 241);
-    for (const id of ['projects', 'timeline', 'skills', 'awards']) {
+    for (const id of ['timeline', 'skills', 'awards']) {
       check(`${label} #${id} title`, await style(page, `#${id} h2`, ['fontSize', 'fontWeight', 'lineHeight', 'letterSpacing']), phone ? ['30px', '600', '32.4px', '-1.2px'] : ['40px', '600', '43.2px', '-1.6px']);
       const gap = await page.locator(`#${id}`).evaluate(el => el.querySelector('h2').getBoundingClientRect().top - el.previousElementSibling.querySelector('.studio-container').getBoundingClientRect().bottom);
       check(`${label} #${id} real gap to the section before it`, Math.round(gap), phone ? 72 : 112);
       check(`${label} #${id} space above`, await style(page, `#${id}`, ['paddingTop']), [phone ? '72px' : '112px']);
     }
-    check(`${label} intro space above`, await style(page, '#about', ['paddingTop']), [phone ? '36px' : '48px']);
-    check(`${label} intro text`, await style(page, '.studio-about-copy p', ['fontSize', 'lineHeight', 'maxWidth']), phone ? ['17px', '27.2px', '578px'] : ['19px', '30.4px', '646px']);
+    check(`${label} #projects title`, await style(page, '#projects h2', ['fontSize', 'fontWeight', 'lineHeight', 'letterSpacing']), phone ? ['30px', '600', '32.4px', '-1.2px'] : ['40px', '600', '43.2px', '-1.6px']);
+    check(`${label} intro space above`, await style(page, '#projects', ['paddingTop']), [phone ? '36px' : '48px']);
     const resume = '.studio-profile-resume';
     check(`${label} Résumé colours`, await style(page, resume, ['backgroundColor', 'color']), [await color('--ink'), await color('--paper')]);
     const { height: tall } = await page.locator(resume).boundingBox();

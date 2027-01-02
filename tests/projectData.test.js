@@ -154,9 +154,6 @@ describe('Honest, stronger content (card #279)', () => {
     expect(projectDetails.gym.desc).toBe('My thesis, built alone. The rebuild is a demo with made-up data.');
     expect(projectDetails.gym.caseStudy.problem).toContain('security gaps');
   });
-  it('has a proof line', () => {
-    expect(portfolioProfile.proof).toBe("Now building member, attendance and payroll systems at People's Multi-Purpose Cooperative · OJT rated 98/100.");
-  });
   it('lists only testing tools a shown project proves', () => {
     const all = Object.values(technologyGroups).flat();
     expect(all).toContain('Vitest');

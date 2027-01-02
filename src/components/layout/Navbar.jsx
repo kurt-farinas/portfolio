@@ -53,7 +53,7 @@ const sections = [
   { id: 'skills', label: 'Stack', icon: 'm8 5-6 7 6 7m8-14 6 7-6 7M14 3l-4 18' },
   { id: 'awards', label: 'Recognition', icon: 'M7 3h10v7a5 5 0 0 1-10 0ZM7 5H3v3a4 4 0 0 0 4 4M17 5h4v3a4 4 0 0 1-4 4M12 15v6M8 21h8' }
 ];
-const homeSectionIds = ['hero', 'about', 'projects', 'timeline', 'skills', 'awards'];
+const homeSectionIds = ['hero', 'projects', 'timeline', 'skills', 'awards'];
 
 function NavIcon({ path }) {
   return <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={path} /></svg>;
@@ -75,7 +75,7 @@ export default function Navbar() {
       let current = 'hero';
       homeSectionIds.forEach(id => {
         const section = document.getElementById(id);
-        if (section?.getBoundingClientRect().top <= readingLine) current = id === 'about' ? 'hero' : id;
+        if (section?.getBoundingClientRect().top <= readingLine) current = id;
       });
       if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) current = 'awards';
       setActiveSection(current);

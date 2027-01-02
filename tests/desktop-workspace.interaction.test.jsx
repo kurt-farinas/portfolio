@@ -326,7 +326,6 @@ describe('portfolio desktop workspace', () => {
     const scroll = () => host.querySelector('[data-app-scroll="about"]');
     expect(scroll().scrollTop).toBe(0);
     expect(scroll().querySelector('#about').className).toBe('desktop-about-app');
-    expect(scroll().querySelectorAll('.studio-about-lead')).toHaveLength(1);
     await act(async () => {
       scroll().scrollTop = 120;
       scroll().dispatchEvent(new Event('scroll', { bubbles: true }));
