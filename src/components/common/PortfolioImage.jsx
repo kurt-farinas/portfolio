@@ -4,6 +4,7 @@ import optimized from '../../data/optimizedImageManifest.json';
 
 const imagePath = src => '/' + src.replace(/^\//, '');
 export const hasPortfolioImage = src => Boolean(src && dimensions[imagePath(src)]);
+export const isUprightImage = src => hasPortfolioImage(src) && dimensions[imagePath(src)].height >= dimensions[imagePath(src)].width;
 
 export default function PortfolioImage({ src, className = '', width, height, loading = 'lazy', decoding = 'async', onError, ...props }) {
   const path = imagePath(src);

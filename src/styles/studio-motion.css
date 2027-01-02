@@ -10,7 +10,7 @@
   .studio-footer-links :is(a, button),
   .studio-photo-controls button,
   .gear-photo-nav-btn, .gear-photo-dot, .gear-title-link,
-  .carousel-arrow, .carousel-tab, .carousel-slide-chip,
+  .carousel-tab,
   .modal-close, .screenshot-modal-close, .code-link-btn,
   .cmd-palette-item, .gear-photo-zoom-hint {
     transition: transform var(--motion-short) var(--ease-precise),
@@ -26,12 +26,11 @@
   .studio-footer-links :is(a, button):hover,
   .studio-photo-controls button:hover,
   .gear-photo-nav-btn:hover, .gear-photo-dot:hover, .gear-title-link:hover,
-  .carousel-arrow:hover, .carousel-tab:hover, .carousel-slide-chip:hover,
+  .carousel-tab:hover,
   .modal-close:hover, .screenshot-modal-close:hover, .code-link-btn:hover,
   .cmd-palette-item:hover, .studio-gear-zoom:hover .gear-photo-zoom-hint {
     transform: translateY(-1px);
   }
-  .carousel-arrow:hover { transform: translateY(calc(-50% - 1px)); }
 }
 
 .studio-project:active,
@@ -41,10 +40,9 @@
 .studio-footer-links :is(a, button):active,
 .studio-photo-controls button:active,
 .gear-photo-nav-btn:active, .gear-photo-dot:active, .gear-title-link:active,
-.carousel-arrow:active, .carousel-tab:active, .carousel-slide-chip:active,
+.carousel-tab:active,
 .modal-close:active, .screenshot-modal-close:active, .code-link-btn:active,
 .cmd-palette-item:active { transform: scale(0.985); }
-.carousel-arrow:active { transform: translateY(-50%) scale(0.985); }
 
 @media (prefers-reduced-motion: reduce) {
   .studio-system > main { animation: none; }
@@ -55,8 +53,7 @@
   .studio-footer-links :is(a, button):active,
   .studio-photo-controls button:active,
   .gear-photo-nav-btn:active, .gear-photo-dot:active, .gear-title-link:active,
-  .carousel-arrow:active, .carousel-tab:active, .carousel-slide-chip:active,
+  .carousel-tab:active,
   .modal-close:active, .screenshot-modal-close:active, .code-link-btn:active,
   .cmd-palette-item:active { transform: none; }
-  .carousel-arrow:active { transform: translateY(-50%); }
 }
