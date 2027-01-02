@@ -144,11 +144,12 @@ function DeskObjects({ rig, view, leaned, onLean, animate, onOpenDesktop, onBack
     event.stopPropagation();
     act(() => {
       sitting.current?.();
+      // First, because with reduced motion the lean arrives at once and its picture must open over it, not under it.
+      onLean(true);
       rig.lean(new Box3().setFromObject(event.eventObject), { then: () => {
         action();
         sitting.current = sitBackWhen(() => onLean(false), () => rig.pressed || Boolean(document.querySelector('[aria-modal="true"]')), hold);
       } });
-      onLean(true);
     });
   };
   const dialogs = useModal();
