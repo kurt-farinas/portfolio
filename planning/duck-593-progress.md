@@ -28,3 +28,5 @@
 - Next: room pictures again, docs, suite, browser scripts, speed check, attackers, screen check, click-through, PR.
 - Part 4, step 2: room pictures captured again (the old ones also still had the larger desktop icons), a scene test for the wobble, docs.
 - Next: suite, browser scripts, attackers, speed check, screen check, click-through, PR.
+- Attack round 1: one serious finding, reproduced and fixed with a test: near its edge the swinging duck dodged the second press of a double-click. Clicks now test it at rest, a second click no longer restarts the swing, and reduced motion asks for no frames.
+- Next: check of the fix, speed check, click-through, pictures page, PR.
