@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import React, { createContext, startTransition, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useTheme } from './ThemeContext';
 import { useDesktopWorkspace } from './DesktopWorkspaceContext';
@@ -32,7 +32,7 @@ const defaults = { theme: 'dark', bootOpen: false, introKey: 0, claimIntro: () =
 export function RetroOSProvider({ children }) {
   const location = useLocation();
   const { theme } = useTheme();
-  const { canUse3D, roomPicture, focusMonitor, expandDesktop, showDesk, reducedMotion, enterClassic } = useDesktopWorkspace();
+  const { canUse3D, roomPicture, focusMonitor, expandDesktop, showDesk, reducedMotion, classicMode, enterClassic } = useDesktopWorkspace();
   const [bootOpen, setBootOpen] = useState(() => {
     try { return location.pathname === '/' && !location.hash && sessionStorage.getItem('kurt-os-boot-seen') !== 'true' && sessionStorage.getItem('kurt-os-classic') !== 'true'; }
     catch { return location.pathname === '/' && !location.hash; }
@@ -115,13 +115,22 @@ export function RetroOSProvider({ children }) {
   }, [playSound, reducedMotion]);
   const { spawnToast, selectedProjectId } = useModal();
   const [achievements, setAchievements] = useState(() => { try { return JSON.parse(sessionStorage.getItem(ACHIEVEMENT_KEY)) || []; } catch { return []; } });
-  const unlock = useCallback(id => setAchievements(current => {
-    if (current.includes(id)) return current;
-    const next = [...current, id];
-    try { sessionStorage.setItem(ACHIEVEMENT_KEY, JSON.stringify(next)); } catch { /* Session storage is optional. */ }
-    spawnToast?.('Achievement unlocked', ACHIEVEMENTS.find(item => item.id === id)?.label);
-    return next;
-  }), [spawnToast]);
+  const earned = useRef(achievements);
+  const [unannounced, setUnannounced] = useState([]);
+  // The Professional side saves an achievement but never shows one; Creative waits until no story is open to cover.
+  const unlock = useCallback(id => {
+    if (earned.current.includes(id)) return;
+    earned.current = [...earned.current, id];
+    setAchievements(earned.current);
+    try { sessionStorage.setItem(ACHIEVEMENT_KEY, JSON.stringify(earned.current)); } catch { /* Session storage is optional. */ }
+    // The router opens a story in a transition; in the same one, a story opened by this click is already known below.
+    if (!classicMode) startTransition(() => setUnannounced(current => [...current, id]));
+  }, [classicMode]);
+  useEffect(() => {
+    if (!unannounced.length || selectedProjectId || classicMode) return;
+    unannounced.forEach(id => spawnToast('Achievement unlocked', ACHIEVEMENTS.find(item => item.id === id)?.label));
+    setUnannounced([]);
+  }, [unannounced, selectedProjectId, classicMode, spawnToast]);
   const deskOpens = useRef(new Set());
   const noteDeskOpen = useCallback(target => { deskOpens.current.add(target); if (deskOpens.current.size >= 5) unlock('explorer'); }, [unlock]);
   const projectsRead = useRef(new Set());

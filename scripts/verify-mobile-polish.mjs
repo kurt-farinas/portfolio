@@ -107,6 +107,12 @@ try {
       await page.getByRole('navigation', { name: 'Start menu' }).getByRole('button', { name: 'Open Professional', exact: true }).click();
       await expect(page.locator('html')).toHaveAttribute('data-mode', 'classic');
       await expect(page.getByRole('button', { name: 'Switch to Creative', exact: true })).toBeVisible();
+      // Closing the menu steps back in the history, which must not undo the jump to the section (only a real browser shows it).
+      await page.getByRole('button', { name: 'Toggle navigation' }).click();
+      await page.locator('#mobileMenu').getByRole('button', { name: 'Stack', exact: true }).click();
+      await expect(page.locator('#mobileMenu')).toHaveCount(0);
+      await page.waitForTimeout(300);
+      await expect(page.locator('#skills')).toBeInViewport();
     }
     await context.close();
     combinations++;

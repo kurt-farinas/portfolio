@@ -4,24 +4,111 @@
    Command Palette, Skill Filter, and Achievement Toasts
    ======================================== */
 
-import React, { createContext, useContext, useState, useCallback, useEffect, useRef } from 'react';
+import React, { createContext, useContext, useState, useCallback, useEffect, useLayoutEffect, useRef } from 'react';
+import { parsePath, useInRouterContext, useLocation, useNavigate } from 'react-router-dom';
 
 export const ModalContext = createContext();
 
+const NONE = [];
+const NO_PICTURE = { isOpen: false, src: '', caption: '', productUrl: null, actionLabel: null };
+const WINDOWS = ['story', 'resume', 'contact'];
+// Search and the phone menu lead somewhere: what they open takes their place, so Back never returns to them.
+const DOORWAYS = ['palette', 'menu'];
+function stackWith(stack, name, data) {
+  const top = stack.at(-1)?.name;
+  // Search would open unseen behind the contact form, which is a native dialog.
+  if (top === 'contact' && name === 'palette') return stack;
+  return [...(top === name || DOORWAYS.includes(top) ? stack.slice(0, -1) : stack), { name, ...data }];
+}
+
+// Every open dialog is its own step in the browser history, at the same address: the entry's state lists
+// what is open (`kfDialog`, bottom first), so Back closes the top one and a button's close steps back too.
+function useHistoryOverlays() {
+  const location = useLocation();
+  const navigate = useRef();
+  navigate.current = useNavigate();
+  const entryStack = location.state?.kfDialog ?? NONE;
+  // history.back() lands a little later; until then the closed dialog's entry is only hidden.
+  const [hiddenKey, setHiddenKey] = useState(null);
+  const stack = hiddenKey === location.key ? entryStack.slice(0, -1) : entryStack;
+  // The newest entry, also between a navigation and its render.
+  const latest = useRef({ location, stack: entryStack });
+  const steppingBack = useRef(false);
+  const queued = useRef(null);
+
+  useLayoutEffect(() => {
+    latest.current = { location, stack: location.state?.kfDialog ?? NONE };
+    setHiddenKey(null);
+    steppingBack.current = false;
+    const next = queued.current;
+    queued.current = null;
+    next?.();
+  }, [location]);
+
+  const open = useCallback((name, data) => {
+    // Opening while a close is still stepping back would race it, so it waits.
+    if (steppingBack.current) { queued.current = () => open(name, data); return; }
+    const { location: from, stack: current } = latest.current;
+    const next = stackWith(current, name, data);
+    if (next === current) return;
+    const { pathname, search, hash } = from;
+    const state = { ...from.state, kfDialog: next };
+    latest.current = { location: { pathname, search, hash, state }, stack: next };
+    navigate.current({ pathname, search, hash }, { state, replace: next.length === current.length });
+  }, []);
+
+  // Without a name it closes whatever is on top.
+  const close = useCallback((name, then) => {
+    const { location: from, stack: current } = latest.current;
+    const top = current.at(-1)?.name;
+    if (steppingBack.current || !top || (name ?? top) !== top) return;
+    steppingBack.current = true;
+    queued.current = then ?? null;
+    latest.current = { location: from, stack: current.slice(0, -1) };
+    setHiddenKey(from.key);
+    navigate.current(-1);
+  }, []);
+
+  // A page opened from a dialog takes the dialog's place in the history, so Back skips it.
+  const goTo = useCallback((to, options) => {
+    if (steppingBack.current) { queued.current = () => goTo(to, options); return; }
+    const { location: from, stack: current } = latest.current;
+    latest.current = { location: { pathname: '/', search: '', hash: '', ...parsePath(to), state: options?.state }, stack: NONE };
+    if (current.length) setHiddenKey(from.key);
+    navigate.current(to, current.length ? { ...options, replace: true } : options);
+  }, []);
+
+  return { stack, open, close, goTo };
+}
+
+// Without a router (a component mounted alone) there are no Back steps.
+function useLocalOverlays() {
+  const [stack, setStack] = useState(NONE);
+  const open = useCallback((name, data) => setStack(current => stackWith(current, name, data)), []);
+  const close = useCallback((name, then) => { setStack(current => ((name ?? current.at(-1)?.name) === current.at(-1)?.name ? current.slice(0, -1) : current)); then?.(); }, []);
+  const goTo = useCallback(to => window.location.assign(to), []);
+  return { stack, open, close, goTo };
+}
+
 export function ModalProvider({ children }) {
-  // Project detail modal
-  const [selectedProjectId, setSelectedProjectId] = useState(null);
+  // A router does not come or go under a mounted provider, so the same hooks run on every render.
+  const useOverlays = useInRouterContext() ? useHistoryOverlays : useLocalOverlays;
+  const { stack, open, close, goTo } = useOverlays();
+
+  // The newest window hides the one it was opened over (a story picked in search while the résumé is open).
+  const shown = stack.slice(Math.max(stack.findLastIndex(item => WINDOWS.includes(item.name)), 0));
+  const find = name => shown.find(item => item.name === name);
+  const selectedProjectId = find('story')?.projectId ?? null;
+  const resumeModalOpen = Boolean(find('resume'));
+  const contactModalOpen = Boolean(find('contact'));
+  const commandPaletteOpen = Boolean(find('palette'));
+  const mobileMenuOpen = Boolean(find('menu'));
+  const picture = find('lightbox');
+  const lightbox = picture ? { ...picture, isOpen: true } : NO_PICTURE;
+  const topOverlay = stack.at(-1)?.name;
+
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
-
-  // Resume modal
-  const [resumeModalOpen, setResumeModalOpen] = useState(false);
-  const [contactModalOpen, setContactModalOpen] = useState(false);
-
-  // Screenshot lightbox
-  const [lightbox, setLightbox] = useState({ isOpen: false, src: '', caption: '', productUrl: null, actionLabel: null });
-
-  // Command palette
-  const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
+  useLayoutEffect(() => setActiveSlideIndex(0), [selectedProjectId]);
 
   // Short-lived feedback for copy, contact, and filtering actions
   const [toasts, setToasts] = useState([]);
@@ -53,7 +140,8 @@ export function ModalProvider({ children }) {
     toastTimersRef.current.clear();
   }, []);
 
-  const anyDialogOpen = Boolean(selectedProjectId || resumeModalOpen || lightbox.isOpen || commandPaletteOpen || contactModalOpen);
+  // The phone menu keeps the page still by itself (Navbar.jsx).
+  const anyDialogOpen = shown.some(item => item.name !== 'menu');
   useEffect(() => {
     if (anyDialogOpen && document.body.style.overflow !== 'hidden') {
       savedBodyOverflowRef.current = document.body.style.overflow;
@@ -70,52 +158,20 @@ export function ModalProvider({ children }) {
     };
   }, [anyDialogOpen]);
 
-  const openProjectModal = useCallback((projectId) => {
-    setSelectedProjectId(projectId);
-    setActiveSlideIndex(0);
-  }, []);
-
-  const closeProjectModal = useCallback(() => {
-    setSelectedProjectId(null);
-  }, []);
-
-  const openResumeModal = useCallback(() => {
-    setResumeModalOpen(true);
-  }, []);
-
-  const closeResumeModal = useCallback(() => {
-    setResumeModalOpen(false);
-  }, []);
-
-  const openContactModal = useCallback(() => setContactModalOpen(true), []);
-  const closeContactModal = useCallback(() => setContactModalOpen(false), []);
-
-  const openLightbox = useCallback((src, caption, productUrl = null, actionLabel = null) => {
-    setLightbox({ isOpen: true, src, caption, productUrl, actionLabel });
-  }, []);
-
-  const closeLightbox = useCallback(() => {
-    setLightbox({ isOpen: false, src: '', caption: '', productUrl: null, actionLabel: null });
-  }, []);
-
-  const openCommandPalette = useCallback(() => {
-    setCommandPaletteOpen(true);
-  }, []);
-
-  const closeCommandPalette = useCallback(() => {
-    setCommandPaletteOpen(false);
-  }, []);
-
-  const toggleCommandPalette = useCallback(() => {
-    setCommandPaletteOpen(prev => !prev);
-  }, []);
-
-  // Back changes the page, so a story left open would sit on top of the wrong one.
-  useEffect(() => {
-    const closeStory = () => { closeProjectModal(); closeLightbox(); };
-    window.addEventListener('popstate', closeStory);
-    return () => window.removeEventListener('popstate', closeStory);
-  }, [closeProjectModal, closeLightbox]);
+  const openProjectModal = useCallback(projectId => open('story', { projectId }), [open]);
+  const closeProjectModal = useCallback(() => close('story'), [close]);
+  const openResumeModal = useCallback(() => open('resume'), [open]);
+  const closeResumeModal = useCallback(() => close('resume'), [close]);
+  const openContactModal = useCallback(() => open('contact'), [open]);
+  const closeContactModal = useCallback(() => close('contact'), [close]);
+  const openLightbox = useCallback((src, caption, productUrl = null, actionLabel = null) => open('lightbox', { src, caption, productUrl, actionLabel }), [open]);
+  const closeLightbox = useCallback(() => close('lightbox'), [close]);
+  const openCommandPalette = useCallback(() => open('palette'), [open]);
+  const closeCommandPalette = useCallback(() => close('palette'), [close]);
+  const toggleCommandPalette = useCallback(() => (topOverlay === 'palette' ? close('palette') : open('palette')), [topOverlay, open, close]);
+  const openMobileMenu = useCallback(() => open('menu'), [open]);
+  // `then` runs once the menu's own Back step is gone.
+  const closeMobileMenu = useCallback(then => close('menu', then), [close]);
 
   const copyEmail = useCallback(() => {
     const email = 'kurtfarinas2022@gmail.com';
@@ -133,17 +189,11 @@ export function ModalProvider({ children }) {
         e.preventDefault();
         toggleCommandPalette();
       }
-      if (e.key === 'Escape') {
-        if (lightbox.isOpen) closeLightbox();
-        else if (commandPaletteOpen) closeCommandPalette();
-        else if (selectedProjectId) closeProjectModal();
-        else if (resumeModalOpen) closeResumeModal();
-        else if (contactModalOpen) closeContactModal();
-      }
+      if (e.key === 'Escape') close(); // also one that is still on its way to the screen
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [lightbox.isOpen, commandPaletteOpen, selectedProjectId, resumeModalOpen, contactModalOpen, toggleCommandPalette, closeLightbox, closeCommandPalette, closeProjectModal, closeResumeModal, closeContactModal]);
+  }, [close, toggleCommandPalette]);
 
   return (
     <ModalContext.Provider
@@ -166,6 +216,10 @@ export function ModalProvider({ children }) {
         openCommandPalette,
         closeCommandPalette,
         toggleCommandPalette,
+        mobileMenuOpen,
+        openMobileMenu,
+        closeMobileMenu,
+        goTo,
         toasts,
         spawnToast,
         copyEmail

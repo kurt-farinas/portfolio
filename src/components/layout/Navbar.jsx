@@ -1,5 +1,5 @@
 import React, { useContext, useState, useEffect, useRef } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useTheme } from '../../context/ThemeContext';
 import useDialogFocus from '../common/useDialogFocus';
 import { useModal } from '../../context/ModalContext';
@@ -32,7 +32,7 @@ function ContactDialog({ open, onClose }) {
     window.setTimeout(() => window.removeEventListener('click', swallow, true), 600);
   };
 
-  return <dialog ref={dialogRef} className="studio-contact-dialog" aria-labelledby="contact-title" onCancel={event => { event.preventDefault(); onClose(); }} onClick={event => { if (event.target === dialogRef.current) onClose(); }}>
+  return <dialog ref={dialogRef} className="studio-contact-dialog" aria-labelledby="contact-title" onCancel={event => { event.preventDefault(); onClose(); }} onClose={onClose} onClick={event => { if (event.target === dialogRef.current) onClose(); }}>
     <form className="studio-contact-card" onSubmit={openGmailDraft}>
       <button className="modal-close" type="button" aria-label="Close contact form" onClick={onClose}><NavIcon path="m6 6 12 12M6 18 18 6" /></button>
       <p className="modal-badge">Get in touch</p>
@@ -61,17 +61,14 @@ function NavIcon({ path }) {
 
 export default function Navbar() {
   const { theme, toggleTheme } = useTheme();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
-  const { contactModalOpen, openContactModal, closeContactModal } = useModal();
+  const { contactModalOpen, openContactModal, closeContactModal, mobileMenuOpen, openMobileMenu, closeMobileMenu, goTo } = useModal();
   const nativeDialogRef = useRef(null);
   const drawerRef = useDialogFocus(mobileMenuOpen);
   const location = useLocation();
-  const navigate = useNavigate();
   const exitClassic = useContext(DesktopWorkspaceContext)?.exitClassic;
 
   useEffect(() => {
-    setMobileMenuOpen(false);
     const handleScroll = () => {
       if (location.pathname !== '/') return;
       const readingLine = window.innerHeight / 3;
@@ -99,48 +96,56 @@ export default function Navbar() {
     dialog.showModal();
     document.body.style.overflow = 'hidden';
     const desktop = window.matchMedia('(min-width: 1100px)');
-    const closeOnDesktop = event => { if (event.matches) setMobileMenuOpen(false); };
+    const closeOnDesktop = event => { if (event.matches) closeMobileMenu(); };
+    closeOnDesktop(desktop); // Forward can open it again on a screen that is wide by now.
     desktop.addEventListener('change', closeOnDesktop);
     return () => {
       dialog.close();
       document.body.style.overflow = previousOverflow;
       desktop.removeEventListener('change', closeOnDesktop);
     };
-  }, [mobileMenuOpen]);
+  }, [mobileMenuOpen, closeMobileMenu]);
 
   const handleNavClick = sectionId => {
-    setMobileMenuOpen(false);
-    if (location.pathname !== '/') navigate(`/#${sectionId}`);
-    else document.getElementById(sectionId)?.scrollIntoView({ behavior: scrollBehavior() });
+    if (location.pathname !== '/') { goTo(`/#${sectionId}`); return; }
+    const scroll = () => document.getElementById(sectionId)?.scrollIntoView({ behavior: scrollBehavior() });
+    // Stepping back from the menu, the browser puts the page where it was in the next frame: scroll after that.
+    if (mobileMenuOpen) closeMobileMenu(() => requestAnimationFrame(() => requestAnimationFrame(scroll)));
+    else scroll();
+  };
+  // From the menu a link replaces the menu's step; to the page already open, only the menu closes.
+  const closeMenuHere = (event, to) => {
+    if (!mobileMenuOpen || location.pathname + location.hash !== to) return;
+    event.preventDefault();
+    closeMobileMenu();
   };
   const themeControl = <button type="button" className="studio-icon-button" onClick={toggleTheme} aria-label="Toggle Theme" title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}><NavIcon path={theme === 'dark' ? 'M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4M5.6 18.4 7 17m10-10 1.4-1.4M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z' : 'M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z'} /></button>;
   const navigation = <div className="studio-nav-links">
     {sections.map(section => section.to
-      ? <Link key={section.to} to={section.to} aria-current={location.pathname === section.to ? 'page' : location.pathname === '/' && activeSection === section.id ? 'location' : undefined} onClick={() => setMobileMenuOpen(false)}><NavIcon path={section.icon} />{section.label}</Link>
+      ? <Link key={section.to} to={section.to} aria-current={location.pathname === section.to ? 'page' : location.pathname === '/' && activeSection === section.id ? 'location' : undefined} replace={mobileMenuOpen} onClick={event => closeMenuHere(event, section.to)}><NavIcon path={section.icon} />{section.label}</Link>
       : <button type="button" key={section.id} onClick={() => handleNavClick(section.id)} aria-current={location.pathname === '/' && activeSection === section.id ? 'location' : undefined}><NavIcon path={section.icon} />{section.label}</button>)}
   </div>;
   const themeRow = <div className="studio-sidebar-theme"><span>{theme === 'dark' ? 'Dark' : 'Light'} appearance</span>{themeControl}</div>;
   const actions = <div className="studio-sidebar-actions">
-    <button className="studio-action" type="button" onClick={() => { setMobileMenuOpen(false); openContactModal(); }}>Contact me</button>
+    <button className="studio-action" type="button" onClick={openContactModal}>Contact me</button>
   </div>;
 
   // On the Professional side the top of the sidebar switches to Creative; the name stays in the profile intro.
-  const backToOs = exitClassic && <button type="button" className="studio-logo studio-back-to-os" onClick={() => { setMobileMenuOpen(false); exitClassic(); }}>Switch to Creative</button>;
+  const backToOs = exitClassic && <button type="button" className="studio-logo studio-back-to-os" onClick={() => { exitClassic(); closeMobileMenu(); }}>Switch to Creative</button>;
 
   return <>
     <nav className="studio-navbar" aria-label="Main navigation">
       <div className="studio-nav-inner">
         {backToOs || <Link to="/" className="studio-logo" aria-label="Kurt Fariñas Home" onClick={() => {
-          setMobileMenuOpen(false);
           if (location.pathname === '/') window.scrollTo({ top: 0, behavior: scrollBehavior() });
         }}>Kurt Fariñas</Link>}
-        <div className="studio-mobile-actions">{themeControl}<button type="button" className="studio-icon-button studio-menu-toggle" onClick={() => setMobileMenuOpen(true)} aria-label="Toggle navigation" aria-expanded={mobileMenuOpen} aria-controls="mobileMenu"><NavIcon path="M4 6h16M4 12h16M4 18h16" /></button></div>
+        <div className="studio-mobile-actions">{themeControl}<button type="button" className="studio-icon-button studio-menu-toggle" onClick={openMobileMenu} aria-label="Toggle navigation" aria-expanded={mobileMenuOpen} aria-controls="mobileMenu"><NavIcon path="M4 6h16M4 12h16M4 18h16" /></button></div>
       </div>
       <div className="studio-nav-desktop">{actions}<p className="studio-nav-label">Portfolio</p>{navigation}<div className="studio-sidebar-utilities">{themeRow}</div></div>
     </nav>
-    {mobileMenuOpen && <dialog ref={nativeDialogRef} className="studio-drawer-backdrop" aria-label="Portfolio navigation" onCancel={event => { event.preventDefault(); setMobileMenuOpen(false); }} onClick={event => { if (event.target === event.currentTarget) setMobileMenuOpen(false); }}>
+    {mobileMenuOpen && <dialog ref={nativeDialogRef} className="studio-drawer-backdrop" aria-label="Portfolio navigation" onCancel={event => { event.preventDefault(); closeMobileMenu(); }} onClose={() => closeMobileMenu()} onClick={event => { if (event.target === event.currentTarget) closeMobileMenu(); }}>
       <div ref={drawerRef} className="studio-mobile-menu" id="mobileMenu">
-        <div className="studio-drawer-header">{backToOs || <strong>Kurt Fariñas</strong>}<button className="studio-icon-button" type="button" aria-label="Close navigation" onClick={() => setMobileMenuOpen(false)}><NavIcon path="m6 6 12 12M6 18 18 6" /></button></div>
+        <div className="studio-drawer-header">{backToOs || <strong>Kurt Fariñas</strong>}<button className="studio-icon-button" type="button" aria-label="Close navigation" onClick={() => closeMobileMenu()}><NavIcon path="m6 6 12 12M6 18 18 6" /></button></div>
         {actions}<nav aria-label="Mobile navigation">{navigation}</nav><div className="studio-sidebar-utilities">{themeRow}</div>
       </div>
     </dialog>}

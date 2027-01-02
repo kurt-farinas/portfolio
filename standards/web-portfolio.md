@@ -29,3 +29,10 @@ Written 2026-12-02 for card #279. Each rule names its source.
 
 12. Every claim is one the owner can back up in an interview. Numbers come from a named source or the owner's confirmation, and ownership words ("solo", "owned") match the evidence. — Project rule (AGENTS.md "Do not invent stats, dates, releases, or responsibilities"); DECISIONS.md 2026-12-02.
 13. Case studies follow problem → decision → result, with a measurable result where one exists. — Google's "X-Y-Z" résumé formula (Laszlo Bock): accomplished X, as measured by Y, by doing Z.
+
+## Navigation, reflow and forms
+
+14. Back must not break: it goes one step back, closing an overlay before leaving the page. — Jakob Nielsen, "Top Ten Mistakes in Web Design" (breaking the Back button); Android "Back navigation" guidance (system Back dismisses dialogs and sheets).
+15. Content reflows at 320 CSS px without sideways scrolling, and text has at least 4.5:1 contrast. — WCAG 2.2 SC 1.4.10 Reflow, SC 1.4.3 Contrast (Minimum).
+16. Forms: every field has a visible label, errors say what is wrong next to the field, and the send result is announced. — WCAG 2.2 SC 3.3.1, 3.3.2, 4.1.3; GOV.UK Design System error message pattern.
+17. Role words match across the site (a title is told the same way everywhere). — line 12.

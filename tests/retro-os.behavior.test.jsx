@@ -11,6 +11,7 @@ import BootScreen from '../src/components/desktop/BootScreen';
 import { createSweeperBoard } from '../src/utils/retroGames';
 import { portfolioCommand, portfolioProjects, portfolioProfile } from '../src/data/portfolioFacts';
 import { scoreGuess } from '../src/utils/retroGames';
+import { featuredProjectIds } from '../src/data/projectData';
 
 describe('retro portfolio rules', () => {
   it('counts duplicate letters only while matches remain', () => {
@@ -31,7 +32,7 @@ describe('retro portfolio rules', () => {
 
 function Harness() {
   const workspace = useDesktopWorkspace(); const modal = useModal(); const retro = useRetroOS();
-  return <><button onClick={() => workspace.openApplication('kurtordle')}>Launch word game</button><button onClick={() => workspace.openApplication('bughunter')}>Launch bug game</button><button onClick={() => workspace.openApplication('terminal')}>Launch terminal</button><button onClick={() => workspace.openApplication('about')}>Launch about</button><button onClick={() => modal.openResumeModal()}>Test open modal</button><button onClick={modal.closeResumeModal}>Test close modal</button><button onClick={() => retro.setContactDraft({ name:'Recruiter', email:'recruiter@example.com', message:'A test portfolio inquiry.' })}>Fill test draft</button><button onClick={retro.replayBoot}>Replay test boot</button><output data-testid="view">{workspace.view}</output><DesktopWorkspace presentation="workspace" theme="dark" /><BootScreen /></>;
+  return <><button onClick={() => workspace.openApplication('kurtordle')}>Launch word game</button><button onClick={() => workspace.openApplication('bughunter')}>Launch bug game</button><button onClick={() => workspace.openApplication('terminal')}>Launch terminal</button><button onClick={() => workspace.openApplication('about')}>Launch about</button><button onClick={() => modal.openResumeModal()}>Test open modal</button><button onClick={modal.closeResumeModal}>Test close modal</button><button onClick={() => retro.setContactDraft({ name:'Recruiter', email:'recruiter@example.com', message:'A test portfolio inquiry.' })}>Fill test draft</button><button onClick={retro.replayBoot}>Replay test boot</button><button onClick={modal.closeProjectModal}>Test close story</button><button onClick={() => { ['gear','contact','about','resume','projects'].forEach(retro.noteDeskOpen); modal.openProjectModal('gym'); }}>Test fifth desk thing</button>{featuredProjectIds.map(id => <button key={id} onClick={() => modal.openProjectModal(id)}>{'Test story ' + id}</button>)}<output data-testid="toasts">{modal.toasts.map(toast => toast.title + ': ' + toast.body).join('|')}</output><output data-testid="view">{workspace.view}</output><DesktopWorkspace presentation="workspace" theme="dark" /><BootScreen /></>;
 }
 
 const param=()=>({value:0,setValueAtTime:vi.fn(),exponentialRampToValueAtTime:vi.fn(),cancelScheduledValues:vi.fn()});
@@ -133,6 +134,30 @@ describe('retro portfolio apps', () => {
     await mount('/#kurtordle');
     await typeGuess('REACT');
     expect(JSON.parse(sessionStorage.getItem('kurt-os-achievements'))).toEqual(['wordsmith']);
+  });
+  describe('the Case-study reader achievement for reading every story',()=>{
+    const press=async name=>{await act(async()=>[...host.querySelectorAll('button')].find(button=>button.textContent===name).click());await settle();};
+    const toasts=()=>host.querySelector('[data-testid="toasts"]').textContent;
+    const saved=()=>JSON.parse(sessionStorage.getItem('kurt-os-achievements'));
+    const readAll=async()=>{for(const [index,id] of featuredProjectIds.entries()){if(index)await press('Test close story');await press('Test story '+id);}};
+    it('waits on the Creative side until the story is closed, then shows once',async()=>{
+      await mount('/#about');await readAll();
+      expect(featuredProjectIds).toHaveLength(7);
+      expect(saved()).toEqual(['reader']);expect(toasts()).toBe('');
+      await press('Test close story');
+      expect(toasts()).toMatch(/^Achievement unlocked: [^|]+$/);
+    });
+    it('waits too when the same click earns an achievement and opens a story',async()=>{
+      await mount('/#about');await press('Test fifth desk thing');
+      expect(saved()).toEqual(['explorer']);expect(toasts()).toBe('');
+      await press('Test close story');
+      expect(toasts()).toBe('Achievement unlocked: Desk explorer');
+    });
+    it('is saved on the Professional side without a popup',async()=>{
+      sessionStorage.setItem('kurt-os-classic','true');
+      await mount('/projects');await readAll();await press('Test close story');
+      expect(saved()).toEqual(['reader']);expect(toasts()).toBe('');
+    });
   });
   it('unlocks Exterminator after clearing a Bugsweeper board',async()=>{
     await mount('/#bugsweeper');
