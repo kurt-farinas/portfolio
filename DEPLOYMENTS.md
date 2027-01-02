@@ -1,3 +1,12 @@
+## 2027-01-02 19:49 — a61cf90 — Story pictures: nothing on the picture, full width on phones (PR #51, part 4)
+- By: Claude Code (builder-597q), requested by Kurt Fariñas (yes via inbox)
+- Card: #597
+- Code: 29d6e04 → a61cf90 (merge of PR #51, feature/phone-review-597-pictures; reviewed at ab86275)
+- Migrations: none
+- Backup: none (no database)
+- Data changes: none
+- Verified: Vercel production deployment succeeded; /, /projects, /professional and /resume.pdf return 200 before and after. In headless Chrome at 390 x 844 and 1440 x 900, both sides, one project story: nothing on the picture, "View full screenshot" under it; on the phone the big picture is 390px wide (was 340) and Zoom in makes it 1200px; on the computer it is unchanged. The live résumé is the one from PR #54. No console or page errors before or after.
+
 ## 2027-01-02 19:02 — 583114f — Back closes what is open (PR #48, part 1a)
 - By: Claude Code (builder-597p), requested by Kurt Fariñas (yes via inbox Q570 A)
 - Card: #597
