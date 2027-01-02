@@ -30,3 +30,5 @@
 - Next: suite, browser scripts, attackers, speed check, screen check, click-through, PR.
 - Attack round 1: one serious finding, reproduced and fixed with a test: near its edge the swinging duck dodged the second press of a double-click. Clicks now test it at rest, a second click no longer restarts the swing, and reduced motion asks for no frames.
 - Next: check of the fix, speed check, click-through, pictures page, PR.
+- Part 4 done: suite, build, `verify-portfolio-ui`, `verify-retro-apps`, `verify-camera-zoom` and the click-through pass on the fixed build; old and new pictures made. The earlier 9-hour hang was the pictures script (no time limit) holding the test queue.
+- Next: PR and the merge question; this is the last part.
