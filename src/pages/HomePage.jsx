@@ -4,7 +4,6 @@
 
 import React from 'react';
 import Hero from '../components/sections/Hero';
-import AboutSection from '../components/sections/AboutSection';
 import ProjectsSection from '../components/sections/ProjectsSection';
 import TimelineSection from '../components/sections/TimelineSection';
 import SkillsSection from '../components/sections/SkillsSection';
@@ -16,7 +15,6 @@ export default function HomePage() {
     <main id="mainContent" className="studio-home studio-topographic-page">
       <TopographicAccents />
       <Hero />
-      <AboutSection />
       <ProjectsSection />
       <TimelineSection />
       <SkillsSection />

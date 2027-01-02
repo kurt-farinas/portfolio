@@ -48,16 +48,14 @@
 .studio-back-to-os:hover { background: var(--surface-soft); border-color: var(--muted); }
 
 /* Type and spacing of the Professional pages (card #592). scripts/verify-pro-craft.mjs pins the numbers. */
-:root[data-mode='classic'] { --pro-hero: 3.625rem; --pro-title: 2.5rem; --pro-section-gap: 112px; --pro-about-gap: 48px; --pro-lead: 1.1875rem; --pro-row-title: 1.375rem; --pro-row-gap: 56px; }
+:root[data-mode='classic'] { --pro-hero: 3.625rem; --pro-title: 2.5rem; --pro-section-gap: 112px; --pro-about-gap: 48px; --pro-row-title: 1.375rem; --pro-row-gap: 56px; }
 :root[data-mode='classic'] .studio-hero-name { margin-top: 36px; max-width: 21ch; font-size: var(--pro-hero); font-weight: 600; line-height: 1.04; letter-spacing: -0.045em; }
 /* A link to a section still lands with its title 108px from the top: the bigger gap above it scrolls past. */
 :root[data-mode='classic'] .studio-section { padding-block: var(--pro-section-gap) 0; scroll-margin-top: calc(108px - var(--pro-section-gap)); }
-:root[data-mode='classic'] .studio-about { --pro-section-gap: var(--pro-about-gap); }
+:root[data-mode='classic'] .studio-hero + .studio-section { --pro-section-gap: var(--pro-about-gap); }
 :root[data-mode='classic'] .studio-recognition { padding-bottom: var(--section-inset); }
 :root[data-mode='classic'] .studio-section h2 { font-size: var(--pro-title); font-weight: 600; line-height: 1.08; letter-spacing: -0.04em; }
 :root[data-mode='classic'] .studio-stack-heading { padding-bottom: 20px; }
-:root[data-mode='classic'] .studio-about-copy p { max-width: 34em; font-size: var(--pro-lead); line-height: 1.6; }
-:root[data-mode='classic'] .studio-about-copy .studio-about-proof { font-weight: 500; }
 /* Project and career rows; their labels are normal words in the body font. */
 :root[data-mode='classic'] .studio-project-title { font-size: var(--pro-row-title); letter-spacing: -0.02em; }
 :root[data-mode='classic'] .studio-project-list { row-gap: var(--pro-row-gap); }
@@ -81,6 +79,6 @@
 :root[data-mode='classic'] .studio-navbar :is(.studio-back-to-os, .studio-sidebar-actions .studio-action):not(:hover, :active) { border-color: transparent; background: transparent; }
 @media (min-width: 1100px) { :root[data-mode='classic'] .studio-navbar { border-color: transparent; } }
 @media (max-width: 760px) {
-  :root[data-mode='classic'] { --pro-hero: 2.5rem; --pro-title: 1.875rem; --pro-section-gap: 72px; --pro-about-gap: 36px; --pro-lead: 1.0625rem; --pro-row-title: 1.25rem; --pro-row-gap: 40px; }
+  :root[data-mode='classic'] { --pro-hero: 2.5rem; --pro-title: 1.875rem; --pro-section-gap: 72px; --pro-about-gap: 36px; --pro-row-title: 1.25rem; --pro-row-gap: 40px; }
   :root[data-mode='classic'] .studio-hero-name { margin-top: 28px; }
 }

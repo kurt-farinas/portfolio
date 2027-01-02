@@ -442,7 +442,6 @@
 .desktop-about-app .studio-profile-row { gap: 12px; }
 .desktop-about-app .studio-profile-photo { width: 72px; height: 72px; }
 .desktop-about-app .studio-hero-name { max-width: 20ch; }
-.desktop-about-app .studio-about { padding-bottom: 30px; }
 .desktop-document-app,
 .desktop-contact-app {
   max-width: 920px;

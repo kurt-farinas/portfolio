@@ -2,6 +2,11 @@
 
 Project-wide decisions that outlast a single feature, newest first. Labels: **Locked** (Kurt decided), **Delegated** (an agent decided at Kurt's request), **Assumption** (an agent filled it in; Kurt has not confirmed), **Open**.
 
+## 2027-01-02 — No intro text under the headline (card #598)
+
+- **Locked — the block under the headline is gone on both sides** (the "Now building" line, the DepEd and gym sentence and the line about AI). Kurt: "it like unnecessary and it looms cleaner wirhour it". This replaces the "line about AI on the site" decision of 2026-12-27.
+- **Delegated — the résumé keeps the line about AI.** Kurt asked about the page; the résumé was left as it is.
+
 ## 2027-01-02 — The duck may ask where you are (card #593)
 
 - **Locked — exact location through the browser's own prompt,** only after the visitor clicks Find me (Kurt, Jan 1, inbox Q535 "A B"). This opens `geolocation` to this site in vercel.json. No map service: the spot is never stored, sent or shown as coordinates.

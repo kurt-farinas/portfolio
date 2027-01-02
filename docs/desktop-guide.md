@@ -139,7 +139,7 @@ Start is the only app-menu trigger on every screen; the desktop toolbar has no s
 
 ## Desktop app compositions
 
-On the fine-pointer desktop (1100px and wider), each reading app has its own Win98 composition inside its window, with no shared side pane or status bar. About shows a profile card group box (96px sunken portrait, name, role, Resume button, statement, and profile icons), the biography, and an Education/Current role group box. Experience entries and Recognition awards are groove group boxes (awards in two columns); Stack lists technologies as raised tags beside each category; Contact places its mail lines and form in one group box; Résumé keeps its actions and a sunken preview frame at one width. Mobile and Classic layouts are unchanged. The Kurt-OS About Resume button is hidden only on mobile/coarse-pointer screens, where the Résumé shortcut sits directly above it.
+On the fine-pointer desktop (1100px and wider), each reading app has its own Win98 composition inside its window, with no shared side pane or status bar. About shows a profile card group box (96px sunken portrait, name, role, Resume button, statement, and profile icons) and an Education/Current role group box. Experience entries and Recognition awards are groove group boxes (awards in two columns); Stack lists technologies as raised tags beside each category; Contact places its mail lines and form in one group box; Résumé keeps its actions and a sunken preview frame at one width. Mobile and Classic layouts are unchanged. The Kurt-OS About Resume button is hidden only on mobile/coarse-pointer screens, where the Résumé shortcut sits directly above it.
 
 ## Room materials
 

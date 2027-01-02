@@ -1,11 +1,9 @@
 import React, { act, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import AboutSection from '../src/components/sections/AboutSection';
 import ProjectModal from '../src/components/common/ProjectModal';
 import { ThemeProvider } from '../src/context/ThemeContext';
 import { ModalProvider, useModal } from '../src/context/ModalContext';
-import { portfolioProfile } from '../src/data/portfolioFacts';
 
 function OpenProject({ id }) {
   const { openProjectModal } = useModal();
@@ -27,11 +25,6 @@ describe('Proof line and PMPC case studies', () => {
     await act(async () => root.unmount()); host.remove();
     HTMLDialogElement.prototype.showModal = oldShow; HTMLDialogElement.prototype.close = oldClose;
     vi.unstubAllGlobals();
-  });
-
-  it.each([false, true])('About (compact: %s) shows the proof line', async compact => {
-    await act(async () => root.render(<AboutSection compact={compact} />));
-    expect(host.textContent).toContain(portfolioProfile.proof);
   });
 
   it.each(['pmpcPis', 'pmpcWorkforce', 'pmpcGenMdse'])('the %s dialog simply shows its contributions', async id => {

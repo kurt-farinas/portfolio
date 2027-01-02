@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
-import { portfolioProfile, technologyGroups } from '../src/data/portfolioFacts.js';
+import { technologyGroups } from '../src/data/portfolioFacts.js';
 import { featuredProjectIds, projectDetails, timelineData, awardsData, certificatesData, gearCatalogData, snapshotsDeckData } from '../src/data/projectData.js';
 
 describe('React Project Data Integrity', () => {
@@ -153,9 +153,6 @@ describe('Honest, stronger content (card #279)', () => {
     expect(projectDetails.hris.caseStudy.problem).toContain('30 and above');
     expect(projectDetails.gym.desc).toBe('My thesis, built alone. The rebuild is a demo with made-up data.');
     expect(projectDetails.gym.caseStudy.problem).toContain('security gaps');
-  });
-  it('has a proof line', () => {
-    expect(portfolioProfile.proof).toBe("Now building member, attendance and payroll systems at People's Multi-Purpose Cooperative · OJT rated 98/100.");
   });
   it('lists only testing tools a shown project proves', () => {
     const all = Object.values(technologyGroups).flat();

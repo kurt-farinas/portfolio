@@ -26,7 +26,6 @@ try {
       const about = page.locator('.desktop-about-app');
       await expect(about.locator('img.studio-profile-photo')).toBeVisible();
       await expect.poll(() => scroll.evaluate(el => el.scrollTop)).toBe(0);
-      await expect(about.locator('.studio-about-lead')).toHaveCount(1);
       expect(await about.locator('h1').evaluate(el => getComputedStyle(el).fontSize)).toBe('24px');
       const positions = await about.locator('.studio-container, .retro-profile-facts').evaluateAll(elements => elements.map(el => el.getBoundingClientRect().left));
       expect(Math.max(...positions) - Math.min(...positions)).toBeLessThan(1);
@@ -75,7 +74,8 @@ try {
         await expect(page.locator('.desktop-workspace-expanded')).toBeVisible();
         await expect.poll(() => scroll.evaluate((el, saved) => el.scrollTop === Math.min(saved, el.scrollHeight - el.clientHeight), monitorSaved)).toBe(true);
         // A shorter expanded layout may clamp the position; the monitor restores whatever the visitor last saw.
-        const expandedSaved = await scroll.evaluate(el => el.scrollTop);
+        // With nothing to scroll in the expanded layout, the monitor keeps its own position.
+        const expandedSaved = await scroll.evaluate((el, saved) => el.scrollHeight <= el.clientHeight ? saved : el.scrollTop, monitorSaved);
         await page.getByRole('button', { name: 'Back to monitor', exact: true }).click();
         await expect(page.locator('.desktop-workspace-screen')).toBeVisible({ timeout: 30000 });
         await expect.poll(() => scroll.evaluate(el => el.scrollTop)).toBe(expandedSaved);
@@ -87,8 +87,6 @@ try {
         await page.goto(base + '/classic');
         await expect(page.locator('html')).toHaveAttribute('data-mode', 'classic');
         await expect(page.locator('.desktop-about-app')).toHaveCount(0);
-        await expect(page.locator('.studio-about-lead')).toHaveCount(1);
-        await expect(page.locator('.studio-about-lead')).toContainText('Previously, I built all the screens');
       }
       await context.close();
     }
