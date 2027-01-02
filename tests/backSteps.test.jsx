@@ -196,6 +196,25 @@ describe('Back closes what is open', () => {
     expect(scrolls).toHaveBeenCalledTimes(1);
   });
 
+  it.each([['Escape', () => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))], ['Back', () => window.history.back()]])('the menu opens again after %s closed it at once', async (_, close) => {
+    await mount('/');
+    // As in a browser: no act(), so only what React draws by the end of the tap is there for the next event.
+    globalThis.IS_REACT_ACT_ENVIRONMENT = false;
+    named(/^Toggle navigation$/).click();
+    await Promise.resolve();
+    close();
+    await new Promise(resolve => setTimeout(resolve, 60));
+    globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+    await settle();
+    expect(open.menu()).toBe(false);
+    await tap(/^Toggle navigation$/);
+    expect(open.menu()).toBe(true);
+    await back();
+    expect([open.menu(), at(), window.location.search]).toEqual([false, '/', '']);
+    await back();
+    expect(window.location.search).toBe('?before');
+  });
+
   it('Forward opens a story again, and Back closes it again', async () => {
     await mount('/projects');
     await tap(/^View project: /);

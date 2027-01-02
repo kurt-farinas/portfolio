@@ -232,7 +232,8 @@ export function AppContent() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    // Drawn at once, not as a transition: a dialog opened and closed within one frame must not skip a history step (ModalContext.jsx).
+    <BrowserRouter useTransitions={false}>
       <ThemeProvider>
         <ModalProvider>
           <AppContent />
