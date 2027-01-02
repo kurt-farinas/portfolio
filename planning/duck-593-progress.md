@@ -32,3 +32,5 @@
 - Next: check of the fix, speed check, click-through, pictures page, PR.
 - Part 4 done: suite, build, `verify-portfolio-ui`, `verify-retro-apps`, `verify-camera-zoom` and the click-through pass on the fixed build; old and new pictures made. The earlier 9-hour hang was the pictures script (no time limit) holding the test queue.
 - Next: PR and the merge question; this is the last part.
+- Kurt refused the lemon duck ("stands out too much", 2027-01-02) and picked option B, warm honey (Q568): the monitor's plastic (`ObjectMaterial`), no glow, colours `#e3a52e` and `#c9682a`, the phone drawing too. Room pictures taken again.
+- Next: suite, browser checks, screen check, click-through, pictures page, merge question.

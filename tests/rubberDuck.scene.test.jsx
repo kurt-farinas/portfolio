@@ -26,7 +26,7 @@ async function mountDuck(reducedMotion) {
   const meshes = [];
   owner.traverse(node => { if (node.isMesh) meshes.push(node); });
   // Where the drawn body puts a point 0.5 above the duck's base.
-  const body = meshes.find(mesh => mesh.material.color.equals(new THREE.Color('#ffd84a')));
+  const body = meshes.find(mesh => mesh.material.color.equals(new THREE.Color('#e3a52e')));
   const top = time => { clock = time; advance(time, true); scene.updateMatrixWorld(); return new THREE.Vector3(0, 0.5, 0).applyMatrix4(body.matrixWorld); };
   return { root, owner, meshes, top, onPress, asked };
 }
@@ -36,9 +36,15 @@ beforeEach(() => { clock = 1000; vi.spyOn(performance, 'now').mockImplementation
 afterEach(() => vi.restoreAllMocks());
 
 describe('desk duck in the room', () => {
-  it('is drawn as five meshes, and a click swings the drawn duck and brings it back to rest', async () => {
+  it('takes its light from the room: no part of it glows', async () => {
+    const { root, meshes } = await mountDuck(false);
+    expect(meshes.map(mesh => mesh.material.emissive.getHexString())).toEqual(Array(4).fill('000000'));
+    await act(async () => root.unmount());
+  });
+
+  it('is drawn as four meshes, and a click swings the drawn duck and brings it back to rest', async () => {
     const { root, owner, meshes, top, onPress } = await mountDuck(false);
-    expect(meshes).toHaveLength(5);
+    expect(meshes).toHaveLength(4);
     const rest = top(1000);
     owner.__r3f.handlers.onClick({ stopPropagation() {} });
     expect(onPress).toHaveBeenCalledTimes(1);
