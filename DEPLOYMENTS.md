@@ -1,3 +1,12 @@
+## 2027-01-02 18:59 — 6978ed9 — Desk duck: warm honey rubber duck in round glasses (PR #47, part 4 of 4)
+- By: Claude Code (builder-593p), requested by Kurt Fariñas (yes via inbox Q569 A)
+- Card: #593
+- Code: 3cd1923 → 6978ed9 (merge of PR #47, feature/duck-593-desk; reviewed at c4d565c)
+- Migrations: none
+- Backup: none (no database)
+- Data changes: none
+- Verified: Vercel production deployment succeeded; /, /projects, /professional and /resume.pdf return 200 before and after; in headless Chrome at 1440 x 900 the honey duck stands on the monitor and a click opens Ask the Duck, and at 390 x 844 the phone drawing has the new colour; /, /projects and /gear show no console or page errors before or after.
+
 ## 2027-01-02 07:53 — b6f65db — Ask the Duck: find you exactly, with the browser's own location prompt (PR #45, part 3 of 4)
 - By: Claude Code (planner-593c, built by builder-593), requested by Kurt Fariñas (yes via inbox, A)
 - Card: #593
