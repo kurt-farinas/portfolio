@@ -1,3 +1,12 @@
+## 2027-01-02 20:28 — aa6497e — Back returns to the side before, Professional keeps its address (PR #56, part 1b)
+- By: Claude Code (builder-597r), requested by Kurt Fariñas (yes via inbox Q574 A)
+- Card: #597
+- Code: a61cf90 → aa6497e (merge of PR #56, feature/phone-review-597-sides; reviewed at ba00ff5)
+- Migrations: none
+- Backup: none (no database)
+- Data changes: none
+- Verified: Vercel production deployment succeeded; /, /projects, /professional and /resume.pdf return 200 before and after. In headless Chrome at 390 x 844 and 1440 x 900: /professional turned into / before and stays now; Switch to Creative, then Back left the site before and returns to /professional now; at 1440, Back while leaned to the window left the site before and sits the visitor up now. No console or page errors before or after.
+
 ## 2027-01-02 19:02 — 583114f — Back closes what is open (PR #48, part 1a)
 - By: Claude Code (builder-597p), requested by Kurt Fariñas (yes via inbox Q570 A)
 - Card: #597
