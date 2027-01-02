@@ -24,3 +24,13 @@
 - Next: suite and build again, screen check, pictures page, PR.
 - Part 3 done: screen check, click-through, `verify-portfolio-ui` and `verify-retro-apps` pass; main merged in (both new DECISIONS entries kept); pictures page and PR next.
 - Next: merge question from the hub, then part 4 on a new branch `feature/duck-593-desk`.
+- Part 4, step 1: the debug duck on the monitor (recipe as planned), its 0.6 s wobble (`duckWobble`), `MergeStatic` `freeze` prop, the phone drawing with glasses (drawn 1.5x larger so they show). Draw calls 151 before, 153 after.
+- Next: room pictures again, docs, suite, browser scripts, speed check, attackers, screen check, click-through, PR.
+- Part 4, step 2: room pictures captured again (the old ones also still had the larger desktop icons), a scene test for the wobble, docs.
+- Next: suite, browser scripts, attackers, speed check, screen check, click-through, PR.
+- Attack round 1: one serious finding, reproduced and fixed with a test: near its edge the swinging duck dodged the second press of a double-click. Clicks now test it at rest, a second click no longer restarts the swing, and reduced motion asks for no frames.
+- Next: check of the fix, speed check, click-through, pictures page, PR.
+- Part 4 done: suite, build, `verify-portfolio-ui`, `verify-retro-apps`, `verify-camera-zoom` and the click-through pass on the fixed build; old and new pictures made. The earlier 9-hour hang was the pictures script (no time limit) holding the test queue.
+- Next: PR and the merge question; this is the last part.
+- Kurt refused the lemon duck ("stands out too much", 2027-01-02) and picked option B, warm honey (Q568): the monitor's plastic (`ObjectMaterial`), no glow, colours `#e3a52e` and `#c9682a`, the phone drawing too. Room pictures taken again.
+- Next: suite, browser checks, screen check, click-through, pictures page, merge question.

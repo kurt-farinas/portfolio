@@ -79,11 +79,15 @@ export default function MobileWorkbench() {
       <path fill="var(--desk-mug)" d="m83 101 23-1 1 8-23 1z" />
       <path fill="var(--desk-paper)" d="m85 101 20-1 1 6-20 1z" />
       <path stroke="var(--desk-note-yellow)" strokeWidth="2" d="m110 100 3 8" />
-      <path fill="var(--desk-duck)" d="M33 103q0-4 6-4h3q1-5 4-5t3 4q0 2-2 3 3 1 2 4-2 3-8 3t-8-5zm-1-3 3 2-3 1z" />
-      <path fill="var(--desk-duck-beak)" d="M49 97h3l-3 2z" />
-      <path fill="var(--desk-note-ink)" d="M46 96h1v1h-1z" />
       <path fill="var(--desk-lamp)" d="M49 94h26v5H49zm10-37h4v37h-4z" />
       <path fill="var(--desk-lamp)" d="m50 59 22-7 7 16H47z" />
+      {/* The debug duck in its round glasses, in front of the lamp. */}
+      <g transform="translate(-21.5 -54.5) scale(1.5)">
+        <path fill="var(--desk-duck)" d="M33 103q0-4 6-4h3q1-5 4-5t3 4q0 2-2 3 3 1 2 4-2 3-8 3t-8-5zm-1-3 3 2-3 1z" />
+        <path fill="var(--desk-duck-beak)" d="M47 98h4.5q.8 1-1.2 1.6H47z" />
+        <path fill="var(--desk-note-ink)" d="M44.2 96h1v1h-1zm3.6 0h1v1h-1z" />
+        <path stroke="var(--desk-note-ink)" strokeWidth=".7" fill="none" d="M43 96.5a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0m3.6 0a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0M46 96.3h.6" />
+      </g>
       <path fill="var(--desk-mug)" d="M267 88h12v13h-12z" />
       <path stroke="var(--desk-mug)" strokeWidth="3" fill="none" d="M279 91q10 0 0 7" />
       <path fill="var(--desk-hardware-edge)" d="M256 86h3v9h-3zm-4 9h11v2h-11zm0-17h2v6h7v-6h2v8h-11zm2-1h7v6h-7z" />

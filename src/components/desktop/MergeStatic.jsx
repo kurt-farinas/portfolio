@@ -19,10 +19,10 @@ function ownerOf(node, root) {
 // Draws a static, non-animated subtree as one mesh per distinct material instead of one per JSX mesh.
 // The originals stay mounted (React keeps owning them) but are detached from the scene graph, so three.js no longer
 // walks them each frame or raycasts them; the merged mesh reuses the first original's material, so hover tint still works.
-// The subtree's matrices are then frozen, so three.js stops recomputing them every frame.
+// The subtree's matrices are then frozen, so three.js stops recomputing them every frame; freeze={false} keeps them live for an owner that moves as a whole.
 // Meshes with a material picture (SurfaceMaterial, or ObjectMaterial with grain) also get their picture coordinates here, by their real size in the room.
-// Only wrap subtrees whose meshes never move; pass every value that changes their materials in `deps`.
-export default function MergeStatic({ children, deps = [] }) {
+// Only wrap subtrees whose meshes never move inside their owner; pass every value that changes their materials in `deps`.
+export default function MergeStatic({ children, deps = [], freeze = true }) {
   const group = useRef(null);
   const invalidate = useThree(state => state.invalidate);
   useLayoutEffect(() => {
@@ -64,7 +64,7 @@ export default function MergeStatic({ children, deps = [] }) {
     });
     root.updateWorldMatrix(false, true);
     const frozen = [];
-    root.traverse(node => {
+    if (freeze) root.traverse(node => {
       if (node === root) return;
       frozen.push(node);
       node.matrixAutoUpdate = false; node.matrixWorldAutoUpdate = false;
