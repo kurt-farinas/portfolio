@@ -7,4 +7,4 @@
 - Next: Part 1b.
 - Done: Part 4 live (PR #51).
 - Done: Part 1b built on feature/phone-review-597-sides: /professional is the Professional home, Back returns to the side before, Back sits up from a lean; narrow tests green.
-- Next: attack, full checks, click-through, pictures, PR.
+- Done: Part 1b live (PR #56).
